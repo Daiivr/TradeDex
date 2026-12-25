@@ -7,6 +7,13 @@ const state = {
     queueOpen: false,
     queueInFlight: false,
     submitBusy: false,
+    previewBusy: false,
+    previewToken: '',
+    previewExpires: 0,
+    previewGeneration: 0,
+    previewTimer: null,
+    history: [],
+    historyView: false,
     loginPopup: null,
     language: 'English',
     mode: 'SV',
@@ -114,6 +121,7 @@ async function initMode() {
     };
     image.src = imageMap[state.mode] || '/sv_mode_image.png';
     image.alt = modeLabel(state.mode);
+    renderSiteGuide();
 }
 
 function modeLabel(mode) {
@@ -261,7 +269,9 @@ function setBusy(button, busy) {
 }
 
 function updateSubmitAvailability() {
-    $('submit-button').disabled = !state.authenticated || !state.queueOpen || state.submitBusy;
+    const validPreview = Boolean(state.previewToken && Date.now() < state.previewExpires);
+    $('submit-button').disabled = !state.authenticated || !state.queueOpen || state.submitBusy || state.previewBusy || !validPreview;
+    $('preview-button').disabled = !state.authenticated || state.submitBusy || state.previewBusy;
 }
 
 function clearPrivateUi() {
@@ -280,6 +290,13 @@ function clearPrivateUi() {
     $('user-avatar').removeAttribute('src');
     $('user-avatar').hidden = true;
     $('control-link').hidden = true;
+    $('history-link').hidden = true;
+    state.history = [];
+    $('history-list').replaceChildren();
+    $('history-empty').textContent = t('historyLogin');
+    $('history-search').value = '';
+    document.body?.classList.remove('trade-active', 'trade-authenticated');
+    invalidatePreview();
     $('user-actions').hidden = true;
     $('download-widget').hidden = true;
     $('login-panel').hidden = false;
@@ -331,6 +348,8 @@ async function initAuth() {
     state.authenticated = Boolean(me.authenticated);
 
     $('control-link').hidden = !me.isAdmin;
+    $('history-link').hidden = !state.authenticated;
+    document.body?.classList.toggle('trade-authenticated', state.authenticated);
     $('login-panel').hidden = state.authenticated;
     $('trade-panel').hidden = !state.authenticated;
     $('user-actions').hidden = !state.authenticated;
@@ -349,7 +368,10 @@ async function initAuth() {
         $('login-button').disabled = !config.networkError && config.discordConfigured === false;
         $('login-help').textContent = config.discordConfigured === false ? t('loginUnconfigured') : '';
     }
-    if (epoch === state.authEpoch) startPolling();
+    if (epoch === state.authEpoch) {
+        startPolling();
+        if (state.historyView && state.authenticated) void loadHistory();
+    }
 }
 
 async function login() {
@@ -409,6 +431,7 @@ async function refreshRecentFiles() {
     if (result.httpStatus === 401) return expireSession();
     if (!result.success) return;
     state.recentFiles = Array.isArray(result.files) ? result.files.slice(0, 5) : [];
+    if (state.historyView) void loadHistory();
     renderRecentFiles(state.recentFiles);
 }
 
@@ -466,6 +489,21 @@ function formatCode(value) {
     if (!value) return '';
     const digits = String(value).replace(/\D/g, '').padStart(8, '0').slice(-8);
     return `${digits.slice(0, 4)} ${digits.slice(4)}`;
+}
+
+function tradeCodeText(trade) {
+    return trade?.pictocodes?.length ? trade.pictocodes.join(' · ') : formatCode(trade?.code);
+}
+
+async function copyTradeCode(elementId) {
+    const code = $(elementId).textContent.trim();
+    if (!code) return;
+    try {
+        await navigator.clipboard.writeText(code);
+        showToast(t('codeCopied'));
+    } catch {
+        showToast(t('codeCopyFailed'), { type: 'error' });
+    }
 }
 
 function cleanPokemonName(value) {
@@ -535,44 +573,125 @@ async function deleteTradeCode() {
     }
 }
 
-async function submitTrade(event) {
-    event.preventDefault();
-    if (!state.authenticated || !state.queueOpen || state.submitBusy) return;
+function invalidatePreview() {
+    state.previewGeneration++;
+    state.previewToken = '';
+    state.previewExpires = 0;
+    clearTimeout(state.previewTimer);
+    $('preview-card').hidden = true;
+    $('preview-image').removeAttribute('src');
+    $('trade-form-error').replaceChildren();
+    $('trade-form-error').hidden = true;
+    updateSubmitAvailability();
+}
 
-    const showdownSet = $('showdown-set').value.trim();
-    if (!showdownSet && !state.pkmFile) {
-        showToast(t('pasteShowdownOrFileFirst'));
+function tradePayload() {
+    return {
+        showdownSet: $('showdown-set').value.trim(),
+        trainerName: '',
+        ignoreAutoOT: $('ignore-autoot').checked,
+        pkmFileName: state.pkmFile?.name || '',
+        pkmFileBase64: state.pkmFile?.base64 || '',
+        previewToken: state.previewToken,
+    };
+}
+
+function showInlineTradeError(result, fallbackKey) {
+    const error = $('trade-form-error');
+    error.replaceChildren();
+    const message = document.createElement('p');
+    message.textContent = translateApiError(result?.error) || t(fallbackKey);
+    error.append(message);
+    if (Array.isArray(result?.issues) && result.issues.length) {
+        const list = document.createElement('ul');
+        for (const issue of result.issues) {
+            const li = document.createElement('li');
+            li.textContent = translateLegalityIssue(issue);
+            list.append(li);
+        }
+        error.append(list);
+    }
+    error.hidden = false;
+}
+
+function renderPreview(result) {
+    $('preview-name').textContent = result.pokemon;
+    $('preview-flags').textContent = [result.shiny ? t('previewShiny') : '', result.egg ? t('previewEgg') : ''].filter(Boolean).join(' · ');
+    const image = $('preview-image');
+    if (result.spriteUrl) image.src = result.spriteUrl;
+    image.hidden = !result.spriteUrl;
+    $('preview-level').textContent = String(result.level ?? '-');
+    $('preview-nature').textContent = result.nature || '-';
+    $('preview-ability').textContent = result.ability || '-';
+    $('preview-item').textContent = result.item || '-';
+    $('preview-moves').textContent = (result.moves || []).join(' · ') || '-';
+    $('preview-card').hidden = false;
+}
+
+async function previewTrade() {
+    if (!state.authenticated || state.previewBusy || state.submitBusy) return;
+    const payload = tradePayload();
+    if (!payload.showdownSet && !payload.pkmFileBase64) {
+        showInlineTradeError(null, 'pasteShowdownOrFileFirst');
         $('showdown-set').focus();
         return;
     }
+    invalidatePreview();
+    const generation = state.previewGeneration;
+    const epoch = state.authEpoch;
+    const button = $('preview-button');
+    state.previewBusy = true;
+    setBusy(button, true);
+    updateSubmitAvailability();
+    try {
+        const result = await api('/api/trade/preview', { method: 'POST', body: JSON.stringify({ ...payload, previewToken: '' }) });
+        if (epoch !== state.authEpoch || generation !== state.previewGeneration) return;
+        if (result.httpStatus === 401) return expireSession();
+        if (!result.success) {
+            showInlineTradeError(result, 'previewFailed');
+            return;
+        }
+        state.previewToken = result.previewToken;
+        state.previewExpires = Date.now() + (result.expiresInSeconds || 300) * 1000;
+        renderPreview(result);
+        state.previewTimer = setTimeout(() => {
+            if (generation !== state.previewGeneration) return;
+            invalidatePreview();
+            showInlineTradeError(null, 'previewExpired');
+        }, Math.max(0, state.previewExpires - Date.now()));
+    } finally {
+        state.previewBusy = false;
+        setBusy(button, false);
+        updateSubmitAvailability();
+    }
+}
 
+async function submitTrade(event) {
+    event.preventDefault();
+    if (!state.authenticated || !state.queueOpen || state.submitBusy) return;
+    if (!state.previewToken || Date.now() >= state.previewExpires) {
+        showInlineTradeError(null, 'previewFirst');
+        return;
+    }
     const button = $('submit-button');
     const epoch = state.authEpoch;
     state.queueVersion++;
     state.submitBusy = true;
     setBusy(button, true);
+    updateSubmitAvailability();
     try {
-        const result = await api('/api/trade/submit', {
-            method: 'POST',
-            body: JSON.stringify({
-                showdownSet,
-                trainerName: '',
-                ignoreAutoOT: $('ignore-autoot').checked,
-                pkmFileName: state.pkmFile?.name || '',
-                pkmFileBase64: state.pkmFile?.base64 || '',
-            }),
-        });
-
+        const result = await api('/api/trade/submit', { method: 'POST', body: JSON.stringify(tradePayload()) });
         if (epoch !== state.authEpoch) return;
         state.queueVersion++;
         if (result.httpStatus === 401) return expireSession();
         if (!result.success) {
-            showApiError(result, 'tradeQueueFailed');
+            if (result.errorCode === 'preview_expired') invalidatePreview();
+            showInlineTradeError(result, 'tradeQueueFailed');
             return;
         }
-
         showToast(t('tradeAdded'));
         state.composerOpen = false;
+        invalidatePreview();
         renderQueue(result);
         await refreshProfile();
     } finally {
@@ -584,6 +703,8 @@ async function submitTrade(event) {
 }
 
 async function handlePkmFileChange(event) {
+    const epoch = state.authEpoch;
+    invalidatePreview();
     const file = event.target.files?.[0];
     if (!file) {
         clearPkmFile();
@@ -598,6 +719,7 @@ async function handlePkmFileChange(event) {
 
     try {
         const buffer = await file.arrayBuffer();
+        if (epoch !== state.authEpoch || $('pkm-file').files?.[0] !== file) return;
         const bytes = new Uint8Array(buffer);
         let binary = '';
         for (const byte of bytes) {
@@ -617,6 +739,7 @@ async function handlePkmFileChange(event) {
 }
 
 function clearPkmFile() {
+    invalidatePreview();
     state.pkmFile = null;
     $('pkm-file').value = '';
     $('pkm-file-label').textContent = t('pkhexHelp');
@@ -688,7 +811,10 @@ function renderQueue(result) {
     const stateKey = getEffectiveTradeState(trade);
     $('cancel-button').hidden = !trade || ['finished', 'cancelled'].includes(stateKey);
 
-    if (!trade) return;
+    if (!trade) {
+        document.body?.classList.remove('trade-active');
+        return;
+    }
 
     applyStateBadge($('trade-state'), stateKey);
     $('trade-pokemon').textContent = cleanPokemonName(trade.pokemon) || 'Pokemon';
@@ -699,7 +825,8 @@ function renderQueue(result) {
     } else {
         image.hidden = true;
     }
-    $('trade-code').textContent = formatCode(trade.code);
+    $('trade-code').textContent = tradeCodeText(trade);
+    document.body?.classList.toggle('trade-active', !['finished', 'cancelled'].includes(stateKey));
     $('trade-message').textContent = '';
     $('trade-message').hidden = true;
 
@@ -726,7 +853,8 @@ function renderPrimaryTradePanel(trade) {
 
     applyStateBadge($('terminal-state'), stateKey);
     $('terminal-pokemon').textContent = cleanPokemonName(trade.pokemon) || 'Pokemon';
-    $('terminal-code').textContent = formatCode(trade.code) || '0000 0000';
+    $('terminal-code').textContent = tradeCodeText(trade);
+    $('terminal-code-label').textContent = t(trade.pictocodes?.length ? 'pictocodeLabel' : 'linkCode');
     $('new-trade-button').hidden = !done;
     renderTerminal(trade);
     maybeCelebrateTrade(trade, stateKey);
@@ -760,7 +888,7 @@ function scheduleProfileRefreshRetry(tradeKey, delayMs) {
 }
 
 function getTradeKey(trade) {
-    return `${trade?.uniqueTradeId || trade?.UniqueTradeId || cleanPokemonName(trade?.pokemon) || ''}:${trade?.code || ''}`;
+    return `${trade?.uniqueTradeId || trade?.UniqueTradeId || cleanPokemonName(trade?.pokemon) || ''}:${tradeCodeText(trade)}`;
 }
 
 function normalizeTradeState(value) {
@@ -800,7 +928,7 @@ function localizeTradeMessage(message, trade) {
     if (!isSpanish() && message && !looksLikeInternalKey(message)) {
         return cleanStatusMessage(message);
     }
-    return t(key, { code: formatCode(trade?.code) });
+    return t(key, { code: tradeCodeText(trade) });
 }
 
 function cleanTerminalReason(message, stateKey) {
@@ -882,7 +1010,7 @@ function getTradeProgressText(trade, stateKey, inQueue, position, total) {
         return t('positionLine', { position, total });
     }
 
-    return t(getConsoleMessageKey(stateKey), { code: formatCode(trade?.code) });
+    return t(getConsoleMessageKey(stateKey), { code: tradeCodeText(trade) });
 }
 
 function cleanTerminalValue(value) {
@@ -931,6 +1059,7 @@ function getWebsiteGuideSteps() {
         { key: 'guideCreate' },
         { key: 'guideQueue' },
         { key: 'guideTerminal' },
+        ...(state.mode === 'LGPE' ? [{key:'pictocodeGuide'}] : []),
         { key: 'guideProfile' },
     ];
 }
@@ -1064,7 +1193,7 @@ function playCelebrationChime() {
 function getTerminalLines(trade) {
     const stateKey = getEffectiveTradeState(trade);
     const pokemon = cleanPokemonName(trade?.pokemon) || 'Pokemon';
-    const code = formatCode(trade?.code) || '0000 0000';
+    const code = tradeCodeText(trade) || '-';
     const inQueue = Boolean(trade?.inQueue);
     const position = trade?.position > 0 ? trade.position : 1;
     const total = trade?.total > 0 ? trade.total : position;
@@ -1081,7 +1210,7 @@ function getTerminalLines(trade) {
             id: 'position',
             text: t('terminalQueuePosition', { position, total }),
             kind: 'active',
-            etaSeconds: trade?.etaSeconds > 0 ? trade.etaSeconds : 0,
+            etaSeconds: trade?.etaSeconds ?? null,
         });
     }
 
@@ -1090,7 +1219,7 @@ function getTerminalLines(trade) {
     }
 
     if (['searching', 'partner', 'processing', 'finished'].includes(stateKey)) {
-        lines.push({ id: 'search', text: t('terminalSearch', { code }), kind: stateKey === 'searching' ? 'active' : 'ok' });
+        lines.push({ id: 'search', text: t(trade.pictocodes?.length ? 'pictocodeSearch' : 'terminalSearch', { code }), kind: stateKey === 'searching' ? 'active' : 'ok' });
     }
 
     if (['partner', 'processing', 'finished'].includes(stateKey)) {
@@ -1208,24 +1337,13 @@ function syncEtaBadge(item, etaSeconds) {
         item.append(badge);
     }
 
-    if (etaSeconds > 0) {
-        badge.dataset.target = String(Date.now() + etaSeconds * 1000);
+    if (etaSeconds === null) {
+        badge.textContent = t('etaUnknown');
+    } else if (etaSeconds <= 0) {
+        badge.textContent = t('etaNext');
     } else {
-        delete badge.dataset.target;
+        badge.textContent = t('etaApprox', { minutes: Math.max(1, Math.ceil(etaSeconds / 60)) });
     }
-    updateEtaBadge(badge);
-}
-
-function updateEtaBadge(badge) {
-    if (!badge.dataset.target) {
-        badge.textContent = t('etaAlmostThere');
-        return;
-    }
-    const remainingMs = Number(badge.dataset.target) - Date.now();
-    const remainingSeconds = Math.max(0, Math.round(remainingMs / 1000));
-    badge.textContent = remainingSeconds > 0
-        ? t('etaRemaining', { time: formatEtaClock(remainingSeconds) })
-        : t('etaAlmostThere');
 }
 
 function formatEtaClock(totalSeconds) {
@@ -1428,6 +1546,68 @@ function playActivity() {
     });
 }
 
+function setHistoryView(open, push = true) {
+    state.historyView = open;
+    $('trade-hero').hidden = open;
+    $('trade-workspace').hidden = open;
+    $('history-page').hidden = !open;
+    if (push) window.history.pushState({}, '', open ? '/trade/history' : '/trade');
+    if (open) {
+        $('history-empty').textContent = state.authenticated ? t('checking') : t('historyLogin');
+        if (state.authenticated) void loadHistory();
+    }
+}
+
+async function loadHistory() {
+    if (!state.authenticated) return;
+    const epoch = state.authEpoch;
+    const result = await api('/api/trade/history');
+    if (epoch !== state.authEpoch || !state.authenticated) return;
+    if (result.httpStatus === 401) return expireSession();
+    if (!result.success) {
+        $('history-empty').textContent = result.error || t('historyLoadError');
+        return;
+    }
+    state.history = Array.isArray(result.entries) ? result.entries : [];
+    renderHistory();
+}
+
+function historyLine(label, value) {
+    const row = document.createElement('div');
+    const caption = document.createElement('dt'); caption.textContent = label;
+    const text = document.createElement('dd'); text.textContent = value || '-';
+    row.append(caption, text);
+    return row;
+}
+
+function renderHistory() {
+    const list = $('history-list');
+    const term = $('history-search').value.trim().toLocaleLowerCase(isSpanish() ? 'es' : 'en');
+    const entries = state.history.filter(entry => [entry.sentPokemon, entry.receivedPokemon, entry.gameMode, entry.tradeType, entry.fileName]
+        .some(value => String(value || '').toLocaleLowerCase(isSpanish() ? 'es' : 'en').includes(term)));
+    list.replaceChildren();
+    $('history-empty').textContent = entries.length ? '' : t(term ? 'historyNoMatches' : 'historyEmpty');
+    for (const entry of entries) {
+        const item = document.createElement('li'); item.className = 'history-card';
+        const heading = document.createElement('h3'); heading.className = 'display-3';
+        heading.textContent = entry.sentPokemon || entry.receivedPokemon || t('historyLegacyFile');
+        const details = document.createElement('dl'); details.className = 'history-details';
+        const when = new Date(entry.completedAt);
+        const date = Number.isNaN(when.getTime()) ? '-' : when.toLocaleString(isSpanish() ? 'es' : 'en', { dateStyle: 'medium', timeStyle: 'short' });
+        details.append(historyLine(t('mode'), entry.gameMode ? modeLabel(entry.gameMode) : '-'),
+            historyLine(t('historySent'), entry.sentPokemon), historyLine(t('historyReceived'), entry.receivedPokemon), historyLine(t('historyDate'), date));
+        item.append(heading, details);
+        if (entry.fileId) {
+            const link = document.createElement('a'); link.className = 'ghost-link history-download';
+            link.href = '/api/trade/files/' + encodeURIComponent(entry.fileId); link.download = entry.fileName || 'pokemon.pkm';
+            link.textContent = t('historyDownload'); item.append(link);
+        } else {
+            const absent = document.createElement('p'); absent.className = 'help-text'; absent.textContent = t('historyFileExpired'); item.append(absent);
+        }
+        list.append(item);
+    }
+}
+
 function toggleGuide(forceOpen = null) {
     const popover = $('guide-popover');
     const button = $('guide-button');
@@ -1511,12 +1691,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     const modePromise = initMode();
     const authPromise = initAuth();
     startActivityPolling();
-    setInterval(() => {
-        document.querySelectorAll('.terminal-eta[data-target]').forEach(updateEtaBadge);
-    }, 1000);
+
     $('login-button').addEventListener('click', login);
     $('logout-button').addEventListener('click', logout);
     $('trade-form').addEventListener('submit', submitTrade);
+    $('preview-button').addEventListener('click', previewTrade);
+    $('showdown-set').addEventListener('input', invalidatePreview);
+    $('ignore-autoot').addEventListener('change', invalidatePreview);
+    $('terminal-copy-code').addEventListener('click', () => copyTradeCode('terminal-code'));
+    $('trade-copy-code').addEventListener('click', () => copyTradeCode('trade-code'));
+    $('history-link').addEventListener('click', event => { event.preventDefault(); setHistoryView(true); });
+    $('back-to-trade').addEventListener('click', event => { event.preventDefault(); setHistoryView(false); });
+    $('history-search').addEventListener('input', renderHistory);
+    window.addEventListener('popstate', () => setHistoryView(window.location.pathname === '/trade/history', false));
+    setHistoryView(window.location.pathname === '/trade/history', false);
     $('cancel-button').addEventListener('click', cancelTrade);
     $('pkm-file').addEventListener('change', handlePkmFileChange);
     $('trade-code-input').addEventListener('input', (event) => {

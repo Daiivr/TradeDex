@@ -14,7 +14,8 @@ namespace SysBot.Pokemon;
 public class TradeCodeStorage
 {
     private const string FileName = "tradecodes.json";
-    private const int MaxRecentTradeFiles = 5;
+    private const int MaxRecentTradeFiles = 25;
+    private const int MaxTradeHistory = 100;
     private readonly string _filePath;
     private readonly string _mutexName;
 
@@ -32,6 +33,7 @@ public class TradeCodeStorage
         public DateTimeOffset? LastTradeAt { get; set; }
         public int TradeCount { get; set; }
         public List<ReceivedTradeFile> RecentTradeFiles { get; set; } = new();
+        public List<TradeHistoryEntry> TradeHistory { get; set; } = new();
     }
 
     public sealed class ReceivedTradeFile
@@ -41,6 +43,17 @@ public class TradeCodeStorage
         public string Pokemon { get; set; } = string.Empty;
         public string DataBase64 { get; set; } = string.Empty;
         public DateTimeOffset ReceivedAt { get; set; }
+    }
+
+    public sealed class TradeHistoryEntry
+    {
+        public string Id { get; set; } = string.Empty;
+        public string SentPokemon { get; set; } = string.Empty;
+        public string ReceivedPokemon { get; set; } = string.Empty;
+        public string ReceivedFileId { get; set; } = string.Empty;
+        public string GameMode { get; set; } = string.Empty;
+        public string TradeType { get; set; } = "specific";
+        public DateTimeOffset CompletedAt { get; set; } = DateTimeOffset.UtcNow;
     }
 
     private sealed class TradeCodeStringConverter : JsonConverter<string>
@@ -209,13 +222,14 @@ public class TradeCodeStorage
         return true;
     }, write: true);
 
-    private static void AddReceivedFile(TradeCodeDetails details, string fileName, string pokemon, byte[] data)
+    private static string AddReceivedFile(TradeCodeDetails details, string fileName, string pokemon, byte[] data)
     {
-        if (data.Length == 0) return;
+        if (data.Length == 0) return string.Empty;
         details.RecentTradeFiles ??= new();
+        var id = Guid.NewGuid().ToString("N");
         details.RecentTradeFiles.Insert(0, new ReceivedTradeFile
         {
-            Id = Guid.NewGuid().ToString("N"),
+            Id = id,
             FileName = Path.GetFileName(fileName),
             Pokemon = pokemon,
             DataBase64 = Convert.ToBase64String(data),
@@ -223,6 +237,7 @@ public class TradeCodeStorage
         });
         if (details.RecentTradeFiles.Count > MaxRecentTradeFiles)
             details.RecentTradeFiles.RemoveRange(MaxRecentTradeFiles, details.RecentTradeFiles.Count - MaxRecentTradeFiles);
+        return id;
     }
 
     public void RecordReceivedTradeFile(ulong trainerID, string fileName, string pokemon, byte[] data)
@@ -235,13 +250,26 @@ public class TradeCodeStorage
         }, write: true);
     }
 
-    public void RecordCompletedWebTrade(ulong trainerID, string sentPokemon, string receivedFileName, string receivedPokemon, byte[] receivedData) => WithData(data =>
+    public void RecordCompletedWebTrade(ulong trainerID, string sentPokemon, string receivedFileName, string receivedPokemon, byte[] receivedData, string gameMode = "", string tradeType = "specific") => WithData(data =>
     {
         var details = GetOrCreate(data, trainerID);
         details.TradeCount++;
         details.LastTrade = sentPokemon;
         details.LastTradeAt = DateTimeOffset.UtcNow;
-        AddReceivedFile(details, receivedFileName, receivedPokemon, receivedData);
+        var fileId = AddReceivedFile(details, receivedFileName, receivedPokemon, receivedData);
+        details.TradeHistory ??= new();
+        details.TradeHistory.Insert(0, new TradeHistoryEntry
+        {
+            Id = Guid.NewGuid().ToString("N"),
+            SentPokemon = sentPokemon,
+            ReceivedPokemon = receivedPokemon,
+            ReceivedFileId = fileId,
+            GameMode = gameMode,
+            TradeType = tradeType,
+            CompletedAt = details.LastTradeAt.Value
+        });
+        if (details.TradeHistory.Count > MaxTradeHistory)
+            details.TradeHistory.RemoveRange(MaxTradeHistory, details.TradeHistory.Count - MaxTradeHistory);
         return true;
     }, write: true);
 

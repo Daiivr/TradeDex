@@ -46,6 +46,7 @@
             <span class="brand-tag" data-i18n="brandSuffix">Web Trades</span>
         </a>
         <nav class="nav-actions" aria-label="Navigation">
+            <a id="history-link" class="ghost-link" href="/trade/history" data-i18n="history" hidden>Trade history</a>
             <a id="control-link" class="ghost-link" href="/" data-i18n="controlPanel" hidden>Control</a>
         </nav>
     </header>
@@ -61,7 +62,7 @@
     </div>
 
     <main id="main" class="shell">
-        <section class="hero">
+        <section class="hero" id="trade-hero">
             <div class="hero-text">
                 <p class="eyebrow" data-i18n="webTrades">Web trades</p>
                 <h1 class="display" data-i18n="heroTitle">Trade without Discord chat</h1>
@@ -104,7 +105,7 @@
             </figure>
         </section>
 
-        <section class="workspace">
+        <section class="workspace" id="trade-workspace">
             <form id="trade-form" class="composer">
                 <header class="composer-header">
                     <div>
@@ -149,12 +150,30 @@
                         <button id="clear-file-button" type="button" class="text-button" hidden data-i18n="clearFile">Clear</button>
                     </label>
 
+                    <div id="trade-form-error" class="trade-form-error" role="alert" hidden></div>
+                    <section id="preview-card" class="preview-card" aria-live="polite" hidden>
+                        <header><span class="preview-verified" data-i18n="previewReady">Legality check passed</span></header>
+                        <div class="preview-summary">
+                            <img id="preview-image" alt="" hidden>
+                            <div><h3 id="preview-name" class="display-3"></h3><p id="preview-flags" class="help-text"></p></div>
+                        </div>
+                        <dl class="preview-details">
+                            <div><dt data-i18n="previewLevel">Level</dt><dd id="preview-level"></dd></div>
+                            <div><dt data-i18n="previewNature">Nature</dt><dd id="preview-nature"></dd></div>
+                            <div><dt data-i18n="previewAbility">Ability</dt><dd id="preview-ability"></dd></div>
+                            <div><dt data-i18n="previewItem">Held item</dt><dd id="preview-item"></dd></div>
+                            <div class="preview-moves"><dt data-i18n="previewMoves">Moves</dt><dd id="preview-moves"></dd></div>
+                        </dl>
+                    </section>
                     <div class="form-row">
                         <label class="check-field">
                             <input id="ignore-autoot" type="checkbox">
                             <span data-i18n="ignoreAutoOt">Do not apply cached AutoOT</span>
                         </label>
-                        <button id="submit-button" type="submit" class="primary-button" data-i18n="joinQueue">Join queue</button>
+                        <div class="trade-actions">
+                            <button id="preview-button" type="button" class="ghost-link" data-i18n="previewTrade">Preview Pokémon</button>
+                            <button id="submit-button" type="submit" class="primary-button" data-i18n="joinQueue" disabled>Join queue</button>
+                        </div>
                     </div>
                 </div>
 
@@ -168,8 +187,9 @@
                     </div>
                     <footer class="terminal-footer">
                         <div class="terminal-code-block">
-                            <p class="eyebrow" data-i18n="linkCode">Link code</p>
-                            <strong id="terminal-code" class="terminal-code">0000 0000</strong>
+                            <p id="terminal-code-label" class="eyebrow" data-i18n="linkCode">Link code</p>
+                            <strong id="terminal-code" class="terminal-code"></strong>
+                            <button id="terminal-copy-code" class="text-button copy-code" type="button" data-i18n="copyCode">Copy code</button>
                         </div>
                         <button id="new-trade-button" type="button" class="primary-button" hidden data-i18n="requestAnotherTrade">Request another trade</button>
                     </footer>
@@ -204,7 +224,8 @@
                             </div>
                             <h3 id="trade-pokemon" class="display-3">Pokemon</h3>
                         </div>
-                        <div class="code-box" id="trade-code">0000 0000</div>
+                        <div class="code-box" id="trade-code"></div>
+                        <button id="trade-copy-code" class="text-button copy-code" type="button" data-i18n="copyCode">Copy code</button>
                         <p id="trade-message"></p>
                         <div class="progress-track">
                             <span id="queue-progress"></span>
@@ -252,6 +273,16 @@
                     </dl>
                 </section>
             </aside>
+        </section>
+        <section id="history-page" class="history-page" hidden>
+            <header class="panel-header">
+                <div><p class="eyebrow" data-i18n="history">Trade history</p><h1 class="display-2" data-i18n="historyHeading">Your trade history</h1></div>
+                <a id="back-to-trade" class="ghost-link" href="/trade" data-i18n="backToTrade">Back to trade</a>
+            </header>
+            <p class="lede" data-i18n="historyDescription">Review completed trades and download available received files.</p>
+            <input id="history-search" type="search" class="history-search" data-i18n-placeholder="historyFilter" placeholder="Search trade history" data-i18n-title="historyFilter">
+            <p id="history-empty" class="help-text" role="status"></p>
+            <ol id="history-list" class="history-list"></ol>
         </section>
     </main>
 

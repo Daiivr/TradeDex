@@ -204,6 +204,7 @@ Usa la siguiente expresión, reemplazando `trade.ejemplo.com` por tu hostname:
     http.request.uri.path eq "/"
     or http.request.uri.path eq "/trade"
     or http.request.uri.path eq "/trade/"
+    or http.request.uri.path eq "/trade/history"
     or http.request.uri.path eq "/TradePortal.css"
     or http.request.uri.path eq "/TradePortal.js"
     or http.request.uri.path eq "/icon.ico"
@@ -366,3 +367,8 @@ El dominio debe estar agregado a la misma cuenta de Cloudflare y mostrar estado 
 El servidor exige una sesión de Discord válida que coincida con AdminID para peticiones administrativas de red o reenviadas. Las peticiones locales directas sin cabeceras de proxy pueden acceder al panel local. Conserva las cabeceras de Cloudflare y las reglas WAF como protección adicional; no publiques rutas administrativas en el hostname de usuarios.
 
 El portal verifica las listas de bloqueo, los roles y las restricciones configuradas del bot. El estado de intercambios web se conserva durante la ejecución del bot al volver a iniciar sesión. Eliminar el código no elimina los datos del entrenador, el historial ni los archivos. Haz una copia de seguridad de tradecodes.json antes de actualizar.
+
+
+## Vista previa e historial
+
+El portal valida un set de Showdown o archivo de PKHeX antes de ponerlo en cola. La vista previa está asociada a la cuenta, caduca en cinco minutos y se vuelve a validar al enviar. El historial está en /trade/history; conserva 100 intercambios web completados y hasta 25 archivos recibidos. En Let's Go se muestran los pictogramas reales. Los tiempos de espera son estimados según los bots compatibles y la posición en la cola.

@@ -428,4 +428,115 @@ Timid Nature
   <data name="checkingConnection" xml:space="preserve">
     <value>Comprobando la conexión…</value>
   </data>
+  <data name="previewTrade" xml:space="preserve">
+    <value>Vista previa del Pokémon</value>
+  </data>
+  <data name="previewReady" xml:space="preserve">
+    <value>Comprobación de legalidad superada</value>
+  </data>
+  <data name="previewExpired" xml:space="preserve">
+    <value>La vista previa caducó. Comprueba tu Pokémon de nuevo.</value>
+  </data>
+  <data name="previewFailed" xml:space="preserve">
+    <value>No se pudo preparar este Pokémon.</value>
+  </data>
+  <data name="previewFirst" xml:space="preserve">
+    <value>Revisa el Pokémon antes de unirte a la cola.</value>
+  </data>
+  <data name="previewDetails" xml:space="preserve">
+    <value>Detalles del Pokémon</value>
+  </data>
+  <data name="previewLevel" xml:space="preserve">
+    <value>Nivel</value>
+  </data>
+  <data name="previewAbility" xml:space="preserve">
+    <value>Habilidad</value>
+  </data>
+  <data name="previewNature" xml:space="preserve">
+    <value>Naturaleza</value>
+  </data>
+  <data name="previewItem" xml:space="preserve">
+    <value>Objeto equipado</value>
+  </data>
+  <data name="previewMoves" xml:space="preserve">
+    <value>Movimientos</value>
+  </data>
+  <data name="previewShiny" xml:space="preserve">
+    <value>Variocolor</value>
+  </data>
+  <data name="previewEgg" xml:space="preserve">
+    <value>Huevo</value>
+  </data>
+  <data name="copyCode" xml:space="preserve">
+    <value>Copiar código</value>
+  </data>
+  <data name="codeCopied" xml:space="preserve">
+    <value>Código copiado.</value>
+  </data>
+  <data name="codeCopyFailed" xml:space="preserve">
+    <value>No se pudo copiar. Selecciona el código manualmente.</value>
+  </data>
+  <data name="pictocodeLabel" xml:space="preserve">
+    <value>Código de pictogramas</value>
+  </data>
+  <data name="pictocodeGuide" xml:space="preserve">
+    <value>En Let’s Go, usa los tres iconos de Pokémon del código de intercambio en lugar de ocho dígitos.</value>
+  </data>
+  <data name="pictocodeSearch" xml:space="preserve">
+    <value>Abre el intercambio en línea y selecciona estos tres Pokémon: {code}.</value>
+  </data>
+  <data name="etaUnknown" xml:space="preserve">
+    <value>Tiempo estimado no disponible</value>
+  </data>
+  <data name="etaNext" xml:space="preserve">
+    <value>Estimado: próximo bot disponible</value>
+  </data>
+  <data name="etaApprox" xml:space="preserve">
+    <value>Espera estimada: ~{minutes} min</value>
+  </data>
+  <data name="history" xml:space="preserve">
+    <value>Historial de intercambios</value>
+  </data>
+  <data name="backToTrade" xml:space="preserve">
+    <value>Volver al intercambio</value>
+  </data>
+  <data name="historyHeading" xml:space="preserve">
+    <value>Tu historial de intercambios</value>
+  </data>
+  <data name="historyDescription" xml:space="preserve">
+    <value>Revisa tus intercambios web completados y descarga los archivos de Pokémon recibidos disponibles. Se conservan los últimos 100 intercambios y 25 archivos recibidos.</value>
+  </data>
+  <data name="historyEmpty" xml:space="preserve">
+    <value>Aún no hay intercambios web completados.</value>
+  </data>
+  <data name="historyLoadError" xml:space="preserve">
+    <value>No se pudo cargar el historial de intercambios.</value>
+  </data>
+  <data name="historySent" xml:space="preserve">
+    <value>Solicitado</value>
+  </data>
+  <data name="historyReceived" xml:space="preserve">
+    <value>Recibido</value>
+  </data>
+  <data name="historyDate" xml:space="preserve">
+    <value>Completado</value>
+  </data>
+  <data name="historyDownload" xml:space="preserve">
+    <value>Descargar</value>
+  </data>
+  <data name="historyFileExpired" xml:space="preserve">
+    <value>Archivo ya no disponible</value>
+  </data>
+  <data name="historyLegacyFile" xml:space="preserve">
+    <value>Archivo guardado anteriormente</value>
+  </data>
+  <data name="historyFilter" xml:space="preserve">
+    <value>Buscar en el historial</value>
+  </data>
+  <data name="historyNoMatches" xml:space="preserve">
+    <value>No se encontraron intercambios.</value>
+  </data>
+  <data name="historyLogin" xml:space="preserve">
+    <value>Inicia sesión para ver tu historial de intercambios.</value>
+  </data>
 </root>

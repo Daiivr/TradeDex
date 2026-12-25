@@ -17,7 +17,7 @@ function harness() {
         });
         return nodes.get(id);
     }
-    const mock = { authenticated: false, offline: false, queueRequests: 0, statusRequests: 0, logoutMethod: '', delayQueue: null };
+    const mock = { authenticated: false, offline: false, queueRequests: 0, statusRequests: 0, previewRequests: 0, logoutMethod: '', delayQueue: null };
     const profile = { success: true, tradeCode: '12345678', tradeCount: 11, ot: 'Synthetic Trainer', tid: 123456, sid: 4000, lastTrade: 'Eevee', username: 'Synthetic' };
     const sandbox = {
         AbortController,
@@ -32,6 +32,7 @@ function harness() {
             else if (url.endsWith('/auth/logout')) { mock.authenticated = false; mock.logoutMethod = options.method; body = { success: true }; }
             else if (url.endsWith('/profile')) body = profile;
             else if (url.endsWith('/files')) body = { success: true, files: [] };
+            else if (url.endsWith('/preview')) { mock.previewRequests++; body = { success: true, previewToken: 'preview123', expiresInSeconds: 300, pokemon: 'Pikachu', level: 50, shiny: false, moves: ['Thunderbolt'] }; }
             else if (url.endsWith('/status')) { mock.statusRequests++; body = { success: true, queueOpen: true, ready: true, gameMode: 'SV' }; }
             else if (url.endsWith('/queue')) {
                 mock.queueRequests++;
@@ -81,7 +82,8 @@ test('network failure does not retain a misleading open queue or permit submit',
     h.mock.offline = false;
     await h.run('pollQueue()');
     assert.equal(h.node('queue-state').textContent, 'open');
-    assert.equal(h.node('submit-button').disabled, false);
+    assert.equal(h.node('submit-button').disabled, true); // preview is still required
+    assert.equal(h.node('preview-button').disabled, false);
 });
 
 test('slow queue requests never overlap and stale responses are ignored after logout', async () => {
@@ -98,4 +100,27 @@ test('slow queue requests never overlap and stale responses are ignored after lo
     release(); await pending; await flush();
     assert.equal(h.node('profile-code').textContent, '-');
     assert.equal(h.node('trade-panel').hidden, true);
+});
+
+test('valid preview enables submit and changed input invalidates it', async () => {
+    const h = harness();
+    h.mock.authenticated = true;
+    await h.run('initAuth()'); await flush();
+    h.node('showdown-set').value = 'Pikachu';
+    assert.equal(h.node('submit-button').disabled, true);
+    await h.run('previewTrade()');
+    assert.equal(h.mock.previewRequests, 1);
+    assert.equal(h.node('preview-card').hidden, false);
+    assert.equal(h.node('preview-name').textContent, 'Pikachu');
+    assert.equal(h.node('submit-button').disabled, false);
+    h.node('showdown-set').value = 'Eevee';
+    h.run('invalidatePreview()');
+    assert.equal(h.node('preview-card').hidden, true);
+    assert.equal(h.node('submit-button').disabled, true);
+});
+
+test('LGPE code presentation uses pictocodes instead of numeric code', () => {
+    const h = harness();
+    assert.equal(h.run('tradeCodeText({code:"12345678", pictocodes:["Pikachu","Eevee","Diglett"]})'), 'Pikachu · Eevee · Diglett');
+    assert.equal(h.run('tradeCodeText({code:"12345678"})'), '1234 5678');
 });

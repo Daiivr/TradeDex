@@ -5088,4 +5088,16 @@ Be sure after you install the fonts that you reload the program.</value>
   <data name="User.PortalTradeDataSaveFailed" xml:space="preserve">
     <value>The trade finished, but saving its history failed: {0}</value>
   </data>
+  <data name="User.PortalPreviewExpired" xml:space="preserve">
+    <value>The preview expired or the request changed. Preview the Pokémon again before joining the queue.</value>
+  </data>
+  <data name="User.PortalTradeQueuedPictocodes" xml:space="preserve">
+    <value>Your {0} trade is queued. Link pictocodes: {1}.</value>
+  </data>
+  <data name="User.PortalTradeInitializingPictocodes" xml:space="preserve">
+    <value>Loading trade menu for {0}. Select the pictocodes {1}.</value>
+  </data>
+  <data name="User.PortalTradeSearchingPictocodes" xml:space="preserve">
+    <value>Searching with pictocodes {0}. Bot trainer: {1}.</value>
+  </data>
 </root>

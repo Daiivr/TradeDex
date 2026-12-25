@@ -428,4 +428,115 @@ Timid Nature
   <data name="checkingConnection" xml:space="preserve">
     <value>Checking connection…</value>
   </data>
+  <data name="previewTrade" xml:space="preserve">
+    <value>Preview Pokémon</value>
+  </data>
+  <data name="previewReady" xml:space="preserve">
+    <value>Legality check passed</value>
+  </data>
+  <data name="previewExpired" xml:space="preserve">
+    <value>Preview expired. Check your Pokémon again.</value>
+  </data>
+  <data name="previewFailed" xml:space="preserve">
+    <value>Could not prepare this Pokémon.</value>
+  </data>
+  <data name="previewFirst" xml:space="preserve">
+    <value>Preview the Pokémon before joining the queue.</value>
+  </data>
+  <data name="previewDetails" xml:space="preserve">
+    <value>Pokémon details</value>
+  </data>
+  <data name="previewLevel" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="previewAbility" xml:space="preserve">
+    <value>Ability</value>
+  </data>
+  <data name="previewNature" xml:space="preserve">
+    <value>Nature</value>
+  </data>
+  <data name="previewItem" xml:space="preserve">
+    <value>Held item</value>
+  </data>
+  <data name="previewMoves" xml:space="preserve">
+    <value>Moves</value>
+  </data>
+  <data name="previewShiny" xml:space="preserve">
+    <value>Shiny</value>
+  </data>
+  <data name="previewEgg" xml:space="preserve">
+    <value>Egg</value>
+  </data>
+  <data name="copyCode" xml:space="preserve">
+    <value>Copy code</value>
+  </data>
+  <data name="codeCopied" xml:space="preserve">
+    <value>Code copied.</value>
+  </data>
+  <data name="codeCopyFailed" xml:space="preserve">
+    <value>Could not copy. Select the code manually.</value>
+  </data>
+  <data name="pictocodeLabel" xml:space="preserve">
+    <value>Link pictocodes</value>
+  </data>
+  <data name="pictocodeGuide" xml:space="preserve">
+    <value>In Let’s Go, use the three Pokémon icons shown in your trade code instead of an eight-digit code.</value>
+  </data>
+  <data name="pictocodeSearch" xml:space="preserve">
+    <value>Open Link Trade and select these three Pokémon: {code}.</value>
+  </data>
+  <data name="etaUnknown" xml:space="preserve">
+    <value>Wait estimate unavailable</value>
+  </data>
+  <data name="etaNext" xml:space="preserve">
+    <value>Estimated: next available bot</value>
+  </data>
+  <data name="etaApprox" xml:space="preserve">
+    <value>Estimated wait: ~{minutes} min</value>
+  </data>
+  <data name="history" xml:space="preserve">
+    <value>Trade history</value>
+  </data>
+  <data name="backToTrade" xml:space="preserve">
+    <value>Back to trade</value>
+  </data>
+  <data name="historyHeading" xml:space="preserve">
+    <value>Your trade history</value>
+  </data>
+  <data name="historyDescription" xml:space="preserve">
+    <value>Review your completed web trades and download available received Pokémon files. The latest 100 trades and 25 received files are retained.</value>
+  </data>
+  <data name="historyEmpty" xml:space="preserve">
+    <value>No completed web trades yet.</value>
+  </data>
+  <data name="historyLoadError" xml:space="preserve">
+    <value>Could not load trade history.</value>
+  </data>
+  <data name="historySent" xml:space="preserve">
+    <value>Requested</value>
+  </data>
+  <data name="historyReceived" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="historyDate" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="historyDownload" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="historyFileExpired" xml:space="preserve">
+    <value>File no longer retained</value>
+  </data>
+  <data name="historyLegacyFile" xml:space="preserve">
+    <value>Previously saved file</value>
+  </data>
+  <data name="historyFilter" xml:space="preserve">
+    <value>Search trade history</value>
+  </data>
+  <data name="historyNoMatches" xml:space="preserve">
+    <value>No matching trades.</value>
+  </data>
+  <data name="historyLogin" xml:space="preserve">
+    <value>Log in to view your trade history.</value>
+  </data>
 </root>

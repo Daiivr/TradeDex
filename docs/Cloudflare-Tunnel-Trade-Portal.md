@@ -204,6 +204,7 @@ Use the following expression, replacing `trade.example.com` with your hostname:
     http.request.uri.path eq "/"
     or http.request.uri.path eq "/trade"
     or http.request.uri.path eq "/trade/"
+    or http.request.uri.path eq "/trade/history"
     or http.request.uri.path eq "/TradePortal.css"
     or http.request.uri.path eq "/TradePortal.js"
     or http.request.uri.path eq "/icon.ico"
@@ -368,3 +369,8 @@ The server also checks admin authorization: a direct loopback request with no pr
 The public status endpoint does not disclose process paths, bot instance IDs, or connection details. Trade submission checks the bot's banned IDs, Discord user blacklist, configured trade roles and channel-guild membership where these are restricted. When no trade roles or channels are configured to restrict access, verified Discord users can use the portal. Role checks fail closed if the Discord bot cannot verify membership.
 
 The portal now uses account-scoped live trade status so re-login recovers a pending web request on the running bot. It does not persist a live console trade through a bot process restart. Pending web trades can be cancelled; a trade already dequeued for processing cannot safely be cancelled from the portal. Code deletion clears only the code. Profile writes use a per-file lock and atomic replacement. Existing JSON remains supported; back up your tradecodes.json before upgrading any build.
+
+
+## Trade preview and history
+
+The web portal validates a Showdown set or PKHeX file before queueing. The preview is account-scoped, expires after five minutes, and is checked again at submission. The new history view is at /trade/history. It retains 100 completed web-trade records and up to 25 received files per user, with prior received files still available. The Let's Go mode uses real game pictocodes instead of showing an unrelated numerical code. Wait times are estimates based on eligible bots and queue position, not guarantees.

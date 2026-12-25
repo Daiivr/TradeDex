@@ -79,6 +79,26 @@ public sealed class TradePortalReliabilityTests : IDisposable
         Assert.Equal(1, store.GetTradeCount(1));
     }
 
+    [Fact]
+    public void HistoryRetainsMetadataBeyondDownloadLimitAndRemainsPrivate()
+    {
+        var store = new TradeCodeStorage(StorePath);
+        for (int i = 0; i < 105; i++)
+            store.RecordCompletedWebTrade(1, $"Sent{i}", $"file{i}.pk9", "Eevee", [1], "SV");
+        var details = store.GetTradeDetails(1)!;
+        Assert.Equal(100, details.TradeHistory.Count);
+        Assert.Equal(25, details.RecentTradeFiles.Count);
+        Assert.Equal(105, details.TradeCount);
+        Assert.Equal("Sent104", details.TradeHistory[0].SentPokemon);
+        Assert.Equal("SV", details.TradeHistory[0].GameMode);
+        Assert.NotNull(store.GetRecentTradeFile(1, details.TradeHistory[0].ReceivedFileId));
+        Assert.Null(store.GetRecentTradeFile(2, details.TradeHistory[0].ReceivedFileId));
+        Assert.Null(store.GetRecentTradeFile(1, details.TradeHistory[^1].ReceivedFileId));
+        store.SetTradeCode(1, 24681357);
+        store.DeleteTradeCode(1);
+        Assert.Equal(100, store.GetTradeDetails(1)!.TradeHistory.Count);
+    }
+
     [Theory]
     [InlineData("/", true)]
     [InlineData("/api/bot/instances", true)]

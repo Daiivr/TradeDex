@@ -5088,4 +5088,16 @@ Después de instalar las fuentes, reinicia el programa.</value>
   <data name="User.PortalTradeDataSaveFailed" xml:space="preserve">
     <value>El intercambio finalizó, pero no se pudo guardar su historial: {0}</value>
   </data>
+  <data name="User.PortalPreviewExpired" xml:space="preserve">
+    <value>La vista previa caducó o la solicitud cambió. Revisa el Pokémon de nuevo antes de unirte a la cola.</value>
+  </data>
+  <data name="User.PortalTradeQueuedPictocodes" xml:space="preserve">
+    <value>Tu intercambio de {0} está en cola. Código de pictogramas: {1}.</value>
+  </data>
+  <data name="User.PortalTradeInitializingPictocodes" xml:space="preserve">
+    <value>Cargando el menú de intercambio de {0}. Selecciona los pictogramas {1}.</value>
+  </data>
+  <data name="User.PortalTradeSearchingPictocodes" xml:space="preserve">
+    <value>Buscando con los pictogramas {0}. Entrenador del bot: {1}.</value>
+  </data>
 </root>

@@ -324,7 +324,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             return (403, PortalError("invalid_origin", UserMessageKeys.PortalInvalidOrigin), "application/json");
 
         if (path.StartsWith("/api/trade/", StringComparison.Ordinal) &&
-            (path is "/api/trade/profile" or "/api/trade/files" or "/api/trade/queue" or "/api/trade/code" or "/api/trade/code/delete" or "/api/trade/submit" or "/api/trade/cancel"
+            (path is "/api/trade/profile" or "/api/trade/history" or "/api/trade/preview" or "/api/trade/files" or "/api/trade/queue" or "/api/trade/code" or "/api/trade/code/delete" or "/api/trade/submit" or "/api/trade/cancel"
              || path.StartsWith("/api/trade/files/", StringComparison.Ordinal)) &&
             !TryGetTradeSession(request, out _))
             return (401, PortalError("login_required", UserMessageKeys.PortalLoginRequired), "application/json");
@@ -332,7 +332,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         return path switch
         {
             "/" => (200, HtmlTemplate, "text/html"),
-            "/trade" or "/trade/" => (200, LoadTradePortalHtml(), "text/html"),
+            "/trade" or "/trade/" or "/trade/history" => (200, LoadTradePortalHtml(), "text/html"),
             "/BotControlPanel.css" => (200, LoadEmbeddedResource("BotControlPanel.css"), "text/css"),
             "/BotControlPanel.js" => (200, LocalizedBotControlScript.Value, "text/javascript"),
             "/TradePortal.css" => (200, LoadEmbeddedResource("TradePortal.css"), "text/css"),
@@ -344,6 +344,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             "/api/trade/auth/callback" => (200, await CompleteDiscordLogin(request, response), "text/html"),
             "/api/trade/auth/me" => (200, GetCurrentTradeUser(request), "application/json"),
             var p when p == "/api/trade/auth/logout" && request.HttpMethod == "POST" => (200, LogoutTradeUser(request, response), "application/json"),
+            "/api/trade/history" => (200, GetWebTradeHistory(request), "application/json"),
             "/api/trade/profile" => (200, GetTradeProfile(request), "application/json"),
             "/api/trade/activity" => (200, GetRecentTradeActivity(), "application/json"),
             "/api/trade/files" => (200, GetRecentTradeFiles(request), "application/json"),
@@ -354,6 +355,8 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 (200, await SaveTradeCode(request), "application/json"),
             var p when p == "/api/trade/code/delete" && request.HttpMethod == "POST" =>
                 (200, DeleteTradeCode(request), "application/json"),
+            var p when p == "/api/trade/preview" && request.HttpMethod == "POST" =>
+                (200, await PreviewWebTrade(request), "application/json"),
             var p when p == "/api/trade/submit" && request.HttpMethod == "POST" =>
                 (200, await SubmitWebTrade(request), "application/json"),
             var p when p == "/api/trade/cancel" && request.HttpMethod == "POST" =>

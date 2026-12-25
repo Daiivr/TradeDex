@@ -1678,4 +1678,8 @@ public static class UserMessageKeys
     public const string PortalCodeSaveFailed = "User.PortalCodeSaveFailed";
     public const string PortalFileMissing = "User.PortalFileMissing";
     public const string PortalTradeDataSaveFailed = "User.PortalTradeDataSaveFailed";
+    public const string PortalPreviewExpired = "User.PortalPreviewExpired";
+    public const string PortalTradeQueuedPictocodes = "User.PortalTradeQueuedPictocodes";
+    public const string PortalTradeInitializingPictocodes = "User.PortalTradeInitializingPictocodes";
+    public const string PortalTradeSearchingPictocodes = "User.PortalTradeSearchingPictocodes";
 }

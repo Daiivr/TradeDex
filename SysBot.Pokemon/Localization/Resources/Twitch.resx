@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Twitch.AlreadyQueued" xml:space="preserve">
+    <value>You are already in the queue.</value>
+  </data>
+  <data name="Twitch.BatchFinished" xml:space="preserve">
+    <value>@{0}: All {1} trades completed! Thank you for trading!</value>
+  </data>
+  <data name="Twitch.BatchProgress" xml:space="preserve">
+    <value>@{0}: Trade {1}/{2} completed!</value>
+  </data>
+  <data name="Twitch.BlockedItem" xml:space="preserve">
+    <value>Trade blocked: the held item cannot be traded.</value>
+  </data>
+  <data name="Twitch.BlockedPokemon" xml:space="preserve">
+    <value>@{0}: This Pokémon cannot be traded.</value>
+  </data>
+  <data name="Twitch.ChannelMissing" xml:space="preserve">
+    <value>Twitch channel not found.</value>
+  </data>
+  <data name="Twitch.ChatRejected" xml:space="preserve">
+    <value>Twitch rejected a chat message.</value>
+  </data>
+  <data name="Twitch.Cleared" xml:space="preserve">
+    <value>Cleared all queues!</value>
+  </data>
+  <data name="Twitch.Code" xml:space="preserve">
+    <value>Your trade code is {0:0000 0000}.</value>
+  </data>
+  <data name="Twitch.CommandFailed" xml:space="preserve">
+    <value>Twitch command failed ({0}).</value>
+  </data>
+  <data name="Twitch.Connected" xml:space="preserve">
+    <value>Twitch chat and whispers connected.</value>
+  </data>
+  <data name="Twitch.ConnectedChat" xml:space="preserve">
+    <value>Twitch bot connected!</value>
+  </data>
+  <data name="Twitch.ConnectionFailed" xml:space="preserve">
+    <value>Twitch connection failed ({0}).</value>
+  </data>
+  <data name="Twitch.Discord" xml:space="preserve">
+    <value>Discord server: {0}</value>
+  </data>
+  <data name="Twitch.Donate" xml:space="preserve">
+    <value>Donation link: {0}</value>
+  </data>
+  <data name="Twitch.EggFailed" xml:space="preserve">
+    <value>@{0}: Failed to generate the egg.</value>
+  </data>
+  <data name="Twitch.EstimatedWait" xml:space="preserve">
+    <value> Estimated wait: {0:F1} min.</value>
+  </data>
+  <data name="Twitch.FileDetails" xml:space="preserve">
+    <value>Details for {0}: {1}</value>
+  </data>
+  <data name="Twitch.Help" xml:space="preserve">
+    <value>Use {0}trade &lt;Showdown set&gt;, then whisper your eight-digit trade code. {0}queue shows your position. {0}cancel cancels your request.</value>
+  </data>
+  <data name="Twitch.InvalidCode" xml:space="preserve">
+    <value>Whisper exactly eight digits (for example, 1234 5678).</value>
+  </data>
+  <data name="Twitch.InvalidEvent" xml:space="preserve">
+    <value>Twitch EventSub closed or returned an invalid message.</value>
+  </data>
+  <data name="Twitch.InvalidLines" xml:space="preserve">
+    <value>@{0}: Some lines in your Showdown set could not be parsed: {1}</value>
+  </data>
+  <data name="Twitch.InvalidSet" xml:space="preserve">
+    <value>@{0}: Invalid or empty Pokémon Showdown set.</value>
+  </data>
+  <data name="Twitch.InvalidSpecies" xml:space="preserve">
+    <value>@{0}: Enter a valid Pokémon Showdown set after the trade command.</value>
+  </data>
+  <data name="Twitch.LegalFailed" xml:space="preserve">
+    <value>@{0}: Unable to legalize the Pokémon.</value>
+  </data>
+  <data name="Twitch.LegalTimeout" xml:space="preserve">
+    <value>@{0}: The set took too long to generate.</value>
+  </data>
+  <data name="Twitch.LgpeUnsupported" xml:space="preserve">
+    <value>Twitch numeric-code trades are not supported in Let's Go; use Discord or the Trade Portal for pictocode trades.</value>
+  </data>
+  <data name="Twitch.MessageFailed" xml:space="preserve">
+    <value>Twitch message failed ({0}); not posted elsewhere.</value>
+  </data>
+  <data name="Twitch.MissingSettings" xml:space="preserve">
+    <value>Twitch is configured but requires a username and channel.</value>
+  </data>
+  <data name="Twitch.NoPending" xml:space="preserve">
+    <value>No pending request. Start with the trade command first.</value>
+  </data>
+  <data name="Twitch.NotAccepting" xml:space="preserve">
+    <value>Sorry, I am not currently accepting queue requests!</value>
+  </data>
+  <data name="Twitch.NotQueued" xml:space="preserve">
+    <value>You are not currently in the queue.</value>
+  </data>
+  <data name="Twitch.OutgoingFull" xml:space="preserve">
+    <value>Twitch outgoing message queue is full.</value>
+  </data>
+  <data name="Twitch.PendingAdded" xml:space="preserve">
+    <value>@{0}: Added to the waiting list. Whisper your eight-digit trade code to me within two minutes. Do not post it in chat!</value>
+  </data>
+  <data name="Twitch.PendingCanceled" xml:space="preserve">
+    <value>Your pending request was canceled.</value>
+  </data>
+  <data name="Twitch.PoolCount" xml:space="preserve">
+    <value>The pool count is: {0}</value>
+  </data>
+  <data name="Twitch.PoolReloadFailed" xml:space="preserve">
+    <value>Failed to reload from folder.</value>
+  </data>
+  <data name="Twitch.PoolReloaded" xml:space="preserve">
+    <value>Reloaded from folder. Pool count: {0}</value>
+  </data>
+  <data name="Twitch.PrivacyCode" xml:space="preserve">
+    <value>For your privacy, your code is only available in whispers.</value>
+  </data>
+  <data name="Twitch.Processing" xml:space="preserve">
+    <value>Your trade is currently processing. It could not be removed.</value>
+  </data>
+  <data name="Twitch.ProcessingRemoved" xml:space="preserve">
+    <value>Your trade was processing and has been removed from the queue.</value>
+  </data>
+  <data name="Twitch.QueueAdded" xml:space="preserve">
+    <value>Added to the trade queue. {0}</value>
+  </data>
+  <data name="Twitch.QueueDisabled" xml:space="preserve">
+    <value>Users cannot join the trade queue until it is turned back on.</value>
+  </data>
+  <data name="Twitch.QueueEnabled" xml:space="preserve">
+    <value>Users are now able to join the trade queue.</value>
+  </data>
+  <data name="Twitch.QueueFull" xml:space="preserve">
+    <value>The queue is full. Please try again.</value>
+  </data>
+  <data name="Twitch.QueuePokemon" xml:space="preserve">
+    <value> Receiving: {0}.</value>
+  </data>
+  <data name="Twitch.QueuePosition" xml:space="preserve">
+    <value>Position: {0}/{1} (ID {2})</value>
+  </data>
+  <data name="Twitch.QueueRemoved" xml:space="preserve">
+    <value>Removed you from the queue.</value>
+  </data>
+  <data name="Twitch.QueueStatusBatch" xml:space="preserve">
+    <value> (Trade {0}/{1})</value>
+  </data>
+  <data name="Twitch.QueueUnavailable" xml:space="preserve">
+    <value>The queue is currently closed or full. Please try again.</value>
+  </data>
+  <data name="Twitch.ReconnectHost" xml:space="preserve">
+    <value>Unexpected Twitch reconnect host.</value>
+  </data>
+  <data name="Twitch.RequestFailed" xml:space="preserve">
+    <value>Unable to process your request. Please try again.</value>
+  </data>
+  <data name="Twitch.SearchCode" xml:space="preserve">
+    <value> Search using the code you whispered to me.</value>
+  </data>
+  <data name="Twitch.SubscriptionRevoked" xml:space="preserve">
+    <value>Twitch revoked an EventSub subscription; check authorization.</value>
+  </data>
+  <data name="Twitch.SudoOnly" xml:space="preserve">
+    <value>This command is locked for sudo users only!</value>
+  </data>
+  <data name="Twitch.Throttled" xml:space="preserve">
+    <value>Twitch message throttled.</value>
+  </data>
+  <data name="Twitch.TokenInvalid" xml:space="preserve">
+    <value>Twitch rejected the access token (HTTP {0}). Reauthorize the bot account.</value>
+  </data>
+  <data name="Twitch.TokenScopes" xml:space="preserve">
+    <value>Twitch token needs user:read:chat, user:write:chat and user:manage:whispers scopes.</value>
+  </data>
+  <data name="Twitch.TokenWrongUser" xml:space="preserve">
+    <value>Twitch token belongs to a different username.</value>
+  </data>
+  <data name="Twitch.TradeCanceled" xml:space="preserve">
+    <value>@{0}: Trade canceled: {1}.</value>
+  </data>
+  <data name="Twitch.TradeFinished" xml:space="preserve">
+    <value>@{0}: Trade finished!</value>
+  </data>
+  <data name="Twitch.TradeFinishedPokemon" xml:space="preserve">
+    <value>@{0}: Trade finished. Enjoy your {1}!</value>
+  </data>
+  <data name="Twitch.TradeInitializing" xml:space="preserve">
+    <value>@{0} (ID: {1}): Initializing your trade{2}. Please be ready. Search using the code you whispered to me.</value>
+  </data>
+  <data name="Twitch.TradeSearching" xml:space="preserve">
+    <value>@{0}: I am waiting for you! My in-game name is {1}.</value>
+  </data>
+  <data name="Twitch.UnexpectedTrade" xml:space="preserve">
+    <value>@{0}: An unexpected problem occurred.</value>
+  </data>
+  <data name="Twitch.WaitingListFull" xml:space="preserve">
+    <value>The Twitch waiting list is full. Try again later.</value>
+  </data>
+  <data name="Twitch.WelcomeMissing" xml:space="preserve">
+    <value>Twitch did not send a welcome message.</value>
+  </data>
+  <data name="Twitch.WhisperCode" xml:space="preserve">
+    <value>Whisper your eight-digit trade code to complete your pending request.</value>
+  </data>
+</root>

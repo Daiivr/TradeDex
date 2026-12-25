@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LogBooleanFalse" xml:space="preserve">
+    <value>false</value>
+  </data>
+  <data name="LogBooleanTrue" xml:space="preserve">
+    <value>true</value>
+  </data>
+  <data name="LogBotConfigReadError" xml:space="preserve">
+    <value>Error reading config file: {0}</value>
+  </data>
+  <data name="LogBotInitializationComplete" xml:space="preserve">
+    <value>Bot initialization complete</value>
+  </data>
+  <data name="LogConvertTrainerOverrideFinal" xml:space="preserve">
+    <value>Convert TrainerOverride: final OT={0} | final TID={1} | final SID={2} | final OT gender={3} | legal={4}</value>
+  </data>
+  <data name="LogConvertTrainerOverrideNotRequested" xml:space="preserve">
+    <value>Convert TrainerOverride: no override was requested; ALM defaults remain. Override state={0}</value>
+  </data>
+  <data name="LogConvertTrainerOverrideRequested" xml:space="preserve">
+    <value>Convert TrainerOverride: requested OT={0} | requested TID={1} | requested SID={2} | requested OT gender={3} | species={4} | previous OT={5} | previous TID={6} | previous SID={7} | previous OT gender={8}</value>
+  </data>
+  <data name="LogConvertTrainerOverrideReverted" xml:space="preserve">
+    <value>Convert TrainerOverride: reverted because legality failed: {0}</value>
+  </data>
+  <data name="LogConvertTrainerOverrideSkipped" xml:space="preserve">
+    <value>Convert TrainerOverride: skipped because AllowTrainerDataOverride is disabled. Ignoring requested OT={0} | TID={1} | SID={2} | species={3}</value>
+  </data>
+  <data name="LogEchoAnnouncementFailed" xml:space="preserve">
+    <value>Failed to send announcement to channel {0}: {1}</value>
+  </data>
+  <data name="LogEchoChannelAccessFailed" xml:space="preserve">
+    <value>Failed to find or access channel {0}</value>
+  </data>
+  <data name="LogEchoEmbedFailed" xml:space="preserve">
+    <value>Failed to send embed to channel '{0}' (Attempt {1}): {2}</value>
+  </data>
+  <data name="LogEchoMessageFailed" xml:space="preserve">
+    <value>Failed to send message to channel '{0}' (Attempt {1}): {2}</value>
+  </data>
+  <data name="LogEchoQueueStatusFailed" xml:space="preserve">
+    <value>Failed to send queue status to channel {0}: {1}</value>
+  </data>
+  <data name="LogErrorExecutingCommand" xml:space="preserve">
+    <value>Error executing command: {0}</value>
+  </data>
+  <data name="LogErrorSendingMessage" xml:space="preserve">
+    <value>Error sending message: {0}</value>
+  </data>
+  <data name="LogExecutingCommand" xml:space="preserve">
+    <value>Executing command from {0}#{1}:@{2}. Content: {3}</value>
+  </data>
+  <data name="LogFullBatchTradeErrorLogFailed" xml:space="preserve">
+    <value>Failed to send Full Batch Trade Error Log to channel {0}: {1}</value>
+  </data>
+  <data name="LogFullTradeErrorLogFailed" xml:space="preserve">
+    <value>Failed to send Full Trade Error Log to channel {0}: {1}</value>
+  </data>
+  <data name="LogGatewayHandlerBlocking" xml:space="preserve">
+    <value>A MessageReceived handler is blocking the gateway task. Method: HandleMessageAsync, Execution Time: {0}ms, Message Content: {1}...</value>
+  </data>
+  <data name="LogHomeFallbackSucceeded" xml:space="preserve">
+    <value>{0}: HOME fallback succeeded from {1} (Version={2})</value>
+  </data>
+  <data name="LogInteractionHandleError" xml:space="preserve">
+    <value>Error handling interaction: {0}</value>
+  </data>
+  <data name="LogLanguageChanged" xml:space="preserve">
+    <value>Language changed to {0}</value>
+  </data>
+  <data name="LogLoggingEchoLoaded" xml:space="preserve">
+    <value>Logging and Echo channels loaded!</value>
+  </data>
+  <data name="LogMissingMessagePermission" xml:space="preserve">
+    <value>Missing permissions to handle a message in channel {0}</value>
+  </data>
+  <data name="LogMissingSendPermission" xml:space="preserve">
+    <value>Missing permissions to send message in channel {0}</value>
+  </data>
+  <data name="LogMysteryMonAllSpeciesFailed" xml:space="preserve">
+    <value>[MysteryMon] All species attempts failed, returning null</value>
+  </data>
+  <data name="LogMysteryMonBatchError" xml:space="preserve">
+    <value>Batch MysteryMon error: {0}</value>
+  </data>
+  <data name="LogMysteryMonLegalityRetry" xml:space="preserve">
+    <value>[MysteryMon] Species {0} failed final legality check, retrying outer loop</value>
+  </data>
+  <data name="LogMysteryMonNoPersonalTable" xml:space="preserve">
+    <value>[MysteryMon] No personal table available for {0}</value>
+  </data>
+  <data name="LogMysteryMonStepFailed" xml:space="preserve">
+    <value>[MysteryMon] Step '{0}' -&gt; FAILED after {1} attempts</value>
+  </data>
+  <data name="LogMysteryMonStepOk" xml:space="preserve">
+    <value>[MysteryMon] Step '{0}' -&gt; OK on attempt {1}</value>
+  </data>
+  <data name="LogRecoveryNotificationFailed" xml:space="preserve">
+    <value>Failed to send recovery notification to Discord: {0}</value>
+  </data>
+  <data name="LogRestartingAllConsoles" xml:space="preserve">
+    <value>Restarting all the consoles...</value>
+  </data>
+  <data name="LogSlashCommandsRegisterFailed" xml:space="preserve">
+    <value>Failed to register slash commands: {0}</value>
+  </data>
+  <data name="LogSlashCommandsRegistered" xml:space="preserve">
+    <value>Slash commands registered globally!</value>
+  </data>
+  <data name="LogSmogonGenericError" xml:space="preserve">
+    <value>Exception occurred while scraping: {0}</value>
+  </data>
+  <data name="LogSmogonHttpError" xml:space="preserve">
+    <value>HttpRequestException occurred while scraping: {0}</value>
+  </data>
+  <data name="LogSmogonScrapeError" xml:space="preserve">
+    <value>An error occurred while scraping the Smogon set: {0}</value>
+  </data>
+  <data name="LogStartingAllBots" xml:space="preserve">
+    <value>Starting all bots...</value>
+  </data>
+  <data name="LogTradeModuleLegalityFail" xml:space="preserve">
+    <value>TradeModule legality fail: species={0} form={1} loc={2} ot='{3}' shiny={4} shinyXor={5} result='{6}' | {7}</value>
+  </data>
+  <data name="LogTradeStartFailed" xml:space="preserve">
+    <value>Trade start notification failed: {0}</value>
+  </data>
+  <data name="LogTradeStartSkipped" xml:space="preserve">
+    <value>Trade start notification skipped (Discord {0}): {1}</value>
+  </data>
+  <data name="LogTradeTrainerOverrideFinal" xml:space="preserve">
+    <value>Trade TrainerOverride: final OT={0} | final TID={1} | final SID={2} | legal={3}</value>
+  </data>
+  <data name="LogTradeTrainerOverrideRequested" xml:space="preserve">
+    <value>Trade TrainerOverride: requested OT={0} | requested TID={1} | requested SID={2} | species={3} | previous OT={4} | previous TID={5} | previous SID={6}</value>
+  </data>
+  <data name="LogTradeTrainerOverrideReverted" xml:space="preserve">
+    <value>Trade TrainerOverride: reverted because legality failed: {0}</value>
+  </data>
+  <data name="LogTradeTrainerOverrideSkipped" xml:space="preserve">
+    <value>Trade TrainerOverride: skipped because AllowTrainerDataOverride is disabled. Ignoring requested OT={0} | TID={1} | SID={2} | species={3}</value>
+  </data>
+  <data name="LogTrainerGenderFemale" xml:space="preserve">
+    <value>female</value>
+  </data>
+  <data name="LogTrainerGenderMale" xml:space="preserve">
+    <value>male</value>
+  </data>
+  <data name="LogTrainerGenderNone" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="LogTrainerOverrideStateEmpty" xml:space="preserve">
+    <value>empty</value>
+  </data>
+  <data name="LogTrainerOverrideStateNull" xml:space="preserve">
+    <value>null</value>
+  </data>
+  <data name="LogUnhandledHandleMessage" xml:space="preserve">
+    <value>Unhandled exception in HandleMessageAsync: {0}</value>
+  </data>
+  <data name="LogWc8ConvertToPkm" xml:space="preserve">
+    <value>WC8 ConvertToPKM: file={0} valid={1} fateful={2} shiny={3}</value>
+  </data>
+  <data name="LogWc8ConvertToPkmError" xml:space="preserve">
+    <value>WC8 ConvertToPKM error: {0}</value>
+  </data>
+  <data name="LogZaIvApplied" xml:space="preserve">
+    <value>{0}: applied IVs {1} via seed (EC {2:X8}) in {3:0}ms (Nature {4}, Stat Nature {5}).</value>
+  </data>
+  <data name="LogZaIvFixed" xml:space="preserve">
+    <value>{0}: this encounter has fixed IVs; custom IVs cannot be applied.</value>
+  </data>
+  <data name="LogZaIvIllegalSeed" xml:space="preserve">
+    <value>{0}: seed (EC {1:X8}) matched IVs but failed legality:
+{2}</value>
+  </data>
+  <data name="LogZaIvNoSeed" xml:space="preserve">
+    <value>{0}: no seed found for IVs {1} ({2} seed-bound stats) within {3:0.0}s.</value>
+  </data>
+  <data name="LogZaIvSearchTooLarge" xml:space="preserve">
+    <value>{0}: IVs {1} need approximately 2^{2} seeds{3}; search is too large, keeping generated IVs.</value>
+  </data>
+  <data name="LogZaIvShinySuffix" xml:space="preserve">
+    <value> (shiny)</value>
+  </data>
+  <data name="LogZaNatureRequestedIllegalMintApplied" xml:space="preserve">
+    <value>{0}: Requested nature {1} is illegal for this encounter. Mint applied: Nature={2}, StatNature={3}.</value>
+  </data>
+  <data name="LogZaNatureRequestedIllegalMintRestricted" xml:space="preserve">
+    <value>{0}: Requested nature {1} is illegal and minting is restricted for this encounter. Keeping forced Nature={2}, StatNature={3}.</value>
+  </data>
+  <data name="LogZaNatureRequestedLegalApplied" xml:space="preserve">
+    <value>{0}: Requested nature {1} is legal - applied.</value>
+  </data>
+</root>

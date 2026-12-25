@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BotsConfigFileNotFound" xml:space="preserve">
+    <value>No se encontro el archivo de configuracion en: {0}</value>
+  </data>
+  <data name="BotsFailedLoadConfig" xml:space="preserve">
+    <value>No se pudo cargar la configuracion del modo de juego: {0}</value>
+  </data>
+  <data name="BotsFailedRestart" xml:space="preserve">
+    <value>No se pudo reiniciar: {0}</value>
+  </data>
+  <data name="BotsFailedSwitchMode" xml:space="preserve">
+    <value>No se pudo cambiar el modo de juego: {0}</value>
+  </data>
+  <data name="BotsGameModePlaceholder" xml:space="preserve">
+    <value>Juego</value>
+  </data>
+  <data name="BotsMainFormUnavailable" xml:space="preserve">
+    <value>La ventana principal no esta disponible. Reinicia el programa.</value>
+  </data>
+  <data name="BotsModeSwitchErrorTitle" xml:space="preserve">
+    <value>Error al cambiar modo</value>
+  </data>
+  <data name="BotsModeSwitchReloadProgram" xml:space="preserve">
+    <value>Intenta recargar el programa.</value>
+  </data>
+  <data name="BotsModeSwitchSuccessChanged" xml:space="preserve">
+    <value>El modo de juego se cambio correctamente a {0}!</value>
+  </data>
+  <data name="BotsModeSwitchSuccessReady" xml:space="preserve">
+    <value>Ahora puedes iniciar tus bots y funcionaran en el nuevo modo.</value>
+  </data>
+  <data name="BotsModeSwitchSuccessTitle" xml:space="preserve">
+    <value>Modo cambiado correctamente</value>
+  </data>
+  <data name="BotsNewRelease" xml:space="preserve">
+    <value>NUEVA VERSION!</value>
+  </data>
+  <data name="BotsNewTooltip" xml:space="preserve">
+    <value>Crea un nuevo espacio de bot.</value>
+  </data>
+  <data name="BotsReboot" xml:space="preserve">
+    <value>REINICIAR</value>
+  </data>
+  <data name="BotsRebootTooltip" xml:space="preserve">
+    <value>Reinicia el juego y detiene todos los bots listados.</value>
+  </data>
+  <data name="BotsReload" xml:space="preserve">
+    <value>RECARGAR</value>
+  </data>
+  <data name="BotsReloadTooltip" xml:space="preserve">
+    <value>Recarga la aplicacion limpiamente.</value>
+  </data>
+  <data name="BotsStart" xml:space="preserve">
+    <value>INICIAR</value>
+  </data>
+  <data name="BotsStartTooltip" xml:space="preserve">
+    <value>Inicia juntos todos los bots listados.</value>
+  </data>
+  <data name="BotsStop" xml:space="preserve">
+    <value>DETENER</value>
+  </data>
+  <data name="BotsStopTooltip" xml:space="preserve">
+    <value>Detiene todos los bots en ejecucion listados.</value>
+  </data>
+  <data name="BotsUpdate" xml:space="preserve">
+    <value>ACTUALIZAR</value>
+  </data>
+  <data name="BotsUpdateAvailableTooltip" xml:space="preserve">
+    <value>Haz clic para ver detalles de la actualizacion y descargar la ultima version.</value>
+  </data>
+  <data name="BotsUpdateNowTo" xml:space="preserve">
+    <value>Actualizar ahora a {0}</value>
+  </data>
+  <data name="BotsUpdateTooltip" xml:space="preserve">
+    <value>Busca actualizaciones del programa.</value>
+  </data>
+  <data name="ContextClear" xml:space="preserve">
+    <value>Limpiar</value>
+  </data>
+  <data name="ContextCopy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="ContextSelectAll" xml:space="preserve">
+    <value>Seleccionar todo</value>
+  </data>
+  <data name="DialogAlertTitle" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+  <data name="DialogErrorTitle" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="DialogPromptTitle" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="LanguageButtonEnglish" xml:space="preserve">
+    <value>EN</value>
+  </data>
+  <data name="LanguageButtonSpanish" xml:space="preserve">
+    <value>ES</value>
+  </data>
+  <data name="LanguageButtonTooltip" xml:space="preserve">
+    <value>Cambiar idioma</value>
+  </data>
+  <data name="LanguageButtonTooltipEnglish" xml:space="preserve">
+    <value>Cambiar a inglés</value>
+  </data>
+  <data name="LanguageButtonTooltipSpanish" xml:space="preserve">
+    <value>Cambiar a español</value>
+  </data>
+  <data name="LanguageChangeBlockedBotRunning" xml:space="preserve">
+    <value>Hay un bot ejecutandose. Deten todos los bots antes de cambiar el idioma.</value>
+  </data>
+  <data name="LogsClear" xml:space="preserve">
+    <value>LIMPIAR</value>
+  </data>
+  <data name="LogsEnterSearchTerm" xml:space="preserve">
+    <value>Escribe un término de búsqueda.</value>
+  </data>
+  <data name="LogsMatchCount" xml:space="preserve">
+    <value>Coincidencia {0} de {1}</value>
+  </data>
+  <data name="LogsNext" xml:space="preserve">
+    <value>SIG.</value>
+  </data>
+  <data name="LogsNoMatches" xml:space="preserve">
+    <value>Sin coincidencias.</value>
+  </data>
+  <data name="LogsNoSearchTerm" xml:space="preserve">
+    <value>Sin término de búsqueda.</value>
+  </data>
+  <data name="LogsNothingLogged" xml:space="preserve">
+    <value>No hay registros por ahora...</value>
+  </data>
+  <data name="LogsPrevious" xml:space="preserve">
+    <value>ANT.</value>
+  </data>
+  <data name="LogsSearchPlaceholder" xml:space="preserve">
+    <value>Buscar...</value>
+  </data>
+  <data name="NavBots" xml:space="preserve">
+    <value>Bots</value>
+  </data>
+  <data name="NavHub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="NavLogs" xml:space="preserve">
+    <value>Registros</value>
+  </data>
+</root>

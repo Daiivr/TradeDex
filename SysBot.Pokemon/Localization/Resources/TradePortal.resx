@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="activityFinished" xml:space="preserve">
+    <value>just traded a</value>
+  </data>
+  <data name="alreadyInQueue" xml:space="preserve">
+    <value>You already have a trade in the queue.</value>
+  </data>
+  <data name="brandSuffix" xml:space="preserve">
+    <value>Web Trades</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="cancelFailed" xml:space="preserve">
+    <value>Could not cancel the trade.</value>
+  </data>
+  <data name="cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="cancelledConsole" xml:space="preserve">
+    <value>The trade was cancelled.</value>
+  </data>
+  <data name="cancelledWithReason" xml:space="preserve">
+    <value>Trade cancelled: {reason}</value>
+  </data>
+  <data name="checking" xml:space="preserve">
+    <value>Checking</value>
+  </data>
+  <data name="clearFile" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="closed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="controlPanel" xml:space="preserve">
+    <value>Control</value>
+  </data>
+  <data name="currentTrade" xml:space="preserve">
+    <value>Current trade</value>
+  </data>
+  <data name="deleteCode" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="discordLogin" xml:space="preserve">
+    <value>Discord login required</value>
+  </data>
+  <data name="discordLoginComplete" xml:space="preserve">
+    <value>Discord login complete.</value>
+  </data>
+  <data name="discordLoginFailed" xml:space="preserve">
+    <value>Discord login failed.</value>
+  </data>
+  <data name="discordUser" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="downloadFile" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="downloads" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="downloadsButtonTitle" xml:space="preserve">
+    <value>Open recent trade files</value>
+  </data>
+  <data name="editTradeCode" xml:space="preserve">
+    <value>Edit trade code</value>
+  </data>
+  <data name="emptyTrade" xml:space="preserve">
+    <value>Your queued trade will appear here.</value>
+  </data>
+  <data name="etaAlmostThere" xml:space="preserve">
+    <value>You're almost up</value>
+  </data>
+  <data name="etaRemaining" xml:space="preserve">
+    <value>Estimated time: ~{time}</value>
+  </data>
+  <data name="fileReadFailed" xml:space="preserve">
+    <value>Could not read the file.</value>
+  </data>
+  <data name="fileSelected" xml:space="preserve">
+    <value>Selected file: {name}</value>
+  </data>
+  <data name="fileTooLarge" xml:space="preserve">
+    <value>The PKHeX file is too large.</value>
+  </data>
+  <data name="finished" xml:space="preserve">
+    <value>Finished</value>
+  </data>
+  <data name="finishedConsole" xml:space="preserve">
+    <value>Trade complete. Thanks for using TradeDex.</value>
+  </data>
+  <data name="footerDisclaimer" xml:space="preserve">
+    <value>TradeDex is a fan-made tool and is not affiliated with Nintendo, Game Freak, or The Pokémon Company.</value>
+  </data>
+  <data name="guest" xml:space="preserve">
+    <value>Guest</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Guide</value>
+  </data>
+  <data name="guideButtonTitle" xml:space="preserve">
+    <value>Open trade guide</value>
+  </data>
+  <data name="guideCreate" xml:space="preserve">
+    <value>Paste a Showdown set or upload a PKHeX file. You do not need to type trainer name or code.</value>
+  </data>
+  <data name="guideLogin" xml:space="preserve">
+    <value>Log in with Discord so the website can use your profile, saved code, and trainer data.</value>
+  </data>
+  <data name="guideProfile" xml:space="preserve">
+    <value>Use Profile to review your history and edit or delete your saved trade code.</value>
+  </data>
+  <data name="guideQueue" xml:space="preserve">
+    <value>Press Join queue. When the bot takes your trade, the form changes into the live terminal.</value>
+  </data>
+  <data name="guideTerminal" xml:space="preserve">
+    <value>Follow the live terminal: it tells you when to search the code, who was found, and what to confirm.</value>
+  </data>
+  <data name="heroText" xml:space="preserve">
+    <value>Log in once, paste your Pokemon Showdown set or upload a PKHeX file, then follow the live instructions until the trade is complete.</value>
+  </data>
+  <data name="heroTitle" xml:space="preserve">
+    <value>Trade without Discord chat</value>
+  </data>
+  <data name="ignoreAutoOt" xml:space="preserve">
+    <value>Do not apply cached AutoOT</value>
+  </data>
+  <data name="initializing" xml:space="preserve">
+    <value>Preparing</value>
+  </data>
+  <data name="initializingConsole" xml:space="preserve">
+    <value>The bot is loading the trade menu. Stay ready.</value>
+  </data>
+  <data name="invalidTradeCode" xml:space="preserve">
+    <value>Enter an eight-digit trade code.</value>
+  </data>
+  <data name="joinQueue" xml:space="preserve">
+    <value>Join queue</value>
+  </data>
+  <data name="lastTrade" xml:space="preserve">
+    <value>Last trade</value>
+  </data>
+  <data name="legalEggHeldItem" xml:space="preserve">
+    <value>Eggs cannot hold held items.</value>
+  </data>
+  <data name="legalEggLanguageMismatch" xml:space="preserve">
+    <value>The egg name does not match the file language.</value>
+  </data>
+  <data name="legalEncounterMismatch" xml:space="preserve">
+    <value>No valid encounter matches this Pokemon in its origin game.</value>
+  </data>
+  <data name="legalIssueUnknown" xml:space="preserve">
+    <value>Check the file in PKHeX before submitting it.</value>
+  </data>
+  <data name="legalMoveInvalid" xml:space="preserve">
+    <value>Move {slot}: not valid for this Pokemon.</value>
+  </data>
+  <data name="legalToastIntro" xml:space="preserve">
+    <value>PKHeX found these issues:</value>
+  </data>
+  <data name="legalToastTitle" xml:space="preserve">
+    <value>Pokemon is not legal</value>
+  </data>
+  <data name="linkCode" xml:space="preserve">
+    <value>Link code</value>
+  </data>
+  <data name="liveActivity" xml:space="preserve">
+    <value>Live activity</value>
+  </data>
+  <data name="liveStatus" xml:space="preserve">
+    <value>Live status</value>
+  </data>
+  <data name="loggedIn" xml:space="preserve">
+    <value>Logged in</value>
+  </data>
+  <data name="loginButton" xml:space="preserve">
+    <value>Login with Discord</value>
+  </data>
+  <data name="loginConsole" xml:space="preserve">
+    <value>Login with Discord to use your saved code and profile.</value>
+  </data>
+  <data name="loginCouldNotStart" xml:space="preserve">
+    <value>Login could not start.</value>
+  </data>
+  <data name="loginText" xml:space="preserve">
+    <value>Your Discord ID is used for trade codes, saved trainer data, and queue tracking.</value>
+  </data>
+  <data name="loginUnconfigured" xml:space="preserve">
+    <value>Discord OAuth is not configured yet. Add Client ID, Client Secret, and Redirect URI in WebServer settings.</value>
+  </data>
+  <data name="logoutButtonTitle" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+  <data name="mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="noRecentFiles" xml:space="preserve">
+    <value>No received Pokemon files to download yet.</value>
+  </data>
+  <data name="noTradeConsole" xml:space="preserve">
+    <value>Paste a set, join the queue, and this console will tell you when to search the code.</value>
+  </data>
+  <data name="notAllowedItem" xml:space="preserve">
+    <value>That Pokemon is holding an item that cannot be traded.</value>
+  </data>
+  <data name="open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="pageTitle" xml:space="preserve">
+    <value>TradeDex Trades</value>
+  </data>
+  <data name="partner" xml:space="preserve">
+    <value>Found</value>
+  </data>
+  <data name="partnerConsole" xml:space="preserve">
+    <value>Trainer found. Check the info before confirming.</value>
+  </data>
+  <data name="pasteShowdownFirst" xml:space="preserve">
+    <value>Paste a Pokemon Showdown set first.</value>
+  </data>
+  <data name="pasteShowdownOrFileFirst" xml:space="preserve">
+    <value>Paste a Showdown set or upload a PKHeX file first.</value>
+  </data>
+  <data name="pkhexHelp" xml:space="preserve">
+    <value>Optional: use a .pk/.pb/.pa file instead of a Showdown set.</value>
+  </data>
+  <data name="pkhexUpload" xml:space="preserve">
+    <value>Upload PKHeX file</value>
+  </data>
+  <data name="positionLine" xml:space="preserve">
+    <value>Position {position} of {total}</value>
+  </data>
+  <data name="processing" xml:space="preserve">
+    <value>Processing</value>
+  </data>
+  <data name="processingConsole" xml:space="preserve">
+    <value>Trade partner found. Follow the game prompts and confirm when needed.</value>
+  </data>
+  <data name="profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="profileLoadFailed" xml:space="preserve">
+    <value>Could not load profile.</value>
+  </data>
+  <data name="queue" xml:space="preserve">
+    <value>Queue</value>
+  </data>
+  <data name="queueClosedOrNoBots" xml:space="preserve">
+    <value>The trade queue is closed or no trade bots are ready.</value>
+  </data>
+  <data name="queueFull" xml:space="preserve">
+    <value>The trade queue is full.</value>
+  </data>
+  <data name="queued" xml:space="preserve">
+    <value>Queued</value>
+  </data>
+  <data name="queuedConsole" xml:space="preserve">
+    <value>You are in queue. Stay ready and keep this page open.</value>
+  </data>
+  <data name="recentFiles" xml:space="preserve">
+    <value>Recently received</value>
+  </data>
+  <data name="request" xml:space="preserve">
+    <value>Request</value>
+  </data>
+  <data name="requestAnotherTrade" xml:space="preserve">
+    <value>Request another trade</value>
+  </data>
+  <data name="requestTitle" xml:space="preserve">
+    <value>Create a trade</value>
+  </data>
+  <data name="saveCode" xml:space="preserve">
+    <value>Save code</value>
+  </data>
+  <data name="searchConsole" xml:space="preserve">
+    <value>Search for a link trade with this code now: {code}.</value>
+  </data>
+  <data name="searching" xml:space="preserve">
+    <value>Searching</value>
+  </data>
+  <data name="session" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="showdownPlaceholder" xml:space="preserve">
+    <value>Flutter Mane @ Booster Energy
+Ability: Protosynthesis
+Tera Type: Fairy
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moonblast
+- Shadow Ball
+- Protect
+- Icy Wind</value>
+  </data>
+  <data name="showdownSet" xml:space="preserve">
+    <value>Pokemon Showdown set</value>
+  </data>
+  <data name="submitConsole" xml:space="preserve">
+    <value>When your trade enters the queue, prepare your console and wait for your turn.</value>
+  </data>
+  <data name="terminalCancel" xml:space="preserve">
+    <value>[CANCELLED] {reason}</value>
+  </data>
+  <data name="terminalComplete" xml:space="preserve">
+    <value>[DONE] Trade complete. Enjoy your {pokemon}.</value>
+  </data>
+  <data name="terminalConnect" xml:space="preserve">
+    <value>[TradeDex] Web session connected with Discord.</value>
+  </data>
+  <data name="terminalFallbackCancel" xml:space="preserve">
+    <value>The trade was cancelled.</value>
+  </data>
+  <data name="terminalFound" xml:space="preserve">
+    <value>[BOT] Trainer found. Verify the details before confirming.</value>
+  </data>
+  <data name="terminalOffer" xml:space="preserve">
+    <value>[BOT] Waiting for you to offer a Pokemon in game.</value>
+  </data>
+  <data name="terminalPrepare" xml:space="preserve">
+    <value>[BOT] Loading the trade menu. Open Poke Portal &gt; Link Trade on your console.</value>
+  </data>
+  <data name="terminalQueue" xml:space="preserve">
+    <value>[QUEUE] Your {pokemon} trade was added. Assigned code: {code}.</value>
+  </data>
+  <data name="terminalQueuePosition" xml:space="preserve">
+    <value>[QUEUE] Current position: {position} of {total}. Stay ready and keep this page open.</value>
+  </data>
+  <data name="terminalSearch" xml:space="preserve">
+    <value>[SEARCH] Search for a link trade with this code now: {code}.</value>
+  </data>
+  <data name="terminalTitle" xml:space="preserve">
+    <value>Follow the trade</value>
+  </data>
+  <data name="terminalWait" xml:space="preserve">
+    <value>[INFO] Waiting for the next bot update...</value>
+  </data>
+  <data name="totalTrades" xml:space="preserve">
+    <value>Total trades</value>
+  </data>
+  <data name="tradeAdded" xml:space="preserve">
+    <value>Trade added to the queue.</value>
+  </data>
+  <data name="tradeCancelled" xml:space="preserve">
+    <value>Trade cancelled.</value>
+  </data>
+  <data name="tradeCode" xml:space="preserve">
+    <value>Trade code</value>
+  </data>
+  <data name="tradeCodeDeleteFailed" xml:space="preserve">
+    <value>Could not delete the trade code.</value>
+  </data>
+  <data name="tradeCodeDeleted" xml:space="preserve">
+    <value>Trade code deleted.</value>
+  </data>
+  <data name="tradeCodeHelp" xml:space="preserve">
+    <value>Use eight digits. This code is saved to your Discord ID.</value>
+  </data>
+  <data name="tradeCodePlaceholder" xml:space="preserve">
+    <value>0000 0000</value>
+  </data>
+  <data name="tradeCodeSaveFailed" xml:space="preserve">
+    <value>Could not save the trade code.</value>
+  </data>
+  <data name="tradeCodeSaved" xml:space="preserve">
+    <value>Trade code saved.</value>
+  </data>
+  <data name="tradeConsole" xml:space="preserve">
+    <value>Website guide</value>
+  </data>
+  <data name="tradeFinishedFileSaved" xml:space="preserve">
+    <value>Trade complete. Your file is now available in the Recent files tray.</value>
+  </data>
+  <data name="tradeQueueFailed" xml:space="preserve">
+    <value>The trade could not be queued.</value>
+  </data>
+  <data name="tradeRunnerNotReady" xml:space="preserve">
+    <value>The trade runner is not ready yet.</value>
+  </data>
+  <data name="trainer" xml:space="preserve">
+    <value>Trainer</value>
+  </data>
+  <data name="trainerCardTrainer" xml:space="preserve">
+    <value>Trainer</value>
+  </data>
+  <data name="trainerName" xml:space="preserve">
+    <value>Trainer name</value>
+  </data>
+  <data name="trainerPlaceholder" xml:space="preserve">
+    <value>Your in-game name</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="waitingLatest" xml:space="preserve">
+    <value>Waiting for the latest status.</value>
+  </data>
+  <data name="webTrades" xml:space="preserve">
+    <value>Web trades</value>
+  </data>
+  <data name="working" xml:space="preserve">
+    <value>Working...</value>
+  </data>
+</root>

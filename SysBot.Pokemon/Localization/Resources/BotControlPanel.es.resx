@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Text.0000" xml:space="preserve">
+    <value>API no disponible</value>
+  </data>
+  <data name="Text.0001" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="Text.0002" xml:space="preserve">
+    <value>Bots activos</value>
+  </data>
+  <data name="Text.0003" xml:space="preserve">
+    <value>Todos en reposo</value>
+  </data>
+  <data name="Text.0004" xml:space="preserve">
+    <value>Todos ejecutando</value>
+  </data>
+  <data name="Text.0005" xml:space="preserve">
+    <value>Todos detenidos</value>
+  </data>
+  <data name="Text.0006" xml:space="preserve">
+    <value>Todas las instancias se reiniciaron correctamente</value>
+  </data>
+  <data name="Text.0007" xml:space="preserve">
+    <value>Todas las instancias se reiniciaron correctamente</value>
+  </data>
+  <data name="Text.0008" xml:space="preserve">
+    <value>Todas las instancias se actualizaran a la version mas reciente del repositorio, sin importar su version actual.</value>
+  </data>
+  <data name="Text.0009" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Text.0010" xml:space="preserve">
+    <value>Actualizacion automatica activa</value>
+  </data>
+  <data name="Text.0011" xml:space="preserve">
+    <value>BOTS</value>
+  </data>
+  <data name="Text.0012" xml:space="preserve">
+    <value>Atras x3</value>
+  </data>
+  <data name="Text.0013" xml:space="preserve">
+    <value>Cantidad de bots:</value>
+  </data>
+  <data name="Text.0014" xml:space="preserve">
+    <value>Instancias de bots</value>
+  </data>
+  <data name="Text.0015" xml:space="preserve">
+    <value>Lista de instancias de bots</value>
+  </data>
+  <data name="Text.0016" xml:space="preserve">
+    <value>Estadisticas de bots</value>
+  </data>
+  <data name="Text.0017" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Text.0018" xml:space="preserve">
+    <value>Buscando actualizaciones</value>
+  </data>
+  <data name="Text.0019" xml:space="preserve">
+    <value>Buscando actualizaciones...</value>
+  </data>
+  <data name="Text.0020" xml:space="preserve">
+    <value>Revisando...</value>
+  </data>
+  <data name="Text.0021" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="Text.0022" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="Text.0023" xml:space="preserve">
+    <value>Conexion</value>
+  </data>
+  <data name="Text.0024" xml:space="preserve">
+    <value>Conexion perdida</value>
+  </data>
+  <data name="Text.0025" xml:space="preserve">
+    <value>Error de conexion</value>
+  </data>
+  <data name="Text.0026" xml:space="preserve">
+    <value>Centro de Control</value>
+  </data>
+  <data name="Text.0027" xml:space="preserve">
+    <value>Version actual</value>
+  </data>
+  <data name="Text.0028" xml:space="preserve">
+    <value>Resumen del panel</value>
+  </data>
+  <data name="Text.0029" xml:space="preserve">
+    <value>Saltar dialogo</value>
+  </data>
+  <data name="Text.0030" xml:space="preserve">
+    <value>Desconectado</value>
+  </data>
+  <data name="Text.0031" xml:space="preserve">
+    <value>Activar reinicio programado</value>
+  </data>
+  <data name="Text.0032" xml:space="preserve">
+    <value>Ingresa comandos macro (ej., A B X Y d100 UP DOWN)</value>
+  </data>
+  <data name="Text.0033" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Text.0034" xml:space="preserve">
+    <value>Ejecutar macro</value>
+  </data>
+  <data name="Text.0035" xml:space="preserve">
+    <value>Ejecutar comandos macro</value>
+  </data>
+  <data name="Text.0036" xml:space="preserve">
+    <value>Fallido</value>
+  </data>
+  <data name="Text.0037" xml:space="preserve">
+    <value>No se pudo ejecutar la macro</value>
+  </data>
+  <data name="Text.0038" xml:space="preserve">
+    <value>No se pudo iniciar el reinicio</value>
+  </data>
+  <data name="Text.0039" xml:space="preserve">
+    <value>No se pudo cargar la lista de bots</value>
+  </data>
+  <data name="Text.0040" xml:space="preserve">
+    <value>No se pudieron reiniciar las instancias</value>
+  </data>
+  <data name="Text.0041" xml:space="preserve">
+    <value>No se pudo enviar el boton</value>
+  </data>
+  <data name="Text.0042" xml:space="preserve">
+    <value>No se pudo iniciar la actualizacion</value>
+  </data>
+  <data name="Text.0043" xml:space="preserve">
+    <value>No se pudo iniciar el proceso de actualizacion</value>
+  </data>
+  <data name="Text.0044" xml:space="preserve">
+    <value>No se pudo actualizar el reinicio programado</value>
+  </data>
+  <data name="Text.0045" xml:space="preserve">
+    <value>No se pudo actualizar la hora de reinicio</value>
+  </data>
+  <data name="Text.0046" xml:space="preserve">
+    <value>Finalizando</value>
+  </data>
+  <data name="Text.0047" xml:space="preserve">
+    <value>Finalizando reinicio</value>
+  </data>
+  <data name="Text.0048" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Text.0049" xml:space="preserve">
+    <value>Reposo</value>
+  </data>
+  <data name="Text.0050" xml:space="preserve">
+    <value>Reposo todos</value>
+  </data>
+  <data name="Text.0051" xml:space="preserve">
+    <value>Bots en reposo</value>
+  </data>
+  <data name="Text.0052" xml:space="preserve">
+    <value>Poner todos en reposo</value>
+  </data>
+  <data name="Text.0053" xml:space="preserve">
+    <value>Poniendo bots en reposo</value>
+  </data>
+  <data name="Text.0054" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Text.0055" xml:space="preserve">
+    <value>Inicializando secuencia de reinicio</value>
+  </data>
+  <data name="Text.0056" xml:space="preserve">
+    <value>Inicializando...</value>
+  </data>
+  <data name="Text.0057" xml:space="preserve">
+    <value>Mas reciente</value>
+  </data>
+  <data name="Text.0058" xml:space="preserve">
+    <value>Stick izquierdo - haz clic y arrastra para mover</value>
+  </data>
+  <data name="Text.0059" xml:space="preserve">
+    <value>Modo en vivo (pulsacion instantanea)</value>
+  </data>
+  <data name="Text.0060" xml:space="preserve">
+    <value>Cargando bots...</value>
+  </data>
+  <data name="Text.0061" xml:space="preserve">
+    <value>Cargando cambios...</value>
+  </data>
+  <data name="Text.0062" xml:space="preserve">
+    <value>Cargando...</value>
+  </data>
+  <data name="Text.0063" xml:space="preserve">
+    <value>Comandos macro</value>
+  </data>
+  <data name="Text.0064" xml:space="preserve">
+    <value>Controles principales</value>
+  </data>
+  <data name="Text.0065" xml:space="preserve">
+    <value>Maestra</value>
+  </data>
+  <data name="Text.0066" xml:space="preserve">
+    <value>La instancia maestra podria estar actualizandose...</value>
+  </data>
+  <data name="Text.0067" xml:space="preserve">
+    <value>Mensaje</value>
+  </data>
+  <data name="Text.0068" xml:space="preserve">
+    <value>Modo</value>
+  </data>
+  <data name="Text.0069" xml:space="preserve">
+    <value>Error de red</value>
+  </data>
+  <data name="Text.0070" xml:space="preserve">
+    <value>Proximo reinicio:</value>
+  </data>
+  <data name="Text.0071" xml:space="preserve">
+    <value>No se encontraron instancias de bots. Asegurate de que al menos una instancia de TradeDex este ejecutandose.</value>
+  </data>
+  <data name="Text.0072" xml:space="preserve">
+    <value>No hay bots disponibles</value>
+  </data>
+  <data name="Text.0073" xml:space="preserve">
+    <value>No hay cambios disponibles</value>
+  </data>
+  <data name="Text.0074" xml:space="preserve">
+    <value>No se encontro una instancia maestra. No se puede iniciar el reinicio.</value>
+  </data>
+  <data name="Text.0075" xml:space="preserve">
+    <value>En linea</value>
+  </data>
+  <data name="Text.0076" xml:space="preserve">
+    <value>Abrir menu de acciones</value>
+  </data>
+  <data name="Text.0077" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+  <data name="Text.0078" xml:space="preserve">
+    <value>Panel de control de bots Pokemon - administra y monitorea tus bots de automatizacion Pokemon</value>
+  </data>
+  <data name="Text.0079" xml:space="preserve">
+    <value>Preparando secuencia de reinicio</value>
+  </data>
+  <data name="Text.0080" xml:space="preserve">
+    <value>ID de proceso</value>
+  </data>
+  <data name="Text.0081" xml:space="preserve">
+    <value>Procesando...</value>
+  </data>
+  <data name="Text.0082" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="Text.0083" xml:space="preserve">
+    <value>Listo para reiniciar</value>
+  </data>
+  <data name="Text.0084" xml:space="preserve">
+    <value>Reiniciar consola</value>
+  </data>
+  <data name="Text.0085" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="Text.0086" xml:space="preserve">
+    <value>Actualizar datos</value>
+  </data>
+  <data name="Text.0087" xml:space="preserve">
+    <value>Control remoto</value>
+  </data>
+  <data name="Text.0088" xml:space="preserve">
+    <value>Version del repositorio</value>
+  </data>
+  <data name="Text.0089" xml:space="preserve">
+    <value>Reiniciar</value>
+  </data>
+  <data name="Text.0090" xml:space="preserve">
+    <value>Reiniciar todos</value>
+  </data>
+  <data name="Text.0091" xml:space="preserve">
+    <value>Reiniciar todos los bots</value>
+  </data>
+  <data name="Text.0092" xml:space="preserve">
+    <value>Reinicio completado</value>
+  </data>
+  <data name="Text.0093" xml:space="preserve">
+    <value>Reinicio completado</value>
+  </data>
+  <data name="Text.0094" xml:space="preserve">
+    <value>Reinicio fallido</value>
+  </data>
+  <data name="Text.0095" xml:space="preserve">
+    <value>Reinicio en progreso</value>
+  </data>
+  <data name="Text.0096" xml:space="preserve">
+    <value>Hora de reinicio</value>
+  </data>
+  <data name="Text.0097" xml:space="preserve">
+    <value>Tiempo de reinicio agotado; el proceso tardo demasiado</value>
+  </data>
+  <data name="Text.0098" xml:space="preserve">
+    <value>Reiniciando instancia maestra</value>
+  </data>
+  <data name="Text.0099" xml:space="preserve">
+    <value>Reiniciando instancias secundarias</value>
+  </data>
+  <data name="Text.0100" xml:space="preserve">
+    <value>Reiniciando...</value>
+  </data>
+  <data name="Text.0101" xml:space="preserve">
+    <value>Reanudar</value>
+  </data>
+  <data name="Text.0102" xml:space="preserve">
+    <value>Reanudar todos</value>
+  </data>
+  <data name="Text.0103" xml:space="preserve">
+    <value>Reanudar todos los bots</value>
+  </data>
+  <data name="Text.0104" xml:space="preserve">
+    <value>Stick derecho - haz clic y arrastra para mover</value>
+  </data>
+  <data name="Text.0105" xml:space="preserve">
+    <value>Ejecutando</value>
+  </data>
+  <data name="Text.0106" xml:space="preserve">
+    <value>Guardar partida</value>
+  </data>
+  <data name="Text.0107" xml:space="preserve">
+    <value>El horario esta desactivado; no se actualiza la hora</value>
+  </data>
+  <data name="Text.0108" xml:space="preserve">
+    <value>Reinicio programado</value>
+  </data>
+  <data name="Text.0109" xml:space="preserve">
+    <value>Reinicio programado desactivado</value>
+  </data>
+  <data name="Text.0110" xml:space="preserve">
+    <value>Apagar pantalla</value>
+  </data>
+  <data name="Text.0111" xml:space="preserve">
+    <value>Encender pantalla</value>
+  </data>
+  <data name="Text.0112" xml:space="preserve">
+    <value>Selecciona bot/Switch:</value>
+  </data>
+  <data name="Text.0113" xml:space="preserve">
+    <value>El bot seleccionado no esta ejecutandose</value>
+  </data>
+  <data name="Text.0114" xml:space="preserve">
+    <value>Spam A</value>
+  </data>
+  <data name="Text.0115" xml:space="preserve">
+    <value>Iniciar</value>
+  </data>
+  <data name="Text.0116" xml:space="preserve">
+    <value>Iniciar todos</value>
+  </data>
+  <data name="Text.0117" xml:space="preserve">
+    <value>Iniciar todos los bots</value>
+  </data>
+  <data name="Text.0118" xml:space="preserve">
+    <value>Actualizacion iniciada para todas las instancias (actualizacion maestra)</value>
+  </data>
+  <data name="Text.0119" xml:space="preserve">
+    <value>Actualizacion iniciada para la instancia en el puerto</value>
+  </data>
+  <data name="Text.0120" xml:space="preserve">
+    <value>Iniciando proceso de actualizacion</value>
+  </data>
+  <data name="Text.0121" xml:space="preserve">
+    <value>Estado desconocido</value>
+  </data>
+  <data name="Text.0122" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="Text.0123" xml:space="preserve">
+    <value>Detener todos</value>
+  </data>
+  <data name="Text.0124" xml:space="preserve">
+    <value>Detener todos los bots</value>
+  </data>
+  <data name="Text.0125" xml:space="preserve">
+    <value>Detenido</value>
+  </data>
+  <data name="Text.0126" xml:space="preserve">
+    <value>Deteniendo todos los bots</value>
+  </data>
+  <data name="Text.0127" xml:space="preserve">
+    <value>Deteniendo bots</value>
+  </data>
+  <data name="Text.0128" xml:space="preserve">
+    <value>Deteniendo servicios</value>
+  </data>
+  <data name="Text.0129" xml:space="preserve">
+    <value>Correcto</value>
+  </data>
+  <data name="Text.0130" xml:space="preserve">
+    <value>Cambiar a modo oscuro</value>
+  </data>
+  <data name="Text.0131" xml:space="preserve">
+    <value>Cambiar a modo claro</value>
+  </data>
+  <data name="Text.0132" xml:space="preserve">
+    <value>Actualizacion del sistema</value>
+  </data>
+  <data name="Text.0133" xml:space="preserve">
+    <value>El sistema se reiniciara en</value>
+  </data>
+  <data name="Text.0134" xml:space="preserve">
+    <value>Tiempo agotado</value>
+  </data>
+  <data name="Text.0135" xml:space="preserve">
+    <value>Tiempo limite en</value>
+  </data>
+  <data name="Text.0136" xml:space="preserve">
+    <value>Titulo</value>
+  </data>
+  <data name="Text.0137" xml:space="preserve">
+    <value>Cambiar modo oscuro/claro</value>
+  </data>
+  <data name="Text.0138" xml:space="preserve">
+    <value>Cambiar tema</value>
+  </data>
+  <data name="Text.0139" xml:space="preserve">
+    <value>Instancias totales</value>
+  </data>
+  <data name="Text.0140" xml:space="preserve">
+    <value>Aceptar trade</value>
+  </data>
+  <data name="Text.0141" xml:space="preserve">
+    <value>Centro de Control TradeDex</value>
+  </data>
+  <data name="Text.0142" xml:space="preserve">
+    <value>Apagar todas las pantallas</value>
+  </data>
+  <data name="Text.0143" xml:space="preserve">
+    <value>Encender todas las pantallas</value>
+  </data>
+  <data name="Text.0144" xml:space="preserve">
+    <value>No se pudo conectar con el servidor de actualizaciones</value>
+  </data>
+  <data name="Text.0145" xml:space="preserve">
+    <value>Desconocido</value>
+  </data>
+  <data name="Text.0146" xml:space="preserve">
+    <value>Arriba x5</value>
+  </data>
+  <data name="Text.0147" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="Text.0148" xml:space="preserve">
+    <value>Actualizar todos</value>
+  </data>
+  <data name="Text.0149" xml:space="preserve">
+    <value>Actualizacion completada!</value>
+  </data>
+  <data name="Text.0150" xml:space="preserve">
+    <value>Actualizacion fallida</value>
+  </data>
+  <data name="Text.0151" xml:space="preserve">
+    <value>Informacion de actualizacion no disponible</value>
+  </data>
+  <data name="Text.0152" xml:space="preserve">
+    <value>Actualizar ahora</value>
+  </data>
+  <data name="Text.0153" xml:space="preserve">
+    <value>Progreso de actualizacion:</value>
+  </data>
+  <data name="Text.0154" xml:space="preserve">
+    <value>Actualizar todos los bots</value>
+  </data>
+  <data name="Text.0155" xml:space="preserve">
+    <value>Actualizacion completada!</value>
+  </data>
+  <data name="Text.0156" xml:space="preserve">
+    <value>Actualizacion completada correctamente</value>
+  </data>
+  <data name="Text.0157" xml:space="preserve">
+    <value>Actualizacion completada correctamente! Actualizando...</value>
+  </data>
+  <data name="Text.0158" xml:space="preserve">
+    <value>La actualizacion termino con errores</value>
+  </data>
+  <data name="Text.0159" xml:space="preserve">
+    <value>Error de actualizacion</value>
+  </data>
+  <data name="Text.0160" xml:space="preserve">
+    <value>Actualizacion en progreso</value>
+  </data>
+  <data name="Text.0161" xml:space="preserve">
+    <value>Actualizar instancia</value>
+  </data>
+  <data name="Text.0162" xml:space="preserve">
+    <value>La actualizacion se forzara automaticamente despues del tiempo limite</value>
+  </data>
+  <data name="Text.0163" xml:space="preserve">
+    <value>Actualizado</value>
+  </data>
+  <data name="Text.0164" xml:space="preserve">
+    <value>Actualizando todas las instancias</value>
+  </data>
+  <data name="Text.0165" xml:space="preserve">
+    <value>Actualizando instancia</value>
+  </data>
+  <data name="Text.0166" xml:space="preserve">
+    <value>Actualizando instancias</value>
+  </data>
+  <data name="Text.0167" xml:space="preserve">
+    <value>Actualizando...</value>
+  </data>
+  <data name="Text.0168" xml:space="preserve">
+    <value>Actualizando:</value>
+  </data>
+  <data name="Text.0169" xml:space="preserve">
+    <value>Verificando estado de bots</value>
+  </data>
+  <data name="Text.0170" xml:space="preserve">
+    <value>Verificando actualizaciones</value>
+  </data>
+  <data name="Text.0171" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Text.0172" xml:space="preserve">
+    <value>Esperando a que los bots se detengan</value>
+  </data>
+  <data name="Text.0173" xml:space="preserve">
+    <value>Esperando a que los servicios vuelvan a estar en linea</value>
+  </data>
+  <data name="Text.0174" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+  <data name="Text.0175" xml:space="preserve">
+    <value>Novedades</value>
+  </data>
+  <data name="Text.0176" xml:space="preserve">
+    <value>Aun puedes continuar con la actualizacion. El sistema intentara descargar e instalar la version mas reciente desde el repositorio de GitHub.</value>
+  </data>
+  <data name="Text.0177" xml:space="preserve">
+    <value>Aun puedes continuar con la actualizacion. El sistema intentara descargar la version mas reciente desde el repositorio.</value>
+  </data>
+  <data name="Text.0178" xml:space="preserve">
+    <value>bots en reposo</value>
+  </data>
+  <data name="Text.0179" xml:space="preserve">
+    <value>segundos</value>
+  </data>
+</root>

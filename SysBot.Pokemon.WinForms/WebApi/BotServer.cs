@@ -63,7 +63,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
     {
         get
         {
-            _htmlTemplate ??= LoadEmbeddedResource("BotControlPanel.html");
+            _htmlTemplate ??= LoadEmbeddedResource("BotControlPanel.html").Replace("__ASSET_VER__", AssetVersion);
             return _htmlTemplate;
         }
     }
@@ -101,7 +101,10 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         return memoryStream.ToArray();
     }
 
-    // Content-hash of the static assets, computed once per process start.
+    private static readonly Lazy<string> LocalizedTradePortalScript = new(() => WebLocalization.RenderTradePortal(LoadEmbeddedResource("TradePortal.js")));
+    private static readonly Lazy<string> LocalizedBotControlScript = new(() => WebLocalization.RenderBotControlPanel(LoadEmbeddedResource("BotControlPanel.js")));
+
+    // Content-hash of the actual served static assets, including native resource-backed language tables.
     // Used as a cache-busting query string (?v=<hash>) so Cloudflare and
     // browsers automatically pick up new JS/CSS on every rebuild without
     // requiring a manual purge.
@@ -118,14 +121,12 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 if (_assetVersion != null) return _assetVersion;
                 try
                 {
-                    var js = LoadEmbeddedResourceBinary("TradePortal.js");
-                    var css = LoadEmbeddedResourceBinary("TradePortal.css");
-                    var html = LoadEmbeddedResourceBinary("TradePortal.html");
-                    var combined = new byte[js.Length + css.Length + html.Length];
-                    Buffer.BlockCopy(js, 0, combined, 0, js.Length);
-                    Buffer.BlockCopy(css, 0, combined, js.Length, css.Length);
-                    Buffer.BlockCopy(html, 0, combined, js.Length + css.Length, html.Length);
-                    var hash = System.Security.Cryptography.SHA1.HashData(combined);
+                    using var hashInput = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
+                    hashInput.AppendData(Encoding.UTF8.GetBytes(LocalizedTradePortalScript.Value));
+                    hashInput.AppendData(Encoding.UTF8.GetBytes(LocalizedBotControlScript.Value));
+                    foreach (var name in new[] { "TradePortal.css", "TradePortal.html", "BotControlPanel.css", "BotControlPanel.html" })
+                        hashInput.AppendData(LoadEmbeddedResourceBinary(name));
+                    var hash = hashInput.GetHashAndReset();
                     _assetVersion = Convert.ToHexString(hash).Substring(0, 10).ToLowerInvariant();
                 }
                 catch
@@ -311,9 +312,9 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             "/" => (200, HtmlTemplate, "text/html"),
             "/trade" or "/trade/" => (200, LoadTradePortalHtml(), "text/html"),
             "/BotControlPanel.css" => (200, LoadEmbeddedResource("BotControlPanel.css"), "text/css"),
-            "/BotControlPanel.js" => (200, LoadEmbeddedResource("BotControlPanel.js"), "text/javascript"),
+            "/BotControlPanel.js" => (200, LocalizedBotControlScript.Value, "text/javascript"),
             "/TradePortal.css" => (200, LoadEmbeddedResource("TradePortal.css"), "text/css"),
-            "/TradePortal.js" => (200, LoadEmbeddedResource("TradePortal.js"), "text/javascript"),
+            "/TradePortal.js" => (200, LocalizedTradePortalScript.Value, "text/javascript"),
             "/api/bot/localization" => (200, GetLocalizationInfo(), "application/json"),
             "/api/trade/auth/config" => (200, GetTradeAuthConfig(request), "application/json"),
             "/api/trade/auth/login" => (200, StartDiscordLogin(request, response), "application/json"),

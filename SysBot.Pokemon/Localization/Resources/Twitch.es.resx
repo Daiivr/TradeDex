@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Twitch.AlreadyQueued" xml:space="preserve">
+    <value>Ya estás en la cola.</value>
+  </data>
+  <data name="Twitch.BatchFinished" xml:space="preserve">
+    <value>@{0}: ¡Se completaron los {1} intercambios! ¡Gracias por intercambiar!</value>
+  </data>
+  <data name="Twitch.BatchProgress" xml:space="preserve">
+    <value>@{0}: ¡Intercambio {1}/{2} completado!</value>
+  </data>
+  <data name="Twitch.BlockedItem" xml:space="preserve">
+    <value>Intercambio bloqueado: el objeto equipado no se puede intercambiar.</value>
+  </data>
+  <data name="Twitch.BlockedPokemon" xml:space="preserve">
+    <value>@{0}: Este Pokémon no se puede intercambiar.</value>
+  </data>
+  <data name="Twitch.ChannelMissing" xml:space="preserve">
+    <value>No se encontró el canal de Twitch.</value>
+  </data>
+  <data name="Twitch.ChatRejected" xml:space="preserve">
+    <value>Twitch rechazó un mensaje del chat.</value>
+  </data>
+  <data name="Twitch.Cleared" xml:space="preserve">
+    <value>¡Se vaciaron todas las colas!</value>
+  </data>
+  <data name="Twitch.Code" xml:space="preserve">
+    <value>Tu código de intercambio es {0:0000 0000}.</value>
+  </data>
+  <data name="Twitch.CommandFailed" xml:space="preserve">
+    <value>Error al procesar un comando de Twitch ({0}).</value>
+  </data>
+  <data name="Twitch.Connected" xml:space="preserve">
+    <value>Chat y susurros de Twitch conectados.</value>
+  </data>
+  <data name="Twitch.ConnectedChat" xml:space="preserve">
+    <value>¡Bot de Twitch conectado!</value>
+  </data>
+  <data name="Twitch.ConnectionFailed" xml:space="preserve">
+    <value>Error de conexión de Twitch ({0}).</value>
+  </data>
+  <data name="Twitch.Discord" xml:space="preserve">
+    <value>Servidor de Discord: {0}</value>
+  </data>
+  <data name="Twitch.Donate" xml:space="preserve">
+    <value>Enlace de donaciones: {0}</value>
+  </data>
+  <data name="Twitch.EggFailed" xml:space="preserve">
+    <value>@{0}: No se pudo generar el huevo.</value>
+  </data>
+  <data name="Twitch.EstimatedWait" xml:space="preserve">
+    <value> Espera estimada: {0:F1} min.</value>
+  </data>
+  <data name="Twitch.FileDetails" xml:space="preserve">
+    <value>Detalles de {0}: {1}</value>
+  </data>
+  <data name="Twitch.Help" xml:space="preserve">
+    <value>Usa {0}trade &lt;set de Showdown&gt; y envía tu código de intercambio de ocho dígitos por susurro. {0}queue muestra tu posición. {0}cancel cancela tu solicitud.</value>
+  </data>
+  <data name="Twitch.InvalidCode" xml:space="preserve">
+    <value>Envía exactamente ocho dígitos por susurro (por ejemplo, 1234 5678).</value>
+  </data>
+  <data name="Twitch.InvalidEvent" xml:space="preserve">
+    <value>Twitch EventSub se cerró o devolvió un mensaje no válido.</value>
+  </data>
+  <data name="Twitch.InvalidLines" xml:space="preserve">
+    <value>@{0}: No se pudieron interpretar algunas líneas de tu set de Showdown: {1}</value>
+  </data>
+  <data name="Twitch.InvalidSet" xml:space="preserve">
+    <value>@{0}: El set de Pokémon Showdown está vacío o no es válido.</value>
+  </data>
+  <data name="Twitch.InvalidSpecies" xml:space="preserve">
+    <value>@{0}: Introduce un set válido de Pokémon Showdown después del comando de intercambio.</value>
+  </data>
+  <data name="Twitch.LegalFailed" xml:space="preserve">
+    <value>@{0}: No se pudo legalizar el Pokémon.</value>
+  </data>
+  <data name="Twitch.LegalTimeout" xml:space="preserve">
+    <value>@{0}: Se agotó el tiempo para generar el set.</value>
+  </data>
+  <data name="Twitch.LgpeUnsupported" xml:space="preserve">
+    <value>Los intercambios con código numérico de Twitch no están disponibles en Let's Go. Usa Discord o el Portal de Intercambios para los códigos de imágenes.</value>
+  </data>
+  <data name="Twitch.MessageFailed" xml:space="preserve">
+    <value>Error al enviar un mensaje de Twitch ({0}); no se publicó en otro lugar.</value>
+  </data>
+  <data name="Twitch.MissingSettings" xml:space="preserve">
+    <value>Twitch requiere un nombre de usuario y un canal.</value>
+  </data>
+  <data name="Twitch.NoPending" xml:space="preserve">
+    <value>No tienes ninguna solicitud pendiente. Usa primero el comando de intercambio.</value>
+  </data>
+  <data name="Twitch.NotAccepting" xml:space="preserve">
+    <value>Lo siento, no estoy aceptando solicitudes de intercambio en este momento.</value>
+  </data>
+  <data name="Twitch.NotQueued" xml:space="preserve">
+    <value>Actualmente no estás en la cola.</value>
+  </data>
+  <data name="Twitch.OutgoingFull" xml:space="preserve">
+    <value>La cola de mensajes salientes de Twitch está llena.</value>
+  </data>
+  <data name="Twitch.PendingAdded" xml:space="preserve">
+    <value>@{0}: Solicitud añadida a la lista de espera. Envíame tu código de intercambio de ocho dígitos por susurro en un máximo de dos minutos. ¡No lo publiques en el chat!</value>
+  </data>
+  <data name="Twitch.PendingCanceled" xml:space="preserve">
+    <value>Se canceló tu solicitud pendiente.</value>
+  </data>
+  <data name="Twitch.PoolCount" xml:space="preserve">
+    <value>La lista contiene: {0}</value>
+  </data>
+  <data name="Twitch.PoolReloadFailed" xml:space="preserve">
+    <value>No se pudo recargar la lista desde la carpeta.</value>
+  </data>
+  <data name="Twitch.PoolReloaded" xml:space="preserve">
+    <value>Lista recargada desde la carpeta. Cantidad: {0}</value>
+  </data>
+  <data name="Twitch.PrivacyCode" xml:space="preserve">
+    <value>Por tu privacidad, tu código solo está disponible por susurro.</value>
+  </data>
+  <data name="Twitch.Processing" xml:space="preserve">
+    <value>Tu intercambio se está procesando. No se pudo eliminar.</value>
+  </data>
+  <data name="Twitch.ProcessingRemoved" xml:space="preserve">
+    <value>Tu intercambio se estaba procesando y se eliminó de la cola.</value>
+  </data>
+  <data name="Twitch.QueueAdded" xml:space="preserve">
+    <value>Solicitud añadida a la cola de intercambios. {0}</value>
+  </data>
+  <data name="Twitch.QueueDisabled" xml:space="preserve">
+    <value>Los usuarios no pueden unirse a la cola de intercambios hasta que se vuelva a habilitar.</value>
+  </data>
+  <data name="Twitch.QueueEnabled" xml:space="preserve">
+    <value>Los usuarios ya pueden unirse a la cola de intercambios.</value>
+  </data>
+  <data name="Twitch.QueueFull" xml:space="preserve">
+    <value>La cola está llena. Inténtalo de nuevo.</value>
+  </data>
+  <data name="Twitch.QueuePokemon" xml:space="preserve">
+    <value> Recibirás: {0}.</value>
+  </data>
+  <data name="Twitch.QueuePosition" xml:space="preserve">
+    <value>Posición: {0}/{1} (ID {2})</value>
+  </data>
+  <data name="Twitch.QueueRemoved" xml:space="preserve">
+    <value>Se eliminó tu solicitud de la cola.</value>
+  </data>
+  <data name="Twitch.QueueStatusBatch" xml:space="preserve">
+    <value> (Intercambio {0}/{1})</value>
+  </data>
+  <data name="Twitch.QueueUnavailable" xml:space="preserve">
+    <value>La cola está cerrada o llena. Inténtalo de nuevo.</value>
+  </data>
+  <data name="Twitch.ReconnectHost" xml:space="preserve">
+    <value>Servidor de reconexión de Twitch inesperado.</value>
+  </data>
+  <data name="Twitch.RequestFailed" xml:space="preserve">
+    <value>No se pudo procesar tu solicitud. Inténtalo de nuevo.</value>
+  </data>
+  <data name="Twitch.SearchCode" xml:space="preserve">
+    <value> Busca con el código que me enviaste por susurro.</value>
+  </data>
+  <data name="Twitch.SubscriptionRevoked" xml:space="preserve">
+    <value>Twitch revocó una suscripción de EventSub; revisa la autorización.</value>
+  </data>
+  <data name="Twitch.SudoOnly" xml:space="preserve">
+    <value>¡Este comando está reservado para usuarios sudo!</value>
+  </data>
+  <data name="Twitch.Throttled" xml:space="preserve">
+    <value>Se limitó el envío de un mensaje de Twitch.</value>
+  </data>
+  <data name="Twitch.TokenInvalid" xml:space="preserve">
+    <value>Twitch rechazó el token de acceso (HTTP {0}). Vuelve a autorizar la cuenta del bot.</value>
+  </data>
+  <data name="Twitch.TokenScopes" xml:space="preserve">
+    <value>El token de Twitch necesita los permisos user:read:chat, user:write:chat y user:manage:whispers.</value>
+  </data>
+  <data name="Twitch.TokenWrongUser" xml:space="preserve">
+    <value>El token de Twitch pertenece a otro usuario.</value>
+  </data>
+  <data name="Twitch.TradeCanceled" xml:space="preserve">
+    <value>@{0}: Intercambio cancelado: {1}.</value>
+  </data>
+  <data name="Twitch.TradeFinished" xml:space="preserve">
+    <value>@{0}: ¡Intercambio completado!</value>
+  </data>
+  <data name="Twitch.TradeFinishedPokemon" xml:space="preserve">
+    <value>@{0}: ¡Intercambio completado! ¡Disfruta de tu {1}!</value>
+  </data>
+  <data name="Twitch.TradeInitializing" xml:space="preserve">
+    <value>@{0} (ID: {1}): Preparando tu intercambio{2}. Ten todo listo. Busca con el código que me enviaste por susurro.</value>
+  </data>
+  <data name="Twitch.TradeSearching" xml:space="preserve">
+    <value>@{0}: ¡Te estoy esperando! Mi nombre en el juego es {1}.</value>
+  </data>
+  <data name="Twitch.UnexpectedTrade" xml:space="preserve">
+    <value>@{0}: Ocurrió un problema inesperado.</value>
+  </data>
+  <data name="Twitch.WaitingListFull" xml:space="preserve">
+    <value>La lista de espera de Twitch está llena. Inténtalo más tarde.</value>
+  </data>
+  <data name="Twitch.WelcomeMissing" xml:space="preserve">
+    <value>Twitch no envió el mensaje de bienvenida.</value>
+  </data>
+  <data name="Twitch.WhisperCode" xml:space="preserve">
+    <value>Envía tu código de intercambio de ocho dígitos por susurro para completar tu solicitud.</value>
+  </data>
+</root>

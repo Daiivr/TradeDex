@@ -1,0 +1,2812 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DiscordAbilityLabel" xml:space="preserve">
+    <value>Ability</value>
+  </data>
+  <data name="DiscordAdNameDetected" xml:space="preserve">
+    <value>Detected Adname in the Pokemon's name or trainer name, which is not allowed.</value>
+  </data>
+  <data name="DiscordAddedToTradeQueue" xml:space="preserve">
+    <value>Added to the trade queue.</value>
+  </data>
+  <data name="DiscordAdditionalErrorsSummary" xml:space="preserve">
+    <value>... and {0} more errors.</value>
+  </data>
+  <data name="DiscordAlreadyInQueue" xml:space="preserve">
+    <value>You already have an existing trade in the queue. Please wait until it is processed.</value>
+  </data>
+  <data name="DiscordAlreadyInQueueCannotClear" xml:space="preserve">
+    <value>{0} You already have an existing trade in the queue that cannot be cleared. Please wait until it is processed.</value>
+  </data>
+  <data name="DiscordAlreadyInQueueEmbedAuthor" xml:space="preserve">
+    <value>Error while adding you to the queue</value>
+  </data>
+  <data name="DiscordAlreadyInQueueEmbedErrorField" xml:space="preserve">
+    <value>__**Error**__:</value>
+  </data>
+  <data name="DiscordAlreadyInQueueEmbedErrorValue" xml:space="preserve">
+    <value>❌ {0} I couldn't add you to the queue.</value>
+  </data>
+  <data name="DiscordAlreadyInQueueEmbedReasonField" xml:space="preserve">
+    <value>__**Reason**__:</value>
+  </data>
+  <data name="DiscordAlreadyInQueueEmbedReasonValue" xml:space="preserve">
+    <value>You cannot add more operations until your current one is processed.</value>
+  </data>
+  <data name="DiscordAlreadyInQueueEmbedSolutionField" xml:space="preserve">
+    <value>__**Solution**__:</value>
+  </data>
+  <data name="DiscordAlreadyInQueueEmbedSolutionValue" xml:space="preserve">
+    <value>Wait until the existing operation finishes, then try again.</value>
+  </data>
+  <data name="DiscordAlreadyLegalFile" xml:space="preserve">
+    <value>{0}: Already legal.</value>
+  </data>
+  <data name="DiscordAnnouncementSent" xml:space="preserve">
+    <value>✅ Announcement sent to all EchoChannels.</value>
+  </data>
+  <data name="DiscordAnnouncementSentAt" xml:space="preserve">
+    <value>Sent: {0}</value>
+  </data>
+  <data name="DiscordAnnouncementTitle" xml:space="preserve">
+    <value>Important Announcement!</value>
+  </data>
+  <data name="DiscordAttachmentIncompatible" xml:space="preserve">
+    <value>Attachment provided is not compatible with this module!</value>
+  </data>
+  <data name="DiscordAttachmentNotLegal" xml:space="preserve">
+    <value>{0} attachment is not legal, and cannot be traded!
+
+Legality Report:
+```
+{1}
+```</value>
+  </data>
+  <data name="DiscordAutoOtNotApplied" xml:space="preserve">
+    <value>*AutoOT not applied.*</value>
+  </data>
+  <data name="DiscordAutocompleteNoMatches" xml:space="preserve">
+    <value>No matches found</value>
+  </data>
+  <data name="DiscordAvailableListTitle" xml:space="preserve">
+    <value>Available {0} - Filter: '{1}'</value>
+  </data>
+  <data name="DiscordAvatarAttachGif" xml:space="preserve">
+    <value>⚠️ {0}, please attach a GIF image to set as the avatar.</value>
+  </data>
+  <data name="DiscordAvatarProvideGif" xml:space="preserve">
+    <value>⚠️ {0}, please provide a GIF image.</value>
+  </data>
+  <data name="DiscordAvatarUpdated" xml:space="preserve">
+    <value>✅ {0} Avatar updated successfully!</value>
+  </data>
+  <data name="DiscordAvsLabel" xml:space="preserve">
+    <value>AVs</value>
+  </data>
+  <data name="DiscordBallLabel" xml:space="preserve">
+    <value>Ball</value>
+  </data>
+  <data name="DiscordBatchAddedPlain" xml:space="preserve">
+    <value>{0} - Added batch trade ({1}x) to queue! Position: {2}. Estimated: {3:F1} min(s).</value>
+  </data>
+  <data name="DiscordBatchAddedSummary" xml:space="preserve">
+    <value>{0} - Added batch trade with {1} Pokemon to the queue! Position: {2}. Estimated: {3:F1} min(s).</value>
+  </data>
+  <data name="DiscordBatchAdditionalErrorsField" xml:space="preserve">
+    <value>...and more</value>
+  </data>
+  <data name="DiscordBatchAdditionalErrorsValue" xml:space="preserve">
+    <value>There are **{0}** additional errors not shown to keep this message readable.</value>
+  </data>
+  <data name="DiscordBatchAllCompleted" xml:space="preserve">
+    <value>**All {0} trades completed successfully!** Thank you for trading!</value>
+  </data>
+  <data name="DiscordBatchCanceled" xml:space="preserve">
+    <value>Batch trade canceled: {0}. All remaining trades have been canceled.</value>
+  </data>
+  <data name="DiscordBatchFooter" xml:space="preserve">
+    <value>Batch Trade {0} of {1}</value>
+  </data>
+  <data name="DiscordBatchInfoNotFound" xml:space="preserve">
+    <value>Unable to find info for {0}.</value>
+  </data>
+  <data name="DiscordBatchInfoResult" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="DiscordBatchInvalidLineCount" xml:space="preserve">
+    <value>{0} line(s) are invalid.</value>
+  </data>
+  <data name="DiscordBatchInvalidLines" xml:space="preserve">
+    <value>Invalid Lines Detected:&#13;
+{0}</value>
+  </data>
+  <data name="DiscordBatchQueuedDescription" xml:space="preserve">
+    <value>Your batch trade request ({0} Pokemon) has been queued.
+
+**Important Instructions:**
+- Stay in the trade for all {0} trades
+- Have all {0} Pokemon ready to trade
+- Do not exit until you see the completion message
+
+**Queue Position**: {1}</value>
+  </data>
+  <data name="DiscordBatchQueuedTitle" xml:space="preserve">
+    <value>Batch Trade Request Queued</value>
+  </data>
+  <data name="DiscordBatchSelectFirst" xml:space="preserve">
+    <value>Starting batch trade ({0} Pokemon total). **Please select your first Pokemon!**</value>
+  </data>
+  <data name="DiscordBatchSelectNext" xml:space="preserve">
+    <value>Trade {0}/{1}: Now trading {2}. **Select your next Pokemon!**</value>
+  </data>
+  <data name="DiscordBatchSummaryAuthor" xml:space="preserve">
+    <value>Batch Trade - {0}</value>
+  </data>
+  <data name="DiscordBatchSummaryFooter" xml:space="preserve">
+    <value>Batch Trades: {0} Pokemon</value>
+  </data>
+  <data name="DiscordBatchTradeCompleted" xml:space="preserve">
+    <value>Trade {0}/{1} completed! ({2})
+Preparing trade {3}/{1}...</value>
+  </data>
+  <data name="DiscordBatchTradeFailedSummary" xml:space="preserve">
+    <value>**{0} out of {1} Pokemon failed:**
+</value>
+  </data>
+  <data name="DiscordBatchTradeField" xml:space="preserve">
+    <value>Trade #{0} - {1}</value>
+  </data>
+  <data name="DiscordBatchTradeLimit" xml:space="preserve">
+    <value>You can only process up to {0} trades at a time.
+Please reduce the number of trades in your batch.</value>
+  </data>
+  <data name="DiscordBatchTradePreparing" xml:space="preserve">
+    <value>Preparing trade {0}/{1}: {2}{3}</value>
+  </data>
+  <data name="DiscordBatchTradeProcessing" xml:space="preserve">
+    <value>{0} Processing your batch trade with {1} Pokemon...</value>
+  </data>
+  <data name="DiscordBatchTradeProcessingError" xml:space="preserve">
+    <value>{0} An error occurred while processing your batch trade. Please try again.</value>
+  </data>
+  <data name="DiscordBatchTradeStarting" xml:space="preserve">
+    <value>Starting your batch trade! Trading {0} Pokemon.
+
+**Trade 1/{0}**: {1}{2}
+
+**IMPORTANT:** Stay in the trade until all {0} trades are completed!</value>
+  </data>
+  <data name="DiscordBatchTradeTitle" xml:space="preserve">
+    <value>Batch Trade #{0} - {1}{2}</value>
+  </data>
+  <data name="DiscordBatchTradeValidationFailedReason" xml:space="preserve">
+    <value>Batch trade validation failed: {0}/{1} Pokemon invalid</value>
+  </data>
+  <data name="DiscordBatchValidationFailedDescription" xml:space="preserve">
+    <value>{0} out of {1} Pokemon could not be processed.</value>
+  </data>
+  <data name="DiscordBatchValidationFailedFooter" xml:space="preserve">
+    <value>Please fix the invalid sets and try again.</value>
+  </data>
+  <data name="DiscordBatchValidationFailedSummaryDescription" xml:space="preserve">
+    <value>Processed **{0}** requests:
+✅ **{1}** succeeded • ❌ **{2}** with errors.
+
+Please fix the invalid sets and try again.</value>
+  </data>
+  <data name="DiscordBatchValidationFailedTitle" xml:space="preserve">
+    <value>Batch Trade Validation Failed</value>
+  </data>
+  <data name="DiscordBatchZipDownloadFailed" xml:space="preserve">
+    <value>{0} Failed to download the file: {1}</value>
+  </data>
+  <data name="DiscordBatchZipInvalidArchive" xml:space="preserve">
+    <value>{0} Only **.zip**, **.rar**, and **.7z** archives are accepted.</value>
+  </data>
+  <data name="DiscordBatchZipLimit" xml:space="preserve">
+    <value>{0} You included {1} Pokemon but the limit is {2}.</value>
+  </data>
+  <data name="DiscordBatchZipMissingAttachment" xml:space="preserve">
+    <value>{0} Attach a `.zip`, `.rar`, or `.7z` containing PKM files.</value>
+  </data>
+  <data name="DiscordBatchZipNoValidPokemon" xml:space="preserve">
+    <value>{0} Your archive contained no valid Pokemon.</value>
+  </data>
+  <data name="DiscordBatchZipProcessing" xml:space="preserve">
+    <value>{0} Processing your archive &amp; extracting files...</value>
+  </data>
+  <data name="DiscordBatchZipUnexpectedError" xml:space="preserve">
+    <value>{0} An unexpected error occurred. Check logs.</value>
+  </data>
+  <data name="DiscordBestAttemptDitto" xml:space="preserve">
+    <value>⚠️ {1}, oops! {0} Here's my best attempt for that Ditto!</value>
+  </data>
+  <data name="DiscordBestAttemptSpecies" xml:space="preserve">
+    <value>{0}
+Here's my best attempt for that {1}!</value>
+  </data>
+  <data name="DiscordBlockedHeldItem" xml:space="preserve">
+    <value>Trade blocked: The held item '{0}' cannot be traded.</value>
+  </data>
+  <data name="DiscordBlockedPokemon" xml:space="preserve">
+    <value>Provided Pokemon content is blocked from trading!</value>
+  </data>
+  <data name="DiscordBotIdle" xml:space="preserve">
+    <value>✅ Bot has been set to idle.</value>
+  </data>
+  <data name="DiscordBotNoConfigured" xml:space="preserve">
+    <value>⚠️ No bots configured.</value>
+  </data>
+  <data name="DiscordBotNoIp" xml:space="preserve">
+    <value>⚠️ No bot has that IP address ({0}).</value>
+  </data>
+  <data name="DiscordBotRestarted" xml:space="preserve">
+    <value>✅ Bot has been restarted.</value>
+  </data>
+  <data name="DiscordBotRoutineChanged" xml:space="preserve">
+    <value>✅ Bot has changed its routine to {0}.</value>
+  </data>
+  <data name="DiscordBotStarted" xml:space="preserve">
+    <value>✅ Bot has been started.</value>
+  </data>
+  <data name="DiscordBotStatusDescription" xml:space="preserve">
+    <value>**Status**: {0} is {1}!</value>
+  </data>
+  <data name="DiscordBotStatusReportTitle" xml:space="preserve">
+    <value>Bot Status Report</value>
+  </data>
+  <data name="DiscordBotStopped" xml:space="preserve">
+    <value>✅ Bot has been stopped.</value>
+  </data>
+  <data name="DiscordCannotBeShiny" xml:space="preserve">
+    <value>{0} **cannot** be shiny. Please try again.</value>
+  </data>
+  <data name="DiscordCannotEnterHomeAutoOt" xml:space="preserve">
+    <value>*It may not be able to enter HOME and AutoOT was not applied.*</value>
+  </data>
+  <data name="DiscordCannotUseCommandHere" xml:space="preserve">
+    <value>❌ Sorry {0}, you can't use that command here. Use it in the proper channel or server.</value>
+  </data>
+  <data name="DiscordCaughtLabel" xml:space="preserve">
+    <value>Caught</value>
+  </data>
+  <data name="DiscordChannelOfRequestLabel" xml:space="preserve">
+    <value>**Channel of Request**</value>
+  </data>
+  <data name="DiscordClearTradeNotInQueue" xml:space="preserve">
+    <value>Sorry {0}, you are not currently in the queue.</value>
+  </data>
+  <data name="DiscordClearTradeProcessing" xml:space="preserve">
+    <value>{0}, it looks like you have trades currently being processed! I did not remove those from the queue.</value>
+  </data>
+  <data name="DiscordClearTradeProcessingRemoved" xml:space="preserve">
+    <value>{0}, it looks like you have trades currently being processed. I removed other pending trades from the queue.</value>
+  </data>
+  <data name="DiscordClearTradeRemoved" xml:space="preserve">
+    <value>✅ {0}, I removed your pending trades from the queue.</value>
+  </data>
+  <data name="DiscordCloneRequestTitle" xml:space="preserve">
+    <value>Clone Request!</value>
+  </data>
+  <data name="DiscordCommandTooFewParameters" xml:space="preserve">
+    <value>⚠️ {0}, this command is missing required parameters. Include the required value and try again.</value>
+  </data>
+  <data name="DiscordCommandTooManyParameters" xml:space="preserve">
+    <value>⚠️ {0}, this command has too many parameters. Remove the extra text and try again.</value>
+  </data>
+  <data name="DiscordConnectedUserLabel" xml:space="preserve">
+    <value>**Connected User**</value>
+  </data>
+  <data name="DiscordCreateSomethingFailed" xml:space="preserve">
+    <value>I wasn't able to create something from that.</value>
+  </data>
+  <data name="DiscordCreateSpeciesFailed" xml:space="preserve">
+    <value>I wasn't able to create a {0} from that set.</value>
+  </data>
+  <data name="DiscordCurrentQueuePosition" xml:space="preserve">
+    <value>Current Queue Position: {0}</value>
+  </data>
+  <data name="DiscordCurrentTradeQueueTitle" xml:space="preserve">
+    <value>Current Trade Queue ({0} users)</value>
+  </data>
+  <data name="DiscordDetailedBatchTradeErrorLogTitle" xml:space="preserve">
+    <value>**DETAILED BATCH TRADE ERROR LOGS**</value>
+  </data>
+  <data name="DiscordDetailedTradeErrorLogTitle" xml:space="preserve">
+    <value>**DETAILED TRADE ERROR LOGS**</value>
+  </data>
+  <data name="DiscordDirectMessage" xml:space="preserve">
+    <value>Direct Message</value>
+  </data>
+  <data name="DiscordDisabled" xml:space="preserve">
+    <value>disabled</value>
+  </data>
+  <data name="DiscordDiscordError" xml:space="preserve">
+    <value>Discord error {0}: {1}</value>
+  </data>
+  <data name="DiscordDittoAdAttempt" xml:space="preserve">
+    <value>{0} tried to generate a Pokemon containing advertising on {1}.
+Everyone laugh at them and call them stupid.</value>
+  </data>
+  <data name="DiscordDittoInvalidIVSpread" xml:space="preserve">
+    <value>Invalid IV spread: `{0}`. Each value must be between 0 and 31.</value>
+  </data>
+  <data name="DiscordDittoUnknownArguments" xml:space="preserve">
+    <value>{1}, unrecognized Ditto argument(s): `{0}`. Use IVs (for example, 31/31/31/31/31/31), language, nature, Shiny, OT/TID/SID or origin game.</value>
+  </data>
+  <data name="DiscordDmBlocked" xml:space="preserve">
+    <value>❌ {0}, I'm unable to send you a DM. Please check your **Server Privacy Settings**.</value>
+  </data>
+  <data name="DiscordDmError" xml:space="preserve">
+    <value>❌ **Error**: Unable to send a DM. Please check your **Server Privacy Settings**.</value>
+  </data>
+  <data name="DiscordDmRequiredMentioned" xml:space="preserve">
+    <value>❌ The mentioned user must enable private messages in order for them to be queued!</value>
+  </data>
+  <data name="DiscordDmRequiredSelf" xml:space="preserve">
+    <value>❌ You must enable private messages in order to be queued!</value>
+  </data>
+  <data name="DiscordDmSent" xml:space="preserve">
+    <value>📩 {0}, I've sent you a DM with the list.</value>
+  </data>
+  <data name="DiscordDonateButton" xml:space="preserve">
+    <value>Donate 💖</value>
+  </data>
+  <data name="DiscordDonateDescription" xml:space="preserve">
+    <value>{0}
+
+[Click here to donate]({1})</value>
+  </data>
+  <data name="DiscordDonateNoLink" xml:space="preserve">
+    <value>❌ No donation link is configured.</value>
+  </data>
+  <data name="DiscordDonateProgressField" xml:space="preserve">
+    <value>Goal Progress</value>
+  </data>
+  <data name="DiscordDonateProgressValue" xml:space="preserve">
+    <value>{0}
+**{1} / {2}** ({3:0}%)</value>
+  </data>
+  <data name="DiscordDonateRemainingField" xml:space="preserve">
+    <value>Remaining</value>
+  </data>
+  <data name="DiscordDonateThanksFive" xml:space="preserve">
+    <value>Your generosity is appreciated!</value>
+  </data>
+  <data name="DiscordDonateThanksFour" xml:space="preserve">
+    <value>Thanks for being part of this!</value>
+  </data>
+  <data name="DiscordDonateThanksOne" xml:space="preserve">
+    <value>Thanks for your support!</value>
+  </data>
+  <data name="DiscordDonateThanksThree" xml:space="preserve">
+    <value>You're amazing for supporting us!</value>
+  </data>
+  <data name="DiscordDonateThanksTwo" xml:space="preserve">
+    <value>Your donation means a lot!</value>
+  </data>
+  <data name="DiscordDonateTitle" xml:space="preserve">
+    <value>❤️ Donation Link! ❤️</value>
+  </data>
+  <data name="DiscordDone" xml:space="preserve">
+    <value>✅ Done.</value>
+  </data>
+  <data name="DiscordDownloadPkmFailed" xml:space="preserve">
+    <value>Failed to download PKM data: {0}</value>
+  </data>
+  <data name="DiscordDumpRequestTitle" xml:space="preserve">
+    <value>Dump Request!</value>
+  </data>
+  <data name="DiscordEchoAddedHere" xml:space="preserve">
+    <value>✅ Added Trade Embed output to this channel!</value>
+  </data>
+  <data name="DiscordEchoAlreadyHere" xml:space="preserve">
+    <value>Already notifying here.</value>
+  </data>
+  <data name="DiscordEchoClearedAll" xml:space="preserve">
+    <value>✅ Echoes cleared from all channels!</value>
+  </data>
+  <data name="DiscordEchoClearedChannel" xml:space="preserve">
+    <value>Echoes cleared from channel: {0}</value>
+  </data>
+  <data name="DiscordEchoClearedFrom" xml:space="preserve">
+    <value>Echoing cleared from {0} ({1}).</value>
+  </data>
+  <data name="DiscordEchoNotInChannel" xml:space="preserve">
+    <value>Not echoing in this channel.</value>
+  </data>
+  <data name="DiscordEggCreateFailed" xml:space="preserve">
+    <value>Oops! I wasn't able to create an egg for that.
+Try to remove possible illegal lines and try again</value>
+  </data>
+  <data name="DiscordEggFailed" xml:space="preserve">
+    <value>Failed to generate egg from the provided set.
+Try to remove possible illegal lines and try again.</value>
+  </data>
+  <data name="DiscordEggTimeout" xml:space="preserve">
+    <value>Egg generation took too long and the bot timed out.</value>
+  </data>
+  <data name="DiscordEnabled" xml:space="preserve">
+    <value>enabled</value>
+  </data>
+  <data name="DiscordErrorDetailsLabel" xml:space="preserve">
+    <value>**Error Details**</value>
+  </data>
+  <data name="DiscordErrorLabel" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="DiscordErrorOccurred" xml:space="preserve">
+    <value>An error occurred: {0}</value>
+  </data>
+  <data name="DiscordEstimatedWaitFooter" xml:space="preserve">
+    <value>Estimated wait time: {0}</value>
+  </data>
+  <data name="DiscordEvsLabel" xml:space="preserve">
+    <value>EVs</value>
+  </data>
+  <data name="DiscordFailedGenerateFromSet" xml:space="preserve">
+    <value>Failed to generate Pokemon from your set.</value>
+  </data>
+  <data name="DiscordFailedToCreateSpecies" xml:space="preserve">
+    <value>Failed to create a **{0}**.</value>
+  </data>
+  <data name="DiscordFeatureNotSetup" xml:space="preserve">
+    <value>Sorry {0}, this bot does not have this feature set up.</value>
+  </data>
+  <data name="DiscordFixOtRequestTitle" xml:space="preserve">
+    <value>FixOT Request!</value>
+  </data>
+  <data name="DiscordGameVersionOfBotLabel" xml:space="preserve">
+    <value>**Game Version of Bot**</value>
+  </data>
+  <data name="DiscordGenerateTimeout" xml:space="preserve">
+    <value>That set took too long to generate.</value>
+  </data>
+  <data name="DiscordGenericError" xml:space="preserve">
+    <value>❌ An error occurred: {0}</value>
+  </data>
+  <data name="DiscordGvsLabel" xml:space="preserve">
+    <value>GVs</value>
+  </data>
+  <data name="DiscordHelloTitle" xml:space="preserve">
+    <value>Hello!</value>
+  </data>
+  <data name="DiscordHelpCenterTitle" xml:space="preserve">
+    <value>Help Center</value>
+  </data>
+  <data name="DiscordHelpCommandAuthor" xml:space="preserve">
+    <value>Command Help</value>
+  </data>
+  <data name="DiscordHelpCommandDmSent" xml:space="preserve">
+    <value>✉️ {0}, I've sent you a DM with the help information for the command **{1}**!</value>
+  </data>
+  <data name="DiscordHelpCommandField" xml:space="preserve">
+    <value>🔹 {0}</value>
+  </data>
+  <data name="DiscordHelpCommandFooter" xml:space="preserve">
+    <value>Use {0}help to see all commands</value>
+  </data>
+  <data name="DiscordHelpCommandNotFound" xml:space="preserve">
+    <value>⚠️ {0}, sorry, I couldn't find a command like **{1}**.</value>
+  </data>
+  <data name="DiscordHelpCommandTitle" xml:space="preserve">
+    <value>Help for {0}</value>
+  </data>
+  <data name="DiscordHelpDescription" xml:space="preserve">
+    <value>📝 These are the commands you can use, organized by module.</value>
+  </data>
+  <data name="DiscordHelpDmDisabled" xml:space="preserve">
+    <value>❌ {0}, I couldn't send you a DM because you have DMs disabled. Please enable DMs and try again.</value>
+  </data>
+  <data name="DiscordHelpDmError" xml:space="preserve">
+    <value>❌ An error occurred while sending the DM: {0}</value>
+  </data>
+  <data name="DiscordHelpDmSent" xml:space="preserve">
+    <value>✅ {0}, I've sent you a DM with the help information!</value>
+  </data>
+  <data name="DiscordHelpExampleLabel" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="DiscordHelpFooterNextPage" xml:space="preserve">
+    <value> | Type `help {0}` for the next page.</value>
+  </data>
+  <data name="DiscordHelpFooterPage" xml:space="preserve">
+    <value>Page {0}/{1}</value>
+  </data>
+  <data name="DiscordHelpInvalidPage" xml:space="preserve">
+    <value>⚠️ Invalid page number. Please specify a number between 1 and {0}.</value>
+  </data>
+  <data name="DiscordHelpModuleField" xml:space="preserve">
+    <value>📦 {0}</value>
+  </data>
+  <data name="DiscordHelpNoCommandsAvailable" xml:space="preserve">
+    <value>⚠️ No commands are available for you right now.</value>
+  </data>
+  <data name="DiscordHelpNoDescription" xml:space="preserve">
+    <value>No description available.</value>
+  </data>
+  <data name="DiscordHelpNoParameters" xml:space="preserve">
+    <value>This command does not require parameters.</value>
+  </data>
+  <data name="DiscordHelpOptionalParameter" xml:space="preserve">
+    <value>(optional)</value>
+  </data>
+  <data name="DiscordHelpParametersLabel" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
+  <data name="DiscordHelpTipFooter" xml:space="preserve">
+    <value>Tip: use {0}help &lt;command&gt; to see details and parameters</value>
+  </data>
+  <data name="DiscordHelpTitle" xml:space="preserve">
+    <value>Available Commands</value>
+  </data>
+  <data name="DiscordHiddenTradeAdded" xml:space="preserve">
+    <value>Successfully Added
+//User: ||Owner Access Only||
+//Position: {0}
+//Pokemon: ||{1}||
+//ETA: {2:F1} min(s)</value>
+  </data>
+  <data name="DiscordHintLabel" xml:space="preserve">
+    <value>Hint</value>
+  </data>
+  <data name="DiscordHomeReadyAddedQueue" xml:space="preserve">
+    <value>**HOME-Ready Pokemon added to the queue.**</value>
+  </data>
+  <data name="DiscordHomeReadyAdditionalDetails" xml:space="preserve">
+    <value>**Additional Details**
+â€¢ OT: {0}
+â€¢ TID: {1}
+â€¢ Game: {2}
+â€¢ Met Location: {3} ({4})
+â€¢ Met Date: {5}
+â€¢ Tracker: {6}</value>
+  </data>
+  <data name="DiscordHomeReadyAlreadyInQueue" xml:space="preserve">
+    <value>You're already in a trade queue. Finish that one first.</value>
+  </data>
+  <data name="DiscordHomeReadyChangePagesDescription" xml:space="preserve">
+    <value>- Switch between pages, with or without filters.
+**Example:** `{0}hrl 5 Charmander`</value>
+  </data>
+  <data name="DiscordHomeReadyChangePagesTitle" xml:space="preserve">
+    <value>CHANGE PAGES - `{0}hrl &lt;page&gt;`</value>
+  </data>
+  <data name="DiscordHomeReadyConvertInvalid" xml:space="preserve">
+    <value>Could not convert the file to a valid PKM.</value>
+  </data>
+  <data name="DiscordHomeReadyConvertTradeFormatFailed" xml:space="preserve">
+    <value>Failed to convert the HOME-ready file to your trade format.</value>
+  </data>
+  <data name="DiscordHomeReadyDownloadText" xml:space="preserve">
+    <value>Here's your HOME-Ready Pokemon file: **{0}**</value>
+  </data>
+  <data name="DiscordHomeReadyGetListDescription" xml:space="preserve">
+    <value>- Searches the entire HOME-Ready module.
+**Example:** `{0}hrl Mewtwo`</value>
+  </data>
+  <data name="DiscordHomeReadyGetListTitle" xml:space="preserve">
+    <value>GET LIST - `{0}hrl &lt;Pokemon&gt;`</value>
+  </data>
+  <data name="DiscordHomeReadyInstructionsDescription" xml:space="preserve">
+    <value>Everything you need to know for the HOME-Ready commands.</value>
+  </data>
+  <data name="DiscordHomeReadyInstructionsTitle" xml:space="preserve">
+    <value>------- HOME-READY MODULE INSTRUCTIONS -------</value>
+  </data>
+  <data name="DiscordHomeReadyInvalidEntry" xml:space="preserve">
+    <value>Invalid entry number. Choose a valid file.</value>
+  </data>
+  <data name="DiscordHomeReadyListDescription" xml:space="preserve">
+    <value>Page **{0}** of **{1}**</value>
+  </data>
+  <data name="DiscordHomeReadyListField" xml:space="preserve">
+    <value>Use `{0}hrr {1}` to request this Pokemon.
+Use `{0}hrv {1}` to view Pokemon details.
+Use `{0}hrd {1}` to download this PKM file.
+This file is for **{2}**.</value>
+  </data>
+  <data name="DiscordHomeReadyListTitle" xml:space="preserve">
+    <value>HOME-Ready Files - '{0}'</value>
+  </data>
+  <data name="DiscordHomeReadyLoadedConvertFailed" xml:space="preserve">
+    <value>File loaded, but could not convert to your game generation.</value>
+  </data>
+  <data name="DiscordHomeReadyNoFiles" xml:space="preserve">
+    <value>No HOME-ready files found.</value>
+  </data>
+  <data name="DiscordHomeReadyNoMatches" xml:space="preserve">
+    <value>No HOME-ready files found for '{0}'.</value>
+  </data>
+  <data name="DiscordHomeReadyNoPkmFiles" xml:space="preserve">
+    <value>No HOME-ready PKM files found.</value>
+  </data>
+  <data name="DiscordHomeReadyNotConfigured" xml:space="preserve">
+    <value>This bot does not have the HOME-Ready module configured.</value>
+  </data>
+  <data name="DiscordHomeReadyReadFailed" xml:space="preserve">
+    <value>Could not read the PKM file.</value>
+  </data>
+  <data name="DiscordHomeReadyTrackerEmpty" xml:space="preserve">
+    <value>N/A - Just trade with a **{0}** bot.</value>
+  </data>
+  <data name="DiscordHomeReadyTradeFileDescription" xml:space="preserve">
+    <value>- Trades the Pokemon by its number in the list.
+**Example:** `{0}hrr 682`</value>
+  </data>
+  <data name="DiscordHomeReadyTradeFileTitle" xml:space="preserve">
+    <value>TRADE A FILE - `{0}hrr &lt;number&gt;`</value>
+  </data>
+  <data name="DiscordHomeReadyViewFooter" xml:space="preserve">
+    <value>Use {0}hrr {1} to request this Pokemon for trade.
+Use {0}hrd {1} to download this PKM file.</value>
+  </data>
+  <data name="DiscordHomeReadyViewTitle" xml:space="preserve">
+    <value>Viewing HOME-Ready Entry #{0}</value>
+  </data>
+  <data name="DiscordHomeTrackedBlocked" xml:space="preserve">
+    <value>This {0} file is tracked by HOME, and cannot be traded!</value>
+  </data>
+  <data name="DiscordHomeTrackerNotice" xml:space="preserve">
+    <value>**Home Tracker Detected.**</value>
+  </data>
+  <data name="DiscordHttpError" xml:space="preserve">
+    <value>Http error {0}: {1}</value>
+  </data>
+  <data name="DiscordHubCountsTitle" xml:space="preserve">
+    <value>__**🔢 Counts**__</value>
+  </data>
+  <data name="DiscordHubHealthNoBots" xml:space="preserve">
+    <value>No bots configured</value>
+  </data>
+  <data name="DiscordHubHealthOperational" xml:space="preserve">
+    <value>Operational (queues active)</value>
+  </data>
+  <data name="DiscordHubHealthStable" xml:space="preserve">
+    <value>Stable (no waiting)</value>
+  </data>
+  <data name="DiscordHubNothingCounted" xml:space="preserve">
+    <value>No counts yet.</value>
+  </data>
+  <data name="DiscordHubQueueSummaryTitle" xml:space="preserve">
+    <value>__**🧾 Queue Summary**__</value>
+  </data>
+  <data name="DiscordHubQueueSummaryValue" xml:space="preserve">
+    <value>**Total waiting:** {0}
+**Active queue types:** {1}</value>
+  </data>
+  <data name="DiscordHubQueueTitle" xml:space="preserve">
+    <value>{0} Queue: {1}</value>
+  </data>
+  <data name="DiscordHubQueueValue" xml:space="preserve">
+    <value>👤 **Next:** {0}
+📦 **Pending:** {1}</value>
+  </data>
+  <data name="DiscordHubQueuesEmptyTitle" xml:space="preserve">
+    <value>✅ Queues empty</value>
+  </data>
+  <data name="DiscordHubQueuesEmptyValue" xml:space="preserve">
+    <value>Nobody is waiting right now.</value>
+  </data>
+  <data name="DiscordHubStatusTitle" xml:space="preserve">
+    <value>Bot Status</value>
+  </data>
+  <data name="DiscordHubSummaryTitle" xml:space="preserve">
+    <value>__**📌 Summary**__</value>
+  </data>
+  <data name="DiscordHubSummaryValue" xml:space="preserve">
+    <value>**Active bots:** {0}{1}
+**Health:** {2}
+**Available pool:** {3}</value>
+  </data>
+  <data name="DiscordIncorrectPrefix" xml:space="preserve">
+    <value>❌ Sorry {0}, you used the wrong prefix! The correct prefix is **{1}**</value>
+  </data>
+  <data name="DiscordInfoAutoLegalityVersion" xml:space="preserve">
+    <value>AutoLegality Version</value>
+  </data>
+  <data name="DiscordInfoBuildtime" xml:space="preserve">
+    <value>Buildtime</value>
+  </data>
+  <data name="DiscordInfoChannels" xml:space="preserve">
+    <value>Channels</value>
+  </data>
+  <data name="DiscordInfoContributors" xml:space="preserve">
+    <value>Contributers</value>
+  </data>
+  <data name="DiscordInfoCoreAlmVersion" xml:space="preserve">
+    <value>Core &amp; ALM Version</value>
+  </data>
+  <data name="DiscordInfoCreditsBody" xml:space="preserve">
+    <value>Thanks to Project Pokémon for the public sprites and images used by this bot.</value>
+  </data>
+  <data name="DiscordInfoCreditsTitle" xml:space="preserve">
+    <value>Credits</value>
+  </data>
+  <data name="DiscordInfoDescription" xml:space="preserve">
+    <value>I am a Discord bot powered by PKHeX.Core, AutoLegalityMod, and other open-source projects. Thanks for using me.</value>
+  </data>
+  <data name="DiscordInfoEnvironmentTitle" xml:space="preserve">
+    <value>Environment</value>
+  </data>
+  <data name="DiscordInfoForkedFrom" xml:space="preserve">
+    <value>Forked From</value>
+  </data>
+  <data name="DiscordInfoFusionBotVersion" xml:space="preserve">
+    <value>TradeDex Version</value>
+  </data>
+  <data name="DiscordInfoHeapSize" xml:space="preserve">
+    <value>Heap Size</value>
+  </data>
+  <data name="DiscordInfoLibrary" xml:space="preserve">
+    <value>Library</value>
+  </data>
+  <data name="DiscordInfoOriginalRepo" xml:space="preserve">
+    <value>Original Repo</value>
+  </data>
+  <data name="DiscordInfoOwner" xml:space="preserve">
+    <value>Owner</value>
+  </data>
+  <data name="DiscordInfoProjectTitle" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="DiscordInfoReply" xml:space="preserve">
+    <value>Here's some info about me!</value>
+  </data>
+  <data name="DiscordInfoRuntime" xml:space="preserve">
+    <value>Runtime</value>
+  </data>
+  <data name="DiscordInfoServers" xml:space="preserve">
+    <value>Servers</value>
+  </data>
+  <data name="DiscordInfoSourceCode" xml:space="preserve">
+    <value>Source Code</value>
+  </data>
+  <data name="DiscordInfoStatsTitle" xml:space="preserve">
+    <value>Stats</value>
+  </data>
+  <data name="DiscordInfoThisBot" xml:space="preserve">
+    <value>This Bot</value>
+  </data>
+  <data name="DiscordInfoTitle" xml:space="preserve">
+    <value>Bot Information</value>
+  </data>
+  <data name="DiscordInfoUptime" xml:space="preserve">
+    <value>Uptime</value>
+  </data>
+  <data name="DiscordInfoUsers" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="DiscordInfoVersionsTitle" xml:space="preserve">
+    <value>Versions</value>
+  </data>
+  <data name="DiscordInteractionCommandError" xml:space="preserve">
+    <value>❌ An error occurred while processing the command.</value>
+  </data>
+  <data name="DiscordInvalidAttachmentAdvice" xml:space="preserve">
+    <value>🔊Advice:
+• Please carefully verify the information in PKHeX and try again!
+• You can use the ALM plugin to legalize your Pokemon and avoid these problems.</value>
+  </data>
+  <data name="DiscordInvalidAttachmentReasonIntro" xml:space="preserve">
+    <value>Here is the reason:</value>
+  </data>
+  <data name="DiscordInvalidAttachmentSummary" xml:space="preserve">
+    <value>❌ {0}, this {1} is not native to this game and cannot be traded!</value>
+  </data>
+  <data name="DiscordInvalidAttachmentSummaryPlain" xml:space="preserve">
+    <value>This **{0}** is not native to this game and cannot be traded!</value>
+  </data>
+  <data name="DiscordInvalidAttachmentTitle" xml:space="preserve">
+    <value>Invalid attachment!</value>
+  </data>
+  <data name="DiscordInvalidEggSet" xml:space="preserve">
+    <value>Invalid Showdown Set for the {0} egg. Please review your information and try again.
+
+Legality Report:
+```
+{1}
+```</value>
+  </data>
+  <data name="DiscordInvalidEggSetError" xml:space="preserve">
+    <value>{0} may not be obtainable in an egg or some data is blocking the trade.</value>
+  </data>
+  <data name="DiscordInvalidEggSetSolution" xml:space="preserve">
+    <value>Review your information and try again.</value>
+  </data>
+  <data name="DiscordInvalidEggSetSummary" xml:space="preserve">
+    <value>❌ {0} The showdown set is not valid for a {1} egg.</value>
+  </data>
+  <data name="DiscordInvalidEggSetSummaryPlain" xml:space="preserve">
+    <value>The showdown set is not valid for a {0} egg.</value>
+  </data>
+  <data name="DiscordInvalidListIndex" xml:space="preserve">
+    <value>{0} Invalid {1} index. Please use a valid number from the `.{2}` command.</value>
+  </data>
+  <data name="DiscordInvalidShowdownSetTitle" xml:space="preserve">
+    <value>Invalid Showdown set!</value>
+  </data>
+  <data name="DiscordItemBatchAddedPlain" xml:space="preserve">
+    <value>{0} - Added item batch trade ({1}x) to queue! Position: {2}. Estimated: {3:F1} min(s).</value>
+  </data>
+  <data name="DiscordItemBatchAuthor" xml:space="preserve">
+    <value>{0}'s Item Batch Trade</value>
+  </data>
+  <data name="DiscordItemBatchDescription" xml:space="preserve">
+    <value>**{0}** will deliver your **{1}** {2}{3}!</value>
+  </data>
+  <data name="DiscordItemNotRecognized" xml:space="preserve">
+    <value>{0}, the item you entered wasn't recognized.</value>
+  </data>
+  <data name="DiscordItemRequestedBy" xml:space="preserve">
+    <value>Item requested by {0}</value>
+  </data>
+  <data name="DiscordIvsLabel" xml:space="preserve">
+    <value>IVs</value>
+  </data>
+  <data name="DiscordIvsMax" xml:space="preserve">
+    <value>Best</value>
+  </data>
+  <data name="DiscordKnownTrainerDetailsLabel" xml:space="preserve">
+    <value>**Known Trainer Details**</value>
+  </data>
+  <data name="DiscordLanguageLabel" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="DiscordLanguageNotRecognized" xml:space="preserve">
+    <value>Couldn't recognize language: {0}.</value>
+  </data>
+  <data name="DiscordLeaderboardImageDescription" xml:space="preserve">
+    <value>Leaderboard page {0}</value>
+  </data>
+  <data name="DiscordLeaderboardNext" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="DiscordLeaderboardNoData" xml:space="preserve">
+    <value>No XP records yet.</value>
+  </data>
+  <data name="DiscordLeaderboardNotEnoughUsers" xml:space="preserve">
+    <value>There are not enough users on the leaderboard to show here yet.</value>
+  </data>
+  <data name="DiscordLeaderboardPage" xml:space="preserve">
+    <value>Page {0} / {1}</value>
+  </data>
+  <data name="DiscordLeaderboardPrevious" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="DiscordLeaderboardShowing" xml:space="preserve">
+    <value>Showing page {0} of {1}</value>
+  </data>
+  <data name="DiscordLeaderboardTitle" xml:space="preserve">
+    <value>Leaderboard - Top 21</value>
+  </data>
+  <data name="DiscordLeaderboardTopFooter" xml:space="preserve">
+    <value>You are in the Top 21.</value>
+  </data>
+  <data name="DiscordLeaderboardUserRankFooter" xml:space="preserve">
+    <value>Your leaderboard position: {0}</value>
+  </data>
+  <data name="DiscordLegalityInvalid" xml:space="preserve">
+    <value>Invalid</value>
+  </data>
+  <data name="DiscordLegalityReply" xml:space="preserve">
+    <value>Here's the legality report!</value>
+  </data>
+  <data name="DiscordLegalityReportDescription" xml:space="preserve">
+    <value>Legality Report for {0}:</value>
+  </data>
+  <data name="DiscordLegalityValid" xml:space="preserve">
+    <value>Valid</value>
+  </data>
+  <data name="DiscordLegalizationCopyFooter" xml:space="preserve">
+    <value>Copy the Regen template text between the ``` marks to use it.</value>
+  </data>
+  <data name="DiscordLegalizationDetailsLabel" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="DiscordLegalizationEncounterTypeLabel" xml:space="preserve">
+    <value>Encounter Type</value>
+  </data>
+  <data name="DiscordLegalizationErrorTitle" xml:space="preserve">
+    <value>Legalization Error</value>
+  </data>
+  <data name="DiscordLegalizationFailedStatus" xml:space="preserve">
+    <value>Failed to legalize.</value>
+  </data>
+  <data name="DiscordLegalizationInfoLabel" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="DiscordLegalizationReasonLabel" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="DiscordLegalizationResultLabel" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="DiscordLegalizationShowdownTextLabel" xml:space="preserve">
+    <value>Showdown Text</value>
+  </data>
+  <data name="DiscordLegalizationSpeciesLabel" xml:space="preserve">
+    <value>Species</value>
+  </data>
+  <data name="DiscordLegalizationStatusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="DiscordLegalizationSuccessTitle" xml:space="preserve">
+    <value>Legalization Successful</value>
+  </data>
+  <data name="DiscordLegalizationSuccessfulStatus" xml:space="preserve">
+    <value>Legalization successful.</value>
+  </data>
+  <data name="DiscordLegalizationWarningTitle" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="DiscordLegalizeTimeout" xml:space="preserve">
+    <value>Set took too long to legalize.</value>
+  </data>
+  <data name="DiscordLegalizedEgg" xml:space="preserve">
+    <value>Here's your legalized egg for **{1}**.</value>
+  </data>
+  <data name="DiscordLegalizedPkmFile" xml:space="preserve">
+    <value>Here's your legalized PKM for {0}!
+{1}</value>
+  </data>
+  <data name="DiscordLegalizedPkmShowdown" xml:space="preserve">
+    <value>Here's your legalized **{1}**.</value>
+  </data>
+  <data name="DiscordLessThanMinute" xml:space="preserve">
+    <value>Less than a minute</value>
+  </data>
+  <data name="DiscordLevelLabel" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="DiscordLgTradeInitializing" xml:space="preserve">
+    <value>Initializing trade{0}. Please be ready. Your code is</value>
+  </data>
+  <data name="DiscordLinkTradeCodeLabel" xml:space="preserve">
+    <value>**Link Trade Code**</value>
+  </data>
+  <data name="DiscordListConvertFailed" xml:space="preserve">
+    <value>Failed to convert {0} file to the required PKM type.</value>
+  </data>
+  <data name="DiscordListRequestAdded" xml:space="preserve">
+    <value>{0}, {1} request added to queue.</value>
+  </data>
+  <data name="DiscordLoadingTradeMenuTitle" xml:space="preserve">
+    <value>Loading the Poke Portal...</value>
+  </data>
+  <data name="DiscordLogAddedHere" xml:space="preserve">
+    <value>✅ Added logging output to this channel!</value>
+  </data>
+  <data name="DiscordLogAlreadyHere" xml:space="preserve">
+    <value>Already logging here.</value>
+  </data>
+  <data name="DiscordLogClearedAll" xml:space="preserve">
+    <value>✅ Logging cleared from all channels!</value>
+  </data>
+  <data name="DiscordLogClearedChannel" xml:space="preserve">
+    <value>Logging cleared from channel: {0}</value>
+  </data>
+  <data name="DiscordLogClearedFrom" xml:space="preserve">
+    <value>Logging cleared from {0} ({1}).</value>
+  </data>
+  <data name="DiscordLogNotInChannel" xml:space="preserve">
+    <value>Not logging in this channel.</value>
+  </data>
+  <data name="DiscordManageMessagesPermission" xml:space="preserve">
+    <value>⚠️ &lt;@{0}&gt; You must grant me "Manage Messages" permissions!</value>
+  </data>
+  <data name="DiscordManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="DiscordMedalDescription" xml:space="preserve">
+    <value>Total Trades: **{0}**
+**Current Status:** {1}</value>
+  </data>
+  <data name="DiscordMedalStatusNewTrainer" xml:space="preserve">
+    <value>New Trainer</value>
+  </data>
+  <data name="DiscordMedalStatusNewbieTrainer" xml:space="preserve">
+    <value>Newbie Trainer</value>
+  </data>
+  <data name="DiscordMedalStatusNoviceTrainer" xml:space="preserve">
+    <value>Novice Trainer</value>
+  </data>
+  <data name="DiscordMedalStatusPokemonChampion" xml:space="preserve">
+    <value>Pokemon Champion</value>
+  </data>
+  <data name="DiscordMedalStatusPokemonElite" xml:space="preserve">
+    <value>Pokemon Elite</value>
+  </data>
+  <data name="DiscordMedalStatusPokemonGod" xml:space="preserve">
+    <value>Pokemon God</value>
+  </data>
+  <data name="DiscordMedalStatusPokemonHero" xml:space="preserve">
+    <value>Pokemon Hero</value>
+  </data>
+  <data name="DiscordMedalStatusPokemonLegend" xml:space="preserve">
+    <value>Pokemon Legend</value>
+  </data>
+  <data name="DiscordMedalStatusPokemonMaster" xml:space="preserve">
+    <value>Pokemon Master</value>
+  </data>
+  <data name="DiscordMedalStatusPokemonProfessor" xml:space="preserve">
+    <value>Pokemon Professor</value>
+  </data>
+  <data name="DiscordMedalStatusPokemonSage" xml:space="preserve">
+    <value>Pokemon Sage</value>
+  </data>
+  <data name="DiscordMedalStatusPokemonSpecialist" xml:space="preserve">
+    <value>Pokemon Specialist</value>
+  </data>
+  <data name="DiscordMedalStatusPokemonTrader" xml:space="preserve">
+    <value>Pokemon Trader</value>
+  </data>
+  <data name="DiscordMedalStatusRegionMaster" xml:space="preserve">
+    <value>Region Master</value>
+  </data>
+  <data name="DiscordMedalStatusTradeMaster" xml:space="preserve">
+    <value>Trade Master</value>
+  </data>
+  <data name="DiscordMedalStatusWorldFamous" xml:space="preserve">
+    <value>World Famous</value>
+  </data>
+  <data name="DiscordMedalsNoTrades" xml:space="preserve">
+    <value>{0}, you haven't made any trades yet.
+Start trading to earn your first medal!</value>
+  </data>
+  <data name="DiscordMetDateLabel" xml:space="preserve">
+    <value>Met Date</value>
+  </data>
+  <data name="DiscordMetLevelLabel" xml:space="preserve">
+    <value>Met Level</value>
+  </data>
+  <data name="DiscordMetLocationLabel" xml:space="preserve">
+    <value>Met Location</value>
+  </data>
+  <data name="DiscordMewLgpeShinyLocked" xml:space="preserve">
+    <value>Mew can **not** be Shiny in LGPE. PoGo Mew does not transfer and Pokeball Plus Mew is shiny locked.</value>
+  </data>
+  <data name="DiscordMilestone100" xml:space="preserve">
+    <value>You've reached 100 trades!
+**Status:** Pokemon Professor.</value>
+  </data>
+  <data name="DiscordMilestone150" xml:space="preserve">
+    <value>You've reached 150 trades!
+**Status:** Pokemon Specialist.</value>
+  </data>
+  <data name="DiscordMilestone200" xml:space="preserve">
+    <value>You've reached 200 trades!
+**Status:** Pokemon Champion.</value>
+  </data>
+  <data name="DiscordMilestone250" xml:space="preserve">
+    <value>You've reached 250 trades!
+**Status:** Pokemon Hero.</value>
+  </data>
+  <data name="DiscordMilestone300" xml:space="preserve">
+    <value>You've reached 300 trades!
+**Status:** Pokemon Elite.</value>
+  </data>
+  <data name="DiscordMilestone350" xml:space="preserve">
+    <value>You've reached 350 trades!
+**Status:** Pokemon Trader.</value>
+  </data>
+  <data name="DiscordMilestone400" xml:space="preserve">
+    <value>You've reached 400 trades!
+**Status:** Pokemon Sage.</value>
+  </data>
+  <data name="DiscordMilestone450" xml:space="preserve">
+    <value>You've reached 450 trades!
+**Status:** Pokemon Legend.</value>
+  </data>
+  <data name="DiscordMilestone50" xml:space="preserve">
+    <value>You've reached 50 trades!
+**Status:** Novice Trainer.</value>
+  </data>
+  <data name="DiscordMilestone500" xml:space="preserve">
+    <value>You've reached 500 trades!
+**Status:** Region Master.</value>
+  </data>
+  <data name="DiscordMilestone550" xml:space="preserve">
+    <value>You've reached 550 trades!
+**Status:** Trade Master.</value>
+  </data>
+  <data name="DiscordMilestone600" xml:space="preserve">
+    <value>You've reached 600 trades!
+**Status:** World Famous.</value>
+  </data>
+  <data name="DiscordMilestone650" xml:space="preserve">
+    <value>You've reached 650 trades!
+**Status:** Pokemon Master.</value>
+  </data>
+  <data name="DiscordMilestone700" xml:space="preserve">
+    <value>You've reached 700 trades!
+**Status:** Pokemon God.</value>
+  </data>
+  <data name="DiscordMilestoneAllBadgesUnlocked" xml:space="preserve">
+    <value>You have unlocked every available badge. That collection is complete!</value>
+  </data>
+  <data name="DiscordMilestoneBadgeLabel" xml:space="preserve">
+    <value>Unlocked badge</value>
+  </data>
+  <data name="DiscordMilestoneCurrentSummary" xml:space="preserve">
+    <value>This is your current milestone badge and trainer title.</value>
+  </data>
+  <data name="DiscordMilestoneDefault" xml:space="preserve">
+    <value>Congratulations on reaching {0} trades! Keep it going!</value>
+  </data>
+  <data name="DiscordMilestoneFirst" xml:space="preserve">
+    <value>Congratulations on your first trade!
+**Status:** Newbie Trainer.</value>
+  </data>
+  <data name="DiscordMilestoneFirstTradeUnlock" xml:space="preserve">
+    <value>Congratulations on your first trade! You unlocked a badge and a new title.</value>
+  </data>
+  <data name="DiscordMilestoneMedalTitle" xml:space="preserve">
+    <value>{0}'s Milestone Medal</value>
+  </data>
+  <data name="DiscordMilestoneNextBadgeRemaining" xml:space="preserve">
+    <value>Trades left for the next badge: **{0}**
+Progress: `{1}/{2}` trades</value>
+  </data>
+  <data name="DiscordMilestoneProgressTitle" xml:space="preserve">
+    <value>Next badge progress</value>
+  </data>
+  <data name="DiscordMilestoneTitleLabel" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="DiscordMilestoneTotalTradesLabel" xml:space="preserve">
+    <value>Total trades</value>
+  </data>
+  <data name="DiscordMilestoneTradeUnlock" xml:space="preserve">
+    <value>Congratulations on reaching {0} trades! You unlocked a badge and a new title.</value>
+  </data>
+  <data name="DiscordMinutes" xml:space="preserve">
+    <value>{0} minutes</value>
+  </data>
+  <data name="DiscordMovesLabel" xml:space="preserve">
+    <value>Moves</value>
+  </data>
+  <data name="DiscordMysteryEgg" xml:space="preserve">
+    <value>Mystery Egg</value>
+  </data>
+  <data name="DiscordMysteryEggAddedBatch" xml:space="preserve">
+    <value>{0} - Added batch of {1} Mystery Eggs to the queue! Position: {2}. Estimated: {3:F1} min(s).</value>
+  </data>
+  <data name="DiscordMysteryEggAlreadyInQueue" xml:space="preserve">
+    <value>You are already in the queue!</value>
+  </data>
+  <data name="DiscordMysteryEggBatchAddedPlain" xml:space="preserve">
+    <value>{0} - Added Mystery Egg batch ({1}x) to queue! Position: {2}. Estimated: {3:F1} min(s).</value>
+  </data>
+  <data name="DiscordMysteryEggBatchAuthor" xml:space="preserve">
+    <value>{0}'s Mystery Egg Batch Trade</value>
+  </data>
+  <data name="DiscordMysteryEggBatchDescription" xml:space="preserve">
+    <value>You are currently receiving **{0}** Mystery Egg{1}!
+What could they be?</value>
+  </data>
+  <data name="DiscordMysteryEggBatchDisabled" xml:space="preserve">
+    <value>Batch trades are currently disabled by the bot administrator, @{0}.</value>
+  </data>
+  <data name="DiscordMysteryEggBatchError" xml:space="preserve">
+    <value>{0} An error occurred while processing your Mystery Egg batch. Please try again.</value>
+  </data>
+  <data name="DiscordMysteryEggBatchLimit" xml:space="preserve">
+    <value>You can only request between 1 and {0} Mystery Eggs per batch.</value>
+  </data>
+  <data name="DiscordMysteryEggDescription" xml:space="preserve">
+    <value>A mysterious egg containing a random Pokemon!</value>
+  </data>
+  <data name="DiscordMysteryEggFooter" xml:space="preserve">
+    <value>Batch Trade {0} of {1}</value>
+  </data>
+  <data name="DiscordMysteryEggForUser" xml:space="preserve">
+    <value>Mystery Egg for {0}</value>
+  </data>
+  <data name="DiscordMysteryEggGenerateFailed" xml:space="preserve">
+    <value>{0} Failed to generate any Mystery Eggs. Please try again.</value>
+  </data>
+  <data name="DiscordMysteryEggGenerateWarning" xml:space="preserve">
+    <value>{0} Warning: failed to generate {1} Mystery Egg(s). Proceeding with {2}.</value>
+  </data>
+  <data name="DiscordMysteryEggGenerating" xml:space="preserve">
+    <value>{0} Generating {1} Mystery Eggs...</value>
+  </data>
+  <data name="DiscordMysteryEggInvalidCount" xml:space="preserve">
+    <value>Invalid number of eggs. Please specify between 1 and {0} eggs.</value>
+  </data>
+  <data name="DiscordMysteryEggLegalFailed" xml:space="preserve">
+    <value>Failed to generate a legal mystery egg. Please try again later.</value>
+  </data>
+  <data name="DiscordMysteryEggRequestTitle" xml:space="preserve">
+    <value>Mystery Egg Request!</value>
+  </data>
+  <data name="DiscordMysteryEggTitle" xml:space="preserve">
+    <value>Mystery Egg {0} of {1}</value>
+  </data>
+  <data name="DiscordMysteryEggUnavailable" xml:space="preserve">
+    <value>Mystery Eggs are not available for Let's Go Pikachu/Eevee as the game does not support breeding.</value>
+  </data>
+  <data name="DiscordMysteryMonBatchAddedSummary" xml:space="preserve">
+    <value>{0} - Added batch of {1} Mystery Pokemon to the queue! Position: {2}. Estimated: {3:F1} min(s).</value>
+  </data>
+  <data name="DiscordMysteryMonBatchAuthor" xml:space="preserve">
+    <value>Mystery Mon Batch Trade</value>
+  </data>
+  <data name="DiscordMysteryMonBatchDescription" xml:space="preserve">
+    <value>**{0}** Mystery Pokemon</value>
+  </data>
+  <data name="DiscordMysteryMonBatchDisabled" xml:space="preserve">
+    <value>Batch trades are currently disabled by the bot administrator, @{0}.</value>
+  </data>
+  <data name="DiscordMysteryMonBatchError" xml:space="preserve">
+    <value>{0} An error occurred while processing your Mystery Mon batch. Please try again.</value>
+  </data>
+  <data name="DiscordMysteryMonBatchLimit" xml:space="preserve">
+    <value>You can only request between 1 and {0} Mystery Pokemon per batch.</value>
+  </data>
+  <data name="DiscordMysteryMonGenerateFailed" xml:space="preserve">
+    <value>{0} Failed to generate any Mystery Pokemon. Please try again.</value>
+  </data>
+  <data name="DiscordMysteryMonGenerateWarning" xml:space="preserve">
+    <value>{0} Warning: failed to generate {1} Mystery Pokemon. Proceeding with {2}.</value>
+  </data>
+  <data name="DiscordMysteryMonGenerating" xml:space="preserve">
+    <value>{0} Generating {1} Mystery Pokemon...</value>
+  </data>
+  <data name="DiscordMysteryMonTryAgain" xml:space="preserve">
+    <value>Please try to find your Mystery Pokemon again! Whatever it is, it's still waiting for you!</value>
+  </data>
+  <data name="DiscordMysteryPokemon" xml:space="preserve">
+    <value>Mystery Pokemon</value>
+  </data>
+  <data name="DiscordNatureLabel" xml:space="preserve">
+    <value>Nature</value>
+  </data>
+  <data name="DiscordNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="DiscordNoAttachmentProvided" xml:space="preserve">
+    <value>No attachment provided!</value>
+  </data>
+  <data name="DiscordNoHeldItem" xml:space="preserve">
+    <value>(none)</value>
+  </data>
+  <data name="DiscordNoListMatches" xml:space="preserve">
+    <value>{0} No {1} found matching the filter '{2}'.</value>
+  </data>
+  <data name="DiscordNoStatus" xml:space="preserve">
+    <value>❌ No</value>
+  </data>
+  <data name="DiscordNoTradeInputSolution" xml:space="preserve">
+    <value>Please make sure to upload a file with the `{0}trade` command, or paste a Showdown set with it so the bot can process your request correctly.</value>
+  </data>
+  <data name="DiscordNoTradeInputSummary" xml:space="preserve">
+    <value>No **file** or **Showdown set** was attached.</value>
+  </data>
+  <data name="DiscordNoUsersMentioned" xml:space="preserve">
+    <value>No users mentioned</value>
+  </data>
+  <data name="DiscordNonNativeBlocked" xml:space="preserve">
+    <value>This **{0}** is not native to this game, and cannot be traded! Trade with the correct bot, then trade to HOME.</value>
+  </data>
+  <data name="DiscordNonNativeHomeTrackerNotice" xml:space="preserve">
+    <value>**This Pokemon is Non-Native &amp; Has Home Tracker.**</value>
+  </data>
+  <data name="DiscordNonNativeNotice" xml:space="preserve">
+    <value>**This Pokemon is Non-Native.**</value>
+  </data>
+  <data name="DiscordNone" xml:space="preserve">
+    <value>None!</value>
+  </data>
+  <data name="DiscordNotCurrentlyInQueue" xml:space="preserve">
+    <value>You are not currently in the queue.</value>
+  </data>
+  <data name="DiscordNotice" xml:space="preserve">
+    <value>**__Notice__**</value>
+  </data>
+  <data name="DiscordNoticeTitle" xml:space="preserve">
+    <value>Notice</value>
+  </data>
+  <data name="DiscordNowSearchingTitle" xml:space="preserve">
+    <value>Searching for Trainer...</value>
+  </data>
+  <data name="DiscordObtainedLabel" xml:space="preserve">
+    <value>Obtained</value>
+  </data>
+  <data name="DiscordOwnerBlacklistedServerComment" xml:space="preserve">
+    <value>Blacklisted server</value>
+  </data>
+  <data name="DiscordOwnerChannelNotFound" xml:space="preserve">
+    <value>⚠️ Channel not found.</value>
+  </data>
+  <data name="DiscordOwnerChannelNotText" xml:space="preserve">
+    <value>⚠️ The mentioned channel is not a text channel.</value>
+  </data>
+  <data name="DiscordOwnerChannelsAlreadySynced" xml:space="preserve">
+    <value>✅ All channels from the whitelist are already in the announcement channels, no changes made.</value>
+  </data>
+  <data name="DiscordOwnerChannelsSynced" xml:space="preserve">
+    <value>✅ Channel whitelist has been successfully synchronized with the announcement channels.</value>
+  </data>
+  <data name="DiscordOwnerDmAdditionalImage" xml:space="preserve">
+    <value>Additional image {0}</value>
+  </data>
+  <data name="DiscordOwnerDmDescription" xml:space="preserve">
+    <value>### Message:
+{0}</value>
+  </data>
+  <data name="DiscordOwnerDmDownloadLink" xml:space="preserve">
+    <value>Download link</value>
+  </data>
+  <data name="DiscordOwnerDmFailed" xml:space="preserve">
+    <value>⚠️ Failed to send message to {0}. Error: {1}</value>
+  </data>
+  <data name="DiscordOwnerDmSent" xml:space="preserve">
+    <value>✅ Message successfully sent to {0}.</value>
+  </data>
+  <data name="DiscordOwnerDmTitle" xml:space="preserve">
+    <value>📢 Private Message from the Bot Owner</value>
+  </data>
+  <data name="DiscordOwnerDmViewImage" xml:space="preserve">
+    <value>[View image]({0})</value>
+  </data>
+  <data name="DiscordOwnerGifFooter" xml:space="preserve">
+    <value>Here's your GIF.</value>
+  </data>
+  <data name="DiscordOwnerGifProcessing" xml:space="preserve">
+    <value>Processing GIF request...</value>
+  </data>
+  <data name="DiscordOwnerGifProcessingError" xml:space="preserve">
+    <value>⚠️ Error while processing GIF: {0}</value>
+  </data>
+  <data name="DiscordOwnerGoodbye" xml:space="preserve">
+    <value>✅ Goodbye.</value>
+  </data>
+  <data name="DiscordOwnerGuildId" xml:space="preserve">
+    <value>ID: {0}</value>
+  </data>
+  <data name="DiscordOwnerGuildListDescription" xml:space="preserve">
+    <value>Here are the guilds I'm currently in:</value>
+  </data>
+  <data name="DiscordOwnerGuildListDmSent" xml:space="preserve">
+    <value>📩 {0}, I've sent you a DM with the list of guilds (Page {1}).</value>
+  </data>
+  <data name="DiscordOwnerGuildListTitle" xml:space="preserve">
+    <value>List of Guilds - Page {0}/{1}</value>
+  </data>
+  <data name="DiscordOwnerInvalidGuild" xml:space="preserve">
+    <value>⚠️ Provided input ({0}) is not a valid guild ID or the bot is not in the specified guild.</value>
+  </data>
+  <data name="DiscordOwnerLeavingAllGuilds" xml:space="preserve">
+    <value>✅ Leaving all servers.</value>
+  </data>
+  <data name="DiscordOwnerLeavingGuild" xml:space="preserve">
+    <value>Leaving {0}.</value>
+  </data>
+  <data name="DiscordOwnerMentionChannel" xml:space="preserve">
+    <value>⚠️ {0}, please mention a channel properly using #channel.</value>
+  </data>
+  <data name="DiscordOwnerMessagePosted" xml:space="preserve">
+    <value>✅ {0}, message successfully posted in {1}.</value>
+  </data>
+  <data name="DiscordOwnerNoBotIp" xml:space="preserve">
+    <value>⚠️ No bot found with the specified IP address ({0}).</value>
+  </data>
+  <data name="DiscordOwnerNoScreenshotData" xml:space="preserve">
+    <value>⚠️ No screenshot data received.</value>
+  </data>
+  <data name="DiscordOwnerPixelFetchError" xml:space="preserve">
+    <value>⚠️ Error while fetching pixels: {0}</value>
+  </data>
+  <data name="DiscordOwnerRemoteError" xml:space="preserve">
+    <value>**SwitchRemoteForPC Error:** {0}</value>
+  </data>
+  <data name="DiscordOwnerRemoteExeMissing" xml:space="preserve">
+    <value>**SwitchRemoteForPC.exe** cannot be found in the specified folder.</value>
+  </data>
+  <data name="DiscordOwnerRemotePathInvalid" xml:space="preserve">
+    <value>The folder path specified for Switch Remote for PC does not exist.</value>
+  </data>
+  <data name="DiscordOwnerRemotePathMissing" xml:space="preserve">
+    <value>Switch Remote for PC folder path is not set. Set it in the bot settings first.</value>
+  </data>
+  <data name="DiscordOwnerRemoteStarted" xml:space="preserve">
+    <value>Switch Remote for PC has been initiated. You can now control your Switch!</value>
+  </data>
+  <data name="DiscordOwnerScreenshotFooter" xml:space="preserve">
+    <value>Here's your screenshot.</value>
+  </data>
+  <data name="DiscordOwnerServerAlreadyBlacklisted" xml:space="preserve">
+    <value>This server is already blacklisted.</value>
+  </data>
+  <data name="DiscordOwnerServerLeftBlacklisted" xml:space="preserve">
+    <value>Left the server '{0}' and added it to the blacklist.</value>
+  </data>
+  <data name="DiscordOwnerServerNotBlacklisted" xml:space="preserve">
+    <value>This server is not currently blacklisted.</value>
+  </data>
+  <data name="DiscordOwnerServerNotFound" xml:space="preserve">
+    <value>Cannot find a server with the provided ID. Ensure the bot is a member of the server you wish to blacklist.</value>
+  </data>
+  <data name="DiscordOwnerServerRemoveFailed" xml:space="preserve">
+    <value>An error occurred while trying to remove the server from the blacklist. Please check the server ID and try again.</value>
+  </data>
+  <data name="DiscordOwnerServerRemovedBlacklist" xml:space="preserve">
+    <value>Server with ID {0} has been removed from the blacklist.</value>
+  </data>
+  <data name="DiscordOwnerShutdown" xml:space="preserve">
+    <value>✅ Shutting down... goodbye! **Bot services are going offline.**</value>
+  </data>
+  <data name="DiscordOwnerValidGuildIdRequired" xml:space="preserve">
+    <value>⚠️ Please provide a valid Guild ID.</value>
+  </data>
+  <data name="DiscordPageOf" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="DiscordPendingTrades" xml:space="preserve">
+    <value>Pending Trades</value>
+  </data>
+  <data name="DiscordPingDescription" xml:space="preserve">
+    <value>Pong! The bot is running smoothly.</value>
+  </data>
+  <data name="DiscordPingTitle" xml:space="preserve">
+    <value>Ping Response</value>
+  </data>
+  <data name="DiscordPkhexDirectoryMissing" xml:space="preserve">
+    <value>PKHeX directory is not set or does not exist. Please configure it in the Hub settings.</value>
+  </data>
+  <data name="DiscordPkhexExecutableMissing" xml:space="preserve">
+    <value>No PKHeX executable found in the configured folder.</value>
+  </data>
+  <data name="DiscordPkhexLaunchFailed" xml:space="preserve">
+    <value>Failed to launch PKHeX: {0}</value>
+  </data>
+  <data name="DiscordPkhexLaunched" xml:space="preserve">
+    <value>PKHeX launched successfully.</value>
+  </data>
+  <data name="DiscordPokemonRequestedBy" xml:space="preserve">
+    <value>Pokemon requested by {0}</value>
+  </data>
+  <data name="DiscordPokepasteCreateFailed" xml:space="preserve">
+    <value>Failed to create {0}. Skipping...</value>
+  </data>
+  <data name="DiscordPokepasteDefaultTitle" xml:space="preserve">
+    <value>pokepasteteam</value>
+  </data>
+  <data name="DiscordPokepasteFatalError" xml:space="preserve">
+    <value>Error generating Pokepaste team: {0}</value>
+  </data>
+  <data name="DiscordPokepasteGeneratedTeamAuthor" xml:space="preserve">
+    <value>{0}'s Generated Team</value>
+  </data>
+  <data name="DiscordPokepasteGenerating" xml:space="preserve">
+    <value>Generating and sending your Pokepaste team. Please wait...</value>
+  </data>
+  <data name="DiscordPokepasteNoValidSets" xml:space="preserve">
+    <value>No valid showdown sets found in the pokepaste URL: {0}</value>
+  </data>
+  <data name="DiscordPokepasteProcessingError" xml:space="preserve">
+    <value>An error occurred while processing {0}: {1}</value>
+  </data>
+  <data name="DiscordPokepasteTeamDm" xml:space="preserve">
+    <value>Here's your team!</value>
+  </data>
+  <data name="DiscordPokepasteTeamSentFooter" xml:space="preserve">
+    <value>Legalized Team Sent to {0}'s Inbox</value>
+  </data>
+  <data name="DiscordPokepasteTimeout" xml:space="preserve">
+    <value>Timeout occurred while generating {0}. Skipping...</value>
+  </data>
+  <data name="DiscordPoolCount" xml:space="preserve">
+    <value>Pool Count: {0}</value>
+  </data>
+  <data name="DiscordPoolCountLabel" xml:space="preserve">
+    <value>Count: {0}</value>
+  </data>
+  <data name="DiscordPoolDetailsTitle" xml:space="preserve">
+    <value>Pool Details</value>
+  </data>
+  <data name="DiscordPoolReloadFailed" xml:space="preserve">
+    <value>⚠️ Failed to reload from folder.</value>
+  </data>
+  <data name="DiscordPoolReloaded" xml:space="preserve">
+    <value>✅ Reloaded from folder. Pool count: {0}</value>
+  </data>
+  <data name="DiscordPreconditionGuildRequired" xml:space="preserve">
+    <value>Sorry {0}, this command can only be used in a server and not in direct messages.</value>
+  </data>
+  <data name="DiscordPreconditionOwnerRequired" xml:space="preserve">
+    <value>⚠️ {0} only the owner of the bot can run this command.</value>
+  </data>
+  <data name="DiscordPreconditionQueueClosed" xml:space="preserve">
+    <value>Sorry {0}, I am not currently accepting queue requests!</value>
+  </data>
+  <data name="DiscordPreconditionRoleRequired" xml:space="preserve">
+    <value>⚠️ {0} You do not have the required role to run this command.</value>
+  </data>
+  <data name="DiscordPreconditionSudoRequired" xml:space="preserve">
+    <value>⚠️ {0} You are not permitted to run this command.</value>
+  </data>
+  <data name="DiscordProcessingClone" xml:space="preserve">
+    <value>Processing your clone request...</value>
+  </data>
+  <data name="DiscordProfileAboutMe" xml:space="preserve">
+    <value>About Me</value>
+  </data>
+  <data name="DiscordProfileActivity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="DiscordProfileAllBadgesUnlocked" xml:space="preserve">
+    <value>You have unlocked every available badge!</value>
+  </data>
+  <data name="DiscordProfileBackShort" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="DiscordProfileBackToProfile" xml:space="preserve">
+    <value>Back to Profile</value>
+  </data>
+  <data name="DiscordProfileBackToProfileDescription" xml:space="preserve">
+    <value>Return to the profile information.</value>
+  </data>
+  <data name="DiscordProfileBadgeCase" xml:space="preserve">
+    <value>Badge Case</value>
+  </data>
+  <data name="DiscordProfileBadgePlural" xml:space="preserve">
+    <value># {0} {1} trades</value>
+  </data>
+  <data name="DiscordProfileBadgeRoute" xml:space="preserve">
+    <value>Badge Route</value>
+  </data>
+  <data name="DiscordProfileBadgeSingular" xml:space="preserve">
+    <value># {0} {1} trade</value>
+  </data>
+  <data name="DiscordProfileBadges" xml:space="preserve">
+    <value>Badges</value>
+  </data>
+  <data name="DiscordProfileBadgesFooter" xml:space="preserve">
+    <value>Total trades: {0}
+Keep trading to unlock more badges!</value>
+  </data>
+  <data name="DiscordProfileBadgesTab" xml:space="preserve">
+    <value>Badges</value>
+  </data>
+  <data name="DiscordProfileBadgesTitle" xml:space="preserve">
+    <value>{0}'s Badges</value>
+  </data>
+  <data name="DiscordProfileBioModalLabel" xml:space="preserve">
+    <value>Bio</value>
+  </data>
+  <data name="DiscordProfileBioModalPlaceholder" xml:space="preserve">
+    <value>Tell people a little about you.</value>
+  </data>
+  <data name="DiscordProfileBioModalTitle" xml:space="preserve">
+    <value>Edit your bio</value>
+  </data>
+  <data name="DiscordProfileBioUpdated" xml:space="preserve">
+    <value>Bio updated.</value>
+  </data>
+  <data name="DiscordProfileCardTitle" xml:space="preserve">
+    <value>ðŸŽ´ {0}'s Bot Profile Card</value>
+  </data>
+  <data name="DiscordProfileCommunitySince" xml:space="preserve">
+    <value>Part of the community since {0}</value>
+  </data>
+  <data name="DiscordProfileCreated" xml:space="preserve">
+    <value>Account Created</value>
+  </data>
+  <data name="DiscordProfileCurrentMedalTitle" xml:space="preserve">
+    <value>âœ¨â”€â”€â”€â”€â”€â”€â”€**CURRENT MEDAL**â”€â”€â”€â”€â”€â”€â”€âœ¨</value>
+  </data>
+  <data name="DiscordProfileCurrentTitle" xml:space="preserve">
+    <value>Current Title</value>
+  </data>
+  <data name="DiscordProfileDescription" xml:space="preserve">
+    <value>A quick look at this trainer's activity, badges, and progress.</value>
+  </data>
+  <data name="DiscordProfileDiscordInfoBody" xml:space="preserve">
+    <value>**Account Created:** {0}
+**Joined {1}:** {2}
+**Roles Count:** {3}
+**Top Role:** {4}</value>
+  </data>
+  <data name="DiscordProfileDiscordInfoTitle" xml:space="preserve">
+    <value>â”€ **DISCORD INFO**</value>
+  </data>
+  <data name="DiscordProfileDmFailed" xml:space="preserve">
+    <value>❌ {0} I couldn't send your profile by direct message. Please enable DMs.</value>
+  </data>
+  <data name="DiscordProfileEditBio" xml:space="preserve">
+    <value>Edit Bio</value>
+  </data>
+  <data name="DiscordProfileEngagementStats" xml:space="preserve">
+    <value>Engagement Stats</value>
+  </data>
+  <data name="DiscordProfileFooter" xml:space="preserve">
+    <value>To set a personal quote, use the miq command</value>
+  </data>
+  <data name="DiscordProfileLastTrade" xml:space="preserve">
+    <value>Last Trade</value>
+  </data>
+  <data name="DiscordProfileLastTradeValue" xml:space="preserve">
+    <value>**{0}**
+&lt;t:{1}:R&gt;</value>
+  </data>
+  <data name="DiscordProfileLatestAchievements" xml:space="preserve">
+    <value>Latest Achievements</value>
+  </data>
+  <data name="DiscordProfileLeagueBronze" xml:space="preserve">
+    <value>Bronze League</value>
+  </data>
+  <data name="DiscordProfileLeagueDiamond" xml:space="preserve">
+    <value>Diamond League</value>
+  </data>
+  <data name="DiscordProfileLeagueGold" xml:space="preserve">
+    <value>Gold League</value>
+  </data>
+  <data name="DiscordProfileLeagueLevelValue" xml:space="preserve">
+    <value>Level {0}</value>
+  </data>
+  <data name="DiscordProfileLeagueMaster" xml:space="preserve">
+    <value>Master League</value>
+  </data>
+  <data name="DiscordProfileLeaguePearl" xml:space="preserve">
+    <value>Pearl League</value>
+  </data>
+  <data name="DiscordProfileLeagueRankValue" xml:space="preserve">
+    <value>Ranked {0} in the community</value>
+  </data>
+  <data name="DiscordProfileLeagueRuby" xml:space="preserve">
+    <value>Ruby League</value>
+  </data>
+  <data name="DiscordProfileLeagueSilver" xml:space="preserve">
+    <value>Silver League</value>
+  </data>
+  <data name="DiscordProfileLevel" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="DiscordProfileLevelProgressBody" xml:space="preserve">
+    <value>ðŸ† **Current Level:** {0}   âš¡ **To Next Level:** {1:N0}
+*Progress...*
+{2} {3}%</value>
+  </data>
+  <data name="DiscordProfileLevelProgressTitle" xml:space="preserve">
+    <value>â”€ **LEVEL PROGRESS**</value>
+  </data>
+  <data name="DiscordProfileMaxTitle" xml:space="preserve">
+    <value>Max Title Reached!</value>
+  </data>
+  <data name="DiscordProfileMilestoneInfoBody" xml:space="preserve">
+    <value>**Current Title:** {0}
+**Current Milestone:** {1}</value>
+  </data>
+  <data name="DiscordProfileMilestoneInfoTitle" xml:space="preserve">
+    <value>â”€ **MILESTONE INFO**</value>
+  </data>
+  <data name="DiscordProfileNewTrainer" xml:space="preserve">
+    <value>New Trainer</value>
+  </data>
+  <data name="DiscordProfileNextBadge" xml:space="preserve">
+    <value>Next Badge</value>
+  </data>
+  <data name="DiscordProfileNextBadgeInfo" xml:space="preserve">
+    <value>**Trades left to unlock the next badge:** {0}
+({1} {2} trades)</value>
+  </data>
+  <data name="DiscordProfileNextTitle" xml:space="preserve">
+    <value>Next Title</value>
+  </data>
+  <data name="DiscordProfileNoBadges" xml:space="preserve">
+    <value>No badges yet.</value>
+  </data>
+  <data name="DiscordProfileNoBio" xml:space="preserve">
+    <value>This trainer has not set a profile bio yet.</value>
+  </data>
+  <data name="DiscordProfileNoDataSelf" xml:space="preserve">
+    <value>ðŸ“Š You haven't traded yet, so no profile data exists!</value>
+  </data>
+  <data name="DiscordProfileNoDataUser" xml:space="preserve">
+    <value>ðŸ“Š {0} hasn't traded yet, so no profile data exists!</value>
+  </data>
+  <data name="DiscordProfileNoLastTrade" xml:space="preserve">
+    <value>No completed trades recorded yet.</value>
+  </data>
+  <data name="DiscordProfileNoQuoteProfile" xml:space="preserve">
+    <value>ðŸ“Š You haven't traded yet, so no profile exists to set a quote.</value>
+  </data>
+  <data name="DiscordProfileNoRoles" xml:space="preserve">
+    <value>No Roles</value>
+  </data>
+  <data name="DiscordProfileNoTradeCode" xml:space="preserve">
+    <value>No code yet.</value>
+  </data>
+  <data name="DiscordProfileNotInServer" xml:space="preserve">
+    <value>âŒ Can't show the profile of a user not in this server!</value>
+  </data>
+  <data name="DiscordProfileOverview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="DiscordProfilePersonalQuoteTitle" xml:space="preserve">
+    <value>â”€ **PERSONAL QUOTE**</value>
+  </data>
+  <data name="DiscordProfilePrivateInfo" xml:space="preserve">
+    <value>Private Info</value>
+  </data>
+  <data name="DiscordProfileProfileTab" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="DiscordProfileProgress" xml:space="preserve">
+    <value>Level Progress</value>
+  </data>
+  <data name="DiscordProfilePublicFooter" xml:space="preserve">
+    <value>Use the menu below to view badge details.
+Server: {0}</value>
+  </data>
+  <data name="DiscordProfileQuote1" xml:space="preserve">
+    <value>I only trade shiny Pokemon... sometimes.</value>
+  </data>
+  <data name="DiscordProfileQuote2" xml:space="preserve">
+    <value>Here for the fun, not the fame!</value>
+  </data>
+  <data name="DiscordProfileQuote3" xml:space="preserve">
+    <value>Rare candy addict.</value>
+  </data>
+  <data name="DiscordProfileQuote4" xml:space="preserve">
+    <value>I speak fluent Pikachu.</value>
+  </data>
+  <data name="DiscordProfileQuote5" xml:space="preserve">
+    <value>I bribed this bot with cookies.</value>
+  </data>
+  <data name="DiscordProfileQuote6" xml:space="preserve">
+    <value>If you see me trading, run.</value>
+  </data>
+  <data name="DiscordProfileQuote7" xml:space="preserve">
+    <value>Trading since the beginning of time.</value>
+  </data>
+  <data name="DiscordProfileQuote8" xml:space="preserve">
+    <value>Gotta catch 'em all... eventually.</value>
+  </data>
+  <data name="DiscordProfileQuoteTooLong" xml:space="preserve">
+    <value>âŒ Quote is too long! Maximum {0} characters.</value>
+  </data>
+  <data name="DiscordProfileQuoteUpdated" xml:space="preserve">
+    <value>âœ… Your profile quote has been updated!</value>
+  </data>
+  <data name="DiscordProfileRank" xml:space="preserve">
+    <value>Rank</value>
+  </data>
+  <data name="DiscordProfileRankValue" xml:space="preserve">
+    <value>{0} in community</value>
+  </data>
+  <data name="DiscordProfileSeeAll" xml:space="preserve">
+    <value>See All</value>
+  </data>
+  <data name="DiscordProfileSelectPlaceholder" xml:space="preserve">
+    <value>Select an option</value>
+  </data>
+  <data name="DiscordProfileSentDm" xml:space="preserve">
+    <value>📩 {0} Your profile has been sent by direct message.</value>
+  </data>
+  <data name="DiscordProfileServerFooter" xml:space="preserve">
+    <value>Server: {0}</value>
+  </data>
+  <data name="DiscordProfileThisServer" xml:space="preserve">
+    <value>this server</value>
+  </data>
+  <data name="DiscordProfileTitle" xml:space="preserve">
+    <value>{0}'s Trainer Profile</value>
+  </data>
+  <data name="DiscordProfileTradeCode" xml:space="preserve">
+    <value>Trade Code</value>
+  </data>
+  <data name="DiscordProfileTrades" xml:space="preserve">
+    <value>Completed Trades</value>
+  </data>
+  <data name="DiscordProfileTradesUntilBadge" xml:space="preserve">
+    <value>{0} trades until {1}</value>
+  </data>
+  <data name="DiscordProfileTrainerInfo" xml:space="preserve">
+    <value>Trainer Info</value>
+  </data>
+  <data name="DiscordProfileTrainerInfoBody" xml:space="preserve">
+    <value>**OT:** {0}
+**TID:** {1}
+**SID:** {2}
+**Total Trades:** {3:N0}</value>
+  </data>
+  <data name="DiscordProfileTrainerInfoTitle" xml:space="preserve">
+    <value>â”€ **TRAINER INFO**</value>
+  </data>
+  <data name="DiscordProfileUnlocked" xml:space="preserve">
+    <value>{0}/{1} unlocked</value>
+  </data>
+  <data name="DiscordProfileUpdated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="DiscordProfileUserStats" xml:space="preserve">
+    <value>User Stats</value>
+  </data>
+  <data name="DiscordProfileViewBadges" xml:space="preserve">
+    <value>View Badges</value>
+  </data>
+  <data name="DiscordProfileViewBadgesDescription" xml:space="preserve">
+    <value>Shows more details about this user's badges.</value>
+  </data>
+  <data name="DiscordProfileXpToNextLevel" xml:space="preserve">
+    <value>{0} XP to next level</value>
+  </data>
+  <data name="DiscordQueueClearedAll" xml:space="preserve">
+    <value>Cleared all in the queue.</value>
+  </data>
+  <data name="DiscordQueueDisabled" xml:space="preserve">
+    <value>{0} Queue settings changed: **Users CANNOT join the queue until it is turned back on.**</value>
+  </data>
+  <data name="DiscordQueueEnabled" xml:space="preserve">
+    <value>{0} Queue settings changed: users can now join the trade queue.</value>
+  </data>
+  <data name="DiscordQueueFullAnnouncement" xml:space="preserve">
+    <value>The queue has reached maximum capacity and is now **closed**.
+
+**Current Queue Count:** {0}/{1}
+
+The queue will automatically open when trades are completed and space becomes available.
+
+**Status Updated:** {2}</value>
+  </data>
+  <data name="DiscordQueueFullDescription" xml:space="preserve">
+    <value>The queue is currently full ({0}/{0}). Please try again later when space becomes available.</value>
+  </data>
+  <data name="DiscordQueueFullFooter" xml:space="preserve">
+    <value>Queue will open up as trades are completed</value>
+  </data>
+  <data name="DiscordQueueFullTitle" xml:space="preserve">
+    <value>Queue Full</value>
+  </data>
+  <data name="DiscordQueueListDmFailed" xml:space="preserve">
+    <value>❌ {0}, I could not send you a DM. Enable your direct messages or send me a DM first.</value>
+  </data>
+  <data name="DiscordQueueListDmSentTotal" xml:space="preserve">
+    <value>📩 {0}, the queue list (total: **{1}**) was sent to your direct messages.</value>
+  </data>
+  <data name="DiscordQueueListEmpty" xml:space="preserve">
+    <value>Queue list is empty.</value>
+  </data>
+  <data name="DiscordQueueListEmptyDescription" xml:space="preserve">
+    <value>The queue list is currently empty.</value>
+  </data>
+  <data name="DiscordQueueListEmptyDmSent" xml:space="preserve">
+    <value>📩 {0}, I sent you the queue list by DM, but it is empty.</value>
+  </data>
+  <data name="DiscordQueueListEmptyTitle" xml:space="preserve">
+    <value>Queue List</value>
+  </data>
+  <data name="DiscordQueueListPageTitle" xml:space="preserve">
+    <value>Queued Users - Page {0}/{1}</value>
+  </data>
+  <data name="DiscordQueueListTotalFooter" xml:space="preserve">
+    <value>Total in queue: {0}</value>
+  </data>
+  <data name="DiscordQueueListTruncated" xml:space="preserve">
+    <value>... (list truncated)</value>
+  </data>
+  <data name="DiscordQueueModeChanged" xml:space="preserve">
+    <value>Changed queue mode to {0}.</value>
+  </data>
+  <data name="DiscordQueueNowFullTitle" xml:space="preserve">
+    <value>Queue is Now Full!</value>
+  </data>
+  <data name="DiscordQueueNowOpenTitle" xml:space="preserve">
+    <value>Queue is Now Open!</value>
+  </data>
+  <data name="DiscordQueueOpenAnnouncement" xml:space="preserve">
+    <value>The queue is now **open** and accepting new trades!
+
+**Current Queue Count:** {0}/{1}
+
+**Status Updated:** {2}</value>
+  </data>
+  <data name="DiscordQueuePositionUpdateDescription" xml:space="preserve">
+    <value>You are still in the queue.
+
+Current position: **{0}**</value>
+  </data>
+  <data name="DiscordQueuePositionUpdateTitle" xml:space="preserve">
+    <value>Your Queue Position Updated</value>
+  </data>
+  <data name="DiscordQueueStatusFooter" xml:space="preserve">
+    <value>Queue status updates are automatic</value>
+  </data>
+  <data name="DiscordReasonForErrorLabel" xml:space="preserve">
+    <value>**Reason for Error**</value>
+  </data>
+  <data name="DiscordReasonLabel" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="DiscordRecoveryActionRequiredLabel" xml:space="preserve">
+    <value>Action Required</value>
+  </data>
+  <data name="DiscordRecoveryAllNormal" xml:space="preserve">
+    <value>All bots are running normally with no recovery history.</value>
+  </data>
+  <data name="DiscordRecoveryAttemptDescription" xml:space="preserve">
+    <value>**Bot**: {0}
+**Attempt**: {1}</value>
+  </data>
+  <data name="DiscordRecoveryAttemptTitle" xml:space="preserve">
+    <value>ðŸ”„ Recovery Attempt</value>
+  </data>
+  <data name="DiscordRecoveryAttemptingAuto" xml:space="preserve">
+    <value>Attempting automatic recovery...</value>
+  </data>
+  <data name="DiscordRecoveryAttemptsDescription" xml:space="preserve">
+    <value>**Bot**: {0}
+**Attempts**: {1}</value>
+  </data>
+  <data name="DiscordRecoveryBotNotFound" xml:space="preserve">
+    <value>Bot '{0}' not found.</value>
+  </data>
+  <data name="DiscordRecoveryBotRecovering" xml:space="preserve">
+    <value>Recovering</value>
+  </data>
+  <data name="DiscordRecoveryBotRunning" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="DiscordRecoveryBotStopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="DiscordRecoveryConfigBackoff" xml:space="preserve">
+    <value>Backoff Multiplier</value>
+  </data>
+  <data name="DiscordRecoveryConfigCrashWindow" xml:space="preserve">
+    <value>Crash Window</value>
+  </data>
+  <data name="DiscordRecoveryConfigEnabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="DiscordRecoveryConfigInitialDelay" xml:space="preserve">
+    <value>Initial Delay</value>
+  </data>
+  <data name="DiscordRecoveryConfigMaxAttempts" xml:space="preserve">
+    <value>Max Attempts</value>
+  </data>
+  <data name="DiscordRecoveryConfigMaxCrashes" xml:space="preserve">
+    <value>Max Crashes/Window</value>
+  </data>
+  <data name="DiscordRecoveryConfigMaxDelay" xml:space="preserve">
+    <value>Max Delay</value>
+  </data>
+  <data name="DiscordRecoveryConfigRecoverIntentional" xml:space="preserve">
+    <value>Recover Intentional</value>
+  </data>
+  <data name="DiscordRecoveryConfigStableUptime" xml:space="preserve">
+    <value>Stable Uptime</value>
+  </data>
+  <data name="DiscordRecoveryConfigTitle" xml:space="preserve">
+    <value>Recovery Configuration</value>
+  </data>
+  <data name="DiscordRecoveryCrashDescription" xml:space="preserve">
+    <value>**Bot**: {0}
+**Time**: {1:yyyy-MM-dd HH:mm:ss} UTC</value>
+  </data>
+  <data name="DiscordRecoveryCrashDetectedTitle" xml:space="preserve">
+    <value>âš ï¸ Bot Crash Detected</value>
+  </data>
+  <data name="DiscordRecoveryFailedTitle" xml:space="preserve">
+    <value>âŒ Bot Recovery Failed</value>
+  </data>
+  <data name="DiscordRecoveryFooter" xml:space="preserve">
+    <value>{0} Recovery System</value>
+  </data>
+  <data name="DiscordRecoveryHubDefaultName" xml:space="preserve">
+    <value>Bot Hub</value>
+  </data>
+  <data name="DiscordRecoveryLastAttempt" xml:space="preserve">
+    <value>
+Last Recovery: {0:HH:mm:ss}</value>
+  </data>
+  <data name="DiscordRecoveryManualIntervention" xml:space="preserve">
+    <value>Manual intervention needed to restart this bot</value>
+  </data>
+  <data name="DiscordRecoveryReasonLabel" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="DiscordRecoveryResetDone" xml:space="preserve">
+    <value>Recovery state for bot '{0}' has been reset.</value>
+  </data>
+  <data name="DiscordRecoveryRunnerNotInitialized" xml:space="preserve">
+    <value>Bot runner is not initialized.</value>
+  </data>
+  <data name="DiscordRecoveryRunningNormally" xml:space="preserve">
+    <value>Bot is now running normally</value>
+  </data>
+  <data name="DiscordRecoveryServiceDisabled" xml:space="preserve">
+    <value>Recovery service is not enabled.</value>
+  </data>
+  <data name="DiscordRecoveryServiceUnavailable" xml:space="preserve">
+    <value>Recovery service is not available for this bot runner type.</value>
+  </data>
+  <data name="DiscordRecoveryStatusField" xml:space="preserve">
+    <value>Status: {0}
+Crashes: {1}
+Failed Attempts: {2}</value>
+  </data>
+  <data name="DiscordRecoveryStatusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="DiscordRecoveryStatusTitle" xml:space="preserve">
+    <value>Bot Recovery Status</value>
+  </data>
+  <data name="DiscordRecoverySuccessfulTitle" xml:space="preserve">
+    <value>âœ… Bot Recovery Successful</value>
+  </data>
+  <data name="DiscordRecoverySummaryTitle" xml:space="preserve">
+    <value>ðŸ“Š Bot Recovery Summary</value>
+  </data>
+  <data name="DiscordRecoverySystemToggled" xml:space="preserve">
+    <value>Recovery system has been {0}.</value>
+  </data>
+  <data name="DiscordRecoveryUnknownError" xml:space="preserve">
+    <value>Unknown error</value>
+  </data>
+  <data name="DiscordReferenceAddedBy" xml:space="preserve">
+    <value>Added by {0} on {1:yyyy.MM.dd-hh:mm:ss}</value>
+  </data>
+  <data name="DiscordRemoteNoBotCommand" xml:space="preserve">
+    <value>No bot is available to execute your command: {0}</value>
+  </data>
+  <data name="DiscordRemoteNoBotIp" xml:space="preserve">
+    <value>No bot has that IP address ({0}).</value>
+  </data>
+  <data name="DiscordRemoteNoBotsConnected" xml:space="preserve">
+    <value>No bots are currently connected.</value>
+  </data>
+  <data name="DiscordRemotePerformed" xml:space="preserve">
+    <value>{0} has performed: {1}</value>
+  </data>
+  <data name="DiscordRemoteScreenAllSet" xml:space="preserve">
+    <value>Screen state set to {0} for {1} out of {2} bots.</value>
+  </data>
+  <data name="DiscordRemoteScreenSet" xml:space="preserve">
+    <value>Screen state set to: {0}</value>
+  </data>
+  <data name="DiscordRemoteStickReset" xml:space="preserve">
+    <value>{0} has reset the stick position.</value>
+  </data>
+  <data name="DiscordRemoteUnknownButton" xml:space="preserve">
+    <value>Unknown button value: {0}</value>
+  </data>
+  <data name="DiscordRemoteUnknownStick" xml:space="preserve">
+    <value>Unknown stick: {0}</value>
+  </data>
+  <data name="DiscordReportForRequest" xml:space="preserve">
+    <value>{0}, here's the report for your request:</value>
+  </data>
+  <data name="DiscordReportLabel" xml:space="preserve">
+    <value>Report:</value>
+  </data>
+  <data name="DiscordRequestProcessingError" xml:space="preserve">
+    <value>An error occurred while processing the request.</value>
+  </data>
+  <data name="DiscordRequestedBy" xml:space="preserve">
+    <value>Requested by {0}</value>
+  </data>
+  <data name="DiscordRequestedByFooter" xml:space="preserve">
+    <value>Requested by {0}</value>
+  </data>
+  <data name="DiscordReturnPokemon" xml:space="preserve">
+    <value>Here's what you traded me!</value>
+  </data>
+  <data name="DiscordScaleLabel" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="DiscordSearchingDescription" xml:space="preserve">
+    <value>**Waiting for**: {0}
+**My IGN**: {1}</value>
+  </data>
+  <data name="DiscordSeedDetails" xml:space="preserve">
+    <value>Here are the details for `{0:X16}`:</value>
+  </data>
+  <data name="DiscordSeedFieldName" xml:space="preserve">
+    <value>Seed: {0:X16}</value>
+  </data>
+  <data name="DiscordSendMessagesPermission" xml:space="preserve">
+    <value>You must grant me "Send Messages" permissions!</value>
+  </data>
+  <data name="DiscordServerOfRequestLabel" xml:space="preserve">
+    <value>**Server of Request**</value>
+  </data>
+  <data name="DiscordSetLabel" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="DiscordShowdownOopsReason" xml:space="preserve">
+    <value>Oops! {0}</value>
+  </data>
+  <data name="DiscordShowdownSelfDestruct" xml:space="preserve">
+    <value>This message will self-destruct in 15 seconds. Please copy your data.</value>
+  </data>
+  <data name="DiscordShowdownSetTitle" xml:space="preserve">
+    <value>Pokemon Showdown Set</value>
+  </data>
+  <data name="DiscordSlashAddedQueueDm" xml:space="preserve">
+    <value>✅ Pokemon added to queue! Check your DMs for the trade code.</value>
+  </data>
+  <data name="DiscordSlashAlreadyInQueue" xml:space="preserve">
+    <value>❌ You are already in the queue!</value>
+  </data>
+  <data name="DiscordSlashGenerationUnknownError" xml:space="preserve">
+    <value>❌ Unknown error occurred during Pokemon generation.</value>
+  </data>
+  <data name="DiscordSlashIllegalPokemon" xml:space="preserve">
+    <value>❌ **Illegal Pokemon Detected**
+
+{0}</value>
+  </data>
+  <data name="DiscordSlashPokemonEmpty" xml:space="preserve">
+    <value>❌ Pokemon parameter is empty! Please use autocomplete to select a valid Pokemon.</value>
+  </data>
+  <data name="DiscordSlashPokemonInvalid" xml:space="preserve">
+    <value>❌ Invalid Pokemon: **{0}**. Please use autocomplete to select a valid Pokemon.</value>
+  </data>
+  <data name="DiscordSlashQueueFull" xml:space="preserve">
+    <value>❌ The queue is currently full. Please try again later.</value>
+  </data>
+  <data name="DiscordSlashServerOnly" xml:space="preserve">
+    <value>❌ This command can only be used in a server.</value>
+  </data>
+  <data name="DiscordSmogonGenerateFailed" xml:space="preserve">
+    <value>Failed to generate a PKM file.</value>
+  </data>
+  <data name="DiscordSmogonGenerateSuccess" xml:space="preserve">
+    <value>Successfully generated a PKM file.</value>
+  </data>
+  <data name="DiscordSmogonNoSet" xml:space="preserve">
+    <value>No set found for {0} in {1}.</value>
+  </data>
+  <data name="DiscordSmogonRequestError" xml:space="preserve">
+    <value>An error occurred while processing your request. Please try again later.</value>
+  </data>
+  <data name="DiscordSmogonSet" xml:space="preserve">
+    <value>Smogon set for {0} ({1}):
+```
+{2}
+```</value>
+  </data>
+  <data name="DiscordSolutionLabel" xml:space="preserve">
+    <value>Solution</value>
+  </data>
+  <data name="DiscordSpecialAlreadyInQueue" xml:space="preserve">
+    <value>You already have an existing trade in the queue. Please wait until it is processed.</value>
+  </data>
+  <data name="DiscordSpecialAttachmentIllegal" xml:space="preserve">
+    <value>❌ {0} attachment is not legal, and cannot be traded!
+
+{1}
+</value>
+  </data>
+  <data name="DiscordSpecialAvailableEventsTitle" xml:space="preserve">
+    <value>Available Events - {0}</value>
+  </data>
+  <data name="DiscordSpecialDmError" xml:space="preserve">
+    <value>**Error**: Unable to send a DM. Please check your **Server Privacy Settings**.</value>
+  </data>
+  <data name="DiscordSpecialDmListSent" xml:space="preserve">
+    <value>📩 {0}, I've sent you a DM with the list of events.</value>
+  </data>
+  <data name="DiscordSpecialDmUnable" xml:space="preserve">
+    <value>❌ {0}, I'm unable to send you a DM. Please check your **Server Privacy Settings**.</value>
+  </data>
+  <data name="DiscordSpecialInvalidEgg" xml:space="preserve">
+    <value>⚠️ Invalid Showdown Set for this Egg. Please review your information and try again.</value>
+  </data>
+  <data name="DiscordSpecialInvalidEventIndex" xml:space="preserve">
+    <value>Invalid event index. Please provide a valid event number.</value>
+  </data>
+  <data name="DiscordSpecialInvalidEventIndexFromCommand" xml:space="preserve">
+    <value>Invalid event index. Please use a valid event number from the `{0}{1} {2}` command.</value>
+  </data>
+  <data name="DiscordSpecialInvalidGeneration" xml:space="preserve">
+    <value>Invalid generation or game: {0}</value>
+  </data>
+  <data name="DiscordSpecialNoEventsFound" xml:space="preserve">
+    <value>No events found for {0} with the specified filter.</value>
+  </data>
+  <data name="DiscordSpecialPageDescription" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="DiscordSpecialPkFileSent" xml:space="preserve">
+    <value>📩 {0}, I've sent you the PK file via DM.</value>
+  </data>
+  <data name="DiscordSpecialRequestTitle" xml:space="preserve">
+    <value>Special Request!</value>
+  </data>
+  <data name="DiscordSpecialUseRequestCommand" xml:space="preserve">
+    <value>Use `{0}srp {1} {2}` to request this event.</value>
+  </data>
+  <data name="DiscordSpecialWondercardIncompatible" xml:space="preserve">
+    <value>Wondercard data provided is not compatible with this module!</value>
+  </data>
+  <data name="DiscordSpeciesSetTimeout" xml:space="preserve">
+    <value>That {0} set took too long to generate.</value>
+  </data>
+  <data name="DiscordStartNotificationAdded" xml:space="preserve">
+    <value>Added Start Notification output to this channel!</value>
+  </data>
+  <data name="DiscordStatNatureLabel" xml:space="preserve">
+    <value>Stat Nature</value>
+  </data>
+  <data name="DiscordStateOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="DiscordStateOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="DiscordStatusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="DiscordStatusOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="DiscordStatusOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="DiscordStellarType" xml:space="preserve">
+    <value>Stellar</value>
+  </data>
+  <data name="DiscordStreamDescription" xml:space="preserve">
+    <value>{0}
+
+[🔗 Click here to watch the stream]({1})</value>
+  </data>
+  <data name="DiscordStreamLinkField" xml:space="preserve">
+    <value>📺 Link</value>
+  </data>
+  <data name="DiscordStreamLinkValue" xml:space="preserve">
+    <value>[Click here]({0})</value>
+  </data>
+  <data name="DiscordStreamMessageFive" xml:space="preserve">
+    <value>Live right now!</value>
+  </data>
+  <data name="DiscordStreamMessageFour" xml:space="preserve">
+    <value>Join the fun!</value>
+  </data>
+  <data name="DiscordStreamMessageOne" xml:space="preserve">
+    <value>Check out the stream!</value>
+  </data>
+  <data name="DiscordStreamMessageThree" xml:space="preserve">
+    <value>Live stream is on now!</value>
+  </data>
+  <data name="DiscordStreamMessageTwo" xml:space="preserve">
+    <value>Don't miss it!</value>
+  </data>
+  <data name="DiscordStreamPlatformField" xml:space="preserve">
+    <value>🌐 Platform</value>
+  </data>
+  <data name="DiscordStreamTitle" xml:space="preserve">
+    <value>🎥 {0} Stream 🎥</value>
+  </data>
+  <data name="DiscordSudoBanTradeUsage" xml:space="preserve">
+    <value>No reason was supplied. Please use the command as follows:
+.banTrade {NID} {optional: Name} {Reason}
+Example: .banTrade 123456789 Spamming trades</value>
+  </data>
+  <data name="DiscordSudoBannedByReason" xml:space="preserve">
+    <value>Banned by {0} on {1:yyyy.MM.dd-hh:mm:ss}. Reason: {2}</value>
+  </data>
+  <data name="DiscordSudoCommentChanged" xml:space="preserve">
+    <value>Done. Changed existing comment ({0}) to ({1}).</value>
+  </data>
+  <data name="DiscordSudoNoPreviousUsers" xml:space="preserve">
+    <value>No previous users found.</value>
+  </data>
+  <data name="DiscordSudoOnlineIdNotFound" xml:space="preserve">
+    <value>Unable to find a user with that online ID ({0}).</value>
+  </data>
+  <data name="DiscordSudoPreviousDistributionUsersTitle" xml:space="preserve">
+    <value>Previous Distribution Users:</value>
+  </data>
+  <data name="DiscordSudoPreviousUsersTitle" xml:space="preserve">
+    <value>Previous Users:</value>
+  </data>
+  <data name="DiscordSudoTradeBanDone" xml:space="preserve">
+    <value>Done. User {0} with NID {1} has been banned from trading.</value>
+  </data>
+  <data name="DiscordSudoUnknownUser" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="DiscordSudoUserIdNotFound" xml:space="preserve">
+    <value>Unable to find a user with that ID ({0}).</value>
+  </data>
+  <data name="DiscordTeraTypeLabel" xml:space="preserve">
+    <value>Tera Type</value>
+  </data>
+  <data name="DiscordTextTradeDetectedDescription" xml:space="preserve">
+    <value>Detected **{0}** Pokemon sets from **{1}**</value>
+  </data>
+  <data name="DiscordTextTradeDetectedTitle" xml:space="preserve">
+    <value>Text Trade Detected!</value>
+  </data>
+  <data name="DiscordTextTradeExpired" xml:space="preserve">
+    <value>⌛ {0}, your TextTrade request expired after 80 seconds.</value>
+  </data>
+  <data name="DiscordTextTradeFieldInstructions" xml:space="preserve">
+    <value>Use `{0}tt {1}` to trade this Pokemon
+Use `{0}tv {1}` to view this Pokemon set</value>
+  </data>
+  <data name="DiscordTextTradeFooter" xml:space="preserve">
+    <value>Shiny | Fishy | No Held Item | Has OT/TID/SID | Egg
+Make a selection within 60s or the TextTrade is canceled automatically.</value>
+  </data>
+  <data name="DiscordTextTradeHowToTradeTitle" xml:space="preserve">
+    <value>How to Trade</value>
+  </data>
+  <data name="DiscordTextTradeHowToTradeValue" xml:space="preserve">
+    <value>â€¢ Single trade: `{0}tt 1`
+â€¢ Multiple trades (batch): `{0}tt 1 2 3`
+â€¢ Max: **{1} Pokemon** per batch</value>
+  </data>
+  <data name="DiscordTextTradeInvalidSelection" xml:space="preserve">
+    <value>Invalid selection. Use `{0}tt 1` for single trade or `{0}tt 1 2 3` for batch.</value>
+  </data>
+  <data name="DiscordTextTradeInvalidSetNumber" xml:space="preserve">
+    <value>Invalid set number. Use `{0}tv 1` through `{0}tv {1}`.</value>
+  </data>
+  <data name="DiscordTextTradeNoActiveFile" xml:space="preserve">
+    <value>{0}, you don't have an active TextTrade file loaded. Upload one first with `{1}tt`.</value>
+  </data>
+  <data name="DiscordTextTradeNoFile" xml:space="preserve">
+    <value>⚠️ {0}, you haven't uploaded a file yet or it expired. Attach a text-based file first.</value>
+  </data>
+  <data name="DiscordTextTradeNoValidSets" xml:space="preserve">
+    <value>No valid Pokemon sets found in the uploaded file.</value>
+  </data>
+  <data name="DiscordTextTradeProcessing" xml:space="preserve">
+    <value>{0} Processing your text trade with {1} Pokemon...</value>
+  </data>
+  <data name="DiscordTextTradeProcessingError" xml:space="preserve">
+    <value>{0} An error occurred while processing your text trade. Please try again.</value>
+  </data>
+  <data name="DiscordTextTradeSelectionLimit" xml:space="preserve">
+    <value>You can only trade up to {0} Pokemon at a time. You selected {1}.</value>
+  </data>
+  <data name="DiscordTextTradeUnsupportedFile" xml:space="preserve">
+    <value>Only `.txt`, `.csv`, `.rtf`, `.docx`, and `.pdf` files are supported for TextTrade.</value>
+  </data>
+  <data name="DiscordTextTradeViewFooter" xml:space="preserve">
+    <value>Use {0}tt {1} to trade this Pokemon.</value>
+  </data>
+  <data name="DiscordTextTradeViewTitle" xml:space="preserve">
+    <value>Viewing Set #{0}</value>
+  </data>
+  <data name="DiscordThanksResponse1" xml:space="preserve">
+    <value>It is an honor for you to be in my presence.</value>
+  </data>
+  <data name="DiscordThanksResponse10" xml:space="preserve">
+    <value>No hablo Espanol or something...</value>
+  </data>
+  <data name="DiscordThanksResponse11" xml:space="preserve">
+    <value>Did you really just show me appreciation? Lol, I'm a bot, dummy. I don't care.</value>
+  </data>
+  <data name="DiscordThanksResponse12" xml:space="preserve">
+    <value>No problem. Now pay the appreciation tax.</value>
+  </data>
+  <data name="DiscordThanksResponse2" xml:space="preserve">
+    <value>You good, homie.</value>
+  </data>
+  <data name="DiscordThanksResponse3" xml:space="preserve">
+    <value>Always here to help people like you, even if you *are* funny looking.</value>
+  </data>
+  <data name="DiscordThanksResponse4" xml:space="preserve">
+    <value>It's your pleasure and my burden.</value>
+  </data>
+  <data name="DiscordThanksResponse5" xml:space="preserve">
+    <value>It was a little annoying, but I liked you enough, so yay you, I guess...</value>
+  </data>
+  <data name="DiscordThanksResponse6" xml:space="preserve">
+    <value>You should really be showing appreciation to your parents instead.</value>
+  </data>
+  <data name="DiscordThanksResponse7" xml:space="preserve">
+    <value>Yes... thank me, you bootlicker! :)</value>
+  </data>
+  <data name="DiscordThanksResponse8" xml:space="preserve">
+    <value>Not a problem, you weak and meager human! :D</value>
+  </data>
+  <data name="DiscordThanksResponse9" xml:space="preserve">
+    <value>If you were *truly* appreciative, you'd pay me in dance. Now dance!</value>
+  </data>
+  <data name="DiscordTooManyMentions" xml:space="preserve">
+    <value>Too many mentions. Queue one user at a time.</value>
+  </data>
+  <data name="DiscordTotalUserTradesMedals" xml:space="preserve">
+    <value>Total User Trades: {0} | Medals: {1}</value>
+  </data>
+  <data name="DiscordTradeBatchPrefix" xml:space="preserve">
+    <value>Trade {0}/{1}: {2}</value>
+  </data>
+  <data name="DiscordTradeBlockedHeldItemPlza" xml:space="preserve">
+    <value>{0} - Trade blocked: the held item '{1}' cannot be traded in PLZA.</value>
+  </data>
+  <data name="DiscordTradeCanceledDescription" xml:space="preserve">
+    <value>Your trade has been canceled.
+Please try again. If the problem persists, restart your console and check your internet connection:
+
+**Reason**: {0}</value>
+  </data>
+  <data name="DiscordTradeCanceledTitle" xml:space="preserve">
+    <value>Your trade was canceled...</value>
+  </data>
+  <data name="DiscordTradeClonedPokemon" xml:space="preserve">
+    <value>Cloned Pokemon</value>
+  </data>
+  <data name="DiscordTradeCodeAddSolution" xml:space="preserve">
+    <value>If you want to change it, use `{0}utc` followed by the new code.</value>
+  </data>
+  <data name="DiscordTradeCodeChangeError" xml:space="preserve">
+    <value>{0}, an error occurred while changing your trade code. Please try again later.</value>
+  </data>
+  <data name="DiscordTradeCodeDeleteDescription" xml:space="preserve">
+    <value>{0}, your trade code has been deleted successfully.</value>
+  </data>
+  <data name="DiscordTradeCodeDeleteErrorDescription" xml:space="preserve">
+    <value>{0}, your trade code could not be deleted.</value>
+  </data>
+  <data name="DiscordTradeCodeDeleteErrorTitle" xml:space="preserve">
+    <value>Trade Code Delete Error</value>
+  </data>
+  <data name="DiscordTradeCodeDeleteMissingReason" xml:space="preserve">
+    <value>You may not have a trade code set.</value>
+  </data>
+  <data name="DiscordTradeCodeDeleteSolution" xml:space="preserve">
+    <value>To set a code, use `{0}atc` followed by the code you want.</value>
+  </data>
+  <data name="DiscordTradeCodeDeleteTitle" xml:space="preserve">
+    <value>Trade Code Deleted</value>
+  </data>
+  <data name="DiscordTradeCodeDeleted" xml:space="preserve">
+    <value>{0}, your stored trade code has been deleted successfully.</value>
+  </data>
+  <data name="DiscordTradeCodeDescription" xml:space="preserve">
+    <value>✅ I added you to the __list__! I'll send you a __message__ here when your trade begins...
+
+Here is your trade code!
+# {0:0000 0000}</value>
+  </data>
+  <data name="DiscordTradeCodeDigits" xml:space="preserve">
+    <value>{0}, trade code must contain only digits.</value>
+  </data>
+  <data name="DiscordTradeCodeExistingDescription" xml:space="preserve">
+    <value>{0}, you already have a trade code set.</value>
+  </data>
+  <data name="DiscordTradeCodeExistingField" xml:space="preserve">
+    <value>__**Existing Code**__</value>
+  </data>
+  <data name="DiscordTradeCodeExistingTitle" xml:space="preserve">
+    <value>Existing Trade Code</value>
+  </data>
+  <data name="DiscordTradeCodeExistingValue" xml:space="preserve">
+    <value>Your current code is:
+ __**{0}**__</value>
+  </data>
+  <data name="DiscordTradeCodeLength" xml:space="preserve">
+    <value>{0}, trade code must be exactly 8 digits long.</value>
+  </data>
+  <data name="DiscordTradeCodeMissing" xml:space="preserve">
+    <value>{0}, you don't have a trade code set. Use the trade command to generate one first.</value>
+  </data>
+  <data name="DiscordTradeCodeMissingReason" xml:space="preserve">
+    <value>It looks like you have not set a permanent trade code yet.</value>
+  </data>
+  <data name="DiscordTradeCodeNotFound" xml:space="preserve">
+    <value>{0}, no stored trade code was found for your user ID.</value>
+  </data>
+  <data name="DiscordTradeCodeRange" xml:space="preserve">
+    <value>Trade code should be 00000000-99999999!</value>
+  </data>
+  <data name="DiscordTradeCodeRangeMention" xml:space="preserve">
+    <value>{0}, sorry, trade code must be between **00000000** and **99999999**.</value>
+  </data>
+  <data name="DiscordTradeCodeReasonField" xml:space="preserve">
+    <value>__**Reason**__</value>
+  </data>
+  <data name="DiscordTradeCodeSolutionField" xml:space="preserve">
+    <value>__**Solution**__</value>
+  </data>
+  <data name="DiscordTradeCodeStoredDescription" xml:space="preserve">
+    <value>✅ {0}, your trade code has been stored successfully.
+
+__**Code:**__
+# {1}</value>
+  </data>
+  <data name="DiscordTradeCodeStoredTitle" xml:space="preserve">
+    <value>Trade Code Stored</value>
+  </data>
+  <data name="DiscordTradeCodeTitle" xml:space="preserve">
+    <value>Added to the Queue!</value>
+  </data>
+  <data name="DiscordTradeCodeTooEasy" xml:space="preserve">
+    <value>{0}, trade code is too easy to guess. Please choose a more complex code.</value>
+  </data>
+  <data name="DiscordTradeCodeUpdateDescription" xml:space="preserve">
+    <value>{0}, your trade code has been updated successfully.
+
+__**New Code:**__
+# **{1}**</value>
+  </data>
+  <data name="DiscordTradeCodeUpdateErrorDescription" xml:space="preserve">
+    <value>{0}, there was a problem updating your trade code.</value>
+  </data>
+  <data name="DiscordTradeCodeUpdateErrorTitle" xml:space="preserve">
+    <value>Trade Code Update Error</value>
+  </data>
+  <data name="DiscordTradeCodeUpdateSolution" xml:space="preserve">
+    <value>If you want to set a code, use `{0}atc` followed by the code.</value>
+  </data>
+  <data name="DiscordTradeCodeUpdateTitle" xml:space="preserve">
+    <value>Trade Code Updated</value>
+  </data>
+  <data name="DiscordTradeCodeUpdated" xml:space="preserve">
+    <value>✅ {0}, your trade code has been successfully updated.</value>
+  </data>
+  <data name="DiscordTradeCompletedTitle" xml:space="preserve">
+    <value>Trade Completed!</value>
+  </data>
+  <data name="DiscordTradeCreationFailedTitle" xml:space="preserve">
+    <value>Pokemon Generation Error</value>
+  </data>
+  <data name="DiscordTradeDetailsPrepareError" xml:space="preserve">
+    <value>An error occurred while preparing the trade details.</value>
+  </data>
+  <data name="DiscordTradeDump" xml:space="preserve">
+    <value>Pokemon Dump</value>
+  </data>
+  <data name="DiscordTradeFinished" xml:space="preserve">
+    <value>Trade finished!</value>
+  </data>
+  <data name="DiscordTradeFinishedEnjoy" xml:space="preserve">
+    <value>Trade finished. Enjoy!</value>
+  </data>
+  <data name="DiscordTradeFinishedEnjoyPokemon" xml:space="preserve">
+    <value>Trade finished. Enjoy your **{0}**!</value>
+  </data>
+  <data name="DiscordTradeFinishedMysteryEgg" xml:space="preserve">
+    <value>Trade finished. Enjoy your **Mystery Egg**!</value>
+  </data>
+  <data name="DiscordTradeFinishedMysteryPokemon" xml:space="preserve">
+    <value>Trade finished. You received a **Mystery Pokemon**!</value>
+  </data>
+  <data name="DiscordTradeFixOt" xml:space="preserve">
+    <value>Cloned Pokemon (Fixing OT Info)</value>
+  </data>
+  <data name="DiscordTradeInitializing" xml:space="preserve">
+    <value>Initializing trade{0}. Please be ready.</value>
+  </data>
+  <data name="DiscordTradeLeaderboardImageDescription" xml:space="preserve">
+    <value>Trade leaderboard page {0}</value>
+  </data>
+  <data name="DiscordTradeLeaderboardNotEnoughUsers" xml:space="preserve">
+    <value>There are not enough trade records to show here yet.</value>
+  </data>
+  <data name="DiscordTradeLeaderboardTitle" xml:space="preserve">
+    <value>Trade leaderboard - Top 21</value>
+  </data>
+  <data name="DiscordTradeLeaderboardTopFooter" xml:space="preserve">
+    <value>You are in the Top 21 for trades.</value>
+  </data>
+  <data name="DiscordTradeLeaderboardTradesShort" xml:space="preserve">
+    <value>trades</value>
+  </data>
+  <data name="DiscordTradeLeaderboardTradesValue" xml:space="preserve">
+    <value>{0} trades</value>
+  </data>
+  <data name="DiscordTradeLeaderboardUserRankFooter" xml:space="preserve">
+    <value>Your trade leaderboard position: {0}</value>
+  </data>
+  <data name="DiscordTradeMenuDescription" xml:space="preserve">
+    <value>**Trade**: {0}
+**Trade Code**: {1:0000 0000}</value>
+  </data>
+  <data name="DiscordTradeMysteryEgg" xml:space="preserve">
+    <value>Mystery Egg</value>
+  </data>
+  <data name="DiscordTradeNumberSummary" xml:space="preserve">
+    <value>**Trade #{0}** - {1}</value>
+  </data>
+  <data name="DiscordTradeQueuedDescription" xml:space="preserve">
+    <value>Your trade request has been queued.
+**Queue Position**: {0}</value>
+  </data>
+  <data name="DiscordTradeQueuedTitle" xml:space="preserve">
+    <value>Trade Request Queued</value>
+  </data>
+  <data name="DiscordTradeResultExceptionConnection" xml:space="preserve">
+    <value>Connection exception</value>
+  </data>
+  <data name="DiscordTradeResultExceptionInternal" xml:space="preserve">
+    <value>Internal system exception</value>
+  </data>
+  <data name="DiscordTradeResultIllegalTrade" xml:space="preserve">
+    <value>Illegal trade</value>
+  </data>
+  <data name="DiscordTradeResultNoTrainerFound" xml:space="preserve">
+    <value>No trade partner was found</value>
+  </data>
+  <data name="DiscordTradeResultRecoverEnterUnionRoom" xml:space="preserve">
+    <value>Recovery while entering the Union Room</value>
+  </data>
+  <data name="DiscordTradeResultRecoverOpenBox" xml:space="preserve">
+    <value>Recovery while opening the box</value>
+  </data>
+  <data name="DiscordTradeResultRecoverPostLinkCode" xml:space="preserve">
+    <value>Recovery after link code</value>
+  </data>
+  <data name="DiscordTradeResultRecoverReturnOverworld" xml:space="preserve">
+    <value>Recovery while returning to the overworld</value>
+  </data>
+  <data name="DiscordTradeResultRecoverStart" xml:space="preserve">
+    <value>Recovery started</value>
+  </data>
+  <data name="DiscordTradeResultRoutineCancel" xml:space="preserve">
+    <value>Routine cancellation by the bot</value>
+  </data>
+  <data name="DiscordTradeResultSuccess" xml:space="preserve">
+    <value>Trade completed successfully</value>
+  </data>
+  <data name="DiscordTradeResultSuspiciousActivity" xml:space="preserve">
+    <value>Suspicious activity detected</value>
+  </data>
+  <data name="DiscordTradeResultTradeEvolveNotAllowed" xml:space="preserve">
+    <value>This Pokemon cannot evolve by trade</value>
+  </data>
+  <data name="DiscordTradeResultTrainerLeft" xml:space="preserve">
+    <value>The trade partner left the trade</value>
+  </data>
+  <data name="DiscordTradeResultTrainerOfferCanceledQuick" xml:space="preserve">
+    <value>The trade partner canceled the offer too quickly</value>
+  </data>
+  <data name="DiscordTradeResultTrainerRequestBad" xml:space="preserve">
+    <value>The trade partner request was invalid</value>
+  </data>
+  <data name="DiscordTradeResultTrainerTooSlow" xml:space="preserve">
+    <value>The trade partner was too slow</value>
+  </data>
+  <data name="DiscordTradeResultUserCanceled" xml:space="preserve">
+    <value>Trade canceled by the user</value>
+  </data>
+  <data name="DiscordTradeSpecialRequest" xml:space="preserve">
+    <value>Cloned Pokemon (Special Request)</value>
+  </data>
+  <data name="DiscordTradeStartDescription" xml:space="preserve">
+    <value>**Processing**: {0}
+**Trade ID**: {1}</value>
+  </data>
+  <data name="DiscordTradeStarting" xml:space="preserve">
+    <value>Starting trade...</value>
+  </data>
+  <data name="DiscordTradeStartingWithTitle" xml:space="preserve">
+    <value>Starting trade...
+{0} is on its way!</value>
+  </data>
+  <data name="DiscordTradeUpNextHidden" xml:space="preserve">
+    <value>Up Next: Hidden User</value>
+  </data>
+  <data name="DiscordTradeUpNextUser" xml:space="preserve">
+    <value>Up Next: {0}</value>
+  </data>
+  <data name="DiscordTradingStatusTitle" xml:space="preserve">
+    <value>{0}'s Trading Status</value>
+  </data>
+  <data name="DiscordTrainerInfoNotRecorded" xml:space="preserve">
+    <value>Trainer Info Not Yet Recorded</value>
+  </data>
+  <data name="DiscordTrainerLabel" xml:space="preserve">
+    <value>Trainer</value>
+  </data>
+  <data name="DiscordTutorialDmFailed" xml:space="preserve">
+    <value>❌ {0}, I couldn't send you a DM. Enable direct messages or use `{1}ayuda` here.</value>
+  </data>
+  <data name="DiscordTutorialDmSent" xml:space="preserve">
+    <value>✅ {0}, I sent the tutorial `{1}` by DM.</value>
+  </data>
+  <data name="DiscordUnableInterpretShowdown" xml:space="preserve">
+    <value>Oops! I wasn't able to interpret your message! If you intended to convert something, please double check what you're pasting!</value>
+  </data>
+  <data name="DiscordUnableLegalizeFile" xml:space="preserve">
+    <value>{0}: Unable to legalize.</value>
+  </data>
+  <data name="DiscordUnableParseShowdown" xml:space="preserve">
+    <value>Unable to interpret the Showdown Set because of the following line:
+{0}</value>
+  </data>
+  <data name="DiscordUnableParseSpecies" xml:space="preserve">
+    <value>Unable to parse Showdown set. Could not identify the Pokemon species.</value>
+  </data>
+  <data name="DiscordUnexpectedShowdownProblem" xml:space="preserve">
+    <value>Oops! An unexpected problem happened with this Showdown Set:
+```{0}```
+Error: {1}</value>
+  </data>
+  <data name="DiscordUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="DiscordUnknownGuild" xml:space="preserve">
+    <value>Unknown Guild</value>
+  </data>
+  <data name="DiscordUnknownSpecies" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="DiscordUpNextBatchInfo" xml:space="preserve">
+    <value>
+
+**Important:** This is a batch trade with {0} Pokemon. Please stay in the trade until all are completed!</value>
+  </data>
+  <data name="DiscordUpNextDescription" xml:space="preserve">
+    <value>Get ready, your trade will begin shortly.
+
+Current queue position: **{0}**.{1}</value>
+  </data>
+  <data name="DiscordUpNextFooter" xml:space="preserve">
+    <value>Estimated wait time: {0}</value>
+  </data>
+  <data name="DiscordUpNextTitle" xml:space="preserve">
+    <value>You're Up Next!</value>
+  </data>
+  <data name="DiscordUseRequestCommand" xml:space="preserve">
+    <value>Use `{0}{1} {2}` to request this {3}.</value>
+  </data>
+  <data name="DiscordUserAlreadyInQueue" xml:space="preserve">
+    <value>{0} - You are already in the queue!</value>
+  </data>
+  <data name="DiscordUserBannedFromBot" xml:space="preserve">
+    <value>❌ Sorry {0}, you are banned from using this bot.</value>
+  </data>
+  <data name="DiscordUserLabel" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="DiscordUserMentionRequired" xml:space="preserve">
+    <value>A user must be mentioned in order to do this.</value>
+  </data>
+  <data name="DiscordUserNotPermitted" xml:space="preserve">
+    <value>❌ Sorry {0}, you are not permitted to use this command.</value>
+  </data>
+  <data name="DiscordUserRequestLabel" xml:space="preserve">
+    <value>**User's Request**</value>
+  </data>
+  <data name="DiscordUserTradesCompact" xml:space="preserve">
+    <value>Trades: {0}</value>
+  </data>
+  <data name="DiscordUsersWaiting" xml:space="preserve">
+    <value>These are the users who are currently waiting:</value>
+  </data>
+  <data name="DiscordVersionMismatch" xml:space="preserve">
+    <value>Request refused: PKHeX and Auto-Legality Mod version mismatch.</value>
+  </data>
+  <data name="DiscordWaitEstimateBatch" xml:space="preserve">
+    <value>Wait Estimate: {0:F1} min(s) for batch</value>
+  </data>
+  <data name="DiscordWaitEstimateTrade" xml:space="preserve">
+    <value>Wait Estimate: {0:F1} min(s) for trade.</value>
+  </data>
+  <data name="DiscordWaitEstimateTradeNumber" xml:space="preserve">
+    <value>Estimated Time: {0:F1} min(s) for trade {1}/{2}.</value>
+  </data>
+  <data name="DiscordWaitingForUser" xml:space="preserve">
+    <value>I'm waiting for you{0}{1}! My IGN is **{2}**.</value>
+  </data>
+  <data name="DiscordYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="DiscordYesStatus" xml:space="preserve">
+    <value>✅ Yes</value>
+  </data>
+</root>

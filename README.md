@@ -51,6 +51,10 @@ It supports these games:
 
 The app includes bot start, stop, restart, and routine controls; per-game mode panels; queue and trade-status views; searchable logs; configurable themes; and update notices. Where configured, owners can also use Switch-control helpers, SysDVR, and the local web dashboard. The control panel is designed for Windows rather than a browser-only deployment.
 
+## Localization
+
+TradeDex uses shared English and Spanish .NET resource catalogs for app and web translations. See the [localization guide](docs/Localization.md) for adding and maintaining translations.
+
 ## Getting started
 
 1. Download the latest **`TradeDex_<version>.exe`** from [Releases](https://github.com/Daiivr/TradeDex/releases/latest). The release asset is a single, self-contained Windows x64 executable; there is no ZIP to unpack.

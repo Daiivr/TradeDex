@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AlertNoBotsReboot" xml:space="preserve">
+    <value>No hay bots configurados, pero se envio el comando de reinicio a todos los servicios de soporte.</value>
+  </data>
+  <data name="AlertNoBotsStart" xml:space="preserve">
+    <value>No hay bots configurados, pero todos los servicios de soporte se han iniciado.</value>
+  </data>
+  <data name="BotActions" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="BotMenuIdle" xml:space="preserve">
+    <value>Pausar bot</value>
+  </data>
+  <data name="BotMenuRebootStop" xml:space="preserve">
+    <value>Reiniciar + detener</value>
+  </data>
+  <data name="BotMenuRemove" xml:space="preserve">
+    <value>Eliminar bot</value>
+  </data>
+  <data name="BotMenuRestart" xml:space="preserve">
+    <value>Reiniciar bot</value>
+  </data>
+  <data name="BotMenuResume" xml:space="preserve">
+    <value>Reanudar bot</value>
+  </data>
+  <data name="BotMenuScreenOff" xml:space="preserve">
+    <value>Apagar pantalla</value>
+  </data>
+  <data name="BotMenuScreenOn" xml:space="preserve">
+    <value>Encender pantalla</value>
+  </data>
+  <data name="BotMenuStart" xml:space="preserve">
+    <value>Iniciar bot</value>
+  </data>
+  <data name="BotMenuStop" xml:space="preserve">
+    <value>Detener bot</value>
+  </data>
+  <data name="BotNotFound" xml:space="preserve">
+    <value>Bot no encontrado.</value>
+  </data>
+  <data name="BotRecoveryNotEnabled" xml:space="preserve">
+    <value>El servicio de recuperacion no esta activado para este bot.</value>
+  </data>
+  <data name="BotRecoveryStatusBody" xml:space="preserve">
+    <value>Bot: {0}
+Estado: {1}
+Intentos de recuperacion: {2}
+Cierres inesperados totales: {3}
+Recuperandose: {4}
+</value>
+  </data>
+  <data name="BotRecoveryStatusTitle" xml:space="preserve">
+    <value>Estado de recuperacion</value>
+  </data>
+  <data name="BotRestartConnectionPrompt" xml:space="preserve">
+    <value>Reiniciar la conexion?</value>
+  </data>
+  <data name="BotStatusDisconnected" xml:space="preserve">
+    <value>DESCONECTADO</value>
+  </data>
+  <data name="BotStatusError" xml:space="preserve">
+    <value>ERROR</value>
+  </data>
+  <data name="BotStatusIdle" xml:space="preserve">
+    <value>IDLE</value>
+  </data>
+  <data name="BotStatusIdling" xml:space="preserve">
+    <value>PASANDO A IDLE</value>
+  </data>
+  <data name="BotStatusPaused" xml:space="preserve">
+    <value>PAUSADO</value>
+  </data>
+  <data name="BotStatusRebooting" xml:space="preserve">
+    <value>REINICIANDO</value>
+  </data>
+  <data name="BotStatusRunning" xml:space="preserve">
+    <value>EJECUTANDO</value>
+  </data>
+  <data name="BotStatusStopped" xml:space="preserve">
+    <value>DETENIDO</value>
+  </data>
+  <data name="BotStatusStopping" xml:space="preserve">
+    <value>DETENIENDO</value>
+  </data>
+  <data name="BotStatusUnknown" xml:space="preserve">
+    <value>DESCONOCIDO</value>
+  </data>
+  <data name="BotUnknownConnection" xml:space="preserve">
+    <value>Conexion desconocida</value>
+  </data>
+  <data name="BotUnsupportedCommand" xml:space="preserve">
+    <value>Comando no compatible.</value>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>Si</value>
+  </data>
+  <data name="DownloadFonts" xml:space="preserve">
+    <value>Descargar fuentes</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>CARGANDO ...</value>
+  </data>
+</root>

@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Summary.0000" xml:space="preserve">
+    <value>Una combinacion de "ATK/SPA/SPE" o "6IV"</value>
+  </data>
+  <data name="Summary.0001" xml:space="preserve">
+    <value>Agrega un canal a la lista de canales que aceptan comandos.</value>
+  </data>
+  <data name="Summary.0002" xml:space="preserve">
+    <value>Agrega un comentario para un ID online baneado.</value>
+  </data>
+  <data name="Summary.0003" xml:space="preserve">
+    <value>Agrega un comentario para un ID de Discord en la lista negra.</value>
+  </data>
+  <data name="Summary.0004" xml:space="preserve">
+    <value>Agrega un ID de servidor a la lista negra de servidores del bot.</value>
+  </data>
+  <data name="Summary.0005" xml:space="preserve">
+    <value>Agrega el usuario mencionado al sudo global</value>
+  </data>
+  <data name="Summary.0006" xml:space="preserve">
+    <value>Banea a un usuario de los trades con una razon.</value>
+  </data>
+  <data name="Summary.0007" xml:space="preserve">
+    <value>Banea IDs online.</value>
+  </data>
+  <data name="Summary.0008" xml:space="preserve">
+    <value>Agrega IDs de Discord a la lista negra. (Util si el usuario no esta en el servidor).</value>
+  </data>
+  <data name="Summary.0009" xml:space="preserve">
+    <value>Agrega a la lista negra a un usuario de Discord mencionado.</value>
+  </data>
+  <data name="Summary.0010" xml:space="preserve">
+    <value>Puede ser Gigamax?</value>
+  </data>
+  <data name="Summary.0011" xml:space="preserve">
+    <value>Hace que todo el proceso se cierre por completo!</value>
+  </data>
+  <data name="Summary.0012" xml:space="preserve">
+    <value>Cambia como se controla la cola (manual/umbral/intervalo).</value>
+  </data>
+  <data name="Summary.0013" xml:space="preserve">
+    <value>Cambia la rutina del bot que se esta ejecutando (trades).</value>
+  </data>
+  <data name="Summary.0014" xml:space="preserve">
+    <value>Cambia el codigo de trade del usuario si el almacenamiento de codigos esta activado.</value>
+  </data>
+  <data name="Summary.0015" xml:space="preserve">
+    <value>Revisa la seed de un Pokemon.</value>
+  </data>
+  <data name="Summary.0016" xml:space="preserve">
+    <value>Revisa la posicion del usuario en la cola.</value>
+  </data>
+  <data name="Summary.0017" xml:space="preserve">
+    <value>Limpia todos los ajustes de logs.</value>
+  </data>
+  <data name="Summary.0018" xml:space="preserve">
+    <value>Limpia todos los ajustes de canales Echo para mensajes especiales.</value>
+  </data>
+  <data name="Summary.0019" xml:space="preserve">
+    <value>Elimina todos los usuarios de las colas de trade.</value>
+  </data>
+  <data name="Summary.0020" xml:space="preserve">
+    <value>Limpia y alterna funciones de la cola.</value>
+  </data>
+  <data name="Summary.0021" xml:space="preserve">
+    <value>Limpia los ajustes de logs en ese canal especifico.</value>
+  </data>
+  <data name="Summary.0022" xml:space="preserve">
+    <value>Limpia los ajustes Echo de mensajes especiales en ese canal especifico.</value>
+  </data>
+  <data name="Summary.0023" xml:space="preserve">
+    <value>Elimina al usuario de las colas de trade. No elimina al usuario si se esta procesando.</value>
+  </data>
+  <data name="Summary.0024" xml:space="preserve">
+    <value>Pulsa el boton especificado.</value>
+  </data>
+  <data name="Summary.0025" xml:space="preserve">
+    <value>Clona el Pokemon que muestras por Link Trade.</value>
+  </data>
+  <data name="Summary.0026" xml:space="preserve">
+    <value>IDs de Discord separados por coma</value>
+  </data>
+  <data name="Summary.0027" xml:space="preserve">
+    <value>IDs online separados por coma</value>
+  </data>
+  <data name="Summary.0028" xml:space="preserve">
+    <value>Ordena al bot activo pasar a Idle.</value>
+  </data>
+  <data name="Summary.0029" xml:space="preserve">
+    <value>Copia todos los canales de ChannelWhitelist a AnnouncementChannel.</value>
+  </data>
+  <data name="Summary.0030" xml:space="preserve">
+    <value>Elimina el codigo de trade guardado del usuario.</value>
+  </data>
+  <data name="Summary.0031" xml:space="preserve">
+    <value>ID de usuario de Discord</value>
+  </data>
+  <data name="Summary.0032" xml:space="preserve">
+    <value>Muestra instrucciones de uso del modulo HOME-Ready.</value>
+  </data>
+  <data name="Summary.0033" xml:space="preserve">
+    <value>Muestra los detalles de los archivos Pokemon en el pool aleatorio.</value>
+  </data>
+  <data name="Summary.0034" xml:space="preserve">
+    <value>Muestra tu tarjeta de perfil de TradeDex.</value>
+  </data>
+  <data name="Summary.0035" xml:space="preserve">
+    <value>Modulo de pool de distribucion</value>
+  </data>
+  <data name="Summary.0036" xml:space="preserve">
+    <value>Descarga un PKM listo para HOME y lo agrega a la cola de trade.</value>
+  </data>
+  <data name="Summary.0037" xml:space="preserve">
+    <value>Descarga un archivo PKM listo para HOME por su numero en la lista.</value>
+  </data>
+  <data name="Summary.0038" xml:space="preserve">
+    <value>Descarga adjuntos battle-ready desde la carpeta especificada y los agrega a la cola de trade.</value>
+  </data>
+  <data name="Summary.0039" xml:space="preserve">
+    <value>Descarga adjuntos de evento desde EventsFolder y los agrega a la cola de trade.</value>
+  </data>
+  <data name="Summary.0040" xml:space="preserve">
+    <value>Descarga el evento solicitado como archivo pk y lo envia al usuario. Opcionalmente, especifica el idioma.</value>
+  </data>
+  <data name="Summary.0041" xml:space="preserve">
+    <value>Descarga adjuntos de eventos wondercard de la generacion especificada y los agrega a la cola de trade.</value>
+  </data>
+  <data name="Summary.0042" xml:space="preserve">
+    <value>Dumpea el Pokemon que muestras por Link Trade.</value>
+  </data>
+  <data name="Summary.0043" xml:space="preserve">
+    <value>Muestra los ajustes de logs.</value>
+  </data>
+  <data name="Summary.0044" xml:space="preserve">
+    <value>Muestra los ajustes de mensajes especiales (Echo).</value>
+  </data>
+  <data name="Summary.0045" xml:space="preserve">
+    <value>Activa o desactiva el sistema de recuperacion.</value>
+  </data>
+  <data name="Summary.0046" xml:space="preserve">
+    <value>Obtiene un set de Smogon para el Pokemon y juego especificados.</value>
+  </data>
+  <data name="Summary.0047" xml:space="preserve">
+    <value>Corrige el OT y apodo del Pokemon que muestras por Link Trade si se detecta publicidad.</value>
+  </data>
+  <data name="Summary.0048" xml:space="preserve">
+    <value>Olvida usuarios encontrados previamente.</value>
+  </data>
+  <data name="Summary.0049" xml:space="preserve">
+    <value>Genera un equipo desde una URL de pokepaste y lo envia como archivos por DM.</value>
+  </data>
+  <data name="Summary.0050" xml:space="preserve">
+    <value>Generacion/Formato</value>
+  </data>
+  <data name="Summary.0051" xml:space="preserve">
+    <value>Obtiene el estado del entorno del bot.</value>
+  </data>
+  <data name="Summary.0052" xml:space="preserve">
+    <value>Obtiene el estado de los bots.</value>
+  </data>
+  <data name="Summary.0053" xml:space="preserve">
+    <value>Direccion IP del bot</value>
+  </data>
+  <data name="Summary.0054" xml:space="preserve">
+    <value>Ignorar AutoOT</value>
+  </data>
+  <data name="Summary.0055" xml:space="preserve">
+    <value>Nombre del item y cantidad, ej. 'Life Orb 6'</value>
+  </data>
+  <data name="Summary.0056" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Summary.0057" xml:space="preserve">
+    <value>Inicia PKHeX en la PC host del bot.</value>
+  </data>
+  <data name="Summary.0058" xml:space="preserve">
+    <value>Sale de todos los servidores en los que esta el bot.</value>
+  </data>
+  <data name="Summary.0059" xml:space="preserve">
+    <value>Sale del servidor segun el ID proporcionado.</value>
+  </data>
+  <data name="Summary.0060" xml:space="preserve">
+    <value>Sale del servidor actual.</value>
+  </data>
+  <data name="Summary.0061" xml:space="preserve">
+    <value>Lista de Showdown Sets separados por '---'</value>
+  </data>
+  <data name="Summary.0062" xml:space="preserve">
+    <value>Lista todos los servidores donde esta el bot.</value>
+  </data>
+  <data name="Summary.0063" xml:space="preserve">
+    <value>Lista archivos HOME-Ready disponibles con filtros y paginacion.</value>
+  </data>
+  <data name="Summary.0064" xml:space="preserve">
+    <value>Lista archivos battle-ready disponibles, filtrados por letra o texto, y envia la lista por DM.</value>
+  </data>
+  <data name="Summary.0065" xml:space="preserve">
+    <value>Lista archivos de evento disponibles, filtrados por letra o texto, y envia la lista por DM.</value>
+  </data>
+  <data name="Summary.0066" xml:space="preserve">
+    <value>Lista eventos wondercard disponibles por generacion o juego, o solicita un evento especifico si se da un numero.</value>
+  </data>
+  <data name="Summary.0067" xml:space="preserve">
+    <value>Hace que todos los bots que esperan confirmacion continuen.</value>
+  </data>
+  <data name="Summary.0068" xml:space="preserve">
+    <value>Hace que el bot envie logs al canal.</value>
+  </data>
+  <data name="Summary.0069" xml:space="preserve">
+    <value>Hace que el bot registre inicios de trade en el canal.</value>
+  </data>
+  <data name="Summary.0070" xml:space="preserve">
+    <value>Hace que el bot abra Switch Remote for PC, un control GUI para tu Switch.</value>
+  </data>
+  <data name="Summary.0071" xml:space="preserve">
+    <value>Hace que el bot publique embeds de raids en el canal.</value>
+  </data>
+  <data name="Summary.0072" xml:space="preserve">
+    <value>Hace que el bot responda para indicar que esta funcionando.</value>
+  </data>
+  <data name="Summary.0073" xml:space="preserve">
+    <value>Hace que el bot intercambie varios Pokemon de la lista proporcionada, hasta un maximo de 4 trades.</value>
+  </data>
+  <data name="Summary.0074" xml:space="preserve">
+    <value>Hace que el bot intercambie el archivo adjunto con el usuario mencionado.</value>
+  </data>
+  <data name="Summary.0075" xml:space="preserve">
+    <value>Hace que el bot te intercambie un Ditto con spread e idioma solicitados.</value>
+  </data>
+  <data name="Summary.0076" xml:space="preserve">
+    <value>Hace que el bot te intercambie un Pokemon convertido desde el Showdown Set proporcionado.</value>
+  </data>
+  <data name="Summary.0077" xml:space="preserve">
+    <value>Hace que el bot te intercambie un Pokemon con el item solicitado.</value>
+  </data>
+  <data name="Summary.0078" xml:space="preserve">
+    <value>Hace que el bot te intercambie un Pokemon sin mostrar detalles del embed de trade.</value>
+  </data>
+  <data name="Summary.0079" xml:space="preserve">
+    <value>Hace que el bot te intercambie un Ditto personalizable. Argumentos opcionales en cualquier orden: IVs, idioma, naturaleza, Shiny, OT/TID/SID[/genero] y juego de origen. Sin argumentos genera un Ditto Shiny.</value>
+  </data>
+  <data name="Summary.0080" xml:space="preserve">
+    <value>Hace que el bot te intercambie el archivo adjunto sin mostrar detalles del embed de trade.</value>
+  </data>
+  <data name="Summary.0081" xml:space="preserve">
+    <value>Hace que el bot te intercambie el archivo adjunto.</value>
+  </data>
+  <data name="Summary.0082" xml:space="preserve">
+    <value>Hace que el bot te intercambie la especie predeterminada de item trade con el item solicitado, varias veces en lote.</value>
+  </data>
+  <data name="Summary.0083" xml:space="preserve">
+    <value>Hace que el bot te intercambie el archivo Pokemon proporcionado.</value>
+  </data>
+  <data name="Summary.0084" xml:space="preserve">
+    <value>Hace que el bot te intercambie el archivo proporcionado sin mostrar detalles del embed de trade.</value>
+  </data>
+  <data name="Summary.0085" xml:space="preserve">
+    <value>Muestra la informacion del perfil de un usuario, con detalles sensibles visibles solo para el propietario del perfil.</value>
+  </data>
+  <data name="Summary.0086" xml:space="preserve">
+    <value>Naturaleza</value>
+  </data>
+  <data name="Summary.0087" xml:space="preserve">
+    <value>Nuevo codigo de trade de 8 digitos</value>
+  </data>
+  <data name="Summary.0088" xml:space="preserve">
+    <value>Nuevo codigo de trade para guardar.</value>
+  </data>
+  <data name="Summary.0089" xml:space="preserve">
+    <value>Numero de Mystery Eggs</value>
+  </data>
+  <data name="Summary.0090" xml:space="preserve">
+    <value>Numero de Pokemon misteriosos</value>
+  </data>
+  <data name="Summary.0091" xml:space="preserve">
+    <value>Numero de huevos (1-4)</value>
+  </data>
+  <data name="Summary.0092" xml:space="preserve">
+    <value>Opcional: IVs, idioma, naturaleza, Shiny, OT/TID/SID[/genero] y juego de origen</value>
+  </data>
+  <data name="Summary.0093" xml:space="preserve">
+    <value>Especie de Pokemon</value>
+  </data>
+  <data name="Summary.0094" xml:space="preserve">
+    <value>Muestra una lista de usuarios encontrados previamente.</value>
+  </data>
+  <data name="Summary.0095" xml:space="preserve">
+    <value>Muestra la lista de IDs online baneados.</value>
+  </data>
+  <data name="Summary.0096" xml:space="preserve">
+    <value>Muestra la lista de usuarios de Discord en la lista negra.</value>
+  </data>
+  <data name="Summary.0097" xml:space="preserve">
+    <value>Muestra el siguiente frame shiny de la seed proporcionada.</value>
+  </data>
+  <data name="Summary.0098" xml:space="preserve">
+    <value>Muestra los usuarios en la cola de Clone.</value>
+  </data>
+  <data name="Summary.0099" xml:space="preserve">
+    <value>Muestra los usuarios en la cola de Dump.</value>
+  </data>
+  <data name="Summary.0100" xml:space="preserve">
+    <value>Muestra los usuarios en la cola de FixOT.</value>
+  </data>
+  <data name="Summary.0101" xml:space="preserve">
+    <value>Muestra los usuarios en la cola de Seed Check.</value>
+  </data>
+  <data name="Summary.0102" xml:space="preserve">
+    <value>Muestra los usuarios en las colas de trade.</value>
+  </data>
+  <data name="Summary.0103" xml:space="preserve">
+    <value>Modo de cola</value>
+  </data>
+  <data name="Summary.0104" xml:space="preserve">
+    <value>Encola nuevos trades Clone</value>
+  </data>
+  <data name="Summary.0105" xml:space="preserve">
+    <value>Encola nuevos trades Dump</value>
+  </data>
+  <data name="Summary.0106" xml:space="preserve">
+    <value>Encola nuevos trades con Link Code</value>
+  </data>
+  <data name="Summary.0107" xml:space="preserve">
+    <value>Encola nuevos trades Seed Check</value>
+  </data>
+  <data name="Summary.0108" xml:space="preserve">
+    <value>Recarga el pool del bot desde la carpeta configurada.</value>
+  </data>
+  <data name="Summary.0109" xml:space="preserve">
+    <value>Controla un bot remotamente.</value>
+  </data>
+  <data name="Summary.0110" xml:space="preserve">
+    <value>Elimina IDs de Discord de la lista negra. (Util si el usuario no esta en el servidor).</value>
+  </data>
+  <data name="Summary.0111" xml:space="preserve">
+    <value>Elimina un canal de la lista de canales que aceptan comandos.</value>
+  </data>
+  <data name="Summary.0112" xml:space="preserve">
+    <value>Elimina de la lista negra a un usuario de Discord mencionado.</value>
+  </data>
+  <data name="Summary.0113" xml:space="preserve">
+    <value>Elimina un ID de servidor de la lista negra de servidores del bot.</value>
+  </data>
+  <data name="Summary.0114" xml:space="preserve">
+    <value>Elimina el usuario mencionado del sudo global</value>
+  </data>
+  <data name="Summary.0115" xml:space="preserve">
+    <value>Reinicia el estado de recuperacion de un bot especifico.</value>
+  </data>
+  <data name="Summary.0116" xml:space="preserve">
+    <value>Reinicia los bots activos.</value>
+  </data>
+  <data name="Summary.0117" xml:space="preserve">
+    <value>Devuelve el enlace de stream del host.</value>
+  </data>
+  <data name="Summary.0118" xml:space="preserve">
+    <value>Nombre del enum de rutina</value>
+  </data>
+  <data name="Summary.0119" xml:space="preserve">
+    <value>Saluda al bot y recibe una respuesta.</value>
+  </data>
+  <data name="Summary.0120" xml:space="preserve">
+    <value>Envia un mensaje directo a un usuario especifico.</value>
+  </data>
+  <data name="Summary.0121" xml:space="preserve">
+    <value>Envia un mensaje a un canal especifico.</value>
+  </data>
+  <data name="Summary.0122" xml:space="preserve">
+    <value>Envia un anuncio a todos los EchoChannels agregados por el comando aec.</value>
+  </data>
+  <data name="Summary.0123" xml:space="preserve">
+    <value>Configura tu frase personal del perfil de TradeDex.</value>
+  </data>
+  <data name="Summary.0124" xml:space="preserve">
+    <value>Cambia el avatar del bot a un GIF especifico.</value>
+  </data>
+  <data name="Summary.0125" xml:space="preserve">
+    <value>Mueve el stick a la posicion especificada.</value>
+  </data>
+  <data name="Summary.0126" xml:space="preserve">
+    <value>Debe ser Alpha?</value>
+  </data>
+  <data name="Summary.0127" xml:space="preserve">
+    <value>Debe ser shiny?</value>
+  </data>
+  <data name="Summary.0128" xml:space="preserve">
+    <value>Showdown Set</value>
+  </data>
+  <data name="Summary.0129" xml:space="preserve">
+    <value>Muestra un embed de la cola actual con especie, tipo de trade y usuario.</value>
+  </data>
+  <data name="Summary.0130" xml:space="preserve">
+    <value>Muestra una guia interactiva para los comandos mas usados.</value>
+  </data>
+  <data name="Summary.0131" xml:space="preserve">
+    <value>Muestra informacion general del bot, versiones y entorno de ejecucion.</value>
+  </data>
+  <data name="Summary.0132" xml:space="preserve">
+    <value>Muestra informacion sobre un comando especifico.</value>
+  </data>
+  <data name="Summary.0133" xml:space="preserve">
+    <value>Muestra los comandos disponibles.</value>
+  </data>
+  <data name="Summary.0134" xml:space="preserve">
+    <value>Muestra la configuracion actual de recuperacion.</value>
+  </data>
+  <data name="Summary.0135" xml:space="preserve">
+    <value>Muestra el enlace de donacion del host, con barra de progreso si esta activada.</value>
+  </data>
+  <data name="Summary.0136" xml:space="preserve">
+    <value>Muestra el estado de recuperacion de todos los bots.</value>
+  </data>
+  <data name="Summary.0137" xml:space="preserve">
+    <value>Muestra tu conteo actual de trades y estado de medalla</value>
+  </data>
+  <data name="Summary.0138" xml:space="preserve">
+    <value>Inicia el bot activo.</value>
+  </data>
+  <data name="Summary.0139" xml:space="preserve">
+    <value>Detiene el bot activo.</value>
+  </data>
+  <data name="Summary.0140" xml:space="preserve">
+    <value>Guarda un codigo de trade para el usuario.</value>
+  </data>
+  <data name="Summary.0141" xml:space="preserve">
+    <value>Toma y envia un GIF desde la Switch configurada.</value>
+  </data>
+  <data name="Summary.0142" xml:space="preserve">
+    <value>Toma y envia una captura desde la Switch configurada.</value>
+  </data>
+  <data name="Summary.0143" xml:space="preserve">
+    <value>Cuenta un chiste aleatorio o insulta al usuario.</value>
+  </data>
+  <data name="Summary.0144" xml:space="preserve">
+    <value>El comando del que quieres informacion.</value>
+  </data>
+  <data name="Summary.0145" xml:space="preserve">
+    <value>Activa o desactiva la capacidad de unirse a la cola de trade.</value>
+  </data>
+  <data name="Summary.0146" xml:space="preserve">
+    <value>Codigo de trade</value>
+  </data>
+  <data name="Summary.0147" xml:space="preserve">
+    <value>Codigo de trade para guardar.</value>
+  </data>
+  <data name="Summary.0148" xml:space="preserve">
+    <value>Intercambia un huevo generado desde un Pokemon aleatorio.</value>
+  </data>
+  <data name="Summary.0149" xml:space="preserve">
+    <value>Intercambia un huevo generado desde el nombre de Pokemon proporcionado.</value>
+  </data>
+  <data name="Summary.0150" xml:space="preserve">
+    <value>Intercambia varios Mystery Eggs a la vez (hasta 4).</value>
+  </data>
+  <data name="Summary.0151" xml:space="preserve">
+    <value>Intercambia varios Mystery Eggs usando el flujo estandar de batch trade con un solo embed resumen.</value>
+  </data>
+  <data name="Summary.0152" xml:space="preserve">
+    <value>Intercambia varios Pokemon misteriosos a la vez usando el flujo estandar de batch trade.</value>
+  </data>
+  <data name="Summary.0153" xml:space="preserve">
+    <value>Intenta convertir el Showdown Set al formato RegenTemplate.</value>
+  </data>
+  <data name="Summary.0154" xml:space="preserve">
+    <value>Intenta obtener informacion sobre la propiedad solicitada.</value>
+  </data>
+  <data name="Summary.0155" xml:space="preserve">
+    <value>Intenta legalizar los datos pkm adjuntos y generar RegenTemplate.</value>
+  </data>
+  <data name="Summary.0156" xml:space="preserve">
+    <value>Apaga la pantalla</value>
+  </data>
+  <data name="Summary.0157" xml:space="preserve">
+    <value>Apaga la pantalla en todos los bots conectados</value>
+  </data>
+  <data name="Summary.0158" xml:space="preserve">
+    <value>Enciende la pantalla</value>
+  </data>
+  <data name="Summary.0159" xml:space="preserve">
+    <value>Enciende la pantalla en todos los bots conectados</value>
+  </data>
+  <data name="Summary.0160" xml:space="preserve">
+    <value>Actualiza el codigo de trade guardado del usuario.</value>
+  </data>
+  <data name="Summary.0161" xml:space="preserve">
+    <value>Sube un .zip/.rar/.7z con archivos PKM para intercambiar varios Pokemon a la vez.</value>
+  </data>
+  <data name="Summary.0162" xml:space="preserve">
+    <value>Sube un archivo txt/csv/rtf/docx/pdf con Showdown Sets y luego selecciona que Pokemon intercambiar (soporta batch trading).</value>
+  </data>
+  <data name="Summary.0163" xml:space="preserve">
+    <value>Nombre de usuario de la persona a limpiar</value>
+  </data>
+  <data name="Summary.0164" xml:space="preserve">
+    <value>Verifica la legalidad del adjunto con salida detallada.</value>
+  </data>
+  <data name="Summary.0165" xml:space="preserve">
+    <value>Verifica la legalidad del adjunto.</value>
+  </data>
+  <data name="Summary.0166" xml:space="preserve">
+    <value>Muestra un set Pokemon especifico de tu archivo TextTrade pendiente por numero.</value>
+  </data>
+  <data name="Summary.0167" xml:space="preserve">
+    <value>Muestra un PKM HOME-ready en formato Showdown antes de descargarlo.</value>
+  </data>
+  <data name="Summary.0168" xml:space="preserve">
+    <value>alfa</value>
+  </data>
+  <data name="Summary.0169" xml:space="preserve">
+    <value>ball</value>
+  </data>
+  <data name="Summary.0170" xml:space="preserve">
+    <value>evs</value>
+  </data>
+  <data name="Summary.0171" xml:space="preserve">
+    <value>gigantamax</value>
+  </data>
+  <data name="Summary.0172" xml:space="preserve">
+    <value>item</value>
+  </data>
+  <data name="Summary.0173" xml:space="preserve">
+    <value>ivs</value>
+  </data>
+  <data name="Summary.0174" xml:space="preserve">
+    <value>nivel</value>
+  </data>
+  <data name="Summary.0175" xml:space="preserve">
+    <value>naturaleza</value>
+  </data>
+  <data name="Summary.0176" xml:space="preserve">
+    <value>codigoNuevo</value>
+  </data>
+  <data name="Summary.0177" xml:space="preserve">
+    <value>pokemon</value>
+  </data>
+  <data name="Summary.0178" xml:space="preserve">
+    <value>shiny</value>
+  </data>
+  <data name="Summary.0179" xml:space="preserve">
+    <value>tipo tera</value>
+  </data>
+</root>

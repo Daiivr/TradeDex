@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LogBooleanFalse" xml:space="preserve">
+    <value>falso</value>
+  </data>
+  <data name="LogBooleanTrue" xml:space="preserve">
+    <value>verdadero</value>
+  </data>
+  <data name="LogBotConfigReadError" xml:space="preserve">
+    <value>Error leyendo el archivo de configuracion: {0}</value>
+  </data>
+  <data name="LogBotInitializationComplete" xml:space="preserve">
+    <value>Inicializacion del bot completa</value>
+  </data>
+  <data name="LogConvertTrainerOverrideFinal" xml:space="preserve">
+    <value>Conversión TrainerOverride: OT final={0} | TID final={1} | SID final={2} | género de OT final={3} | legal={4}</value>
+  </data>
+  <data name="LogConvertTrainerOverrideNotRequested" xml:space="preserve">
+    <value>Conversión TrainerOverride: no se solicitó reemplazar los datos; se conservan los valores predeterminados de ALM. Estado del reemplazo={0}</value>
+  </data>
+  <data name="LogConvertTrainerOverrideRequested" xml:space="preserve">
+    <value>Conversión TrainerOverride: OT solicitado={0} | TID solicitado={1} | SID solicitado={2} | género de OT solicitado={3} | especie={4} | OT anterior={5} | TID anterior={6} | SID anterior={7} | género de OT anterior={8}</value>
+  </data>
+  <data name="LogConvertTrainerOverrideReverted" xml:space="preserve">
+    <value>Conversión TrainerOverride: revertida porque falló la legalidad: {0}</value>
+  </data>
+  <data name="LogConvertTrainerOverrideSkipped" xml:space="preserve">
+    <value>Conversión TrainerOverride: omitida porque AllowTrainerDataOverride está deshabilitado. Se ignora OT solicitado={0} | TID={1} | SID={2} | especie={3}</value>
+  </data>
+  <data name="LogEchoAnnouncementFailed" xml:space="preserve">
+    <value>No se pudo enviar el anuncio al canal {0}: {1}</value>
+  </data>
+  <data name="LogEchoChannelAccessFailed" xml:space="preserve">
+    <value>No se pudo encontrar o acceder al canal {0}</value>
+  </data>
+  <data name="LogEchoEmbedFailed" xml:space="preserve">
+    <value>No se pudo enviar el embed al canal '{0}' (Intento {1}): {2}</value>
+  </data>
+  <data name="LogEchoMessageFailed" xml:space="preserve">
+    <value>No se pudo enviar el mensaje al canal '{0}' (Intento {1}): {2}</value>
+  </data>
+  <data name="LogEchoQueueStatusFailed" xml:space="preserve">
+    <value>No se pudo enviar el estado de cola al canal {0}: {1}</value>
+  </data>
+  <data name="LogErrorExecutingCommand" xml:space="preserve">
+    <value>Error ejecutando comando: {0}</value>
+  </data>
+  <data name="LogErrorSendingMessage" xml:space="preserve">
+    <value>Error enviando mensaje: {0}</value>
+  </data>
+  <data name="LogExecutingCommand" xml:space="preserve">
+    <value>Ejecutando comando desde {0}#{1}:@{2}. Contenido: {3}</value>
+  </data>
+  <data name="LogFullBatchTradeErrorLogFailed" xml:space="preserve">
+    <value>No se pudo enviar el log completo de error de batch trade al canal {0}: {1}</value>
+  </data>
+  <data name="LogFullTradeErrorLogFailed" xml:space="preserve">
+    <value>No se pudo enviar el log completo de error de trade al canal {0}: {1}</value>
+  </data>
+  <data name="LogGatewayHandlerBlocking" xml:space="preserve">
+    <value>Un handler MessageReceived esta bloqueando la tarea del gateway. Metodo: HandleMessageAsync, Tiempo de ejecucion: {0}ms, Contenido del mensaje: {1}...</value>
+  </data>
+  <data name="LogHomeFallbackSucceeded" xml:space="preserve">
+    <value>{0}: fallback de HOME exitoso desde {1} (Version={2})</value>
+  </data>
+  <data name="LogInteractionHandleError" xml:space="preserve">
+    <value>Error manejando interaccion: {0}</value>
+  </data>
+  <data name="LogLanguageChanged" xml:space="preserve">
+    <value>Idioma cambiado a {0}</value>
+  </data>
+  <data name="LogLoggingEchoLoaded" xml:space="preserve">
+    <value>Canales de logs y Echo cargados!</value>
+  </data>
+  <data name="LogMissingMessagePermission" xml:space="preserve">
+    <value>Faltan permisos para manejar un mensaje en el canal {0}</value>
+  </data>
+  <data name="LogMissingSendPermission" xml:space="preserve">
+    <value>Faltan permisos para enviar mensaje en el canal {0}</value>
+  </data>
+  <data name="LogMysteryMonAllSpeciesFailed" xml:space="preserve">
+    <value>[MysteryMon] Fallaron todos los intentos de especies; devolviendo null</value>
+  </data>
+  <data name="LogMysteryMonBatchError" xml:space="preserve">
+    <value>Error en lote MysteryMon: {0}</value>
+  </data>
+  <data name="LogMysteryMonLegalityRetry" xml:space="preserve">
+    <value>[MysteryMon] La especie {0} fallo la revision final de legalidad; reintentando ciclo externo</value>
+  </data>
+  <data name="LogMysteryMonNoPersonalTable" xml:space="preserve">
+    <value>[MysteryMon] No hay tabla personal disponible para {0}</value>
+  </data>
+  <data name="LogMysteryMonStepFailed" xml:space="preserve">
+    <value>[MysteryMon] Paso '{0}' -&gt; FALLO despues de {1} intentos</value>
+  </data>
+  <data name="LogMysteryMonStepOk" xml:space="preserve">
+    <value>[MysteryMon] Paso '{0}' -&gt; OK en el intento {1}</value>
+  </data>
+  <data name="LogRecoveryNotificationFailed" xml:space="preserve">
+    <value>No se pudo enviar la notificacion de recuperacion a Discord: {0}</value>
+  </data>
+  <data name="LogRestartingAllConsoles" xml:space="preserve">
+    <value>Reiniciando todas las consolas...</value>
+  </data>
+  <data name="LogSlashCommandsRegisterFailed" xml:space="preserve">
+    <value>No se pudieron registrar los comandos slash: {0}</value>
+  </data>
+  <data name="LogSlashCommandsRegistered" xml:space="preserve">
+    <value>Comandos slash registrados globalmente!</value>
+  </data>
+  <data name="LogSmogonGenericError" xml:space="preserve">
+    <value>Excepcion al extraer datos: {0}</value>
+  </data>
+  <data name="LogSmogonHttpError" xml:space="preserve">
+    <value>HttpRequestException al extraer datos: {0}</value>
+  </data>
+  <data name="LogSmogonScrapeError" xml:space="preserve">
+    <value>Ocurrio un error al extraer el set de Smogon: {0}</value>
+  </data>
+  <data name="LogStartingAllBots" xml:space="preserve">
+    <value>Iniciando todos los bots...</value>
+  </data>
+  <data name="LogTradeModuleLegalityFail" xml:space="preserve">
+    <value>Fallo de legalidad en TradeModule: especie={0} forma={1} ubicacion={2} ot='{3}' shiny={4} shinyXor={5} resultado='{6}' | {7}</value>
+  </data>
+  <data name="LogTradeStartFailed" xml:space="preserve">
+    <value>Fallo la notificacion de inicio de trade: {0}</value>
+  </data>
+  <data name="LogTradeStartSkipped" xml:space="preserve">
+    <value>Notificacion de inicio de trade omitida (Discord {0}): {1}</value>
+  </data>
+  <data name="LogTradeTrainerOverrideFinal" xml:space="preserve">
+    <value>Intercambio TrainerOverride: OT final={0} | TID final={1} | SID final={2} | legal={3}</value>
+  </data>
+  <data name="LogTradeTrainerOverrideRequested" xml:space="preserve">
+    <value>Intercambio TrainerOverride: OT solicitado={0} | TID solicitado={1} | SID solicitado={2} | especie={3} | OT anterior={4} | TID anterior={5} | SID anterior={6}</value>
+  </data>
+  <data name="LogTradeTrainerOverrideReverted" xml:space="preserve">
+    <value>Intercambio TrainerOverride: revertido porque falló la legalidad: {0}</value>
+  </data>
+  <data name="LogTradeTrainerOverrideSkipped" xml:space="preserve">
+    <value>Intercambio TrainerOverride: omitido porque AllowTrainerDataOverride está deshabilitado. Se ignora OT solicitado={0} | TID={1} | SID={2} | especie={3}</value>
+  </data>
+  <data name="LogTrainerGenderFemale" xml:space="preserve">
+    <value>femenino</value>
+  </data>
+  <data name="LogTrainerGenderMale" xml:space="preserve">
+    <value>masculino</value>
+  </data>
+  <data name="LogTrainerGenderNone" xml:space="preserve">
+    <value>ninguno</value>
+  </data>
+  <data name="LogTrainerOverrideStateEmpty" xml:space="preserve">
+    <value>vacío</value>
+  </data>
+  <data name="LogTrainerOverrideStateNull" xml:space="preserve">
+    <value>nulo</value>
+  </data>
+  <data name="LogUnhandledHandleMessage" xml:space="preserve">
+    <value>Excepcion no controlada en HandleMessageAsync: {0}</value>
+  </data>
+  <data name="LogWc8ConvertToPkm" xml:space="preserve">
+    <value>WC8 ConvertToPKM: archivo={0} valido={1} evento_fateful={2} shiny={3}</value>
+  </data>
+  <data name="LogWc8ConvertToPkmError" xml:space="preserve">
+    <value>Error WC8 ConvertToPKM: {0}</value>
+  </data>
+  <data name="LogZaIvApplied" xml:space="preserve">
+    <value>{0}: IV {1} aplicados mediante semilla (EC {2:X8}) en {3:0}ms (naturaleza {4}, naturaleza de estadísticas {5}).</value>
+  </data>
+  <data name="LogZaIvFixed" xml:space="preserve">
+    <value>{0}: este encuentro tiene IV fijos; no se pueden aplicar IV personalizados.</value>
+  </data>
+  <data name="LogZaIvIllegalSeed" xml:space="preserve">
+    <value>{0}: la semilla (EC {1:X8}) coincidió con los IV, pero no pasó la comprobación de legalidad:
+{2}</value>
+  </data>
+  <data name="LogZaIvNoSeed" xml:space="preserve">
+    <value>{0}: no se encontró una semilla para los IV {1} ({2} estadísticas ligadas a la semilla) en {3:0.0}s.</value>
+  </data>
+  <data name="LogZaIvSearchTooLarge" xml:space="preserve">
+    <value>{0}: los IV {1} requieren aproximadamente 2^{2} semillas{3}; la búsqueda es demasiado grande y se conservan los IV generados.</value>
+  </data>
+  <data name="LogZaIvShinySuffix" xml:space="preserve">
+    <value> (variocolor)</value>
+  </data>
+  <data name="LogZaNatureRequestedIllegalMintApplied" xml:space="preserve">
+    <value>{0}: la naturaleza solicitada {1} es ilegal para este encuentro. Menta aplicada: Nature={2}, StatNature={3}.</value>
+  </data>
+  <data name="LogZaNatureRequestedIllegalMintRestricted" xml:space="preserve">
+    <value>{0}: la naturaleza solicitada {1} es ilegal y las mentas estan restringidas para este encuentro. Conservando Nature={2}, StatNature={3} forzadas.</value>
+  </data>
+  <data name="LogZaNatureRequestedLegalApplied" xml:space="preserve">
+    <value>{0}: la naturaleza solicitada {1} es legal - aplicada.</value>
+  </data>
+</root>

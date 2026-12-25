@@ -1,0 +1,3387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CuratedSpanishSettingNames.0000" xml:space="preserve">
+    <value>Anti Idle</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0001" xml:space="preserve">
+    <value>Logging Enabled</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0002" xml:space="preserve">
+    <value>Max Archive Files</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0003" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0004" xml:space="preserve">
+    <value>Skip Console Bot Creation</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0005" xml:space="preserve">
+    <value>Use Keyboard</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0006" xml:space="preserve">
+    <value>Distribute Folder</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0007" xml:space="preserve">
+    <value>Dump</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0008" xml:space="preserve">
+    <value>Dump Folder</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0009" xml:space="preserve">
+    <value>HOME Ready PKM Folder</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0010" xml:space="preserve">
+    <value>PKHeX Directory</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0011" xml:space="preserve">
+    <value>PKHe X Directory</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0012" xml:space="preserve">
+    <value>Switch Remote For PC</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0013" xml:space="preserve">
+    <value>Distribute While Idle</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0014" xml:space="preserve">
+    <value>Ledy Quit If No Match</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0015" xml:space="preserve">
+    <value>Ledy Species</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0016" xml:space="preserve">
+    <value>Random Code</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0017" xml:space="preserve">
+    <value>Remain In Union Room BDSP</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0018" xml:space="preserve">
+    <value>Shuffled</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0019" xml:space="preserve">
+    <value>Synchronize Bots</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0020" xml:space="preserve">
+    <value>Synchronize Delay Barrier</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0021" xml:space="preserve">
+    <value>Synchronize Timeout</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0022" xml:space="preserve">
+    <value>Trade Code</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0023" xml:space="preserve">
+    <value>Allow Batch Commands</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0024" xml:space="preserve">
+    <value>Allow Trainer Data Override</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0025" xml:space="preserve">
+    <value>Disallow Non Natives</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0026" xml:space="preserve">
+    <value>Disallow Tracked</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0027" xml:space="preserve">
+    <value>Enable Easter Eggs</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0028" xml:space="preserve">
+    <value>Enable HOME Tracker Check</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0029" xml:space="preserve">
+    <value>Force Level100for50</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0030" xml:space="preserve">
+    <value>Force Specified Ball</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0031" xml:space="preserve">
+    <value>Game Version Priority</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0032" xml:space="preserve">
+    <value>Generate Language</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0033" xml:space="preserve">
+    <value>Generate Path Trainer Info</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0034" xml:space="preserve">
+    <value>Generate SID16</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0035" xml:space="preserve">
+    <value>Generate TID16</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0036" xml:space="preserve">
+    <value>MGDB Path</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0037" xml:space="preserve">
+    <value>Prioritize Encounters</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0038" xml:space="preserve">
+    <value>Prioritize Game</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0039" xml:space="preserve">
+    <value>Priority Order</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0040" xml:space="preserve">
+    <value>Reset HOME Tracker</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0041" xml:space="preserve">
+    <value>Set All Legal Ribbons</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0042" xml:space="preserve">
+    <value>Set Battle Version</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0043" xml:space="preserve">
+    <value>Set Matching Balls</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0044" xml:space="preserve">
+    <value>Timeout</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0045" xml:space="preserve">
+    <value>Use Trade Partner Info</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0046" xml:space="preserve">
+    <value>Can Dequeue If Processing</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0047" xml:space="preserve">
+    <value>Can Queue</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0048" xml:space="preserve">
+    <value>Estimated Delay Factor</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0049" xml:space="preserve">
+    <value>Flex Mode</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0050" xml:space="preserve">
+    <value>Interval Close For</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0051" xml:space="preserve">
+    <value>Interval Open For</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0052" xml:space="preserve">
+    <value>Max Queue Count</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0053" xml:space="preserve">
+    <value>Notify On Queue Close</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0054" xml:space="preserve">
+    <value>Queue Toggle Mode</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0055" xml:space="preserve">
+    <value>Threshold Lock</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0056" xml:space="preserve">
+    <value>Threshold Unlock</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0057" xml:space="preserve">
+    <value>Yield Mult Count Clone</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0058" xml:space="preserve">
+    <value>Yield Mult Count Dump</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0059" xml:space="preserve">
+    <value>Yield Mult Count Fix OT</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0060" xml:space="preserve">
+    <value>Yield Mult Count Seed Check</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0061" xml:space="preserve">
+    <value>Yield Mult Count Trade</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0062" xml:space="preserve">
+    <value>Yield Mult Wait</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0063" xml:space="preserve">
+    <value>Yield Mult Wait Clone</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0064" xml:space="preserve">
+    <value>Yield Mult Wait Dump</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0065" xml:space="preserve">
+    <value>Yield Mult Wait Fix OT</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0066" xml:space="preserve">
+    <value>Yield Mult Wait Seed Check</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0067" xml:space="preserve">
+    <value>Yield Mult Wait Trade</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0068" xml:space="preserve">
+    <value>Enable Recovery</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0069" xml:space="preserve">
+    <value>Max Recovery Attempts</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0070" xml:space="preserve">
+    <value>Initial Recovery Delay Seconds</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0071" xml:space="preserve">
+    <value>Max Recovery Delay Seconds</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0072" xml:space="preserve">
+    <value>Backoff Multiplier</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0073" xml:space="preserve">
+    <value>Crash History Window Minutes</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0074" xml:space="preserve">
+    <value>Max Crashes In Window</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0075" xml:space="preserve">
+    <value>Recover Intentional Stops</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0076" xml:space="preserve">
+    <value>Successful Recovery Reset Delay Seconds</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0077" xml:space="preserve">
+    <value>Notify On Recovery Attempt</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0078" xml:space="preserve">
+    <value>Notify On Recovery Failure</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0079" xml:space="preserve">
+    <value>Minimum Stable Uptime Seconds</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0080" xml:space="preserve">
+    <value>Result Display Mode</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0081" xml:space="preserve">
+    <value>Show All Z3 Results</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0082" xml:space="preserve">
+    <value>Capture Video Clip</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0083" xml:space="preserve">
+    <value>Extra Time Wait Capture Video</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0084" xml:space="preserve">
+    <value>Mark Only</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0085" xml:space="preserve">
+    <value>Match Found Echo Mention</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0086" xml:space="preserve">
+    <value>Match Shiny And IV</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0087" xml:space="preserve">
+    <value>Shiny Target</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0088" xml:space="preserve">
+    <value>Stop On Form</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0089" xml:space="preserve">
+    <value>Stop On Species</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0090" xml:space="preserve">
+    <value>Target Max IVs</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0091" xml:space="preserve">
+    <value>Target Min IVs</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0092" xml:space="preserve">
+    <value>Target Nature</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0093" xml:space="preserve">
+    <value>Unwanted Marks</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0094" xml:space="preserve">
+    <value>Control Panel Port</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0095" xml:space="preserve">
+    <value>Enable Web Server</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0096" xml:space="preserve">
+    <value>Allow External Connections</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0097" xml:space="preserve">
+    <value>DiscordOAuthClientId</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0098" xml:space="preserve">
+    <value>Discord OAuth Client Id</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0099" xml:space="preserve">
+    <value>Discord O Auth Client Id</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0100" xml:space="preserve">
+    <value>DiscordOAuthClientSecret</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0101" xml:space="preserve">
+    <value>Discord OAuth Client Secret</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0102" xml:space="preserve">
+    <value>Discord O Auth Client Secret</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0103" xml:space="preserve">
+    <value>DiscordOAuthRedirectUri</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0104" xml:space="preserve">
+    <value>Discord OAuth Redirect Uri</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0105" xml:space="preserve">
+    <value>Discord O Auth Redirect Uri</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0106" xml:space="preserve">
+    <value>AdminID</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0107" xml:space="preserve">
+    <value>Log URL</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0108" xml:space="preserve">
+    <value>Log Url</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0109" xml:space="preserve">
+    <value>Room Id</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0110" xml:space="preserve">
+    <value>Channel ID</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0111" xml:space="preserve">
+    <value>Client ID</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0112" xml:space="preserve">
+    <value>Client Secret</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0113" xml:space="preserve">
+    <value>Message Start</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0114" xml:space="preserve">
+    <value>Sudo List</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0115" xml:space="preserve">
+    <value>Allow Commands Via Channel</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0116" xml:space="preserve">
+    <value>Allow Commands Via Whisper</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0117" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0118" xml:space="preserve">
+    <value>Discord Link</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0119" xml:space="preserve">
+    <value>Distribution Count Down</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0120" xml:space="preserve">
+    <value>Notify Destination</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0121" xml:space="preserve">
+    <value>Throttle Messages</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0122" xml:space="preserve">
+    <value>Throttle Seconds</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0123" xml:space="preserve">
+    <value>Throttle Whispers</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0124" xml:space="preserve">
+    <value>Throttle Whispers Seconds</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0125" xml:space="preserve">
+    <value>Trade Canceled Destination</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0126" xml:space="preserve">
+    <value>Trade Finish Destination</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0127" xml:space="preserve">
+    <value>Trade Search Destination</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0128" xml:space="preserve">
+    <value>Trade Start Destination</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0129" xml:space="preserve">
+    <value>Tutorial Link</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0130" xml:space="preserve">
+    <value>Tutorial Text</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0131" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0132" xml:space="preserve">
+    <value>Completed Trades Format</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0133" xml:space="preserve">
+    <value>Copy Image File</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0134" xml:space="preserve">
+    <value>Create Assets</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0135" xml:space="preserve">
+    <value>Create Completed Trades</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0136" xml:space="preserve">
+    <value>Create Estimated Time</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0137" xml:space="preserve">
+    <value>Create On Deck</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0138" xml:space="preserve">
+    <value>Create On Deck2</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0139" xml:space="preserve">
+    <value>Create Sprite File</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0140" xml:space="preserve">
+    <value>Create Trade Start</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0141" xml:space="preserve">
+    <value>Create Trade Start Sprite</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0142" xml:space="preserve">
+    <value>Create User List</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0143" xml:space="preserve">
+    <value>Create Users In Queue</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0144" xml:space="preserve">
+    <value>Create Waited Time</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0145" xml:space="preserve">
+    <value>Estimated Fulfillment Format</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0146" xml:space="preserve">
+    <value>Estimated Time Format</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0147" xml:space="preserve">
+    <value>On Deck Format</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0148" xml:space="preserve">
+    <value>On Deck Format2</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0149" xml:space="preserve">
+    <value>On Deck Separator</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0150" xml:space="preserve">
+    <value>On Deck Separator2</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0151" xml:space="preserve">
+    <value>On Deck Skip</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0152" xml:space="preserve">
+    <value>On Deck Skip2</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0153" xml:space="preserve">
+    <value>On Deck Take</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0154" xml:space="preserve">
+    <value>On Deck Take2</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0155" xml:space="preserve">
+    <value>Trade Block File</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0156" xml:space="preserve">
+    <value>Trade Block Format</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0157" xml:space="preserve">
+    <value>Trainer Trade Start</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0158" xml:space="preserve">
+    <value>User List Format</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0159" xml:space="preserve">
+    <value>User List Separator</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0160" xml:space="preserve">
+    <value>User List Skip</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0161" xml:space="preserve">
+    <value>User List Take</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0162" xml:space="preserve">
+    <value>Users In Queue Format</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0163" xml:space="preserve">
+    <value>Waited Time Format</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0164" xml:space="preserve">
+    <value>Avoid System Update</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0165" xml:space="preserve">
+    <value>Check Game Delay</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0166" xml:space="preserve">
+    <value>Closing Game Settings</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0167" xml:space="preserve">
+    <value>Extra Reconnect Delay</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0168" xml:space="preserve">
+    <value>Extra Time Add Friend</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0169" xml:space="preserve">
+    <value>Extra Time Check Game</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0170" xml:space="preserve">
+    <value>Extra Time Close Game</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0171" xml:space="preserve">
+    <value>Extra Time Connect Online</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0172" xml:space="preserve">
+    <value>Extra Time Delete Friend</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0173" xml:space="preserve">
+    <value>Extra Time End Raid</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0174" xml:space="preserve">
+    <value>Extra Time Join Union Room</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0175" xml:space="preserve">
+    <value>Extra Time Leave Union Room</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0176" xml:space="preserve">
+    <value>Extra Time Load Game</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0177" xml:space="preserve">
+    <value>Extra Time Load Overworld</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0178" xml:space="preserve">
+    <value>Extra Time Load Portal</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0179" xml:space="preserve">
+    <value>Extra Time Load Profile</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0180" xml:space="preserve">
+    <value>Extra Time Load Raid</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0181" xml:space="preserve">
+    <value>Extra Time Open Box</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0182" xml:space="preserve">
+    <value>Extra Time Open Code Entry</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0183" xml:space="preserve">
+    <value>Extra Time Open Raid</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0184" xml:space="preserve">
+    <value>Extra Time Open Y Menu</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0185" xml:space="preserve">
+    <value>Extra Time Return Home</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0186" xml:space="preserve">
+    <value>Keypress Time</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0187" xml:space="preserve">
+    <value>Miscellaneous Settings</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0188" xml:space="preserve">
+    <value>Opening Game Settings</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0189" xml:space="preserve">
+    <value>Profile Selection Required</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0190" xml:space="preserve">
+    <value>Raid Settings</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0191" xml:space="preserve">
+    <value>Reconnect Attempts</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0192" xml:space="preserve">
+    <value>Ban ID When Blocking User</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0193" xml:space="preserve">
+    <value>Banned ID Match Echo Mention</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0194" xml:space="preserve">
+    <value>Banned IDs</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0195" xml:space="preserve">
+    <value>Block Detected Banned User</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0196" xml:space="preserve">
+    <value>Cooldown Abuse Echo Mention</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0197" xml:space="preserve">
+    <value>Echo Nintendo Online ID Cooldown</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0198" xml:space="preserve">
+    <value>Echo Nintendo Online ID Ledy</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0199" xml:space="preserve">
+    <value>Echo Nintendo Online ID Multi</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0200" xml:space="preserve">
+    <value>Echo Nintendo Online ID Multi Recipients</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0201" xml:space="preserve">
+    <value>Ledy Abuse Echo Mention</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0202" xml:space="preserve">
+    <value>Multi Abuse Echo Mention</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0203" xml:space="preserve">
+    <value>Multi Recipient Echo Mention</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0204" xml:space="preserve">
+    <value>Trade Abuse Action</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0205" xml:space="preserve">
+    <value>Trade Abuse Expiration</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0206" xml:space="preserve">
+    <value>Trade Cooldown</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0207" xml:space="preserve">
+    <value>Min Trade Code</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0208" xml:space="preserve">
+    <value>Max Trade Code</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0209" xml:space="preserve">
+    <value>Store Trade Codes</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0210" xml:space="preserve">
+    <value>Trade Wait Time</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0211" xml:space="preserve">
+    <value>Max Trade Confirm Time</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0212" xml:space="preserve">
+    <value>Item Trade Species</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0213" xml:space="preserve">
+    <value>Default Held Item</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0214" xml:space="preserve">
+    <value>Suggest Relearn Moves</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0215" xml:space="preserve">
+    <value>Allow Batch Trades</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0216" xml:space="preserve">
+    <value>Enable Spam Check</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0217" xml:space="preserve">
+    <value>Max Pkms Per Trade</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0218" xml:space="preserve">
+    <value>Max Dumps Per Trade</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0219" xml:space="preserve">
+    <value>Max Dump Trade Time</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0220" xml:space="preserve">
+    <value>Dump Trade Legality Check</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0221" xml:space="preserve">
+    <value>Disallow Trade Evolve</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0222" xml:space="preserve">
+    <value>Trade Animation Max Delay Seconds</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0223" xml:space="preserve">
+    <value>Preferred Image Size</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0224" xml:space="preserve">
+    <value>Extra Embed Options</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0225" xml:space="preserve">
+    <value>Use Embeds</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0226" xml:space="preserve">
+    <value>Trading Bot URL</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0227" xml:space="preserve">
+    <value>Trading Bot Url</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0228" xml:space="preserve">
+    <value>Non Native Tex T</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0229" xml:space="preserve">
+    <value>Move Type Emojis</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0230" xml:space="preserve">
+    <value>Use Tera Emojis</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0231" xml:space="preserve">
+    <value>Use Scale Emojis</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0232" xml:space="preserve">
+    <value>Custom Type Emojis</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0233" xml:space="preserve">
+    <value>Tera Type Emojis</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0234" xml:space="preserve">
+    <value>Use Plus Move Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0235" xml:space="preserve">
+    <value>Scale Emojis</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0236" xml:space="preserve">
+    <value>Scale XXXS Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0237" xml:space="preserve">
+    <value>Scale XXXL Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0238" xml:space="preserve">
+    <value>Shiny Emojis</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0239" xml:space="preserve">
+    <value>Shiny Square Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0240" xml:space="preserve">
+    <value>Shiny Normal Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0241" xml:space="preserve">
+    <value>Gender Emojis</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0242" xml:space="preserve">
+    <value>Male Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0243" xml:space="preserve">
+    <value>Female Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0244" xml:space="preserve">
+    <value>Special Marks Emojis</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0245" xml:space="preserve">
+    <value>Mystery Gift Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0246" xml:space="preserve">
+    <value>Alpha Mark Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0247" xml:space="preserve">
+    <value>Mightiest Mark Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0248" xml:space="preserve">
+    <value>Alpha PLA Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0249" xml:space="preserve">
+    <value>Gigantamax Emoji</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0250" xml:space="preserve">
+    <value>Show Scale</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0251" xml:space="preserve">
+    <value>Show Tera Type</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0252" xml:space="preserve">
+    <value>Show Level</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0253" xml:space="preserve">
+    <value>Show Ball</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0254" xml:space="preserve">
+    <value>Show Met Level</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0255" xml:space="preserve">
+    <value>Show Met Date</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0256" xml:space="preserve">
+    <value>Show Met Location</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0257" xml:space="preserve">
+    <value>Show Ability</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0258" xml:space="preserve">
+    <value>Show Nature</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0259" xml:space="preserve">
+    <value>Show Language</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0260" xml:space="preserve">
+    <value>Show IVs</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0261" xml:space="preserve">
+    <value>Show EVs</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0262" xml:space="preserve">
+    <value>Show GVs</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0263" xml:space="preserve">
+    <value>Show AVs</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0264" xml:space="preserve">
+    <value>Show Tracker</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0265" xml:space="preserve">
+    <value>Allow Requests</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0266" xml:space="preserve">
+    <value>GID</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0267" xml:space="preserve">
+    <value>Events Folder</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0268" xml:space="preserve">
+    <value>Battle-Ready Folder</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0269" xml:space="preserve">
+    <value>Battle Ready PKM Folder</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0270" xml:space="preserve">
+    <value>Screen Off</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0271" xml:space="preserve">
+    <value>Emit Counts On Status Check</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0272" xml:space="preserve">
+    <value>Move Type</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0273" xml:space="preserve">
+    <value>Emoji Code</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0274" xml:space="preserve">
+    <value>Emoji String</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0275" xml:space="preserve">
+    <value>Trade Configuration</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0276" xml:space="preserve">
+    <value>Trade Embed Settings</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0277" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0278" xml:space="preserve">
+    <value>Displayed Content</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0279" xml:space="preserve">
+    <value>General Embed Settings</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0280" xml:space="preserve">
+    <value>Embed Emoji Settings</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0281" xml:space="preserve">
+    <value>Displayed Embed Fields</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0282" xml:space="preserve">
+    <value>Count Stats Settings</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0283" xml:space="preserve">
+    <value>Completed Surprise</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0284" xml:space="preserve">
+    <value>Completed Distribution</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0285" xml:space="preserve">
+    <value>Completed Trades</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0286" xml:space="preserve">
+    <value>Completed Fix O Ts</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0287" xml:space="preserve">
+    <value>Completed Seed Checks</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0288" xml:space="preserve">
+    <value>Completed Clones</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0289" xml:space="preserve">
+    <value>Completed Dumps</value>
+  </data>
+  <data name="CuratedSpanishSettingNames.0290" xml:space="preserve">
+    <value>VGCPastes Configuration</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0000" xml:space="preserve">
+    <value>Abuse</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0001" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0002" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0003" xml:space="preserve">
+    <value>Additional</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0004" xml:space="preserve">
+    <value>Allow</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0005" xml:space="preserve">
+    <value>Allowed</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0006" xml:space="preserve">
+    <value>Alpha</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0007" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0008" xml:space="preserve">
+    <value>Attempt</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0009" xml:space="preserve">
+    <value>Attempts</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0010" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0011" xml:space="preserve">
+    <value>Avoid</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0012" xml:space="preserve">
+    <value>Backoff</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0013" xml:space="preserve">
+    <value>Badge</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0014" xml:space="preserve">
+    <value>Badges</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0015" xml:space="preserve">
+    <value>Ball</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0016" xml:space="preserve">
+    <value>Ban</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0017" xml:space="preserve">
+    <value>Banned</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0018" xml:space="preserve">
+    <value>Barrier</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0019" xml:space="preserve">
+    <value>Batch</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0020" xml:space="preserve">
+    <value>Battle</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0021" xml:space="preserve">
+    <value>Blacklist</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0022" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0023" xml:space="preserve">
+    <value>Bot</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0024" xml:space="preserve">
+    <value>Can</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0025" xml:space="preserve">
+    <value>Canceled</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0026" xml:space="preserve">
+    <value>Capture</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0027" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0028" xml:space="preserve">
+    <value>Channels</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0029" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0030" xml:space="preserve">
+    <value>Clone</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0031" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0032" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0033" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0034" xml:space="preserve">
+    <value>Command</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0035" xml:space="preserve">
+    <value>Commands</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0036" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0037" xml:space="preserve">
+    <value>Config</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0038" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0039" xml:space="preserve">
+    <value>Connections</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0040" xml:space="preserve">
+    <value>Control</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0041" xml:space="preserve">
+    <value>Cooldown</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0042" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0043" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0044" xml:space="preserve">
+    <value>Counts</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0045" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0046" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0047" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0048" xml:space="preserve">
+    <value>Delay</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0049" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0050" xml:space="preserve">
+    <value>Detected</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0051" xml:space="preserve">
+    <value>Directory</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0052" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0053" xml:space="preserve">
+    <value>Distribute</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0054" xml:space="preserve">
+    <value>Distribution</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0055" xml:space="preserve">
+    <value>Donation</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0056" xml:space="preserve">
+    <value>Dump</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0057" xml:space="preserve">
+    <value>Echo</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0058" xml:space="preserve">
+    <value>Embed</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0059" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0060" xml:space="preserve">
+    <value>Emojis</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0061" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0062" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0063" xml:space="preserve">
+    <value>Encounter</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0064" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0065" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0066" xml:space="preserve">
+    <value>Estimated</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0067" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0068" xml:space="preserve">
+    <value>Expiration</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0069" xml:space="preserve">
+    <value>External</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0070" xml:space="preserve">
+    <value>Extra</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0071" xml:space="preserve">
+    <value>Favored</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0072" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0073" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0074" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0075" xml:space="preserve">
+    <value>Force</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0076" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0077" xml:space="preserve">
+    <value>Friend</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0078" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0079" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0080" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0081" xml:space="preserve">
+    <value>Goal</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0082" xml:space="preserve">
+    <value>Hello</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0083" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0084" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0085" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0086" xml:space="preserve">
+    <value>Icons</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0087" xml:space="preserve">
+    <value>Idle</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0088" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0089" xml:space="preserve">
+    <value>Initial</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0090" xml:space="preserve">
+    <value>Intentional</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0091" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0092" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0093" xml:space="preserve">
+    <value>Keyboard</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0094" xml:space="preserve">
+    <value>Keypress</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0095" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0096" xml:space="preserve">
+    <value>Leave</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0097" xml:space="preserve">
+    <value>Ledy</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0098" xml:space="preserve">
+    <value>Legal</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0099" xml:space="preserve">
+    <value>Legality</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0100" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0101" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0102" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0103" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0104" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0105" xml:space="preserve">
+    <value>Logging</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0106" xml:space="preserve">
+    <value>Match</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0107" xml:space="preserve">
+    <value>Matching</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0108" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0109" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0110" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0111" xml:space="preserve">
+    <value>Met</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0112" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0113" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0114" xml:space="preserve">
+    <value>Module</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0115" xml:space="preserve">
+    <value>Multi</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0116" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0117" xml:space="preserve">
+    <value>Native</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0118" xml:space="preserve">
+    <value>Natives</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0119" xml:space="preserve">
+    <value>Nature</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0120" xml:space="preserve">
+    <value>Nintendo</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0121" xml:space="preserve">
+    <value>Notify</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0122" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0123" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0124" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0125" xml:space="preserve">
+    <value>Option</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0126" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0127" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0128" xml:space="preserve">
+    <value>Overworld</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0129" xml:space="preserve">
+    <value>Partner</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0130" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0131" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0132" xml:space="preserve">
+    <value>Portal</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0133" xml:space="preserve">
+    <value>Prefix</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0134" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0135" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0136" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0137" xml:space="preserve">
+    <value>Queue</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0138" xml:space="preserve">
+    <value>Queues</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0139" xml:space="preserve">
+    <value>Raid</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0140" xml:space="preserve">
+    <value>Random</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0141" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0142" xml:space="preserve">
+    <value>Reconnect</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0143" xml:space="preserve">
+    <value>Recovery</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0144" xml:space="preserve">
+    <value>Remote</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0145" xml:space="preserve">
+    <value>Reply</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0146" xml:space="preserve">
+    <value>Request</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0147" xml:space="preserve">
+    <value>Requests</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0148" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0149" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0150" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0151" xml:space="preserve">
+    <value>Results</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0152" xml:space="preserve">
+    <value>Return</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0153" xml:space="preserve">
+    <value>Ribbons</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0154" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0155" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0156" xml:space="preserve">
+    <value>Room</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0157" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0158" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0159" xml:space="preserve">
+    <value>Seconds</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0160" xml:space="preserve">
+    <value>Secret</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0161" xml:space="preserve">
+    <value>Seed</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0162" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0163" xml:space="preserve">
+    <value>Separator</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0164" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0165" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0166" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0167" xml:space="preserve">
+    <value>Shiny</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0168" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0169" xml:space="preserve">
+    <value>Shuffled</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0170" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0171" xml:space="preserve">
+    <value>Sparkle</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0172" xml:space="preserve">
+    <value>Species</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0173" xml:space="preserve">
+    <value>Specified</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0174" xml:space="preserve">
+    <value>Sprite</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0175" xml:space="preserve">
+    <value>Stable</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0176" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0177" xml:space="preserve">
+    <value>Starting</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0178" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0179" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0180" xml:space="preserve">
+    <value>Stream</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0181" xml:space="preserve">
+    <value>Sudo</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0182" xml:space="preserve">
+    <value>Synchronize</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0183" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0184" xml:space="preserve">
+    <value>Take</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0185" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0186" xml:space="preserve">
+    <value>Tera</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0187" xml:space="preserve">
+    <value>Thanks</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0188" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0189" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0190" xml:space="preserve">
+    <value>Throttle</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0191" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0192" xml:space="preserve">
+    <value>Timeout</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0193" xml:space="preserve">
+    <value>Timings</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0194" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0195" xml:space="preserve">
+    <value>Trade</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0196" xml:space="preserve">
+    <value>Trades</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0197" xml:space="preserve">
+    <value>Tracked</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0198" xml:space="preserve">
+    <value>Tracker</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0199" xml:space="preserve">
+    <value>Trainer</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0200" xml:space="preserve">
+    <value>Tutorial</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0201" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0202" xml:space="preserve">
+    <value>Union</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0203" xml:space="preserve">
+    <value>Unwanted</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0204" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0205" xml:space="preserve">
+    <value>Uptime</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0206" xml:space="preserve">
+    <value>Use</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0207" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0208" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0209" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0210" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0211" xml:space="preserve">
+    <value>Wait</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0212" xml:space="preserve">
+    <value>Waited</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0213" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0214" xml:space="preserve">
+    <value>Web</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0215" xml:space="preserve">
+    <value>Whitelist</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0216" xml:space="preserve">
+    <value>Whisper</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0217" xml:space="preserve">
+    <value>Whispers</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0218" xml:space="preserve">
+    <value>Window</value>
+  </data>
+  <data name="EnglishToSpanishWordFallbacks.0219" xml:space="preserve">
+    <value>Yield</value>
+  </data>
+  <data name="Overrides.0000" xml:space="preserve">
+    <value>Bot Trade</value>
+  </data>
+  <data name="Overrides.0001" xml:space="preserve">
+    <value>Bot Encounter</value>
+  </data>
+  <data name="Overrides.0002" xml:space="preserve">
+    <value>Bot</value>
+  </data>
+  <data name="Overrides.0003" xml:space="preserve">
+    <value>Integration</value>
+  </data>
+  <data name="Overrides.0004" xml:space="preserve">
+    <value>Operation</value>
+  </data>
+  <data name="Overrides.0005" xml:space="preserve">
+    <value>Feature Toggle</value>
+  </data>
+  <data name="Overrides.0006" xml:space="preserve">
+    <value>Debug</value>
+  </data>
+  <data name="Overrides.0007" xml:space="preserve">
+    <value>Channels</value>
+  </data>
+  <data name="Overrides.0008" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Overrides.0009" xml:space="preserve">
+    <value>Moderation</value>
+  </data>
+  <data name="Overrides.0010" xml:space="preserve">
+    <value>Moderation Settings</value>
+  </data>
+  <data name="Overrides.0011" xml:space="preserve">
+    <value>Servers</value>
+  </data>
+  <data name="Overrides.0012" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="Overrides.0013" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Overrides.0014" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Overrides.0015" xml:space="preserve">
+    <value>Generate</value>
+  </data>
+  <data name="Overrides.0016" xml:space="preserve">
+    <value>Misc</value>
+  </data>
+  <data name="Overrides.0017" xml:space="preserve">
+    <value>Queue Toggle</value>
+  </data>
+  <data name="Overrides.0018" xml:space="preserve">
+    <value>Time Bias</value>
+  </data>
+  <data name="Overrides.0019" xml:space="preserve">
+    <value>User Bias</value>
+  </data>
+  <data name="Overrides.0020" xml:space="preserve">
+    <value>Distribute</value>
+  </data>
+  <data name="Overrides.0021" xml:space="preserve">
+    <value>Synchronize</value>
+  </data>
+  <data name="Overrides.0022" xml:space="preserve">
+    <value>Trade Config</value>
+  </data>
+  <data name="Overrides.0023" xml:space="preserve">
+    <value>Embed Settings</value>
+  </data>
+  <data name="Overrides.0024" xml:space="preserve">
+    <value>Path to your Events Folder. Create a new folder called 'events' and copy the path here.</value>
+  </data>
+  <data name="Overrides.0025" xml:space="preserve">
+    <value>Path to your BattleReady Folder. Create a new folder called 'battleready' and copy the path here.</value>
+  </data>
+  <data name="Overrides.0026" xml:space="preserve">
+    <value>Count Stats</value>
+  </data>
+  <data name="Overrides.0027" xml:space="preserve">
+    <value>VGCPastes Config</value>
+  </data>
+  <data name="Overrides.0028" xml:space="preserve">
+    <value>Discord OAuth Client ID</value>
+  </data>
+  <data name="Overrides.0029" xml:space="preserve">
+    <value>Discord OAuth Client Secret</value>
+  </data>
+  <data name="Overrides.0030" xml:space="preserve">
+    <value>Discord OAuth Redirect URI</value>
+  </data>
+  <data name="Overrides.0031" xml:space="preserve">
+    <value>Admin ID</value>
+  </data>
+  <data name="Overrides.0032" xml:space="preserve">
+    <value>AdminID</value>
+  </data>
+  <data name="Overrides.0033" xml:space="preserve">
+    <value>Anyone allowed</value>
+  </data>
+  <data name="Overrides.0034" xml:space="preserve">
+    <value>None allowed (none specified).</value>
+  </data>
+  <data name="Overrides.0035" xml:space="preserve">
+    <value>Use Keyboard</value>
+  </data>
+  <data name="Overrides.0036" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="Overrides.0037" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="Overrides.0038" xml:space="preserve">
+    <value>Additional Embed Text</value>
+  </data>
+  <data name="Overrides.0039" xml:space="preserve">
+    <value>Allow Global Sudo</value>
+  </data>
+  <data name="Overrides.0040" xml:space="preserve">
+    <value>Announcement Channels</value>
+  </data>
+  <data name="Overrides.0041" xml:space="preserve">
+    <value>Abuse Log Channels</value>
+  </data>
+  <data name="Overrides.0042" xml:space="preserve">
+    <value>Announcement Settings</value>
+  </data>
+  <data name="Overrides.0043" xml:space="preserve">
+    <value>Bot Color Status Trade Only</value>
+  </data>
+  <data name="Overrides.0044" xml:space="preserve">
+    <value>Bot Embed Status</value>
+  </data>
+  <data name="Overrides.0045" xml:space="preserve">
+    <value>Channel Status Config</value>
+  </data>
+  <data name="Overrides.0046" xml:space="preserve">
+    <value>Bot Game Status</value>
+  </data>
+  <data name="Overrides.0047" xml:space="preserve">
+    <value>Bot Custom Status</value>
+  </data>
+  <data name="Overrides.0048" xml:space="preserve">
+    <value>Enable XP System</value>
+  </data>
+  <data name="Overrides.0049" xml:space="preserve">
+    <value>Message Icons</value>
+  </data>
+  <data name="Overrides.0050" xml:space="preserve">
+    <value>Custom Badge Emojis</value>
+  </data>
+  <data name="Overrides.0051" xml:space="preserve">
+    <value>Channel Status</value>
+  </data>
+  <data name="Overrides.0052" xml:space="preserve">
+    <value>Channel Whitelist</value>
+  </data>
+  <data name="Overrides.0053" xml:space="preserve">
+    <value>Command Prefix</value>
+  </data>
+  <data name="Overrides.0054" xml:space="preserve">
+    <value>Allow Any Prefix</value>
+  </data>
+  <data name="Overrides.0055" xml:space="preserve">
+    <value>Convert PKM Reply Any Channel</value>
+  </data>
+  <data name="Overrides.0056" xml:space="preserve">
+    <value>Convert PKM To Showdown Set</value>
+  </data>
+  <data name="Overrides.0057" xml:space="preserve">
+    <value>UserDMsToBotForwarder</value>
+  </data>
+  <data name="Overrides.0058" xml:space="preserve">
+    <value>Forward User DMs To Bot</value>
+  </data>
+  <data name="Overrides.0059" xml:space="preserve">
+    <value>User DMs To Bot Forwarder</value>
+  </data>
+  <data name="Overrides.0060" xml:space="preserve">
+    <value>User D Ms To Bot Forwarder</value>
+  </data>
+  <data name="Overrides.0061" xml:space="preserve">
+    <value>Global Sudo List</value>
+  </data>
+  <data name="Overrides.0062" xml:space="preserve">
+    <value>Hello Response</value>
+  </data>
+  <data name="Overrides.0063" xml:space="preserve">
+    <value>Logging Channels</value>
+  </data>
+  <data name="Overrides.0064" xml:space="preserve">
+    <value>Stream</value>
+  </data>
+  <data name="Overrides.0065" xml:space="preserve">
+    <value>Donation</value>
+  </data>
+  <data name="Overrides.0066" xml:space="preserve">
+    <value>Module Blacklist</value>
+  </data>
+  <data name="Overrides.0067" xml:space="preserve">
+    <value>Offline Emoji</value>
+  </data>
+  <data name="Overrides.0068" xml:space="preserve">
+    <value>Online Emoji</value>
+  </data>
+  <data name="Overrides.0069" xml:space="preserve">
+    <value>ReplyCannotUseCommandInChannel</value>
+  </data>
+  <data name="Overrides.0070" xml:space="preserve">
+    <value>Reply Cannot Use Command In Channel</value>
+  </data>
+  <data name="Overrides.0071" xml:space="preserve">
+    <value>Reply When Commands Are Not Allowed</value>
+  </data>
+  <data name="Overrides.0072" xml:space="preserve">
+    <value>Reply To Thanks</value>
+  </data>
+  <data name="Overrides.0073" xml:space="preserve">
+    <value>Return PKMs</value>
+  </data>
+  <data name="Overrides.0074" xml:space="preserve">
+    <value>Message Deletion Enabled</value>
+  </data>
+  <data name="Overrides.0075" xml:space="preserve">
+    <value>Error Message Delete Delay Seconds</value>
+  </data>
+  <data name="Overrides.0076" xml:space="preserve">
+    <value>Delete User Command Messages</value>
+  </data>
+  <data name="Overrides.0077" xml:space="preserve">
+    <value>Role Can Clone</value>
+  </data>
+  <data name="Overrides.0078" xml:space="preserve">
+    <value>Role Can Dump</value>
+  </data>
+  <data name="Overrides.0079" xml:space="preserve">
+    <value>Role Can Fix OT</value>
+  </data>
+  <data name="Overrides.0080" xml:space="preserve">
+    <value>RoleCanSeedCheckorSpecialRequest</value>
+  </data>
+  <data name="Overrides.0081" xml:space="preserve">
+    <value>Role Can Seed Checkor Special Request</value>
+  </data>
+  <data name="Overrides.0082" xml:space="preserve">
+    <value>Role Can Seed Check or Special Request</value>
+  </data>
+  <data name="Overrides.0083" xml:space="preserve">
+    <value>Role Can Trade</value>
+  </data>
+  <data name="Overrides.0084" xml:space="preserve">
+    <value>Role Can Trade Plus</value>
+  </data>
+  <data name="Overrides.0085" xml:space="preserve">
+    <value>Role Favored</value>
+  </data>
+  <data name="Overrides.0086" xml:space="preserve">
+    <value>Role Remote Control</value>
+  </data>
+  <data name="Overrides.0087" xml:space="preserve">
+    <value>Role Sudo</value>
+  </data>
+  <data name="Overrides.0088" xml:space="preserve">
+    <value>Server Blacklist</value>
+  </data>
+  <data name="Overrides.0089" xml:space="preserve">
+    <value>Trade Starting Channels</value>
+  </data>
+  <data name="Overrides.0090" xml:space="preserve">
+    <value>Full Trade Error Log Channels</value>
+  </data>
+  <data name="Overrides.0091" xml:space="preserve">
+    <value>User Blacklist</value>
+  </data>
+  <data name="Overrides.0092" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Overrides.0093" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Overrides.0094" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Overrides.0095" xml:space="preserve">
+    <value>Direct Message</value>
+  </data>
+  <data name="Overrides.0096" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="Overrides.0097" xml:space="preserve">
+    <value>AllowIfEmpty</value>
+  </data>
+  <data name="Overrides.0098" xml:space="preserve">
+    <value>Allow If Empty</value>
+  </data>
+  <data name="Overrides.0099" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="Overrides.0100" xml:space="preserve">
+    <value>Enable Channel Status</value>
+  </data>
+  <data name="Overrides.0101" xml:space="preserve">
+    <value>Stream Link</value>
+  </data>
+  <data name="Overrides.0102" xml:space="preserve">
+    <value>Stream Icon</value>
+  </data>
+  <data name="Overrides.0103" xml:space="preserve">
+    <value>Donation Link</value>
+  </data>
+  <data name="Overrides.0104" xml:space="preserve">
+    <value>Progress Bar</value>
+  </data>
+  <data name="Overrides.0105" xml:space="preserve">
+    <value>Show Progress Bar</value>
+  </data>
+  <data name="Overrides.0106" xml:space="preserve">
+    <value>Donation Goal</value>
+  </data>
+  <data name="Overrides.0107" xml:space="preserve">
+    <value>Current Donations</value>
+  </data>
+  <data name="Overrides.0108" xml:space="preserve">
+    <value>Announcement Embed Color</value>
+  </data>
+  <data name="Overrides.0109" xml:space="preserve">
+    <value>Announcement Thumbnail Option</value>
+  </data>
+  <data name="Overrides.0110" xml:space="preserve">
+    <value>Custom Announcement Thumbnail URL</value>
+  </data>
+  <data name="Overrides.0111" xml:space="preserve">
+    <value>Random Announcement Color</value>
+  </data>
+  <data name="Overrides.0112" xml:space="preserve">
+    <value>Random Announcement Thumbnail</value>
+  </data>
+  <data name="Overrides.0113" xml:space="preserve">
+    <value>Bot Name</value>
+  </data>
+  <data name="Overrides.0114" xml:space="preserve">
+    <value>Bot Logo Image</value>
+  </data>
+  <data name="Overrides.0115" xml:space="preserve">
+    <value>Distribution</value>
+  </data>
+  <data name="Overrides.0116" xml:space="preserve">
+    <value>Favoritism</value>
+  </data>
+  <data name="Overrides.0117" xml:space="preserve">
+    <value>Queues</value>
+  </data>
+  <data name="Overrides.0118" xml:space="preserve">
+    <value>Stop Conditions</value>
+  </data>
+  <data name="Overrides.0119" xml:space="preserve">
+    <value>Timings</value>
+  </data>
+  <data name="Overrides.0120" xml:space="preserve">
+    <value>Trade</value>
+  </data>
+  <data name="Overrides.0121" xml:space="preserve">
+    <value>Trade Abuse</value>
+  </data>
+  <data name="Overrides.0122" xml:space="preserve">
+    <value>Twitch</value>
+  </data>
+  <data name="Overrides.0123" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="Overrides.0124" xml:space="preserve">
+    <value>You Tube</value>
+  </data>
+  <data name="Overrides.0125" xml:space="preserve">
+    <value>Recovery</value>
+  </data>
+  <data name="Overrides.0126" xml:space="preserve">
+    <value>Web Server</value>
+  </data>
+  <data name="Overrides.0127" xml:space="preserve">
+    <value>SysBot.Pokemon.WebServerSettings</value>
+  </data>
+  <data name="Overrides.0128" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Overrides.0129" xml:space="preserve">
+    <value>Legality</value>
+  </data>
+  <data name="SettingsText.0000" xml:space="preserve">
+    <value>Trade Configuration Settings</value>
+  </data>
+  <data name="SettingsText.0001" xml:space="preserve">
+    <value>Trade Configuration Settings</value>
+  </data>
+  <data name="SettingsText.0002" xml:space="preserve">
+    <value>Trade Embed Settings</value>
+  </data>
+  <data name="SettingsText.0003" xml:space="preserve">
+    <value>Trade Embed Settings</value>
+  </data>
+  <data name="SettingsText.0004" xml:space="preserve">
+    <value>Trade Configuration</value>
+  </data>
+  <data name="SettingsText.0005" xml:space="preserve">
+    <value>Min Trade Code</value>
+  </data>
+  <data name="SettingsText.0006" xml:space="preserve">
+    <value>Max Trade Code</value>
+  </data>
+  <data name="SettingsText.0007" xml:space="preserve">
+    <value>Store Trade Codes</value>
+  </data>
+  <data name="SettingsText.0008" xml:space="preserve">
+    <value>Trade Wait Time</value>
+  </data>
+  <data name="SettingsText.0009" xml:space="preserve">
+    <value>Max Trade Confirm Time</value>
+  </data>
+  <data name="SettingsText.0010" xml:space="preserve">
+    <value>Item Trade Species</value>
+  </data>
+  <data name="SettingsText.0011" xml:space="preserve">
+    <value>Default Held Item</value>
+  </data>
+  <data name="SettingsText.0012" xml:space="preserve">
+    <value>Suggest Relearn Moves</value>
+  </data>
+  <data name="SettingsText.0013" xml:space="preserve">
+    <value>Allow Batch Trades</value>
+  </data>
+  <data name="SettingsText.0014" xml:space="preserve">
+    <value>Enable Spam Check</value>
+  </data>
+  <data name="SettingsText.0015" xml:space="preserve">
+    <value>Max Pkms Per Trade</value>
+  </data>
+  <data name="SettingsText.0016" xml:space="preserve">
+    <value>Max Dumps Per Trade</value>
+  </data>
+  <data name="SettingsText.0017" xml:space="preserve">
+    <value>Max Dump Trade Time</value>
+  </data>
+  <data name="SettingsText.0018" xml:space="preserve">
+    <value>Dump Trade Legality Check</value>
+  </data>
+  <data name="SettingsText.0019" xml:space="preserve">
+    <value>Disallow Trade Evolve</value>
+  </data>
+  <data name="SettingsText.0020" xml:space="preserve">
+    <value>Trade Animation Max Delay Seconds</value>
+  </data>
+  <data name="SettingsText.0021" xml:space="preserve">
+    <value>Trade Count Statistics Settings</value>
+  </data>
+  <data name="SettingsText.0022" xml:space="preserve">
+    <value>Trade Count Statistics</value>
+  </data>
+  <data name="SettingsText.0023" xml:space="preserve">
+    <value>VGCPastes Settings</value>
+  </data>
+  <data name="SettingsText.0024" xml:space="preserve">
+    <value>VGCPastes Configuration Settings</value>
+  </data>
+  <data name="SettingsText.0025" xml:space="preserve">
+    <value>Donation Progress Bar Settings</value>
+  </data>
+  <data name="SettingsText.0026" xml:space="preserve">
+    <value>Channel Status Settings</value>
+  </data>
+  <data name="SettingsText.0027" xml:space="preserve">
+    <value>Announcement Settings</value>
+  </data>
+  <data name="SettingsText.0028" xml:space="preserve">
+    <value>Discord Integration Settings</value>
+  </data>
+  <data name="SettingsText.0029" xml:space="preserve">
+    <value>Queue Configuration Settings</value>
+  </data>
+  <data name="SettingsText.0030" xml:space="preserve">
+    <value>Legality Settings</value>
+  </data>
+  <data name="SettingsText.0031" xml:space="preserve">
+    <value>File Settings</value>
+  </data>
+  <data name="SettingsText.0032" xml:space="preserve">
+    <value>Distribution Settings</value>
+  </data>
+  <data name="SettingsText.0033" xml:space="preserve">
+    <value>Favoritism Settings</value>
+  </data>
+  <data name="SettingsText.0034" xml:space="preserve">
+    <value>Recovery Settings</value>
+  </data>
+  <data name="SettingsText.0035" xml:space="preserve">
+    <value>Bot Recovery Settings</value>
+  </data>
+  <data name="SettingsText.0036" xml:space="preserve">
+    <value>Distribution Trade Settings</value>
+  </data>
+  <data name="SettingsText.0037" xml:space="preserve">
+    <value>Folder/Dump Settings</value>
+  </data>
+  <data name="SettingsText.0038" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="SettingsText.0039" xml:space="preserve">
+    <value>Legality Generation Settings</value>
+  </data>
+  <data name="SettingsText.0040" xml:space="preserve">
+    <value>Seed Check Settings</value>
+  </data>
+  <data name="SettingsText.0041" xml:space="preserve">
+    <value>Stop Condition Settings</value>
+  </data>
+  <data name="SettingsText.0042" xml:space="preserve">
+    <value>Stream Settings</value>
+  </data>
+  <data name="SettingsText.0043" xml:space="preserve">
+    <value>Twitch Integration Settings</value>
+  </data>
+  <data name="SettingsText.0044" xml:space="preserve">
+    <value>User OAuth token: user:read:chat, user:write:chat, user:manage:whispers</value>
+  </data>
+  <data name="SettingsText.0045" xml:space="preserve">
+    <value>YouTube Integration Settings</value>
+  </data>
+  <data name="SettingsText.0046" xml:space="preserve">
+    <value>Web Server Settings</value>
+  </data>
+  <data name="SettingsText.0047" xml:space="preserve">
+    <value>Queue Join Settings</value>
+  </data>
+  <data name="SettingsText.0048" xml:space="preserve">
+    <value>Timing Settings</value>
+  </data>
+  <data name="SettingsText.0049" xml:space="preserve">
+    <value>Miscellaneous Settings</value>
+  </data>
+  <data name="SettingsText.0050" xml:space="preserve">
+    <value>Raid-Specific Timings</value>
+  </data>
+  <data name="SettingsText.0051" xml:space="preserve">
+    <value>Trade Abuse Monitor Settings</value>
+  </data>
+  <data name="SettingsText.0052" xml:space="preserve">
+    <value>Anyone allowed</value>
+  </data>
+  <data name="SettingsText.0053" xml:space="preserve">
+    <value>None allowed (none specified).</value>
+  </data>
+  <data name="SettingsText.0054" xml:space="preserve">
+    <value>Bot Trade</value>
+  </data>
+  <data name="SettingsText.0055" xml:space="preserve">
+    <value>Bot Encounter</value>
+  </data>
+  <data name="SettingsText.0056" xml:space="preserve">
+    <value>Bot</value>
+  </data>
+  <data name="SettingsText.0057" xml:space="preserve">
+    <value>Integration</value>
+  </data>
+  <data name="SettingsText.0058" xml:space="preserve">
+    <value>Operation</value>
+  </data>
+  <data name="SettingsText.0059" xml:space="preserve">
+    <value>Feature Toggle</value>
+  </data>
+  <data name="SettingsText.0060" xml:space="preserve">
+    <value>Debug</value>
+  </data>
+  <data name="SettingsText.0061" xml:space="preserve">
+    <value>Channels</value>
+  </data>
+  <data name="SettingsText.0062" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="SettingsText.0063" xml:space="preserve">
+    <value>Emojis</value>
+  </data>
+  <data name="SettingsText.0064" xml:space="preserve">
+    <value>Moderation</value>
+  </data>
+  <data name="SettingsText.0065" xml:space="preserve">
+    <value>Servers</value>
+  </data>
+  <data name="SettingsText.0066" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="SettingsText.0067" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="SettingsText.0068" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="SettingsText.0069" xml:space="preserve">
+    <value>Generate</value>
+  </data>
+  <data name="SettingsText.0070" xml:space="preserve">
+    <value>Misc</value>
+  </data>
+  <data name="SettingsText.0071" xml:space="preserve">
+    <value>Queue Toggle</value>
+  </data>
+  <data name="SettingsText.0072" xml:space="preserve">
+    <value>Time Bias</value>
+  </data>
+  <data name="SettingsText.0073" xml:space="preserve">
+    <value>User Bias</value>
+  </data>
+  <data name="SettingsText.0074" xml:space="preserve">
+    <value>Distribute</value>
+  </data>
+  <data name="SettingsText.0075" xml:space="preserve">
+    <value>Synchronize</value>
+  </data>
+  <data name="SettingsText.0076" xml:space="preserve">
+    <value>Trade Config</value>
+  </data>
+  <data name="SettingsText.0077" xml:space="preserve">
+    <value>Embed Settings</value>
+  </data>
+  <data name="SettingsText.0078" xml:space="preserve">
+    <value>Count Stats</value>
+  </data>
+  <data name="SettingsText.0079" xml:space="preserve">
+    <value>VGCPastes Config</value>
+  </data>
+  <data name="SettingsText.0080" xml:space="preserve">
+    <value>Turn Off Screen</value>
+  </data>
+  <data name="SettingsText.0081" xml:space="preserve">
+    <value>Use Keyboard</value>
+  </data>
+  <data name="SettingsText.0082" xml:space="preserve">
+    <value>Anti-Idle Mode</value>
+  </data>
+  <data name="SettingsText.0083" xml:space="preserve">
+    <value>Enable Logs?</value>
+  </data>
+  <data name="SettingsText.0084" xml:space="preserve">
+    <value>Max Archive Files</value>
+  </data>
+  <data name="SettingsText.0085" xml:space="preserve">
+    <value>Trade Count Statistics Settings</value>
+  </data>
+  <data name="SettingsText.0086" xml:space="preserve">
+    <value>Additional Embed Text</value>
+  </data>
+  <data name="SettingsText.0087" xml:space="preserve">
+    <value>Announcement Channels</value>
+  </data>
+  <data name="SettingsText.0088" xml:space="preserve">
+    <value>Abuse Log Channels</value>
+  </data>
+  <data name="SettingsText.0089" xml:space="preserve">
+    <value>Channels</value>
+  </data>
+  <data name="SettingsText.0090" xml:space="preserve">
+    <value>Announcement Settings</value>
+  </data>
+  <data name="SettingsText.0091" xml:space="preserve">
+    <value>Bot Settings</value>
+  </data>
+  <data name="SettingsText.0092" xml:space="preserve">
+    <value>Channel Settings</value>
+  </data>
+  <data name="SettingsText.0093" xml:space="preserve">
+    <value>Role Settings</value>
+  </data>
+  <data name="SettingsText.0094" xml:space="preserve">
+    <value>Moderation</value>
+  </data>
+  <data name="SettingsText.0095" xml:space="preserve">
+    <value>Moderation Settings</value>
+  </data>
+  <data name="SettingsText.0096" xml:space="preserve">
+    <value>Bot Game Status</value>
+  </data>
+  <data name="SettingsText.0097" xml:space="preserve">
+    <value>Bot Custom Status</value>
+  </data>
+  <data name="SettingsText.0098" xml:space="preserve">
+    <value>XP System</value>
+  </data>
+  <data name="SettingsText.0099" xml:space="preserve">
+    <value>Message Icons</value>
+  </data>
+  <data name="SettingsText.0100" xml:space="preserve">
+    <value>Badges</value>
+  </data>
+  <data name="SettingsText.0101" xml:space="preserve">
+    <value>League Emojis</value>
+  </data>
+  <data name="SettingsText.0102" xml:space="preserve">
+    <value>Emoji Settings</value>
+  </data>
+  <data name="SettingsText.0103" xml:space="preserve">
+    <value>Channel Status</value>
+  </data>
+  <data name="SettingsText.0104" xml:space="preserve">
+    <value>Allow Any Prefix</value>
+  </data>
+  <data name="SettingsText.0105" xml:space="preserve">
+    <value>Forward User DMs To Bot</value>
+  </data>
+  <data name="SettingsText.0106" xml:space="preserve">
+    <value>Global Sudo List</value>
+  </data>
+  <data name="SettingsText.0107" xml:space="preserve">
+    <value>Logging Channels</value>
+  </data>
+  <data name="SettingsText.0108" xml:space="preserve">
+    <value>Stream Options</value>
+  </data>
+  <data name="SettingsText.0109" xml:space="preserve">
+    <value>Donation Options</value>
+  </data>
+  <data name="SettingsText.0110" xml:space="preserve">
+    <value>Message Deletion</value>
+  </data>
+  <data name="SettingsText.0111" xml:space="preserve">
+    <value>Message Delete Delay</value>
+  </data>
+  <data name="SettingsText.0112" xml:space="preserve">
+    <value>Delete User Commands</value>
+  </data>
+  <data name="SettingsText.0113" xml:space="preserve">
+    <value>Full Trade Error Log Channel</value>
+  </data>
+  <data name="SettingsText.0114" xml:space="preserve">
+    <value>Enable Channel Status</value>
+  </data>
+  <data name="SettingsText.0115" xml:space="preserve">
+    <value>Stream Link</value>
+  </data>
+  <data name="SettingsText.0116" xml:space="preserve">
+    <value>Stream Platform Icon</value>
+  </data>
+  <data name="SettingsText.0117" xml:space="preserve">
+    <value>Donation Link</value>
+  </data>
+  <data name="SettingsText.0118" xml:space="preserve">
+    <value>Extra Settings</value>
+  </data>
+  <data name="SettingsText.0119" xml:space="preserve">
+    <value>Show Progress Bar</value>
+  </data>
+  <data name="SettingsText.0120" xml:space="preserve">
+    <value>Donation Goal</value>
+  </data>
+  <data name="SettingsText.0121" xml:space="preserve">
+    <value>Current Donations</value>
+  </data>
+  <data name="SettingsText.0122" xml:space="preserve">
+    <value>Show Move Emojis?</value>
+  </data>
+  <data name="SettingsText.0123" xml:space="preserve">
+    <value>Show Tera Type Emojis?</value>
+  </data>
+  <data name="SettingsText.0124" xml:space="preserve">
+    <value>Use Size Emojis?</value>
+  </data>
+  <data name="SettingsText.0125" xml:space="preserve">
+    <value>Plus Move Emoji</value>
+  </data>
+  <data name="SettingsText.0126" xml:space="preserve">
+    <value>Gender Emojis</value>
+  </data>
+  <data name="SettingsText.0127" xml:space="preserve">
+    <value>Special Marks and Status Emojis</value>
+  </data>
+  <data name="SettingsText.0128" xml:space="preserve">
+    <value>Move Emojis</value>
+  </data>
+  <data name="SettingsText.0129" xml:space="preserve">
+    <value>Size Emojis</value>
+  </data>
+  <data name="SettingsText.0130" xml:space="preserve">
+    <value>Tera Type Emojis</value>
+  </data>
+  <data name="SettingsText.0131" xml:space="preserve">
+    <value>Shiny Emojis</value>
+  </data>
+  <data name="SettingsText.0132" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="SettingsText.0133" xml:space="preserve">
+    <value>Displayed Content</value>
+  </data>
+  <data name="SettingsText.0134" xml:space="preserve">
+    <value>General Embed Settings</value>
+  </data>
+  <data name="SettingsText.0135" xml:space="preserve">
+    <value>Embed Emoji Settings</value>
+  </data>
+  <data name="SettingsText.0136" xml:space="preserve">
+    <value>Displayed Embed Fields</value>
+  </data>
+  <data name="SettingsText.0137" xml:space="preserve">
+    <value>Show LGPE AVs</value>
+  </data>
+  <data name="SettingsText.0138" xml:space="preserve">
+    <value>Show PLA GVs</value>
+  </data>
+  <data name="SettingsText.0139" xml:space="preserve">
+    <value>Show Tracker</value>
+  </data>
+  <data name="SettingsText.0140" xml:space="preserve">
+    <value>Show Size</value>
+  </data>
+  <data name="SettingsText.0141" xml:space="preserve">
+    <value>Show Tera Type</value>
+  </data>
+  <data name="SettingsText.0142" xml:space="preserve">
+    <value>Show Level</value>
+  </data>
+  <data name="SettingsText.0143" xml:space="preserve">
+    <value>Show Ball</value>
+  </data>
+  <data name="SettingsText.0144" xml:space="preserve">
+    <value>Show Met Level</value>
+  </data>
+  <data name="SettingsText.0145" xml:space="preserve">
+    <value>Show Met Date</value>
+  </data>
+  <data name="SettingsText.0146" xml:space="preserve">
+    <value>Show Met Location</value>
+  </data>
+  <data name="SettingsText.0147" xml:space="preserve">
+    <value>Show Ability</value>
+  </data>
+  <data name="SettingsText.0148" xml:space="preserve">
+    <value>Show Nature</value>
+  </data>
+  <data name="SettingsText.0149" xml:space="preserve">
+    <value>Show Language</value>
+  </data>
+  <data name="SettingsText.0150" xml:space="preserve">
+    <value>Show IVs</value>
+  </data>
+  <data name="SettingsText.0151" xml:space="preserve">
+    <value>Show EVs</value>
+  </data>
+  <data name="SettingsText.0152" xml:space="preserve">
+    <value>XXXS Scale Emoji</value>
+  </data>
+  <data name="SettingsText.0153" xml:space="preserve">
+    <value>XXXL Scale Emoji</value>
+  </data>
+  <data name="SettingsText.0154" xml:space="preserve">
+    <value>Square Shiny Emoji</value>
+  </data>
+  <data name="SettingsText.0155" xml:space="preserve">
+    <value>Star Shiny Emoji</value>
+  </data>
+  <data name="SettingsText.0156" xml:space="preserve">
+    <value>Male Emoji</value>
+  </data>
+  <data name="SettingsText.0157" xml:space="preserve">
+    <value>Female Emoji</value>
+  </data>
+  <data name="SettingsText.0158" xml:space="preserve">
+    <value>Mystery Gift Emoji</value>
+  </data>
+  <data name="SettingsText.0159" xml:space="preserve">
+    <value>Alpha Mark Emoji</value>
+  </data>
+  <data name="SettingsText.0160" xml:space="preserve">
+    <value>Mightiest Mark Emoji</value>
+  </data>
+  <data name="SettingsText.0161" xml:space="preserve">
+    <value>PLA Alpha Emoji</value>
+  </data>
+  <data name="SettingsText.0162" xml:space="preserve">
+    <value>Gigantamax Emoji</value>
+  </data>
+  <data name="SettingsText.0163" xml:space="preserve">
+    <value>Not Set</value>
+  </data>
+  <data name="SettingsText.0164" xml:space="preserve">
+    <value>Use Keyboard</value>
+  </data>
+  <data name="SettingsText.0165" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="SettingsText.0166" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="SettingsText.0167" xml:space="preserve">
+    <value>Additional Embed Text</value>
+  </data>
+  <data name="SettingsText.0168" xml:space="preserve">
+    <value>Allow Global Sudo</value>
+  </data>
+  <data name="SettingsText.0169" xml:space="preserve">
+    <value>Announcement Channels</value>
+  </data>
+  <data name="SettingsText.0170" xml:space="preserve">
+    <value>Abuse Log Channels</value>
+  </data>
+  <data name="SettingsText.0171" xml:space="preserve">
+    <value>Announcement Settings</value>
+  </data>
+  <data name="SettingsText.0172" xml:space="preserve">
+    <value>Bot Color Status Trade Only</value>
+  </data>
+  <data name="SettingsText.0173" xml:space="preserve">
+    <value>Bot Embed Status</value>
+  </data>
+  <data name="SettingsText.0174" xml:space="preserve">
+    <value>Channel Status Config</value>
+  </data>
+  <data name="SettingsText.0175" xml:space="preserve">
+    <value>Bot Game Status</value>
+  </data>
+  <data name="SettingsText.0176" xml:space="preserve">
+    <value>Enable XP System</value>
+  </data>
+  <data name="SettingsText.0177" xml:space="preserve">
+    <value>Message Icons</value>
+  </data>
+  <data name="SettingsText.0178" xml:space="preserve">
+    <value>Emoji Settings</value>
+  </data>
+  <data name="SettingsText.0179" xml:space="preserve">
+    <value>Moderation Settings</value>
+  </data>
+  <data name="SettingsText.0180" xml:space="preserve">
+    <value>Custom Badge Emojis</value>
+  </data>
+  <data name="SettingsText.0181" xml:space="preserve">
+    <value>League Emojis</value>
+  </data>
+  <data name="SettingsText.0182" xml:space="preserve">
+    <value>Channel Status</value>
+  </data>
+  <data name="SettingsText.0183" xml:space="preserve">
+    <value>Channel Whitelist</value>
+  </data>
+  <data name="SettingsText.0184" xml:space="preserve">
+    <value>Command Prefix</value>
+  </data>
+  <data name="SettingsText.0185" xml:space="preserve">
+    <value>Allow Any Prefix</value>
+  </data>
+  <data name="SettingsText.0186" xml:space="preserve">
+    <value>Convert PKM Reply Any Channel</value>
+  </data>
+  <data name="SettingsText.0187" xml:space="preserve">
+    <value>Convert PKM To Showdown Set</value>
+  </data>
+  <data name="SettingsText.0188" xml:space="preserve">
+    <value>Forward User DMs To Bot</value>
+  </data>
+  <data name="SettingsText.0189" xml:space="preserve">
+    <value>Forward User DMs To Bot</value>
+  </data>
+  <data name="SettingsText.0190" xml:space="preserve">
+    <value>Global Sudo List</value>
+  </data>
+  <data name="SettingsText.0191" xml:space="preserve">
+    <value>Hello Response</value>
+  </data>
+  <data name="SettingsText.0192" xml:space="preserve">
+    <value>Logging Channels</value>
+  </data>
+  <data name="SettingsText.0193" xml:space="preserve">
+    <value>Stream</value>
+  </data>
+  <data name="SettingsText.0194" xml:space="preserve">
+    <value>Donation</value>
+  </data>
+  <data name="SettingsText.0195" xml:space="preserve">
+    <value>Module Blacklist</value>
+  </data>
+  <data name="SettingsText.0196" xml:space="preserve">
+    <value>Offline Emoji</value>
+  </data>
+  <data name="SettingsText.0197" xml:space="preserve">
+    <value>Online Emoji</value>
+  </data>
+  <data name="SettingsText.0198" xml:space="preserve">
+    <value>Reply When Commands Are Not Allowed</value>
+  </data>
+  <data name="SettingsText.0199" xml:space="preserve">
+    <value>Reply To Thanks</value>
+  </data>
+  <data name="SettingsText.0200" xml:space="preserve">
+    <value>Return PKMs</value>
+  </data>
+  <data name="SettingsText.0201" xml:space="preserve">
+    <value>Message Deletion Enabled</value>
+  </data>
+  <data name="SettingsText.0202" xml:space="preserve">
+    <value>Error Message Delete Delay Seconds</value>
+  </data>
+  <data name="SettingsText.0203" xml:space="preserve">
+    <value>Delete User Command Messages</value>
+  </data>
+  <data name="SettingsText.0204" xml:space="preserve">
+    <value>Role Can Clone</value>
+  </data>
+  <data name="SettingsText.0205" xml:space="preserve">
+    <value>Role Can Dump</value>
+  </data>
+  <data name="SettingsText.0206" xml:space="preserve">
+    <value>Role Can Fix OT</value>
+  </data>
+  <data name="SettingsText.0207" xml:space="preserve">
+    <value>Role Can Seed Check or Special Request</value>
+  </data>
+  <data name="SettingsText.0208" xml:space="preserve">
+    <value>Role Can Trade</value>
+  </data>
+  <data name="SettingsText.0209" xml:space="preserve">
+    <value>Role Can Trade Plus</value>
+  </data>
+  <data name="SettingsText.0210" xml:space="preserve">
+    <value>Role Favored</value>
+  </data>
+  <data name="SettingsText.0211" xml:space="preserve">
+    <value>Role Remote Control</value>
+  </data>
+  <data name="SettingsText.0212" xml:space="preserve">
+    <value>Role Sudo</value>
+  </data>
+  <data name="SettingsText.0213" xml:space="preserve">
+    <value>Server Blacklist</value>
+  </data>
+  <data name="SettingsText.0214" xml:space="preserve">
+    <value>Trade Starting Channels</value>
+  </data>
+  <data name="SettingsText.0215" xml:space="preserve">
+    <value>Full Trade Error Log Channels</value>
+  </data>
+  <data name="SettingsText.0216" xml:space="preserve">
+    <value>User Blacklist</value>
+  </data>
+  <data name="SettingsText.0217" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="SettingsText.0218" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="SettingsText.0219" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="SettingsText.0220" xml:space="preserve">
+    <value>Direct Message</value>
+  </data>
+  <data name="SettingsText.0221" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="SettingsText.0222" xml:space="preserve">
+    <value>Enable Channel Status</value>
+  </data>
+  <data name="SettingsText.0223" xml:space="preserve">
+    <value>Stream Link</value>
+  </data>
+  <data name="SettingsText.0224" xml:space="preserve">
+    <value>Stream Icon</value>
+  </data>
+  <data name="SettingsText.0225" xml:space="preserve">
+    <value>Donation Link</value>
+  </data>
+  <data name="SettingsText.0226" xml:space="preserve">
+    <value>Progress Bar</value>
+  </data>
+  <data name="SettingsText.0227" xml:space="preserve">
+    <value>Show Progress Bar</value>
+  </data>
+  <data name="SettingsText.0228" xml:space="preserve">
+    <value>Donation Goal</value>
+  </data>
+  <data name="SettingsText.0229" xml:space="preserve">
+    <value>Current Donations</value>
+  </data>
+  <data name="SettingsText.0230" xml:space="preserve">
+    <value>Announcement Embed Color</value>
+  </data>
+  <data name="SettingsText.0231" xml:space="preserve">
+    <value>Announcement Thumbnail Option</value>
+  </data>
+  <data name="SettingsText.0232" xml:space="preserve">
+    <value>Custom Announcement Thumbnail URL</value>
+  </data>
+  <data name="SettingsText.0233" xml:space="preserve">
+    <value>Random Announcement Color</value>
+  </data>
+  <data name="SettingsText.0234" xml:space="preserve">
+    <value>Random Announcement Thumbnail</value>
+  </data>
+  <data name="SettingsText.0235" xml:space="preserve">
+    <value>Bot Name</value>
+  </data>
+  <data name="SettingsText.0236" xml:space="preserve">
+    <value>Bot Logo Image</value>
+  </data>
+  <data name="SettingsText.0237" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="SettingsText.0238" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="SettingsText.0239" xml:space="preserve">
+    <value>Distribution</value>
+  </data>
+  <data name="SettingsText.0240" xml:space="preserve">
+    <value>Favoritism</value>
+  </data>
+  <data name="SettingsText.0241" xml:space="preserve">
+    <value>Queues</value>
+  </data>
+  <data name="SettingsText.0242" xml:space="preserve">
+    <value>Stop Conditions</value>
+  </data>
+  <data name="SettingsText.0243" xml:space="preserve">
+    <value>Timings</value>
+  </data>
+  <data name="SettingsText.0244" xml:space="preserve">
+    <value>Trade</value>
+  </data>
+  <data name="SettingsText.0245" xml:space="preserve">
+    <value>Trade Abuse</value>
+  </data>
+  <data name="SettingsText.0246" xml:space="preserve">
+    <value>Twitch</value>
+  </data>
+  <data name="SettingsText.0247" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="SettingsText.0248" xml:space="preserve">
+    <value>Recovery</value>
+  </data>
+  <data name="SettingsText.0249" xml:space="preserve">
+    <value>Web Server</value>
+  </data>
+  <data name="SettingsText.0250" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="SettingsText.0251" xml:space="preserve">
+    <value>Legality</value>
+  </data>
+  <data name="SettingsText.0252" xml:space="preserve">
+    <value>Emoji information used to show applicable Plus moves in the Discord embed.</value>
+  </data>
+  <data name="SettingsText.0253" xml:space="preserve">
+    <value>Shows move type icons next to moves in the Discord trade embed. Requires the emojis to be uploaded to the server.</value>
+  </data>
+  <data name="SettingsText.0254" xml:space="preserve">
+    <value>Shows Tera type icons in the Discord trade embed. Requires the emojis to be uploaded to the server.</value>
+  </data>
+  <data name="SettingsText.0255" xml:space="preserve">
+    <value>When enabled, shows emojis for XXXS and XXXL sizes in the trade embed.</value>
+  </data>
+  <data name="SettingsText.0256" xml:space="preserve">
+    <value>Custom emoji information for move types.</value>
+  </data>
+  <data name="SettingsText.0257" xml:space="preserve">
+    <value>Emoji settings for all Tera types, including Stellar.</value>
+  </data>
+  <data name="SettingsText.0258" xml:space="preserve">
+    <value>Emoji settings for XXXS and XXXL sizes.</value>
+  </data>
+  <data name="SettingsText.0259" xml:space="preserve">
+    <value>Emoji settings for shiny Pokémon.</value>
+  </data>
+  <data name="SettingsText.0260" xml:space="preserve">
+    <value>Emoji settings for genders.</value>
+  </data>
+  <data name="SettingsText.0261" xml:space="preserve">
+    <value>Emoji settings for special marks and states.</value>
+  </data>
+  <data name="SettingsText.0262" xml:space="preserve">
+    <value>Enables or disables the donation progress bar.</value>
+  </data>
+  <data name="SettingsText.0263" xml:space="preserve">
+    <value>Enables or disables batch trades.</value>
+  </data>
+  <data name="SettingsText.0264" xml:space="preserve">
+    <value>Store and reuse trade codes.</value>
+  </data>
+  <data name="SettingsText.0265" xml:space="preserve">
+    <value>Turns off the Switch screen during operations.</value>
+  </data>
+  <data name="SettingsText.0266" xml:space="preserve">
+    <value>Channels that will log special messages, such as announcements.</value>
+  </data>
+  <data name="SettingsText.0267" xml:space="preserve">
+    <value>Channels that will log abuse messages.</value>
+  </data>
+  <data name="SettingsText.0268" xml:space="preserve">
+    <value>Log channels that will record trade start messages.</value>
+  </data>
+  <data name="SettingsText.0269" xml:space="preserve">
+    <value>Main Discord bot settings.</value>
+  </data>
+  <data name="SettingsText.0270" xml:space="preserve">
+    <value>Channel settings used by the bot in Discord.</value>
+  </data>
+  <data name="SettingsText.0271" xml:space="preserve">
+    <value>Role settings that control access and priority in Discord.</value>
+  </data>
+  <data name="SettingsText.0272" xml:space="preserve">
+    <value>Emoji settings used by the bot in Discord.</value>
+  </data>
+  <data name="SettingsText.0273" xml:space="preserve">
+    <value>Blacklist, sudo, and message handling settings in Discord.</value>
+  </data>
+  <data name="SettingsText.0274" xml:space="preserve">
+    <value>Channels with these IDs are the only channels where the bot acknowledges commands.</value>
+  </data>
+  <data name="SettingsText.0275" xml:space="preserve">
+    <value>User ID or channel ID where bot DMs will be forwarded. Leave empty to disable.</value>
+  </data>
+  <data name="SettingsText.0276" xml:space="preserve">
+    <value>Channel IDs that will echo the log bot data.</value>
+  </data>
+  <data name="SettingsText.0277" xml:space="preserve">
+    <value>Channel that will log detailed trade error information, including user requests and failure reasons.</value>
+  </data>
+  <data name="SettingsText.0278" xml:space="preserve">
+    <value>Disabling this removes global sudo support.</value>
+  </data>
+  <data name="SettingsText.0279" xml:space="preserve">
+    <value>Comma-separated Discord user IDs that will have sudo access to the Bot Hub.</value>
+  </data>
+  <data name="SettingsText.0280" xml:space="preserve">
+    <value>Custom message the bot will use when replying to a user greeting. Use string formatting to mention the user in the response.</value>
+  </data>
+  <data name="SettingsText.0281" xml:space="preserve">
+    <value>List of modules that will not load when the bot starts, separated by commas.</value>
+  </data>
+  <data name="SettingsText.0282" xml:space="preserve">
+    <value>Replies to users when they are not allowed to use a command in the channel. When false, the bot silently ignores them.</value>
+  </data>
+  <data name="SettingsText.0283" xml:space="preserve">
+    <value>Sends a random reply to a user who thanks the bot.</value>
+  </data>
+  <data name="SettingsText.0284" xml:space="preserve">
+    <value>Returns the PKM files for Pokémon shown in the trade to the user.</value>
+  </data>
+  <data name="SettingsText.0285" xml:space="preserve">
+    <value>Number of seconds to wait before deleting bot error/reply messages. Only applies when MessageDeletionEnabled is true.</value>
+  </data>
+  <data name="SettingsText.0286" xml:space="preserve">
+    <value>Servers with these IDs cannot use the bot; the bot will leave the server.</value>
+  </data>
+  <data name="SettingsText.0287" xml:space="preserve">
+    <value>Users with these user IDs cannot use the bot.</value>
+  </data>
+  <data name="SettingsText.0288" xml:space="preserve">
+    <value>Emojis used in visible Discord messages. If a value is empty, the default icon is used.</value>
+  </data>
+  <data name="SettingsText.0289" xml:space="preserve">
+    <value>List of custom badge emojis awarded after users complete certain trade counts.</value>
+  </data>
+  <data name="SettingsText.0290" xml:space="preserve">
+    <value>List of profile leagues based on the user's XP level. You can use normal emojis or custom Discord emojis like &lt;:bronze:1234567890&gt;.</value>
+  </data>
+  <data name="SettingsText.0291" xml:space="preserve">
+    <value>Custom emoji to use when the bot is offline.</value>
+  </data>
+  <data name="SettingsText.0292" xml:space="preserve">
+    <value>Custom emoji to use when the bot is online.</value>
+  </data>
+  <data name="SettingsText.0293" xml:space="preserve">
+    <value>Custom emoji to use when the bot is offline.</value>
+  </data>
+  <data name="SettingsText.0294" xml:space="preserve">
+    <value>Custom emoji to use when the bot is online.</value>
+  </data>
+  <data name="SettingsText.0295" xml:space="preserve">
+    <value>Enables or disables the XP system for users when they use commands.</value>
+  </data>
+  <data name="SettingsText.0296" xml:space="preserve">
+    <value>Sends an online/offline status embed to every whitelisted channel.</value>
+  </data>
+  <data name="SettingsText.0297" xml:space="preserve">
+    <value>Custom bot status.</value>
+  </data>
+  <data name="SettingsText.0298" xml:space="preserve">
+    <value>Text shown as the bot custom status, next to the avatar.</value>
+  </data>
+  <data name="SettingsText.0299" xml:space="preserve">
+    <value>Bot login token.</value>
+  </data>
+  <data name="SettingsText.0300" xml:space="preserve">
+    <value>Additional text to add at the beginning of the embed.</value>
+  </data>
+  <data name="SettingsText.0301" xml:space="preserve">
+    <value>When enabled, the bot automatically cancels a trade if it is offered a Pokemon that will evolve.</value>
+  </data>
+  <data name="SettingsText.0302" xml:space="preserve">
+    <value>When enabled, the bot automatically deletes error messages and user commands after a delay. Disable it to keep all messages permanently.</value>
+  </data>
+  <data name="SettingsText.0303" xml:space="preserve">
+    <value>When enabled, sends an embed notification to announcement channels when the queue closes due to maximum capacity.</value>
+  </data>
+  <data name="SettingsText.0304" xml:space="preserve">
+    <value>When enabled, user command messages are deleted along with the bot replies. Disable it to keep commands visible.</value>
+  </data>
+  <data name="SettingsText.0305" xml:space="preserve">
+    <value>When enabled, the bot enters the trade code through the keyboard, which is faster.</value>
+  </data>
+  <data name="SettingsText.0306" xml:space="preserve">
+    <value>When enabled, the bot enters the trade code through the keyboard, which is faster.</value>
+  </data>
+  <data name="SettingsText.0307" xml:space="preserve">
+    <value>When enabled, users can send commands by whisper to avoid slow mode.</value>
+  </data>
+  <data name="SettingsText.0308" xml:space="preserve">
+    <value>When enabled, the bot processes commands sent to the channel.</value>
+  </data>
+  <data name="SettingsText.0309" xml:space="preserve">
+    <value>Allows users to leave the queue while they are being processed.</value>
+  </data>
+  <data name="SettingsText.0310" xml:space="preserve">
+    <value>Toggles whether users can join the queue.</value>
+  </data>
+  <data name="SettingsText.0311" xml:space="preserve">
+    <value>Prevents adding users when the queue already has this many users.</value>
+  </data>
+  <data name="SettingsText.0312" xml:space="preserve">
+    <value>Determines when the queue turns on and off.</value>
+  </data>
+  <data name="SettingsText.0313" xml:space="preserve">
+    <value>Settings related to trade configuration.</value>
+  </data>
+  <data name="SettingsText.0314" xml:space="preserve">
+    <value>Settings related to the Discord trade embed.</value>
+  </data>
+  <data name="SettingsText.0315" xml:space="preserve">
+    <value>Settings related to trade count statistics.</value>
+  </data>
+  <data name="SettingsText.0316" xml:space="preserve">
+    <value>Settings related to VGCPastes configuration.</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0000" xml:space="preserve">
+    <value>PKM</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0001" xml:space="preserve">
+    <value>HOME</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0002" xml:space="preserve">
+    <value>OT</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0003" xml:space="preserve">
+    <value>TID</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0004" xml:space="preserve">
+    <value>SID</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0005" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0006" xml:space="preserve">
+    <value>IVs</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0007" xml:space="preserve">
+    <value>EVs</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0008" xml:space="preserve">
+    <value>GVs</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0009" xml:space="preserve">
+    <value>AVs</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0010" xml:space="preserve">
+    <value>LGPE</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0011" xml:space="preserve">
+    <value>BDSP</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0012" xml:space="preserve">
+    <value>SWSH</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0013" xml:space="preserve">
+    <value>PLA</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0014" xml:space="preserve">
+    <value>PLZA</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0015" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0016" xml:space="preserve">
+    <value>DMs</value>
+  </data>
+  <data name="SpanishPhraseFallbacks.0017" xml:space="preserve">
+    <value>XP</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0000" xml:space="preserve">
+    <value>Pokemon</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0001" xml:space="preserve">
+    <value>Pokemon</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0002" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0003" xml:space="preserve">
+    <value>settings</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0004" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0005" xml:space="preserve">
+    <value>settings</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0006" xml:space="preserve">
+    <value>Channels</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0007" xml:space="preserve">
+    <value>channels</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0008" xml:space="preserve">
+    <value>queue</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0009" xml:space="preserve">
+    <value>Queue</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0010" xml:space="preserve">
+    <value>trade</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0011" xml:space="preserve">
+    <value>Trade</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0012" xml:space="preserve">
+    <value>trades</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0013" xml:space="preserve">
+    <value>Trades</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0014" xml:space="preserve">
+    <value>trade</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0015" xml:space="preserve">
+    <value>trades</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0016" xml:space="preserve">
+    <value>user</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0017" xml:space="preserve">
+    <value>users</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0018" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0019" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0020" xml:space="preserve">
+    <value>message</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0021" xml:space="preserve">
+    <value>messages</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0022" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0023" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0024" xml:space="preserve">
+    <value>folder</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0025" xml:space="preserve">
+    <value>folders</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0026" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0027" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0028" xml:space="preserve">
+    <value>file</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0029" xml:space="preserve">
+    <value>files</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0030" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0031" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0032" xml:space="preserve">
+    <value>code</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0033" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0034" xml:space="preserve">
+    <value>time</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0035" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0036" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0037" xml:space="preserve">
+    <value>enabled</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0038" xml:space="preserve">
+    <value>enabled</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0039" xml:space="preserve">
+    <value>disabled</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0040" xml:space="preserve">
+    <value>disabled</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0041" xml:space="preserve">
+    <value>default</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0042" xml:space="preserve">
+    <value>default</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0043" xml:space="preserve">
+    <value>notification</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0044" xml:space="preserve">
+    <value>notifications</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0045" xml:space="preserve">
+    <value>Notification</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0046" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0047" xml:space="preserve">
+    <value>operation</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0048" xml:space="preserve">
+    <value>operations</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0049" xml:space="preserve">
+    <value>Operation</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0050" xml:space="preserve">
+    <value>Operations</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0051" xml:space="preserve">
+    <value>trade</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0052" xml:space="preserve">
+    <value>trade</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0053" xml:space="preserve">
+    <value>link</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0054" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0055" xml:space="preserve">
+    <value>count</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0056" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0057" xml:space="preserve">
+    <value>count</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0058" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0059" xml:space="preserve">
+    <value>available</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0060" xml:space="preserve">
+    <value>currently</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0061" xml:space="preserve">
+    <value>wait</value>
+  </data>
+  <data name="SpanishSettingsPhraseFallbacks.0062" xml:space="preserve">
+    <value>Wait</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0000" xml:space="preserve">
+    <value>enables</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0001" xml:space="preserve">
+    <value>enable</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0002" xml:space="preserve">
+    <value>assets</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0003" xml:space="preserve">
+    <value>add</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0004" xml:space="preserve">
+    <value>settings</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0005" xml:space="preserve">
+    <value>applies</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0006" xml:space="preserve">
+    <value>file</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0007" xml:space="preserve">
+    <value>files</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0008" xml:space="preserve">
+    <value>bar</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0009" xml:space="preserve">
+    <value>block</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0010" xml:space="preserve">
+    <value>bot</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0011" xml:space="preserve">
+    <value>channel</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0012" xml:space="preserve">
+    <value>channels</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0013" xml:space="preserve">
+    <value>folder</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0014" xml:space="preserve">
+    <value>folders</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0015" xml:space="preserve">
+    <value>close</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0016" xml:space="preserve">
+    <value>code</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0017" xml:space="preserve">
+    <value>command</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0018" xml:space="preserve">
+    <value>commands</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0019" xml:space="preserve">
+    <value>trade</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0020" xml:space="preserve">
+    <value>trade</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0021" xml:space="preserve">
+    <value>trade</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0022" xml:space="preserve">
+    <value>settings</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0023" xml:space="preserve">
+    <value>set</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0024" xml:space="preserve">
+    <value>connection</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0025" xml:space="preserve">
+    <value>keep</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0026" xml:space="preserve">
+    <value>count</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0027" xml:space="preserve">
+    <value>control</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0028" xml:space="preserve">
+    <value>create</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0029" xml:space="preserve">
+    <value>disable</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0030" xml:space="preserve">
+    <value>disabled</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0031" xml:space="preserve">
+    <value>disable</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0032" xml:space="preserve">
+    <value>destination</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0033" xml:space="preserve">
+    <value>live</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0034" xml:space="preserve">
+    <value>available</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0035" xml:space="preserve">
+    <value>donation</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0036" xml:space="preserve">
+    <value>donations</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0037" xml:space="preserve">
+    <value>delete</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0038" xml:space="preserve">
+    <value>deletion</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0039" xml:space="preserve">
+    <value>link</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0040" xml:space="preserve">
+    <value>sends</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0041" xml:space="preserve">
+    <value>send</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0042" xml:space="preserve">
+    <value>wait</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0043" xml:space="preserve">
+    <value>wait</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0044" xml:space="preserve">
+    <value>status</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0045" xml:space="preserve">
+    <value>estimated</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0046" xml:space="preserve">
+    <value>estimated</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0047" xml:space="preserve">
+    <value>role</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0048" xml:space="preserve">
+    <value>generate</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0049" xml:space="preserve">
+    <value>enabled</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0050" xml:space="preserve">
+    <value>enable</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0051" xml:space="preserve">
+    <value>icon</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0052" xml:space="preserve">
+    <value>icons</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0053" xml:space="preserve">
+    <value>image</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0054" xml:space="preserve">
+    <value>raid</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0055" xml:space="preserve">
+    <value>information</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0056" xml:space="preserve">
+    <value>start</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0057" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0058" xml:space="preserve">
+    <value>log</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0059" xml:space="preserve">
+    <value>mark</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0060" xml:space="preserve">
+    <value>messages</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0061" xml:space="preserve">
+    <value>message</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0062" xml:space="preserve">
+    <value>thumbnail</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0063" xml:space="preserve">
+    <value>show</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0064" xml:space="preserve">
+    <value>number</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0065" xml:space="preserve">
+    <value>operation</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0066" xml:space="preserve">
+    <value>operations</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0067" xml:space="preserve">
+    <value>allow</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0068" xml:space="preserve">
+    <value>default</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0069" xml:space="preserve">
+    <value>progress</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0070" xml:space="preserve">
+    <value>recovery</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0071" xml:space="preserve">
+    <value>count</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0072" xml:space="preserve">
+    <value>log</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0073" xml:space="preserve">
+    <value>logs</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0074" xml:space="preserve">
+    <value>reply</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0075" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0076" xml:space="preserve">
+    <value>server</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0077" xml:space="preserve">
+    <value>request</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0078" xml:space="preserve">
+    <value>requests</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0079" xml:space="preserve">
+    <value>time</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0080" xml:space="preserve">
+    <value>trade</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0081" xml:space="preserve">
+    <value>trades</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0082" xml:space="preserve">
+    <value>user</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0083" xml:space="preserve">
+    <value>users</value>
+  </data>
+  <data name="SpanishToEnglishSettingsWordFallbacks.0084" xml:space="preserve">
+    <value>value</value>
+  </data>
+</root>

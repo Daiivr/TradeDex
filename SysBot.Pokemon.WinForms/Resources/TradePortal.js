@@ -18,6 +18,7 @@ const state = {
     tradeTypes: null,
     tradeTypesSignature: '',
     builderActive: false,
+    icons: null,
     workbenchPage: 'details',
     builderCatalog: null,
     builderCatalogPromise: null,
@@ -44,7 +45,6 @@ const state = {
 const $ = (id) => document.getElementById(id);
 const STAT_KEYS = ['hp','atk','def','spa','spd','spe'];
 const STAT_NAMES = ['HP','Atk','Def','SpA','SpD','Spe'];
-const TYPE_ICONS = ['●','✊','➶','☣','⛰','⬟','✿','♟','⚙','♨','◆','❧','ϟ','◉','❄','♞','◐','✦','✧'];
 const TYPE_KEYS = ['Normal','Fighting','Flying','Poison','Ground','Rock','Bug','Ghost','Steel','Fire','Water','Grass','Electric','Psychic','Ice','Dragon','Dark','Fairy','Stellar'];
 const hasEVs = () => !['LA', 'LGPE'].includes(state.mode);
 const specialTraining = () => state.mode === 'LA' ? { key:'effort', max:10, label:'builderEffort', command:'Effort Levels' } :
@@ -119,18 +119,68 @@ function selectedChoice(choices, input) {
     const value = findBuilderChoice(choices, input);
     return choices?.find(choice => choice.value === value);
 }
-function appendType(container, id, iconOnly = false) {
+// The manifest comes from the bot's Discord emoji settings and verified GitHub sprite paths.
+function safeIconUrl(value) {
+    return typeof value === 'string' && (/^https:\/\/cdn\.discordapp\.com\/emojis\/[0-9]{17,20}\.(png|gif)\?size=64&quality=lossless$/.test(value) ||
+        /^https:\/\/raw\.githubusercontent\.com\/(Secludedly\/ZE-FusionBot-Sprite-Images\/main\/|hexbyt3\/sprites\/main\/AltBallImg\/)[A-Za-z0-9_/-]+\.png$/.test(value)) ? value : '';
+}
+function applyIconManifest(icons) {
+    if (icons && Array.isArray(icons.types) && Array.isArray(icons.tera)) state.icons = icons;
+}
+function appendAssetIcon(container, asset, fallbackText = '', title = '') {
+    const url = safeIconUrl(asset?.url);
+    const fallback = safeIconUrl(asset?.fallback);
+    if (!url && !fallback && !fallbackText) return;
+    const wrap = document.createElement('span');
+    wrap.className = 'portal-asset-icon';
+    wrap.setAttribute('aria-hidden', 'true');
+    if (title) wrap.title = title;
+    const text = document.createElement('span');
+    text.className = 'portal-icon-fallback';
+    text.textContent = fallbackText;
+    text.hidden = Boolean(url || fallback);
+    if (url || fallback) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.className = 'portal-icon-image';
+        img.referrerPolicy = 'no-referrer';
+        img.decoding = 'async';
+        let currentUrl = url || fallback;
+        img.onerror = () => {
+            if (fallback && currentUrl !== fallback) {
+                currentUrl = fallback;
+                img.src = fallback;
+            } else {
+                img.hidden = true;
+                text.hidden = !fallbackText;
+            }
+        };
+        img.src = currentUrl;
+        wrap.append(img);
+    }
+    wrap.append(text);
+    container.append(wrap);
+}
+function appendIconLabel(container, asset, label, fallbackText = '') {
+    appendAssetIcon(container, asset, fallbackText, label);
+    const text = document.createElement('span');
+    text.textContent = label;
+    container.append(text);
+}
+function replaceIconLabel(container, asset, label, fallbackText = '') {
+    container.replaceChildren();
+    if (label) appendIconLabel(container, asset, label, fallbackText);
+}
+function appendType(container, id, iconOnly = false, kind = 'types') {
+    if (id === 99) id = 18;
     if (!Number.isInteger(id) || id < 0 || id >= TYPE_KEYS.length) return;
     const badge = document.createElement('span');
-    badge.className = 'type-badge type-' + id + (iconOnly ? ' type-icon-only' : '');
+    badge.className = 'type-badge type-' + id + (iconOnly ? ' type-icon-only' : '') + (kind === 'tera' ? ' tera-type-badge' : '');
     const label = state.builderCatalog?.types?.find(x => x.type === id)?.label || t('type' + TYPE_KEYS[id]);
     badge.title = label;
     badge.setAttribute('aria-label', label);
-    const icon = document.createElement('span');
-    icon.textContent = TYPE_ICONS[id];
-    icon.className = 'type-symbol';
-    icon.setAttribute('aria-hidden', 'true');
-    badge.append(icon);
+    // A textual type abbreviation is the last resort, not a different-looking emoji.
+    appendAssetIcon(badge, state.icons?.[kind]?.[id], iconOnly ? label.slice(0,3).toUpperCase() : '', label);
     if (!iconOnly) {
         const text = document.createElement('span');
         text.textContent = label;
@@ -138,9 +188,9 @@ function appendType(container, id, iconOnly = false) {
     }
     container.append(badge);
 }
-function renderTypeList(container, ids = []) {
+function renderTypeList(container, ids = [], kind = 'types') {
     container.replaceChildren();
-    for (const id of ids) appendType(container, id);
+    for (const id of ids) appendType(container, id, false, kind);
 }
 
 const ES = /*__TRADE_PORTAL_ES__*/ {};
@@ -213,6 +263,7 @@ async function initMode() {
         const info = await api('/api/trade/status');
         const mode = info.gameMode || 'SV';
         state.mode = String(mode || 'SV').toUpperCase();
+        applyIconManifest(info.icons);
         applyTradeCapabilities(info.tradeTypes);
     } catch {
         state.mode = 'SV';
@@ -782,6 +833,7 @@ async function loadBuilderCatalog() {
             return null;
         }
         catalog.gameMode = result.gameMode || state.mode;
+        applyIconManifest(result.icons);
         state.builderCatalog = catalog;
         populateDatalist('builder-pokemon-list', catalog.pokemon);
         populateDatalist('builder-nature-list', catalog.natures);
@@ -859,6 +911,8 @@ function updateBuilderVisuals(refreshChoices = false) {
         image.hidden = true;
     }
     $('builder-image-shiny').hidden = !shiny || !species;
+    $('builder-image-shiny').replaceChildren();
+    if (shiny && species) appendAssetIcon($('builder-image-shiny'),state.icons?.shiny,'★',t('previewShiny'));
     STAT_KEYS.forEach((key, i) => {
         const base = species?.baseStats?.[i];
         $('builder-base-' + key).textContent = base ?? '—';
@@ -896,13 +950,25 @@ function updateBuilderVisuals(refreshChoices = false) {
     $('builder-move-count').textContent = count + ' / 4';
     const tera = selectedChoice(catalog?.types, $('builder-tera').value);
     $('builder-tera-icon').replaceChildren();
-    if (tera) appendType($('builder-tera-icon'), tera.type, true);
+    if (tera) appendType($('builder-tera-icon'), tera.type, true, 'tera');
     $('draft-level').textContent = $('builder-level').value ? t('previewLevel') + ' ' + $('builder-level').value : t('builderOptional');
-    $('draft-gender').textContent = genderSelect.value !== '' ? genderIcon(Number(genderSelect.value)) + ' ' + genderLabel(Number(genderSelect.value)) : '';
-    const feature = state.mode === 'SV' ? tera?.label :
-        ['LA','PLZA'].includes(state.mode) && $('builder-alpha').value === 'yes' ? t('builderAlpha') :
-        state.mode === 'SWSH' && $('builder-gmax').value === 'yes' ? t('builderGmax') : '';
-    $('draft-special').textContent = [shiny ? '✦ ' + t('previewShiny') : '', feature].filter(Boolean).join(' · ');
+    const gender = genderSelect.value === '' ? null : Number(genderSelect.value);
+    $('builder-gender-icon').replaceChildren();
+    if (gender !== null) appendAssetIcon($('builder-gender-icon'),state.icons?.gender?.[gender],genderIcon(gender),genderLabel(gender));
+    replaceIconLabel($('draft-gender'),state.icons?.gender?.[gender],gender === null ? '' : genderLabel(gender),gender === null ? '' : genderIcon(gender));
+    const draftSpecial = $('draft-special');
+    draftSpecial.replaceChildren();
+    if (shiny) appendIconLabel(draftSpecial,state.icons?.shiny,t('previewShiny'),'★');
+    if (state.mode === 'SV' && tera) appendType(draftSpecial,tera.type,false,'tera');
+    if (['LA','PLZA'].includes(state.mode) && $('builder-alpha').value === 'yes')
+        appendIconLabel(draftSpecial,state.icons?.alpha,t('builderAlpha'));
+    if (state.mode === 'SWSH' && $('builder-gmax').value === 'yes')
+        appendIconLabel(draftSpecial,state.icons?.gigantamax,t('builderGmax'));
+    const ball = selectedChoice(catalog?.balls,$('builder-ball').value);
+    $('builder-ball-icon').replaceChildren();
+    if (ball) appendAssetIcon($('builder-ball-icon'),state.icons?.balls?.[ball.type],'',ball.label);
+    $('draft-ball-row').hidden = !ball;
+    replaceIconLabel($('draft-ball'),state.icons?.balls?.[ball?.type],ball?.label || '');
     $('draft-nature').textContent = $('builder-nature').value || '—';
     $('draft-ability-row').hidden = !allowed.length;
     $('draft-ability').textContent = $('builder-ability').value || '—';
@@ -1074,13 +1140,16 @@ function showInlineTradeError(result, fallbackKey) {
 }
 
 function renderPreview(result) {
+    applyIconManifest(result.icons);
     const items = Array.isArray(result.requested) ? result.requested : [result];
     const first = items[0];
     const kind = result.tradeType || state.tradeType;
     $('preview-verification').textContent = t(kind === 'batch' ? 'previewBatchReady' :
         result.mystery ? 'mysteryReady' : items.length ? 'previewReady' : 'requestReady');
     $('preview-name').textContent = result.pokemon || first?.pokemon || t(tradeTypeLabel(kind));
-    $('preview-flags').textContent = first ? [first.shiny ? t('previewShiny') : '', first.egg ? t('previewEgg') : ''].filter(Boolean).join(' · ') : '';
+    $('preview-flags').replaceChildren();
+    if (first?.shiny) appendIconLabel($('preview-flags'),first.squareShiny ? state.icons?.squareShiny : state.icons?.shiny,t('previewShiny'),first.squareShiny ? '◼' : '★');
+    if (first?.egg) appendIconLabel($('preview-flags'),null,t('previewEgg'));
     const image = $('preview-image');
     if (first?.spriteUrl) image.src = first.spriteUrl;
     else image.removeAttribute('src');
@@ -1094,9 +1163,9 @@ function renderPreview(result) {
     $('preview-item').textContent = first?.item || '-';
     renderTypeList($('preview-types'), first?.types);
     $('preview-gender-row').hidden = first?.gender === undefined;
-    $('preview-gender').textContent = first?.gender === undefined ? '—' : genderIcon(first.gender) + ' ' + genderLabel(first.gender);
+    replaceIconLabel($('preview-gender'),state.icons?.gender?.[first?.gender],first?.gender === undefined ? '—' : genderLabel(first.gender),first?.gender === undefined ? '' : genderIcon(first.gender));
     $('preview-tera-row').hidden = !Number.isInteger(first?.teraType);
-    renderTypeList($('preview-tera'), Number.isInteger(first?.teraType) ? [first.teraType] : []);
+    renderTypeList($('preview-tera'), Number.isInteger(first?.teraType) ? [first.teraType] : [], 'tera');
     const moves = $('preview-moves');
     moves.replaceChildren();
     for (const [index, move] of (first?.moves || []).entries()) {
@@ -1106,6 +1175,7 @@ function renderPreview(result) {
         const text = document.createElement('span');
         text.textContent = move;
         row.append(text);
+        if (first?.movePlus?.[index]) appendAssetIcon(row,state.icons?.plusMove,'+',t('builderPlusMove'));
         moves.append(row);
     }
     if (!first?.moves?.length) moves.textContent = '—';
@@ -1143,18 +1213,18 @@ function renderPreview(result) {
     }
     const game = $('preview-game-details');
     game.replaceChildren();
-    const addTrait = (label,value) => {
+    const addTrait = (label,value,asset) => {
         if (value === null || value === undefined || value === '') return;
         const cell = document.createElement('span'); cell.className='preview-trait';
         const key = document.createElement('small'); key.textContent=t(label);
-        const val = document.createElement('strong'); val.textContent=String(value);
+        const val = document.createElement('strong'); appendIconLabel(val,asset,String(value));
         cell.append(key,val); game.append(cell);
     };
-    addTrait('builderAlpha',typeof first?.alpha === 'boolean' ? t(first.alpha ? 'featureYes' : 'featureNo') : null);
-    addTrait('builderGmax',typeof first?.gigantamax === 'boolean' ? t(first.gigantamax ? 'featureYes' : 'featureNo') : null);
+    addTrait('builderAlpha',typeof first?.alpha === 'boolean' ? t(first.alpha ? 'featureYes' : 'featureNo') : null,first?.alpha ? state.icons?.alpha : null);
+    addTrait('builderGmax',typeof first?.gigantamax === 'boolean' ? t(first.gigantamax ? 'featureYes' : 'featureNo') : null,first?.gigantamax ? state.icons?.gigantamax : null);
     addTrait('builderDynamax',first?.dynamaxLevel);
     addTrait('builderScale',first?.scale);
-    addTrait('builderBall',first?.ball);
+    addTrait('builderBall',first?.ball,state.icons?.balls?.[first?.ballId]);
     addTrait('builderFriendship',first?.friendship);
     if (Array.isArray(first?.contest)) CONTEST_KEYS.forEach((key,i) => addTrait('contest'+key[0].toUpperCase()+key.slice(1),first.contest[i]));
     $('preview-game-row').hidden = !first || ![first.alpha,first.gigantamax,first.dynamaxLevel,first.scale,first.ball,first.friendship,first.contest].some(value=>value!==null && value!==undefined && value!=='');

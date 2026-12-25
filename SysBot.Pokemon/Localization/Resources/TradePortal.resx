@@ -1122,4 +1122,7 @@ Level: 50</value>
   <data name="featureNotePLZA" xml:space="preserve">
     <value>Mega Evolution is a battle mechanic, not a permanently tradeable form. The preview verifies the encounter.</value>
   </data>
+  <data name="builderPlusMove" xml:space="preserve">
+    <value>Plus move</value>
+  </data>
 </root>

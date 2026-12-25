@@ -160,7 +160,7 @@ public partial class BotServer
             _ => null
         };
         return JsonSerializer.Serialize(new { success = true, gameMode = mode.ToString(), queueOpen = options?.Any(x => x.Available),
-            ready = options is not null, tradeTypes = options ?? [] }, JsonOptions);
+            ready = options is not null, tradeTypes = options ?? [], icons = PortalIconAssets.Build(Main.Config?.Hub.Trade.TradeEmbedSettings) }, JsonOptions);
     }
 
     private string GetPortalBuilderCatalog()
@@ -169,7 +169,7 @@ public partial class BotServer
         if (mode == ProgramMode.None)
             return PortalError("unsupported_mode", UserMessageKeys.PortalUnsupportedMode);
         var catalog = WebPokemonBuilderCatalog.Get(mode, AppLocalization.Language == AppLanguage.Spanish);
-        return JsonSerializer.Serialize(new { success = true, gameMode = mode.ToString(), catalog }, JsonOptions);
+        return JsonSerializer.Serialize(new { success = true, gameMode = mode.ToString(), catalog, icons = PortalIconAssets.Build(Main.Config?.Hub.Trade.TradeEmbedSettings) }, JsonOptions);
     }
 
     private string GetTradeAuthConfig(HttpListenerRequest request)
@@ -761,6 +761,7 @@ public partial class BotServer
             spriteUrl = TradeExtensions<T>.PokeImg(pk.Clone(), false, false, TradeSettings.ImageSize.Size128x128),
             level = pk.CurrentLevel,
             shiny = pk.IsShiny,
+            squareShiny = pk.IsShiny && pk.ShinyXor == 0,
             egg = pk.IsEgg,
             gender = pk.Gender,
             alpha = pk is PA8 la ? (bool?)la.IsAlpha : pk is PA9 za ? za.IsAlpha : null,
@@ -771,6 +772,7 @@ public partial class BotServer
             awakening = pk is PB7 gg ? PortalGameTraits.AwakeningValues(gg) : null,
             contest = pk is PB8 bd ? PortalGameTraits.ContestValues(bd) : null,
             ball = pk.Ball < strings.balllist.Length ? strings.balllist[pk.Ball] : string.Empty,
+            ballId = pk.Ball,
             friendship = pk.CurrentFriendship,
             types = new[] { (int)pk.PersonalInfo.Type1, (int)pk.PersonalInfo.Type2 }.Distinct().ToArray(),
             teraType = pk is PK9 pk9 ? ((int)pk9.TeraType == 99 ? 18 : (int?)pk9.TeraType) : null,
@@ -781,9 +783,18 @@ public partial class BotServer
             item = pk.HeldItem > 0 && pk.HeldItem < strings.itemlist.Length ? strings.itemlist[pk.HeldItem] : string.Empty,
             moveTypes = new[] { pk.Move1, pk.Move2, pk.Move3, pk.Move4 }
                 .Where(move => move > 0 && move < strings.movelist.Length).Select(move => (int)MoveInfo.GetType(move, pk.Context)).ToArray(),
+            movePlus = new[] { pk.Move1, pk.Move2, pk.Move3, pk.Move4 }
+                .Where(move => move > 0 && move < strings.movelist.Length).Select(move => IsPortalPlusMove(pk, move)).ToArray(),
             moves = new[] { pk.Move1, pk.Move2, pk.Move3, pk.Move4 }
                 .Where(move => move > 0 && move < strings.movelist.Length).Select(move => strings.movelist[move]).ToArray()
         };
+    }
+
+    private static bool IsPortalPlusMove(PKM pk, ushort move)
+    {
+        if (pk is not PA9 za || za.PersonalInfo is not IPermitPlus plus) return false;
+        var index = plus.PlusMoveIndexes.IndexOf(move);
+        return index >= 0 && za.GetMovePlusFlag(index);
     }
 
     private async Task<string> PreviewWebTradeFor<T>(WebTradeSession session, WebTradeSubmitRequest payload, PortalTradeOption option) where T : PKM, new()
@@ -810,7 +821,8 @@ public partial class BotServer
             tradeType = option.Id,
             total = prepared.Pokemon.Length,
             mystery = option.Mystery,
-            gameMode = Main.Config?.Mode.ToString()
+            gameMode = Main.Config?.Mode.ToString(),
+            icons = PortalIconAssets.Build(hub.Config.Trade.TradeEmbedSettings)
         }, JsonOptions);
     }
 

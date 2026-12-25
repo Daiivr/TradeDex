@@ -4348,3 +4348,23 @@ body { background:var(--region-pattern), var(--region-paper); background-size: a
         gap:5px;
     }
 }
+
+/* Original Discord sprite artwork; do not redraw Pokémon type symbols. */
+.portal-asset-icon { display:inline-flex; flex:none; align-items:center; justify-content:center; vertical-align:middle; width:20px; height:20px; }
+.portal-icon-image { display:block; width:100%; height:100%; object-fit:contain; }
+.portal-icon-fallback { font-size:10px; line-height:1.1; font-weight:700; color:inherit; }
+.type-icon-only .portal-asset-icon { width:27px; height:27px; }
+.tera-type-badge .portal-asset-icon { width:24px; height:24px; }
+.tera-type-badge.type-icon-only .portal-asset-icon { width:30px; height:30px; }
+.draft-chips > span:not(:empty), #preview-gender, .preview-trait strong, #preview-flags, #draft-ball { display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px; }
+.draft-chips #draft-special > .type-badge { padding:2px 4px; }
+.draft-chips .portal-asset-icon, .preview-trait .portal-asset-icon { width:18px; height:18px; }
+.portrait-shiny .portal-asset-icon { width:32px; height:32px; }
+.inline-type .portal-icon-fallback { font-size:10px; }
+.type-input:has(select) .inline-type { right:30px; }
+.type-input:has(select) select { padding-right:58px!important; }
+/* The preview's large sprite rule must not resize the nested mini icons. */
+.preview-summary .portal-asset-icon > .portal-icon-image {
+    width:100%; height:100%; max-width:none; max-height:none; background:none; border:0;
+    object-fit:contain; filter:none; box-shadow:none;
+}

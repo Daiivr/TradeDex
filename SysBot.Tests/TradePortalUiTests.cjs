@@ -260,3 +260,34 @@ test('the workbench switches pages without invalidating a checked preview', () =
     assert.equal(h.node('workbench-training').hidden,true);
     assert.equal(h.node('workbench-game').hidden,false);
 });
+
+test('real move icons and separate Tera icons use the bot manifest, including Stellar', () => {
+    const h = harness();
+    h.run(`const sprites='https://raw.githubusercontent.com/Secludedly/ZE-FusionBot-Sprite-Images/main/';
+      const icons={types:[],tera:[]};
+      icons.types[12]={url:'https://cdn.discordapp.com/emojis/123456789012345678.png?size=64&quality=lossless',fallback:sprites+'teraicons/icon1/electric.png'};
+      icons.tera[12]={url:sprites+'teraicons/icon2/electric_tera.png'};
+      icons.tera[18]={url:sprites+'teraicons/icon2/stellar_type.png'};
+      applyIconManifest(icons);
+      appendType($('move'),12,true);
+      appendType($('tera'),12,true,'tera');
+      appendType($('stellar'),99,true,'tera');`);
+    const icon = id => h.node(id).children[0].children[0].children[0];
+    assert.match(icon('move').src,/cdn\.discordapp\.com\/emojis\/123456789012345678\.png/);
+    assert.match(icon('tera').src,/icon2\/electric_tera\.png$/);
+    assert.match(icon('stellar').src,/icon2\/stellar_type\.png$/);
+    icon('move').onerror();
+    assert.match(icon('move').src,/icon1\/electric\.png$/);
+    icon('move').onerror();
+    assert.equal(icon('move').hidden,true);
+    assert.equal(h.node('move').children[0].children[0].children[1].hidden,false);
+});
+
+test('untrusted icon URLs are rejected and the type remains labeled', () => {
+    const h = harness();
+    h.run(`state.icons={types:[],tera:[]};state.icons.types[12]={url:'https://attacker.invalid/icon.png'};appendType($('move'),12,true)`);
+    const wrapper=h.node('move').children[0].children[0];
+    assert.equal(wrapper.children.length,1);
+    assert.equal(wrapper.children[0].tagName,'span');
+    assert.equal(wrapper.children[0].hidden,false);
+});

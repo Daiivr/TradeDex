@@ -104,7 +104,7 @@ public sealed class BotRecoveryService<T> : IDisposable where T : class, IConsol
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Error en el monitor de recuperación del bot: {ex.Message}", "Recuperación");
+                LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.ErrorEnElMonitorDe_9D1EA0759C, new object?[] { ex.Message }), "Recuperación");
             }
         }
     }
@@ -139,7 +139,7 @@ public sealed class BotRecoveryService<T> : IDisposable where T : class, IConsol
                     if (uptime.TotalSeconds >= _config.MinimumStableUptimeSeconds)
                     {
                         state.ConsecutiveFailures = 0;
-                        LogUtil.LogInfo("Recuperación", $"El bot {botName} ha estado estable durante {uptime.TotalMinutes:F1} minutos. Restableciendo los intentos de recuperación.");
+                        LogUtil.LogInfoLocalized("Recuperación", global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.ElBotHaEstadoEstable_E4E91FB726, new object?[] { botName, uptime.TotalMinutes }));
                     }
                 }
             }
@@ -172,7 +172,7 @@ public sealed class BotRecoveryService<T> : IDisposable where T : class, IConsol
         // Check if we've exceeded max attempts
         if (state.ConsecutiveFailures >= _config.MaxRecoveryAttempts)
         {
-            LogUtil.LogError($"El bot {botName} ha excedido el número máximo de intentos de recuperación ({_config.MaxRecoveryAttempts})", "Recuperación");
+            LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.ElBotHaExcedidoEl_3C16679551, new object?[] { botName, _config.MaxRecoveryAttempts }), "Recuperación");
             return false;
         }
 
@@ -183,7 +183,7 @@ public sealed class BotRecoveryService<T> : IDisposable where T : class, IConsol
         // Check crash frequency
         if (state.CrashHistory.Count >= _config.MaxCrashesInWindow)
         {
-            LogUtil.LogError($"El bot {botName} se ha bloqueado {state.CrashHistory.Count} veces en los últimos {_config.CrashHistoryWindowMinutes} minutos. Deshabilitando la recuperación.", "Recuperación");
+            LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.ElBotSeHaBloqueado_5890064C1E, new object?[] { botName, state.CrashHistory.Count, _config.CrashHistoryWindowMinutes }), "Recuperación");
             return false;
         }
 
@@ -225,7 +225,7 @@ public sealed class BotRecoveryService<T> : IDisposable where T : class, IConsol
                 AttemptNumber = state.ConsecutiveFailures 
             });
 
-            LogUtil.LogInfo($"Intentando recuperación para el bot {botName} (intento {state.ConsecutiveFailures}/{_config.MaxRecoveryAttempts})", "Recuperación");
+            LogUtil.LogInfoLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.IntentandoRecuperaciParaElBot_2397D98F01, new object?[] { botName, state.ConsecutiveFailures, _config.MaxRecoveryAttempts }), "Recuperación");
 
             if (_config.NotifyOnRecoveryAttempt)
             {
@@ -252,7 +252,7 @@ public sealed class BotRecoveryService<T> : IDisposable where T : class, IConsol
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.LogError($"No se pudo iniciar el bot {botName}: {ex.Message}", "Recuperación");
+                    LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.NoSePudoIniciarEl_5969DB758A, new object?[] { botName, ex.Message }), "Recuperación");
                     throw;
                 }
             }).ConfigureAwait(false);
@@ -262,7 +262,7 @@ public sealed class BotRecoveryService<T> : IDisposable where T : class, IConsol
 
             if (bot.IsRunning)
             {
-                LogUtil.LogInfo($"El bot {botName} se ha recuperado correctamente", "Recuperación");
+                LogUtil.LogInfoLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.ElBotSeHaRecuperado_E2B6F82CF2, new object?[] { botName }), "Recuperación");
                 RecoverySucceeded?.Invoke(this, new BotRecoveryEventArgs 
                 { 
                     BotName = botName, 
@@ -277,7 +277,7 @@ public sealed class BotRecoveryService<T> : IDisposable where T : class, IConsol
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"La recuperación falló para el bot {botName}: {ex.Message}", "Recuperación");
+            LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.LaRecuperaciFallParaEl_111A28117D, new object?[] { botName, ex.Message }), "Recuperación");
 
             if (state.ConsecutiveFailures >= _config.MaxRecoveryAttempts && _config.NotifyOnRecoveryFailure)
             {
@@ -349,7 +349,7 @@ public sealed class BotRecoveryService<T> : IDisposable where T : class, IConsol
     public void EnableRecovery()
     {
         _config.EnableRecovery = true;
-        LogUtil.LogInfo("Servicio de recuperación del bot habilitado", "Recuperación");
+        LogUtil.LogInfoLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.ServicioDeRecuperaciDelBot_6DA6538DD9), "Recuperación");
     }
 
     /// <summary>
@@ -358,7 +358,7 @@ public sealed class BotRecoveryService<T> : IDisposable where T : class, IConsol
     public void DisableRecovery()
     {
         _config.EnableRecovery = false;
-        LogUtil.LogInfo("Servicio de recuperación del bot deshabilitado", "Recuperación");
+        LogUtil.LogInfoLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.ServicioDeRecuperaciDelBot_B129A3935D), "Recuperación");
     }
 }
 

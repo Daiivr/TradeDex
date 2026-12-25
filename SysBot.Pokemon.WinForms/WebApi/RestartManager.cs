@@ -60,7 +60,7 @@ public static class RestartManager
         CheckPostRestartStartup();
         InitializeScheduledRestarts();
 
-        LogUtil.LogInfo("RestartManager", "RestartManager initialized successfully");
+        LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.RestartmanagerInitializedSuccessfully_48D67F091E));
     }
 
     public static void Shutdown()
@@ -74,7 +74,7 @@ public static class RestartManager
             _currentState = RestartState.Idle;
         }
 
-        LogUtil.LogInfo("RestartManager", "RestartManager shutdown completed");
+        LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.RestartmanagerShutdownCompleted_3EA26E8FA3));
     }
     #endregion
 
@@ -99,14 +99,14 @@ public static class RestartManager
                 var config = JsonSerializer.Deserialize<RestartScheduleConfig>(json);
                 if (config != null)
                 {
-                    LogUtil.LogInfo("RestartManager", $"Loaded restart schedule from file: Enabled={config.Enabled}, Time={config.Time}");
+                    LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LoadedRestartScheduleFromFile_0C5DB736A1, new object?[] { config.Enabled, config.Time }));
                     return config;
                 }
             }
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Failed to load restart schedule: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToLoadRestartSchedule_4BA495FBAA, new object?[] { ex.Message }));
         }
 
         // No config file exists - create and save default config
@@ -115,11 +115,11 @@ public static class RestartManager
         {
             var json = JsonSerializer.Serialize(defaultConfig, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText(ScheduleConfigPath, json);
-            LogUtil.LogInfo("RestartManager", "Created default restart schedule config file");
+            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CreatedDefaultRestartScheduleConfig_FF6C3D2F7C));
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Failed to save default restart schedule: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToSaveDefaultRestart_4965E28FCE, new object?[] { ex.Message }));
         }
 
         return defaultConfig;
@@ -132,7 +132,7 @@ public static class RestartManager
             // Save configuration first
             var json = JsonSerializer.Serialize(config, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText(ScheduleConfigPath, json);
-            LogUtil.LogInfo("RestartManager", $"Saved restart schedule to file: Enabled={config.Enabled}, Time={config.Time}");
+            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SavedRestartScheduleToFile_6BB98346DC, new object?[] { config.Enabled, config.Time }));
 
             // Clear any existing timer before updating
             lock (_stateLock)
@@ -150,16 +150,16 @@ public static class RestartManager
             if (config.Enabled)
             {
                 UpdateScheduleTimerWithConfig(config);
-                LogUtil.LogInfo("RestartManager", $"Restart schedule timer activated for {config.Time}");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.RestartScheduleTimerActivatedFor_4D698B7619, new object?[] { config.Time }));
             }
             else
             {
-                LogUtil.LogInfo("RestartManager", "Restart schedule disabled - timer cleared");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.RestartScheduleDisabledTimerCleared_1088C3F37D));
             }
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Failed to update restart schedule: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToUpdateRestartSchedule_5379AF37AD, new object?[] { ex.Message }));
             throw;
         }
     }
@@ -185,13 +185,13 @@ public static class RestartManager
 
             if (!config.Enabled)
             {
-                LogUtil.LogInfo("RestartManager", "Scheduled restarts are disabled - timer cleared");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ScheduledRestartsAreDisabledTimer_F060657AEF));
                 return;
             }
 
             if (!TimeSpan.TryParse(config.Time, out var scheduledTime))
             {
-                LogUtil.LogError("RestartManager", $"Invalid schedule time format: {config.Time}");
+                LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InvalidScheduleTimeFormat_F5B6CA04C3, new object?[] { config.Time }));
                 return;
             }
 
@@ -202,7 +202,7 @@ public static class RestartManager
             if (delay.TotalMilliseconds > 0)
             {
                 _scheduleTimer = new System.Threading.Timer(OnScheduledRestart, null, delay, Timeout.InfiniteTimeSpan);
-                LogUtil.LogInfo("RestartManager", $"Next scheduled restart: {nextRestart:yyyy-MM-dd HH:mm:ss} (in {delay.TotalHours:F1} hours)");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NextScheduledRestartYyyyMm_D352FD48CB, new object?[] { nextRestart, delay.TotalHours }));
             }
         }
     }
@@ -228,12 +228,12 @@ public static class RestartManager
             // Check if we already restarted today
             if (WasRestartedToday())
             {
-                LogUtil.LogInfo("RestartManager", "Restart already performed today, skipping scheduled restart");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.RestartAlreadyPerformedTodaySkipping_C304952FE1));
                 UpdateScheduleTimer(); // Schedule next restart
                 return;
             }
 
-            LogUtil.LogInfo("RestartManager", "Executing scheduled restart");
+            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ExecutingScheduledRestart_44CD3F03DB));
 
             // Start the restart process asynchronously
             _ = Task.Run(async () =>
@@ -244,7 +244,7 @@ public static class RestartManager
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.LogError("RestartManager", $"Scheduled restart failed: {ex.Message}");
+                    LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ScheduledRestartFailed_F28E92AE32, new object?[] { ex.Message }));
                 }
                 finally
                 {
@@ -254,7 +254,7 @@ public static class RestartManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Error in scheduled restart: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInScheduledRestart_F23B9D4AB8, new object?[] { ex.Message }));
             UpdateScheduleTimer(); // Ensure timer is rescheduled
         }
     }
@@ -271,7 +271,7 @@ public static class RestartManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Failed to check last restart date: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToCheckLastRestart_02699CEF66, new object?[] { ex.Message }));
         }
         return false;
     }
@@ -284,7 +284,7 @@ public static class RestartManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Failed to record restart date: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToRecordRestartDate_208EE7F382, new object?[] { ex.Message }));
         }
     }
     #endregion
@@ -318,14 +318,14 @@ public static class RestartManager
 
         try
         {
-            LogUtil.LogInfo("RestartManager", $"Starting {reason.ToString().ToLower()} restart process");
+            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.StartingRestartProcess_674E530852, new object?[] { reason.ToString().ToLower() }));
 
             // Phase 1: Discover all instances
             SetState(RestartState.DiscoveringInstances);
             var instances = DiscoverAllInstances();
             result.TotalInstances = instances.Count;
 
-            LogUtil.LogInfo("RestartManager", $"Found {instances.Count} instances to restart");
+            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FoundInstancesToRestart_491AE5772B, new object?[] { instances.Count }));
 
             // Phase 2: Idle all bots
             SetState(RestartState.IdlingBots);
@@ -336,7 +336,7 @@ public static class RestartManager
             var allIdle = await WaitForBotsIdleAsync(instances);
             if (!allIdle)
             {
-                LogUtil.LogInfo("RestartManager", "Timeout waiting for bots to idle, forcing stop");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TimeoutWaitingForBotsTo_6F8A028501));
                 await ForceStopAllBotsAsync(instances);
             }
 
@@ -357,13 +357,13 @@ public static class RestartManager
             RecordRestartDate();
             result.Success = true;
 
-            LogUtil.LogInfo("RestartManager", $"{reason} restart completed successfully");
+            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.RestartCompletedSuccessfully_F4CFDEA082, new object?[] { reason }));
         }
         catch (Exception ex)
         {
             result.Success = false;
             result.Error = ex.Message;
-            LogUtil.LogError("RestartManager", $"{reason} restart failed: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.RestartFailed_2A9607008A, new object?[] { reason, ex.Message }));
         }
         finally
         {
@@ -381,7 +381,7 @@ public static class RestartManager
         {
             _currentState = newState;
         }
-        LogUtil.LogInfo("RestartManager", $"Restart state: {newState}");
+        LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.RestartState_214D7BD0B4, new object?[] { newState }));
     }
 
     private static List<InstanceInfo> DiscoverAllInstances()
@@ -413,13 +413,13 @@ public static class RestartManager
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.LogError("RestartManager", $"Failed to create instance from process {process.Id}: {ex.Message}");
+                    LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToCreateInstanceFrom_61F29CCB69, new object?[] { process.Id, ex.Message }));
                 }
             }
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Error discovering instances: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorDiscoveringInstances_0142355E6E, new object?[] { ex.Message }));
         }
 
         return instances;
@@ -474,24 +474,24 @@ public static class RestartManager
             if (instance.IsMaster)
             {
                 ExecuteLocalCommand(command);
-                LogUtil.LogInfo("RestartManager", $"Sent {commandName} command to local bots");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SentCommandToLocalBots_45ADD53060, new object?[] { commandName }));
             }
             else
             {
                 var response = await Task.Run(() => BotServer.QueryRemote(instance.Port, $"{commandName.ToUpper()}ALL"));
                 if (response.StartsWith("ERROR"))
                 {
-                    LogUtil.LogError("RestartManager", $"Failed to {commandName} bots on port {instance.Port}: {response}");
+                    LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToBotsOnPort_472D35364A, new object?[] { commandName, instance.Port, response }));
                 }
                 else
                 {
-                    LogUtil.LogInfo("RestartManager", $"Sent {commandName} command to port {instance.Port}");
+                    LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SentCommandToPort_667D2001DD, new object?[] { commandName, instance.Port }));
                 }
             }
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Error {commandName}ing instance {instance.ProcessId} on port {instance.Port}: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorIngInstanceOnPort_7E71775379, new object?[] { commandName, instance.ProcessId, instance.Port, ex.Message }));
         }
     }
 
@@ -515,7 +515,7 @@ public static class RestartManager
             var allIdle = await CheckAllBotsIdleAsync(instances);
             if (allIdle)
             {
-                LogUtil.LogInfo("RestartManager", "All bots are now idle");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AllBotsAreNowIdle_D0D1AE8B71));
                 return true;
             }
 
@@ -523,7 +523,7 @@ public static class RestartManager
             if ((DateTime.Now - lastLogTime).TotalSeconds >= 10)
             {
                 var remaining = (int)(timeout - DateTime.Now).TotalSeconds;
-                LogUtil.LogInfo("RestartManager", $"Still waiting for bots to idle... {remaining}s remaining");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.StillWaitingForBotsTo_D5FC9979DB, new object?[] { remaining }));
                 lastLogTime = DateTime.Now;
             }
 
@@ -623,7 +623,7 @@ public static class RestartManager
 
     private static async Task ForceStopAllBotsAsync(List<InstanceInfo> instances)
     {
-        LogUtil.LogInfo("RestartManager", "Force stopping all bots due to idle timeout");
+        LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ForceStoppingAllBotsDue_CDB37D0DB2));
         await ExecuteCommandOnAllInstancesAsync(instances, BotControlCommand.Stop, "stop");
     }
 
@@ -639,51 +639,51 @@ public static class RestartManager
 
             try
             {
-                LogUtil.LogInfo("RestartManager", $"Restarting slave instance on port {slave.Port}...");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.RestartingSlaveInstanceOnPort_D4C651FEAD, new object?[] { slave.Port }));
 
                 // First ensure all bots are stopped on this instance
                 var stopResponse = BotServer.QueryRemote(slave.Port, "STOPALL");
-                LogUtil.LogInfo("RestartManager", $"Stop command sent to port {slave.Port}: {stopResponse}");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.StopCommandSentToPort_90CE99BD2B, new object?[] { slave.Port, stopResponse }));
                 await Task.Delay(1000);
 
                 var response = BotServer.QueryRemote(slave.Port, "SELFRESTARTALL");
                 if (!response.StartsWith("ERROR"))
                 {
                     instanceResult.Success = true;
-                    LogUtil.LogInfo("RestartManager", $"Restart command sent to port {slave.Port}");
+                    LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.RestartCommandSentToPort_E716B1FB9F, new object?[] { slave.Port }));
 
                     // Wait for process termination
                     var terminated = await WaitForProcessTerminationAsync(slave.ProcessId, 30);
                     if (terminated)
                     {
-                        LogUtil.LogInfo("RestartManager", $"Process {slave.ProcessId} terminated successfully");
+                        LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ProcessTerminatedSuccessfully_9AA3CA4A81, new object?[] { slave.ProcessId }));
 
                         // Wait for instance to come back online
                         var backOnline = await WaitForInstanceOnlineAsync(slave.Port, 60);
                         if (backOnline)
                         {
-                            LogUtil.LogInfo("RestartManager", $"Instance on port {slave.Port} is back online");
+                            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InstanceOnPortIsBack_D524FBA418, new object?[] { slave.Port }));
                         }
                         else
                         {
-                            LogUtil.LogError("RestartManager", $"Instance on port {slave.Port} did not come back online");
+                            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InstanceOnPortDidNot_21A3B2B2A3, new object?[] { slave.Port }));
                         }
                     }
                     else
                     {
-                        LogUtil.LogError("RestartManager", $"Process {slave.ProcessId} did not terminate in time");
+                        LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ProcessDidNotTerminateIn_84773F870B, new object?[] { slave.ProcessId }));
                     }
                 }
                 else
                 {
                     instanceResult.Error = response;
-                    LogUtil.LogError("RestartManager", $"Failed to restart port {slave.Port}: {response}");
+                    LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToRestartPort_F424F60FF6, new object?[] { slave.Port, response }));
                 }
             }
             catch (Exception ex)
             {
                 instanceResult.Error = ex.Message;
-                LogUtil.LogError("RestartManager", $"Error restarting port {slave.Port}: {ex.Message}");
+                LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorRestartingPort_50A77A1C5B, new object?[] { slave.Port, ex.Message }));
             }
 
             result.InstanceResults.Add(instanceResult);
@@ -692,7 +692,7 @@ public static class RestartManager
 
     private static async Task RestartMasterInstanceAsync(RestartResult result)
     {
-        LogUtil.LogInfo("RestartManager", "Preparing to restart master instance");
+        LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PreparingToRestartMasterInstance_71D11DB25D));
 
         // Save current process IDs before restart
         SavePreRestartProcessIds();
@@ -734,11 +734,11 @@ public static class RestartManager
 
             var json = JsonSerializer.Serialize(pids);
             File.WriteAllText(PreRestartPidsPath, json);
-            LogUtil.LogInfo("RestartManager", $"Saved {pids.Count} process IDs before restart");
+            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SavedProcessIdsBeforeRestart_CB564FF4EA, new object?[] { pids.Count }));
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Failed to save pre-restart process IDs: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToSavePreRestart_63B8495B34, new object?[] { ex.Message }));
         }
     }
 
@@ -813,7 +813,7 @@ public static class RestartManager
             if (!File.Exists(RestartFlagPath))
                 return;
 
-            LogUtil.LogInfo("RestartManager", "Post-restart startup detected. Initiating startup sequence...");
+            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PostRestartStartupDetectedInitiating_6F333A204C));
             File.Delete(RestartFlagPath);
 
             // Kill any lingering old processes
@@ -824,7 +824,7 @@ public static class RestartManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Error in post-restart startup: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInPostRestartStartup_1372B36358, new object?[] { ex.Message }));
         }
     }
 
@@ -842,7 +842,7 @@ public static class RestartManager
             if (oldPids == null || oldPids.Count == 0)
                 return;
 
-            LogUtil.LogInfo("RestartManager", $"Checking for {oldPids.Count} old process IDs to clean up");
+            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CheckingForOldProcessIds_B3FCB5AAE6, new object?[] { oldPids.Count }));
 
             var currentPid = Environment.ProcessId;
             var killedCount = 0;
@@ -858,7 +858,7 @@ public static class RestartManager
                     var process = Process.GetProcessById(pid);
                     if (process != null && !process.HasExited)
                     {
-                        LogUtil.LogInfo("RestartManager", $"Killing lingering old process {pid} ({process.ProcessName})");
+                        LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.KillingLingeringOldProcess_2ACFC1E83A, new object?[] { pid, process.ProcessName }));
                         process.Kill();
                         process.WaitForExit(5000); // Wait up to 5 seconds for it to exit
                         killedCount++;
@@ -870,20 +870,20 @@ public static class RestartManager
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.LogError("RestartManager", $"Failed to kill old process {pid}: {ex.Message}");
+                    LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToKillOldProcess_78F97BCD05, new object?[] { pid, ex.Message }));
                 }
             }
 
             if (killedCount > 0)
             {
-                LogUtil.LogInfo("RestartManager", $"Killed {killedCount} lingering old processes");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.KilledLingeringOldProcesses_EECEC34048, new object?[] { killedCount }));
                 // Give a moment for processes to fully terminate
                 Thread.Sleep(1000);
             }
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("RestartManager", $"Error killing old processes: {ex.Message}");
+            LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorKillingOldProcesses_4E40FC1805, new object?[] { ex.Message }));
         }
     }
 
@@ -896,17 +896,17 @@ public static class RestartManager
         {
             try
             {
-                LogUtil.LogInfo("RestartManager", $"Post-restart startup attempt {attempt + 1}/{maxAttempts}");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PostRestartStartupAttempt_1FC2A06660, new object?[] { attempt + 1, maxAttempts }));
 
                 // Start all bots
                 await StartAllBotsAsync();
 
-                LogUtil.LogInfo("RestartManager", "Post-restart startup sequence completed successfully");
+                LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PostRestartStartupSequenceCompleted_537683C756));
                 break;
             }
             catch (Exception ex)
             {
-                LogUtil.LogError("RestartManager", $"Error during post-restart startup attempt {attempt + 1}: {ex.Message}");
+                LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorDuringPostRestartStartup_7B05695806, new object?[] { attempt + 1, ex.Message }));
                 if (attempt < maxAttempts - 1)
                     await Task.Delay(5000);
             }
@@ -917,24 +917,24 @@ public static class RestartManager
     {
         // Start local bots
         ExecuteLocalCommand(BotControlCommand.Start);
-        LogUtil.LogInfo("RestartManager", "Start command sent to local bots");
+        LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.StartCommandSentToLocal_F7946D1420));
 
         // Start remote instances
         var instances = GetAllRunningInstances();
         if (instances.Count > 0)
         {
-            LogUtil.LogInfo("RestartManager", $"Found {instances.Count} remote instances. Sending start commands...");
+            LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FoundRemoteInstancesSendingStart_21445F0A0A, new object?[] { instances.Count }));
 
             var tasks = instances.Select(async instance =>
             {
                 try
                 {
                     var response = await Task.Run(() => BotServer.QueryRemote(instance.Port, "STARTALL"));
-                    LogUtil.LogInfo("RestartManager", $"Start command sent to port {instance.Port}: {response}");
+                    LogUtil.LogInfoLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.StartCommandSentToPort_26DFB8F730, new object?[] { instance.Port, response }));
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.LogError("RestartManager", $"Failed to send start command to port {instance.Port}: {ex.Message}");
+                    LogUtil.LogErrorLocalized("RestartManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToSendStartCommand_5658C68391, new object?[] { instance.Port, ex.Message }));
                 }
             });
 

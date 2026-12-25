@@ -8,48 +8,48 @@ public class TradeAbuseSettings
     private const string Monitoring = nameof(Monitoring);
     public override string ToString() => "Configuración de Monitoreo de Abuso de Intercambios";
 
-    [Category(Monitoring), Description("Cuando una persona reaparece en menos tiempo que el valor de esta configuración (minutos), se enviará una notificación.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoUnaPersonaReapareceEn_6BA2D8ED85)]
     public double TradeCooldown { get; set; }
 
-    [Category(Monitoring), Description("Cuando una persona ignora el enfriamiento de intercambio, el mensaje de eco incluirá su Nintendo Account ID.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoUnaPersonaIgnoraEl_412E72E3A9)]
     public bool EchoNintendoOnlineIDCooldown { get; set; } = true;
 
-    [Category(Monitoring), Description("Si no está vacío, la cadena proporcionada se agregará a las alertas de eco para notificar a quien especifiques cuando un usuario viole el enfriamiento de intercambio. Para Discord, usa <@userIDnumber> para mencionar.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiNoEstVacLa_668BB3A087)]
     public string CooldownAbuseEchoMention { get; set; } = string.Empty;
 
-    [Category(Monitoring), Description("Cuando una persona aparece con una cuenta diferente de Discord/Twitch en menos tiempo que el valor de esta configuración (minutos), se enviará una notificación.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoUnaPersonaApareceCon_98101E0F29)]
     public double TradeAbuseExpiration { get; set; } = 120;
 
-    [Category(Monitoring), Description("Cuando se detecta a una persona usando múltiples cuentas de Discord/Twitch, el mensaje de eco incluirá su Nintendo Account ID.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoSeDetectaUnaPersona_0DC13A3170)]
     public bool EchoNintendoOnlineIDMulti { get; set; } = true;
 
-    [Category(Monitoring), Description("Cuando se detecta a una persona enviando a múltiples cuentas del juego, el mensaje de eco incluirá su Nintendo Account ID.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoSeDetectaUnaPersona_1219A043CD)]
     public bool EchoNintendoOnlineIDMultiRecipients { get; set; } = true;
 
-    [Category(Monitoring), Description("Cuando se detecta a una persona usando múltiples cuentas de Discord/Twitch, se tomará esta acción.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoSeDetectaUnaPersona_31E39DD274)]
     public TradeAbuseAction TradeAbuseAction { get; set; } = TradeAbuseAction.Quit;
 
-    [Category(Monitoring), Description("Cuando una persona es bloqueada en el juego por usar múltiples cuentas, su ID en línea se agregará a BannedIDs.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoUnaPersonaEsBloqueada_0F61DC02D8)]
     public bool BanIDWhenBlockingUser { get; set; } = true;
 
-    [Category(Monitoring), Description("Si no está vacío, la cadena proporcionada se agregará a las alertas de eco para notificar a quien especifiques cuando se detecte a un usuario usando múltiples cuentas. Para Discord, usa <@userIDnumber> para mencionar.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiNoEstVacLa_8A5965A2A2)]
     public string MultiAbuseEchoMention { get; set; } = string.Empty;
 
-    [Category(Monitoring), Description("Si no está vacío, la cadena proporcionada se agregará a las alertas de eco para notificar a quien especifiques cuando se detecte a un usuario enviando a múltiples jugadores en el juego. Para Discord, usa <@userIDnumber> para mencionar.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiNoEstVacLa_00F530DDFE)]
     public string MultiRecipientEchoMention { get; set; } = string.Empty;
 
-    [Category(Monitoring), Description("IDs en línea baneados que provocarán la cancelacion del trade o el bloqueo en el juego."), DisplayName("IDs Baneados")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdsEnNeaBaneadosQue_42F02074D9), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.IdsBaneados_BABB99BE30)]
     public RemoteControlAccessList BannedIDs { get; set; } = new();
 
-    [Category(Monitoring), Description("Cuando se detecta a una persona con una ID prohibida, bloquearla en el juego antes de salir del intercambio.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoSeDetectaUnaPersona_7696EFD70B)]
     public bool BlockDetectedBannedUser { get; set; } = true;
 
-    [Category(Monitoring), Description("Si no está vacío, la cadena proporcionada se añadirá a las alertas de eco para notificar a quien especifiques cuando un usuario coincida con una ID prohibida. Para Discord, usa <@userIDnumber> para mencionar.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiNoEstVacLa_AF015DB0EA)]
     public string BannedIDMatchEchoMention { get; set; } = string.Empty;
 
-    [Category(Monitoring), Description("Cuando se detecta abuso de una persona que utiliza el intercambio de apodos de Ledy, el mensaje de eco incluirá su ID de cuenta Nintendo."), DisplayName("Mostrar ID de Nintendo")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoSeDetectaAbusoDe_A61D8594AD), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarIdDeNintendo_8857FE0AEE)]
     public bool EchoNintendoOnlineIDLedy { get; set; } = true;
 
-    [Category(Monitoring), Description("Si no está vacía, la cadena proporcionada se añadirá a las alertas de Eco para notificar a quien especifiques cuando un usuario infrinja las reglas de comercio de Ledy. Para Discord, utilice <@userIDnumber> para mencionar.")]
+    [Category(Monitoring), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiNoEstVacLa_02D5E81137)]
     public string LedyAbuseEchoMention { get; set; } = string.Empty;
 }

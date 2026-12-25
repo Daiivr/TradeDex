@@ -639,7 +639,7 @@ public abstract class TradeExtensions<T> where T : PKM, new()
             return true;
         if (ExplicitlyBlockedHeldItems.Contains((ushort)held))
         {
-            Base.LogUtil.LogInfo($"Intento de intercambio de Orbe Primigenio bloqueado (ID del objeto: {held})", "BlockItem");
+            Base.LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IntentoDeIntercambioDeOrbe_CE8D6318EF, new object?[] { held }), "BlockItem");
             return true;
         }
 

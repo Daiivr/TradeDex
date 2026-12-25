@@ -24,9 +24,9 @@ public static class Program
             WriteIndented = true
         });
         File.WriteAllText(ConfigPath, created);
-        LogUtil.LogInfo("SysBot", L("A new configuration file was created because none was found in the program path. Please configure it and restart the program."));
-        LogUtil.LogInfo("SysBot", L("It is recommended to configure this file using the GUI project if possible, as it will help you assign the values correctly."));
-        LogUtil.LogInfo("SysBot", L("Press any key to exit."));
+        LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NewConfigurationFileWasCreated_D281C08BCC));
+        LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ItIsRecommendedToConfigure_690C262E1D));
+        LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PressAnyKeyToExit_D418F9C6AB));
         Console.ReadKey();
     }
 
@@ -34,9 +34,9 @@ public static class Program
     {
         _ = AppLocalization.Language;
 
-        LogUtil.LogInfo("SysBot", L("Starting..."));
+        LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Starting_1E6E7BF6B4));
         if (args.Length > 1)
-            LogUtil.LogInfo("SysBot", L("This program does not support command line arguments."));
+            LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThisProgramDoesNotSupport_5205B50933));
 
         if (!File.Exists(ConfigPath))
         {
@@ -55,7 +55,7 @@ public static class Program
         }
         catch (Exception)
         {
-            LogUtil.LogInfo("SysBot", L("Could not start bots with the saved configuration file. Copy your configuration from the WinForms project or delete it and configure it again."));
+            LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotStartBotsWith_7340B5AC4D));
             Console.ReadKey();
         }
     }
@@ -75,13 +75,13 @@ public static class BotContainer
         {
             bot.Initialize();
             if (!AddBot(env, bot, prog.Mode))
-                LogUtil.LogInfo("SysBot", L($"Could not add bot: {bot}"));
+                LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotAddBot_ECC7C84B35, new object?[] { bot }));
         }
 
         LogUtil.Forwarders.Add(ConsoleForwarder.Instance);
         env.StartAll();
-        LogUtil.LogInfo("SysBot", L($"All bots started (Count: {prog.Bots.Length})."));
-        LogUtil.LogInfo("SysBot", L("Press any key to stop running and exit. You can minimize this window if you want!"));
+        LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AllBotsStartedCount_9C9BBDBEC6, new object?[] { prog.Bots.Length }));
+        LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PressAnyKeyToStop_87C7D92F97));
         Console.ReadKey();
         env.StopAll();
         (env as IDisposable)?.Dispose();
@@ -91,7 +91,7 @@ public static class BotContainer
     {
         if (!cfg.IsValid())
         {
-            LogUtil.LogInfo("SysBot", L($"The configuration for {cfg} is not valid."));
+            LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TheConfigurationForIsNot_CF48894311, new object?[] { cfg }));
             return false;
         }
 
@@ -102,7 +102,7 @@ public static class BotContainer
         }
         catch
         {
-            LogUtil.LogInfo("SysBot", L($"The current mode ({mode}) does not support this bot type ({cfg.CurrentRoutineType})."));
+            LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TheCurrentModeDoesNot_2198E7EC0B, new object?[] { mode, cfg.CurrentRoutineType }));
             return false;
         }
         try
@@ -115,7 +115,7 @@ public static class BotContainer
             return false;
         }
 
-        LogUtil.LogInfo("SysBot", L($"Added: {cfg}: {cfg.InitialRoutine}"));
+        LogUtil.LogInfo("SysBot", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Added_69A1ACC6D2, new object?[] { cfg, cfg.InitialRoutine }));
         return true;
     }
 
@@ -127,7 +127,7 @@ public static class BotContainer
         ProgramMode.SV => new PokeBotRunnerImpl<PK9>(new PokeTradeHub<PK9>(prog.Hub), new BotFactory9SV(), prog),
         ProgramMode.LGPE => new PokeBotRunnerImpl<PB7>(new PokeTradeHub<PB7>(prog.Hub), new BotFactory7LGPE(), prog),
         ProgramMode.PLZA => new PokeBotRunnerImpl<PA9>(new PokeTradeHub<PA9>(prog.Hub), new BotFactory9PLZA(), prog),
-        _ => throw new IndexOutOfRangeException(L("Unsupported mode.")),
+        _ => throw new IndexOutOfRangeException(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.UnsupportedMode_86446B54AE)),
     };
 
     private static string L(string message) => AppLocalization.LocalizeRuntimeMessage(message);

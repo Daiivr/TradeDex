@@ -171,7 +171,7 @@ public class RecoveryModule<T> : ModuleBase<SocketCommandContext> where T : PKM,
             .AddField(AppLocalization.Get(LocalizationKeys.DiscordRecoveryConfigInitialDelay), $"{config.InitialRecoveryDelaySeconds}s", true)
             .AddField(AppLocalization.Get(LocalizationKeys.DiscordRecoveryConfigMaxDelay), $"{config.MaxRecoveryDelaySeconds}s", true)
             .AddField(AppLocalization.Get(LocalizationKeys.DiscordRecoveryConfigBackoff), $"{config.BackoffMultiplier}x", true)
-            .AddField(AppLocalization.Get(LocalizationKeys.DiscordRecoveryConfigCrashWindow), $"{config.CrashHistoryWindowMinutes} min", true)
+            .AddField(AppLocalization.Get(LocalizationKeys.DiscordRecoveryConfigCrashWindow), global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Min_074D53B64A, new object?[] { config.CrashHistoryWindowMinutes }), true)
             .AddField(AppLocalization.Get(LocalizationKeys.DiscordRecoveryConfigMaxCrashes), config.MaxCrashesInWindow, true)
             .AddField(AppLocalization.Get(LocalizationKeys.DiscordRecoveryConfigRecoverIntentional), AppLocalization.Get(config.RecoverIntentionalStops ? LocalizationKeys.DiscordYesStatus : LocalizationKeys.DiscordNoStatus), true)
             .AddField(AppLocalization.Get(LocalizationKeys.DiscordRecoveryConfigStableUptime), $"{config.MinimumStableUptimeSeconds}s", true);

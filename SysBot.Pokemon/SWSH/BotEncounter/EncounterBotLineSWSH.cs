@@ -22,7 +22,7 @@ public sealed class EncounterBotLineSWSH(PokeBotState Config, PokeTradeHub<PK8> 
             if (attempts < 0) // aborted
                 continue;
 
-            Log($"¡Encuentro encontrado después de {attempts} intentos! Comprobando detalles...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.EncuentroEncontradoDespuDeIntentos_821D251A65, new object?[] { attempts }));
 
             // Reset stick while we wait for the encounter to load.
             await ResetStick(token).ConfigureAwait(false);
@@ -30,7 +30,7 @@ public sealed class EncounterBotLineSWSH(PokeBotState Config, PokeTradeHub<PK8> 
             var pk = await ReadUntilPresent(WildPokemonOffset, 2_000, 0_200, BoxFormatSlotSize, token).ConfigureAwait(false);
             if (pk == null)
             {
-                Log("Se detectaron datos no válidos. Reiniciando bucle.");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SeDetectaronDatosNoLidos_8DBD798947));
 
                 // Flee and continue looping.
                 await FleeToOverworld(token).ConfigureAwait(false);
@@ -44,14 +44,14 @@ public sealed class EncounterBotLineSWSH(PokeBotState Config, PokeTradeHub<PK8> 
             if (await HandleEncounter(pk, token).ConfigureAwait(false))
                 return;
 
-            Log("Huyendo...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Huyendo_0EA736282F));
             await FleeToOverworld(token).ConfigureAwait(false);
         }
     }
 
     private async Task<int> StepUntilEncounter(CancellationToken token)
     {
-        Log("Caminando hasta encontrar un encuentro...");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CaminandoHastaEncontrarUnEncuentro_5E4682A4F1));
         int attempts = 0;
         while (!token.IsCancellationRequested)
         {
@@ -86,7 +86,7 @@ public sealed class EncounterBotLineSWSH(PokeBotState Config, PokeTradeHub<PK8> 
 
                 attempts++;
                 if (attempts % 10 == 0)
-                    Log($"Intenté {attempts} veces, todavía no hay encuentros.");
+                    LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IntentVecesTodavNoHay_647FA61413, new object?[] { attempts }));
             }
 
             if (await IsInBattle(token).ConfigureAwait(false))

@@ -137,7 +137,7 @@ public abstract class PokeBotRunner<T> : RecoverableBotRunner<PokeBotState>, IPo
 
         if (Hub.Config.Recovery.EnableRecovery)
         {
-            LogUtil.LogInfo("El sistema de recuperación del bot está habilitado", "Recovery");
+            LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElSistemaDeRecuperaciDel_C933A877CF), "Recovery");
         }
     }
 
@@ -182,11 +182,11 @@ public abstract class PokeBotRunner<T> : RecoverableBotRunner<PokeBotState>, IPo
 
         var path = Hub.Config.Folder.DistributeFolder;
         if (!Directory.Exists(path))
-            LogUtil.LogError("Hub", "La carpeta de distribución no fue encontrada. ¡Por favor verifica que exista!");
+            LogUtil.LogErrorLocalized("Hub", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.LaCarpetaDeDistribuciNo_D9963A81B0));
 
         var pool = Hub.Ledy.Pool;
         if (!pool.Reload(Hub.Config.Folder.DistributeFolder))
-            LogUtil.LogError("Hub", "¡Nada para distribuir en colas de intercambio vacías!");
+            LogUtil.LogErrorLocalized("Hub", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NadaParaDistribuirEnColas_151B8A6DE3));
     }
 
     public PokeRoutineExecutorBase CreateBotFromConfig(PokeBotState cfg) => Factory.CreateBot(Hub, cfg);

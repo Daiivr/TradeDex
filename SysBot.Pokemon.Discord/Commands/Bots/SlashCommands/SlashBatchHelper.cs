@@ -98,9 +98,9 @@ public static class SlashBatchHelper<T> where T : PKM, new()
                 var maxCount = SysCord<T>.Runner.Config.Queues.MaxQueueCount;
                 await context.Interaction.FollowupAsync(embed: new EmbedBuilder()
                     .WithColor(DiscordColor.Red)
-                    .WithTitle("🚫 Queue Full")
-                    .WithDescription($"The queue is currently full ({maxCount}/{maxCount}). Please try again later when space becomes available.")
-                    .WithFooter("Queue will open up as trades are completed")
+                    .WithTitle(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.QueueFull_1C15DF5DF8))
+                    .WithDescription(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TheQueueIsCurrentlyFull_FB63062DA9, new object?[] { maxCount, maxCount }))
+                    .WithFooter(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.QueueWillOpenUpAs_0E694C1665))
                     .WithTimestamp(DateTimeOffset.Now)
                     .Build(), ephemeral: true).ConfigureAwait(false);
                 return false;
@@ -126,7 +126,7 @@ public static class SlashBatchHelper<T> where T : PKM, new()
         }
 
         await context.Interaction.FollowupAsync(
-            $"{trader.Mention} - Added batch trade with {totalBatchTrades} Pokémon to the queue! Position: {position.Position}. Estimated: {baseEta:F1} min(s).").ConfigureAwait(false);
+            global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AddedBatchTradeWithPok_EDE0D42137, new object?[] { trader.Mention, totalBatchTrades, position.Position, baseEta })).ConfigureAwait(false);
 
         if (!SysCord<T>.Runner.Config.Trade.TradeEmbedSettings.UseEmbeds)
             return true;
@@ -218,7 +218,7 @@ public static class SlashBatchHelper<T> where T : PKM, new()
                 if (pk is IHomeTrack { HasTracker: true })
                 {
                     builder.Footer.IconUrl = "https://raw.githubusercontent.com/Secludedly/ZE-FusionBot-Sprite-Images/main/exclamation.gif";
-                    builder.AddField("**__Notice__**: **Home Tracker Detected.**", "*AutoOT not applied.*");
+                    builder.AddField(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoticeHomeTrackerDetected_F633E34034), global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AutootNotApplied_BB0BDB23C6));
                 }
 
                 DetailsExtractor<T>.AddThumbnails(builder, false, false, embedData.HeldItemUrl);
@@ -252,10 +252,10 @@ public static class SlashBatchHelper<T> where T : PKM, new()
     public static async Task SendBatchErrorsAsync(SocketInteractionContext context, List<BatchTradeError> errors, int totalTrades)
     {
         var embed = new EmbedBuilder()
-            .WithTitle("❌ Batch Trade Validation Failed")
+            .WithTitle(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.BatchTradeValidationFailed_27B01DD105))
             .WithColor(DiscordColor.Red)
-            .WithDescription($"{errors.Count} out of {totalTrades} Pokémon could not be processed.")
-            .WithFooter("Please fix the invalid sets and try again.");
+            .WithDescription(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OutOfPokMonCould_D174E7D626, new object?[] { errors.Count, totalTrades }))
+            .WithFooter(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PleaseFixTheInvalidSets_A353B3672A));
 
         // Discord allows up to25 fields per embed.
         foreach (var error in errors.Count > 25 ? errors.GetRange(0, 25) : errors)
@@ -273,11 +273,11 @@ public static class SlashBatchHelper<T> where T : PKM, new()
             if (fieldValue.Length > 1024)
                 fieldValue = fieldValue[..1021] + "...";
 
-            embed.AddField($"Trade #{error.TradeNumber} - {error.SpeciesName}", fieldValue);
+            embed.AddField(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Trade_1ECC73E06F, new object?[] { error.TradeNumber, error.SpeciesName }), fieldValue);
         }
 
         if (errors.Count > 25)
-            embed.WithFooter($"Showing 25 of {errors.Count} errors. Please fix the invalid sets and try again.");
+            embed.WithFooter(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ShowingOfErrorsPleaseFix_F8BD66B736, new object?[] { errors.Count }));
 
         await context.Interaction.FollowupAsync(embed: embed.Build(), ephemeral: true).ConfigureAwait(false);
     }

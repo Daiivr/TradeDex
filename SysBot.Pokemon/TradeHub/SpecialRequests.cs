@@ -133,11 +133,11 @@ namespace SysBot.Pokemon.TradeHub
             if (heldItem > 0 && heldItem < allitems.Length)
             {
                 var itemHeld = allitems[heldItem];
-                caller.Log($"Objeto equipado: {itemHeld}");
+                caller.LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ObjetoEquipado_6E8C17070E, new object?[] { itemHeld }));
             }
             else
             {
-                caller.Log($"El objeto equipado estaba fuera de los límites del arreglo, o no había ningún objeto: {heldItem}");
+                caller.LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ElObjetoEquipadoEstabaFuera_AA82218DEF, new object?[] { heldItem }));
             }
         }
 
@@ -410,7 +410,7 @@ namespace SysBot.Pokemon.TradeHub
 
             if (!Enum.TryParse(natureName, out Nature result))
             {
-                detail.SendNotification(caller, "La naturaleza solicitada no se encontró en la base de datos.");
+                detail.SendLocalizedNotification(caller, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.LaNaturalezaSolicitadaNoSe_6EC175C73B));
                 return SpecialTradeType.FailReturn;
             }
 
@@ -435,7 +435,7 @@ namespace SysBot.Pokemon.TradeHub
 
             if (item < 0)
             {
-                detail.SendNotification(caller, "La solicitud de objeto no es válida. Revisa la ortografía y la generación.");
+                detail.SendLocalizedNotification(caller, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.LaSolicitudDeObjetoNo_F65C4F27AB));
                 return SpecialTradeType.FailReturn;
             }
 
@@ -459,7 +459,7 @@ namespace SysBot.Pokemon.TradeHub
             int ball = Array.FindIndex(balls, z => z.Replace(" ", string.Empty).StartsWith(ballLookup, StringComparison.OrdinalIgnoreCase));
             if (ball < 0)
             {
-                detail.SendNotification(caller, "La solicitud de Poké Ball no es válida. Revisa la ortografía y la generación.");
+                detail.SendLocalizedNotification(caller, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.LaSolicitudDePokBall_0494CE7CD7));
                 return SpecialTradeType.FailReturn;
             }
 
@@ -482,7 +482,7 @@ namespace SysBot.Pokemon.TradeHub
 
             if (loaded == null)
             {
-                detail.SendNotification(caller, "¡Esta no es una solicitud válida!");
+                detail.SendLocalizedNotification(caller, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EstaNoEsUnaSolicitud_F25B41E70C));
                 return SpecialTradeType.FailReturn;
             }
 
@@ -537,7 +537,7 @@ namespace SysBot.Pokemon.TradeHub
 
             if (!la.Valid)
             {
-                detail.SendNotification(caller, "Esta modificación hizo que el Pokémon fuera ilegal según las comprobaciones de legalidad de PKHeX. No se puede completar esta solicitud. El Pokémon será devuelto sin cambios.");
+                detail.SendLocalizedNotification(caller, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EstaModificaciHizoQueEl_1230C393CA));
                 var report = la.Report();
                 caller.Log(report);
                 detail.SendNotification(caller, report);
@@ -619,8 +619,8 @@ namespace SysBot.Pokemon.TradeHub
                 return true;
 
             // El Pokémon tiene Home Tracker: bloquear todos los cambios de clon por seguridad
-            detail.SendNotification(caller, "No se pueden aplicar cambios de clon a este Pokémon. Tiene un Home Tracker, y modificarlo invalidaría dicho rastreador. Por favor usa un Pokémon sin Home Tracker.");
-            caller.Log("Cambio de clon bloqueado: el Pokémon tiene Home Tracker. Las modificaciones invalidarían el rastreador.");
+            detail.SendLocalizedNotification(caller, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoSePuedenAplicarCambios_D5E4320303));
+            caller.LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CambioDeClonBloqueadoEl_2560E80D95));
             return false;
         }
     }

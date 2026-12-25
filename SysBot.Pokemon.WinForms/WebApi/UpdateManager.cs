@@ -170,7 +170,7 @@ public static class UpdateManager
     {
         if (port < 1 || port > 65535)
         {
-            LogUtil.LogError($"Invalid web port {port}. Using default 8080.", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InvalidWebPortUsingDefault_72B151AD85, new object?[] { port }), "UpdateManager");
             port = 8080;
         }
         _configuredWebPort = port;
@@ -199,7 +199,7 @@ public static class UpdateManager
                 // Limit file size to prevent DoS attacks
                 if (json.Length > 1024 * 1024) // 1MB limit
                 {
-                    LogUtil.LogError("State file too large, potential DoS attack", "UpdateManager");
+                    LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.StateFileTooLargePotential_4FD1DF69E4), "UpdateManager");
                     try { File.Delete(safePath); } catch { }
                     return null;
                 }
@@ -209,7 +209,7 @@ public static class UpdateManager
                 // Check if state is stale
                 if (_state?.IsStale == true)
                 {
-                    LogUtil.LogInfo($"Found stale update state from {_state.StartTime:u}, marking as failed", "UpdateManager");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FoundStaleUpdateStateFrom_A57B1D1E7F, new object?[] { _state.StartTime }), "UpdateManager");
                     _state.Phase = UpdatePhase.Complete;
                     _state.Message = "Update timed out";
                     _state.IsComplete = true;
@@ -221,7 +221,7 @@ public static class UpdateManager
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Failed to load update state: {ex.Message}", "UpdateManager");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToLoadUpdateState_AC799BA2CD, new object?[] { ex.Message }), "UpdateManager");
                 try { File.Delete(safePath); } catch { }
                 return null;
             }
@@ -243,7 +243,7 @@ public static class UpdateManager
             throw new ArgumentOutOfRangeException(nameof(currentTcpPort), "Port must be between 1 and 65535");
         }
 
-        LogUtil.LogInfo("Starting update process", "UpdateManager");
+        LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.StartingUpdateProcess_D6068683FA), "UpdateManager");
 
         // Check for existing state with proper locking
         UpdateState? existingState;
@@ -252,7 +252,7 @@ public static class UpdateManager
             existingState = GetCurrentState();
             if (existingState != null && !existingState.IsComplete)
             {
-                LogUtil.LogInfo($"Resuming existing update session {existingState.SessionId}", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ResumingExistingUpdateSession_0FFF200A33, new object?[] { existingState.SessionId }), "UpdateManager");
                 // Return existing state immediately - background task will handle resume
                 _ = Task.Run(async () =>
                 {
@@ -262,7 +262,7 @@ public static class UpdateManager
                     }
                     catch (Exception ex)
                     {
-                        LogUtil.LogError($"Failed to resume update: {ex.Message}", "UpdateManager");
+                        LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToResumeUpdate_0891815C8B, new object?[] { ex.Message }), "UpdateManager");
                         CompleteUpdate(existingState, false, $"Resume failed: {ex.Message}");
                     }
                 }, cancellationToken);
@@ -287,7 +287,7 @@ public static class UpdateManager
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Failed to execute update: {ex.Message}", "UpdateManager");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToExecuteUpdate_931E0AB865, new object?[] { ex.Message }), "UpdateManager");
                 CompleteUpdate(state, false, $"Update failed: {ex.Message}");
             }
         }, cancellationToken);
@@ -305,11 +305,11 @@ public static class UpdateManager
         // Validate port range
         if (instancePort <= 0 || instancePort > 65535)
         {
-            LogUtil.LogError($"Invalid port number: {instancePort}", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InvalidPortNumber_62B2F796E3, new object?[] { instancePort }), "UpdateManager");
             return false;
         }
 
-        LogUtil.LogInfo($"Starting single instance update for port {instancePort}", "UpdateManager");
+        LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.StartingSingleInstanceUpdateFor_F5CD6825F6, new object?[] { instancePort }), "UpdateManager");
 
         CancellationTokenSource? cts = null;
         try
@@ -322,7 +322,7 @@ public static class UpdateManager
             var (updateAvailable, _, latestVersion) = await UpdateChecker.CheckForUpdatesAsync(false);
             if (!updateAvailable)
             {
-                LogUtil.LogInfo("No updates available", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoUpdatesAvailable_394101F814), "UpdateManager");
                 return false;
             }
 
@@ -354,12 +354,12 @@ public static class UpdateManager
         }
         catch (OperationCanceledException)
         {
-            LogUtil.LogError($"Single instance update timed out for port {instancePort}", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SingleInstanceUpdateTimedOut_21E265E533, new object?[] { instancePort }), "UpdateManager");
             return false;
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Single instance update failed: {ex.Message}", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SingleInstanceUpdateFailed_73C8967534, new object?[] { ex.Message }), "UpdateManager");
             return false;
         }
         finally
@@ -433,7 +433,7 @@ public static class UpdateManager
             var master = state.Instances.FirstOrDefault(i => i.IsMaster);
 
             // Log the update order for debugging
-            LogUtil.LogInfo($"Update order - Slaves: {string.Join(", ", slaves.Select(s => s.TcpPort))}, Master: {master?.TcpPort ?? 0}", "UpdateManager");
+            LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateOrderSlavesMaster_7622835353, new object?[] { string.Join(", ", slaves.Select(s => s.TcpPort)), master?.TcpPort ?? 0 }), "UpdateManager");
 
             // Update all slave instances first
             foreach (var slave in slaves)
@@ -441,7 +441,7 @@ public static class UpdateManager
                 cancellationToken.ThrowIfCancellationRequested();
                 state.CurrentUpdatingInstance = $"Instance {slave.TcpPort}";
                 state.Message = $"Updating slave instance on port {slave.TcpPort}...";
-                LogUtil.LogInfo($"Updating slave instance on port {slave.TcpPort}", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdatingSlaveInstanceOnPort_18688D13F9, new object?[] { slave.TcpPort }), "UpdateManager");
                 SaveState();
                 await UpdateInstanceAsync(mainForm, slave, state.TargetVersion, cancellationToken);
             }
@@ -451,7 +451,7 @@ public static class UpdateManager
             {
                 state.CurrentUpdatingInstance = "Master";
                 state.Message = "Updating master instance (will restart)...";
-                LogUtil.LogInfo($"Updating master instance on port {master.TcpPort} - this will restart the application", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdatingMasterInstanceOnPort_2274AB3415, new object?[] { master.TcpPort }), "UpdateManager");
                 SaveState();
                 await UpdateInstanceAsync(mainForm, master, state.TargetVersion, cancellationToken);
                 // Master update triggers restart - state will be resumed
@@ -474,7 +474,7 @@ public static class UpdateManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Update failed: {ex}", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateFailed_E4D2255124, new object?[] { ex }), "UpdateManager");
             CompleteUpdate(state, false, $"Update failed: {ex.Message}");
         }
     }
@@ -490,7 +490,7 @@ public static class UpdateManager
     {
         try
         {
-            LogUtil.LogInfo($"Resuming update from phase {state.Phase}", "UpdateManager");
+            LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ResumingUpdateFromPhase_70B80D0C0B, new object?[] { state.Phase }), "UpdateManager");
 
             // Check if we just restarted after master update
             if (state.Phase == UpdatePhase.Updating)
@@ -500,7 +500,7 @@ public static class UpdateManager
                 {
                     // Always check master version after restart
                     var currentVersion = GetCurrentVersion();
-                    LogUtil.LogInfo($"Checking master after restart: current={currentVersion}, target={state.TargetVersion}, master status={master.Status}", "UpdateManager");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CheckingMasterAfterRestartCurrent_3CC45A3460, new object?[] { currentVersion, state.TargetVersion, master.Status }), "UpdateManager");
 
                     // If we're running and the version matches target, the update was successful
                     if (currentVersion == state.TargetVersion)
@@ -510,7 +510,7 @@ public static class UpdateManager
                             master.Status = InstanceStatus.Completed;
                             master.Version = currentVersion;
                             master.UpdateEndTime = DateTime.UtcNow;
-                            LogUtil.LogInfo($"Master update verified successfully: now running {currentVersion}", "UpdateManager");
+                            LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.MasterUpdateVerifiedSuccessfullyNow_85B76B816E, new object?[] { currentVersion }), "UpdateManager");
                             SaveState();
                         }
                     }
@@ -519,7 +519,7 @@ public static class UpdateManager
                         // Master hasn't updated yet - this shouldn't happen after restart
                         master.Status = InstanceStatus.Failed;
                         master.Error = $"Version mismatch after restart: expected {state.TargetVersion}, got {currentVersion}";
-                        LogUtil.LogError($"Master update failed: expected {state.TargetVersion}, got {currentVersion}", "UpdateManager");
+                        LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.MasterUpdateFailedExpectedGot_F7F47918AC, new object?[] { state.TargetVersion, currentVersion }), "UpdateManager");
                         SaveState();
                     }
                 }
@@ -544,7 +544,7 @@ public static class UpdateManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Resume failed: {ex}", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ResumeFailed_FB0F08C21B, new object?[] { ex }), "UpdateManager");
             CompleteUpdate(state, false, $"Resume failed: {ex.Message}");
         }
     }
@@ -653,7 +653,7 @@ public static class UpdateManager
                                     }
                                     catch (Exception ex)
                                     {
-                                        LogUtil.LogError($"Failed to parse INFO response from port {portToScan}: {ex.Message}", "UpdateManager");
+                                        LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToParseInfoResponse_0D5E70C3BE, new object?[] { portToScan, ex.Message }), "UpdateManager");
                                     }
                                 }
                             }
@@ -727,7 +727,7 @@ public static class UpdateManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error discovering local instances: {ex.Message}", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorDiscoveringLocalInstances_EFEE2F9EBF, new object?[] { ex.Message }), "UpdateManager");
         }
 
         // After discovering all instances, determine which is the master
@@ -742,7 +742,7 @@ public static class UpdateManager
                 if (masterInstance != null)
                 {
                     masterInstance.IsMaster = true;
-                    LogUtil.LogInfo($"Identified master instance on TCP port {masterPort} (hosting web server)", "UpdateManager");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IdentifiedMasterInstanceOnTcp_9819E1E59A, new object?[] { masterPort }), "UpdateManager");
                 }
             }
         }
@@ -754,17 +754,17 @@ public static class UpdateManager
             if (defaultMaster != null)
             {
                 defaultMaster.IsMaster = true;
-                LogUtil.LogInfo($"Using default master on TCP port {Config.MasterTcpPort}", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UsingDefaultMasterOnTcp_3F95651FC6, new object?[] { Config.MasterTcpPort }), "UpdateManager");
             }
         }
 
         // Discovery complete - log instance details
         if (instances.Count > 0)
         {
-            LogUtil.LogInfo($"Discovered {instances.Count} instance(s):", "UpdateManager");
+            LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscoveredInstance_813720CB45, new object?[] { instances.Count }), "UpdateManager");
             foreach (var inst in instances)
             {
-                LogUtil.LogInfo($"  - Port {inst.TcpPort}: IsMaster={inst.IsMaster}, Version={inst.Version}", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PortIsmasterVersion_A1A8FB9630, new object?[] { inst.TcpPort, inst.IsMaster, inst.Version }), "UpdateManager");
             }
         }
         return instances;
@@ -781,7 +781,7 @@ public static class UpdateManager
         var timeout = TimeSpan.FromMinutes(Config.StopBotsTimeoutMinutes);
         var endTime = DateTime.UtcNow.Add(timeout);
 
-        LogUtil.LogInfo($"Stopping all bots (timeout: {timeout.TotalMinutes} minutes)", "UpdateManager");
+        LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.StoppingAllBotsTimeoutMinutes_D400BAF1DB, new object?[] { timeout.TotalMinutes }), "UpdateManager");
 
         // Initialize idle progress tracking
         if (_state?.IdleProgress != null)
@@ -816,7 +816,7 @@ public static class UpdateManager
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Failed to stop bots on port {instance.TcpPort}: {ex.Message}", "UpdateManager");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToStopBotsOn_4AC8333489, new object?[] { instance.TcpPort, ex.Message }), "UpdateManager");
             }
         }
 
@@ -859,7 +859,7 @@ public static class UpdateManager
 
             if (allStopped)
             {
-                LogUtil.LogInfo("All bots stopped successfully", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AllBotsStoppedSuccessfully_2BF9AFA31E), "UpdateManager");
                 if (_state != null)
                 {
                     _state.Message = "All bots idled successfully";
@@ -871,7 +871,7 @@ public static class UpdateManager
             await Task.Delay(Config.ProcessCheckDelayMs, cancellationToken);
         }
 
-        LogUtil.LogError("Bot stop timeout reached - proceeding anyway", "UpdateManager");
+        LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.BotStopTimeoutReachedProceeding_657628EF96), "UpdateManager");
         if (_state != null)
         {
             _state.Message = "Bot idle timeout reached - forcing update";
@@ -892,7 +892,7 @@ public static class UpdateManager
                 var localMainForm = WebApiExtensions.GetMainForm();
                 if (localMainForm == null)
                 {
-                    LogUtil.LogInfo($"Local Main form is null for local instance - assuming no bots (this might indicate a problem)", "UpdateManager");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.LocalMainFormIsNull_2A1548A1E2), "UpdateManager");
                     idleStatus.TotalBots = 0;
                     idleStatus.IdleBots = 0;
                     return;
@@ -976,7 +976,7 @@ public static class UpdateManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Failed to update idle status for instance {instance.TcpPort}: {ex.Message}", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToUpdateIdleStatus_DCA9863733, new object?[] { instance.TcpPort, ex.Message }), "UpdateManager");
             // Assume idle on error
             idleStatus.TotalBots = 0;
             idleStatus.IdleBots = 0;
@@ -1114,12 +1114,12 @@ public static class UpdateManager
                 instance.Status = InstanceStatus.Updating;
                 SaveState();
 
-                LogUtil.LogInfo($"Updating instance on port {instance.TcpPort} (attempt {retry + 1}/{Config.MaxRetryCount})", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdatingInstanceOnPortAttempt_C9E0129E7C, new object?[] { instance.TcpPort, retry + 1, Config.MaxRetryCount }), "UpdateManager");
 
                 if (instance.IsMaster)
                 {
                     // Master update - download and install update
-                    LogUtil.LogInfo("Downloading update for master instance", "UpdateManager");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DownloadingUpdateForMasterInstance_6C82EE1CB0), "UpdateManager");
 
                     // Download the update
                     string? downloadUrl = await UpdateChecker.FetchDownloadUrlAsync();
@@ -1128,7 +1128,7 @@ public static class UpdateManager
                         throw new Exception("Failed to fetch download URL from GitHub");
                     }
 
-                    LogUtil.LogInfo($"Downloading update from: {downloadUrl}", "UpdateManager");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DownloadingUpdateFrom_FD1F943919, new object?[] { downloadUrl }), "UpdateManager");
                     string downloadedFilePath = await DownloadUpdateAsync(downloadUrl, cancellationToken);
 
                     if (string.IsNullOrEmpty(downloadedFilePath))
@@ -1136,7 +1136,7 @@ public static class UpdateManager
                         throw new Exception("Failed to download update file");
                     }
 
-                    LogUtil.LogInfo($"Update downloaded to: {downloadedFilePath}", "UpdateManager");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateDownloadedTo_267EE5C689, new object?[] { downloadedFilePath }), "UpdateManager");
 
                     // Create update flag
                     var baseDir = Path.GetDirectoryName(Application.ExecutablePath) ?? "";
@@ -1158,7 +1158,7 @@ public static class UpdateManager
                     {
                         mainForm?.BeginInvoke((MethodInvoker)(() =>
                         {
-                            LogUtil.LogInfo("Installing update and restarting application", "UpdateManager");
+                            LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.InstallingUpdateAndRestartingApplication_19AEA2AF7F), "UpdateManager");
                             InstallUpdateAndRestart(downloadedFilePath);
                         }));
                     }, cancellationToken);
@@ -1184,12 +1184,12 @@ public static class UpdateManager
                 instance.Version = targetVersion;
                 SaveState();
 
-                LogUtil.LogInfo($"Instance on port {instance.TcpPort} updated successfully", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InstanceOnPortUpdatedSuccessfully_87CCC94F17, new object?[] { instance.TcpPort }), "UpdateManager");
                 return;
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Update attempt {retry + 1} failed: {ex.Message}", "UpdateManager");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateAttemptFailed_B4F027972B, new object?[] { retry + 1, ex.Message }), "UpdateManager");
 
                 if (retry == Config.MaxRetryCount - 1)
                 {
@@ -1241,7 +1241,7 @@ public static class UpdateManager
 
             if (IsPortResponding(instance.TcpPort))
             {
-                LogUtil.LogInfo($"New process started on port {instance.TcpPort}", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NewProcessStartedOnPort_8DF933DEF8, new object?[] { instance.TcpPort }), "UpdateManager");
                 return;
             }
 
@@ -1276,7 +1276,7 @@ public static class UpdateManager
     /// </summary>
     private static void CompleteUpdate(UpdateState state, bool success, string message)
     {
-        LogUtil.LogInfo($"Update complete: {message}", "UpdateManager");
+        LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateComplete_86DD1E4910, new object?[] { message }), "UpdateManager");
 
         state.Phase = UpdatePhase.Complete;
         state.Message = message;
@@ -1331,7 +1331,7 @@ public static class UpdateManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Failed to save update state: {ex.Message}", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToSaveUpdateState_1F226F48BF, new object?[] { ex.Message }), "UpdateManager");
         }
     }
 
@@ -1374,11 +1374,11 @@ public static class UpdateManager
                 try
                 {
                     File.Delete(StateFilePath);
-                    LogUtil.LogInfo("Update session cleared", "UpdateManager");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateSessionCleared_76B4D1826D), "UpdateManager");
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.LogError($"Failed to delete state file: {ex.Message}", "UpdateManager");
+                    LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToDeleteStateFile_FEFE0B8451, new object?[] { ex.Message }), "UpdateManager");
                 }
             }
         }
@@ -1396,7 +1396,7 @@ public static class UpdateManager
             {
                 // Check actual current version
                 var currentVersion = GetCurrentVersion();
-                LogUtil.LogInfo($"Force completing update: current version={currentVersion}, target={state.TargetVersion}", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ForceCompletingUpdateCurrentVersion_DE9F744077, new object?[] { currentVersion, state.TargetVersion }), "UpdateManager");
 
                 // Fix master instance status based on actual version
                 var master = state.Instances.FirstOrDefault(i => i.IsMaster);
@@ -1407,13 +1407,13 @@ public static class UpdateManager
                         master.Status = InstanceStatus.Completed;
                         master.Version = currentVersion;
                         master.UpdateEndTime = DateTime.UtcNow;
-                        LogUtil.LogInfo("Master instance marked as completed based on version check", "UpdateManager");
+                        LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.MasterInstanceMarkedAsCompleted_2FF199C998), "UpdateManager");
                     }
                     else
                     {
                         master.Status = InstanceStatus.Failed;
                         master.Error = $"Version mismatch: expected {state.TargetVersion}, got {currentVersion}";
-                        LogUtil.LogError($"Master instance marked as failed: {master.Error}", "UpdateManager");
+                        LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.MasterInstanceMarkedAsFailed_E084831AB4, new object?[] { master.Error }), "UpdateManager");
                     }
                 }
 
@@ -1428,7 +1428,7 @@ public static class UpdateManager
                 state.LastModified = DateTime.UtcNow;
 
                 SaveState();
-                LogUtil.LogInfo($"Update session force completed: success={allSuccess}", "UpdateManager");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateSessionForceCompletedSuccess_86B26EF6FA, new object?[] { allSuccess }), "UpdateManager");
             }
         }
     }
@@ -1513,7 +1513,7 @@ public static class UpdateManager
             // Ensure the path is within the expected directory
             if (!fullPath.StartsWith(basePath, StringComparison.OrdinalIgnoreCase))
             {
-                LogUtil.LogError($"Path traversal attempt detected: {path}", "UpdateManager");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PathTraversalAttemptDetected_D58FB2E3F1, new object?[] { path }), "UpdateManager");
                 return null;
             }
 
@@ -1521,7 +1521,7 @@ public static class UpdateManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Path validation failed for {path}: {ex.Message}", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PathValidationFailedFor_9A3EEEC978, new object?[] { path, ex.Message }), "UpdateManager");
             return null;
         }
     }
@@ -1625,7 +1625,7 @@ public static class UpdateManager
         }
         catch (Exception ex)
         {
-            LogUtil.LogInfo($"Could not determine master port via API: {ex.Message}", "UpdateManager");
+            LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotDetermineMasterPort_EEEAD3925F, new object?[] { ex.Message }), "UpdateManager");
         }
 
         return 0; // Not found
@@ -1652,7 +1652,7 @@ public static class UpdateManager
         var fileBytes = await response.Content.ReadAsByteArrayAsync(cancellationToken);
         await File.WriteAllBytesAsync(tempPath, fileBytes, cancellationToken);
 
-        LogUtil.LogInfo($"Downloaded {fileBytes.Length} bytes to {tempPath} (original: {originalFileName})", "UpdateManager");
+        LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DownloadedBytesToOriginal_14BF65528F, new object?[] { fileBytes.Length, tempPath, originalFileName }), "UpdateManager");
         return tempPath;
     }
 
@@ -1695,7 +1695,7 @@ del ""%~f0""
 
             File.WriteAllText(batchPath, batchContent);
 
-            LogUtil.LogInfo("Starting update batch script", "UpdateManager");
+            LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.StartingUpdateBatchScript_43B74A4BAE), "UpdateManager");
 
             // Start the update batch file
             var startInfo = new ProcessStartInfo
@@ -1708,12 +1708,12 @@ del ""%~f0""
             Process.Start(startInfo);
 
             // Exit the current instance
-            LogUtil.LogInfo("Exiting application for update", "UpdateManager");
+            LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ExitingApplicationForUpdate_F4B208AF38), "UpdateManager");
             Application.Exit();
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Failed to install update: {ex.Message}", "UpdateManager");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToInstallUpdate_41D57C6F11, new object?[] { ex.Message }), "UpdateManager");
             throw;
         }
     }

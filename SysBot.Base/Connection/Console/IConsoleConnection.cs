@@ -66,6 +66,10 @@ public interface IConsoleConnection
     /// <param name="message"></param>
     void LogInfo(string message);
 
+    void LogLocalized(string message) => LogUtil.LogInfoLocalized(Label, message);
+    void LogInfoLocalized(string message) => LogUtil.LogInfoLocalized(Label, message);
+    void LogErrorLocalized(string message) => LogUtil.LogErrorLocalized(Label, message);
+
     /// <summary>
     /// Resets the connection to the device, usually by calling <see cref="Disconnect"/> then <see cref="Connect"/> in a clean manner.
     /// </summary>

@@ -49,7 +49,7 @@ public static class WebApiExtensions
             // Validate port range
             if (_webPort < 1 || _webPort > 65535)
             {
-                LogUtil.LogError("WebServer", $"Invalid web server port {_webPort}. Using default port 8080.");
+                LogUtil.LogErrorLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InvalidWebServerPortUsing_F14CBE25A9, new object?[] { _webPort }));
                 _webPort = 8080;
             }
 
@@ -59,11 +59,11 @@ public static class WebApiExtensions
             // Check if web server is enabled
             if (!Main.Config.Hub.WebServer.EnableWebServer)
             {
-                LogUtil.LogInfo("WebServer", "Web Control Panel is disabled in settings.");
+                LogUtil.LogInfoLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.WebControlPanelIsDisabled_81A2D9E3CB));
                 return;
             }
 
-            LogUtil.LogInfo("WebServer", $"Web Control Panel will be hosted on port {_webPort}");
+            LogUtil.LogInfoLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.WebControlPanelWillBe_2B3C851EED, new object?[] { _webPort }));
         }
         else
         {
@@ -95,7 +95,7 @@ public static class WebApiExtensions
                     var currentState = UpdateManager.GetCurrentState();
                     if (currentState != null && !currentState.IsComplete)
                     {
-                        LogUtil.LogInfo("WebServer", $"Found incomplete update session {currentState.SessionId}, attempting to resume");
+                        LogUtil.LogInfoLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FoundIncompleteUpdateSessionAttempting_565D720B0A, new object?[] { currentState.SessionId }));
                         await UpdateManager.StartOrResumeUpdateAsync(mainForm, _tcpPort);
                     }
                 });
@@ -120,7 +120,7 @@ public static class WebApiExtensions
                 var currentState = UpdateManager.GetCurrentState();
                 if (currentState != null && !currentState.IsComplete)
                 {
-                    LogUtil.LogInfo("WebServer", $"Found incomplete update session {currentState.SessionId}, attempting to resume");
+                    LogUtil.LogInfoLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FoundIncompleteUpdateSessionAttempting_565D720B0A, new object?[] { currentState.SessionId }));
                     await UpdateManager.StartOrResumeUpdateAsync(mainForm, _tcpPort);
                 }
             });
@@ -144,7 +144,7 @@ public static class WebApiExtensions
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("WebServer", $"Failed to initialize web server: {ex.Message}");
+            LogUtil.LogErrorLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToInitializeWebServer_564E26FDEE, new object?[] { ex.Message }));
         }
     }
 
@@ -205,18 +205,18 @@ public static class WebApiExtensions
                         }
 
                         File.Delete(portFile);
-                        LogUtil.LogInfo("WebServer", $"Cleaned up stale port file: {Path.GetFileName(portFile)}");
+                        LogUtil.LogInfoLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CleanedUpStalePortFile_3C60830DE5, new object?[] { Path.GetFileName(portFile) }));
                     }
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.LogError("WebServer", $"Error processing port file {portFile}: {ex.Message}");
+                    LogUtil.LogErrorLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorProcessingPortFile_6D74C97D00, new object?[] { portFile, ex.Message }));
                 }
             }
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("WebServer", $"Failed to cleanup stale port files: {ex.Message}");
+            LogUtil.LogErrorLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToCleanupStalePort_8025F6A7DF, new object?[] { ex.Message }));
         }
     }
 
@@ -241,7 +241,7 @@ public static class WebApiExtensions
 
                     if (!IsPortInUse(_webPort))
                     {
-                        LogUtil.LogInfo("WebServer", "Master web server is down. Attempting to take over...");
+                        LogUtil.LogInfoLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.MasterWebServerIsDown_DB0D897508));
 
                         await Task.Delay(random.Next(1000, 3000));
 
@@ -254,7 +254,7 @@ public static class WebApiExtensions
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    LogUtil.LogError("WebServer", $"Error in master monitor: {ex.Message}");
+                    LogUtil.LogErrorLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInMasterMonitor_A4EE748DA4, new object?[] { ex.Message }));
                 }
             }
         }, _monitorCts.Token);
@@ -272,12 +272,12 @@ public static class WebApiExtensions
             _monitorCts?.Cancel();
             _monitorCts = null;
 
-            LogUtil.LogInfo("WebServer", $"Successfully took over as master web server on port {_webPort}");
-            LogUtil.LogInfo("WebServer", $"Web interface is now available at http://localhost:{_webPort}");
+            LogUtil.LogInfoLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SuccessfullyTookOverAsMaster_9D895BBFA5, new object?[] { _webPort }));
+            LogUtil.LogInfoLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.WebInterfaceIsNowAvailable_878544CE5C, new object?[] { _webPort }));
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("WebServer", $"Failed to take over as master: {ex.Message}");
+            LogUtil.LogErrorLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToTakeOverAs_7B5AE0E095, new object?[] { ex.Message }));
             StartMasterMonitor();
         }
     }
@@ -328,7 +328,7 @@ public static class WebApiExtensions
         catch (Exception ex) when (ex.Message.Contains("conflicts with an existing registration"))
         {
             // Another instance became master first - gracefully become a slave
-            LogUtil.LogInfo("WebServer", $"Port {_webPort} conflict during startup, starting as slave");
+            LogUtil.LogInfoLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PortConflictDuringStartupStarting_114E247096, new object?[] { _webPort }));
             StartTcpOnly();  // This will create the port file as a slave
         }
     }
@@ -351,14 +351,14 @@ public static class WebApiExtensions
                 _tcp = new TcpListener(System.Net.IPAddress.Loopback, _tcpPort);
                 _tcp.Start();
 
-                LogUtil.LogInfo("TCP", $"TCP listener started successfully on port {_tcpPort}");
+                LogUtil.LogInfoLocalized("TCP", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TcpListenerStartedSuccessfullyOn_4E4DF08947, new object?[] { _tcpPort }));
 
                 await AcceptClientsAsync(cancellationToken);
                 break;
             }
             catch (SocketException ex) when (ex.SocketErrorCode == SocketError.AddressAlreadyInUse && retry < maxRetries - 1)
             {
-                LogUtil.LogInfo("TCP", $"TCP port {_tcpPort} in use, finding new port (attempt {retry + 1}/{maxRetries})");
+                LogUtil.LogInfoLocalized("TCP", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TcpPortInUseFinding_9EDB5489F6, new object?[] { _tcpPort, retry + 1, maxRetries }));
                 await Task.Delay(random.Next(500, 1500), cancellationToken);
 
                 lock (_portLock)
@@ -376,11 +376,11 @@ public static class WebApiExtensions
             }
             catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
             {
-                LogUtil.LogError("TCP", $"TCP listener error: {ex.Message}");
+                LogUtil.LogErrorLocalized("TCP", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TcpListenerError_D3CEF0E00C, new object?[] { ex.Message }));
 
                 if (retry == maxRetries - 1)
                 {
-                    LogUtil.LogError("TCP", $"Failed to start TCP listener after {maxRetries} attempts");
+                    LogUtil.LogErrorLocalized("TCP", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToStartTcpListener_FCFD4CE7BC, new object?[] { maxRetries }));
                     throw new InvalidOperationException("Unable to find available TCP port");
                 }
             }
@@ -413,7 +413,7 @@ public static class WebApiExtensions
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"TCP Listener Error: {ex}", "TCP");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TcpListenerError_E6FBFE7B50, new object?[] { ex }), "TCP");
             }
         }
     }
@@ -427,7 +427,7 @@ public static class WebApiExtensions
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("TCP", $"Unhandled error in HandleClient: {ex.Message}");
+            LogUtil.LogErrorLocalized("TCP", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UnhandledErrorInHandleclient_EB30E5E45A, new object?[] { ex.Message }));
         }
     }
 
@@ -463,7 +463,7 @@ public static class WebApiExtensions
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("TCP", $"Error handling TCP client: {ex.Message}");
+            LogUtil.LogErrorLocalized("TCP", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorHandlingTcpClient_50B05AFB83, new object?[] { ex.Message }));
         }
     }
 
@@ -475,7 +475,7 @@ public static class WebApiExtensions
     private static string ProcessCommand(string command)
     {
         if (_main == null)
-            return L("ERROR: Main form not initialized");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorMainFormNotInitialized_31D1914C4B);
 
         var parts = command.Split(':');
         var cmd = parts[0].ToUpperInvariant();
@@ -501,7 +501,7 @@ public static class WebApiExtensions
             "RESTARTSCHEDULE" => GetRestartSchedule(),
             "REMOTE_BUTTON" => HandleRemoteButton(parts),
             "REMOTE_MACRO" => HandleRemoteMacro(parts),
-            _ => L($"ERROR: Unknown command '{cmd}'")
+            _ => global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorUnknownCommand_8019BE5DE0, new object?[] { cmd })
         };
     }
 
@@ -516,8 +516,8 @@ public static class WebApiExtensions
             {
                 if (_updateInProgress)
                 {
-                    LogUtil.LogInfo("WebApiExtensions", "Update already in progress - ignoring duplicate request");
-                    return L("Update already in progress");
+                    LogUtil.LogInfoLocalized("WebApiExtensions", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateAlreadyInProgressIgnoring_68D4576BE4));
+                    return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateAlreadyInProgress_C9A3A83C44);
                 }
                 _updateInProgress = true;
             }
@@ -525,10 +525,10 @@ public static class WebApiExtensions
             if (_main == null)
             {
                 lock (_updateLock) { _updateInProgress = false; }
-                return L("ERROR: Main form not initialized");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorMainFormNotInitialized_31D1914C4B);
             }
 
-            LogUtil.LogInfo("WebApiExtensions", $"Update triggered for instance on port {_tcpPort}");
+            LogUtil.LogInfoLocalized("WebApiExtensions", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateTriggeredForInstanceOn_480ADA5D51, new object?[] { _tcpPort }));
 
             _main.BeginInvoke((System.Windows.Forms.MethodInvoker)(async () =>
             {
@@ -538,22 +538,22 @@ public static class WebApiExtensions
                     if (updateAvailable || true) // Always allow update when triggered remotely
                     {
                         // Directly restart without showing UpdateForm (automated update from WebUI)
-                        LogUtil.LogInfo("WebApiExtensions", "Starting application restart for update");
+                        LogUtil.LogInfoLocalized("WebApiExtensions", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.StartingApplicationRestartForUpdate_F2C9565B2B));
                         Application.Restart();
                     }
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.LogError("WebApiExtensions", $"Error during update: {ex.Message}");
+                    LogUtil.LogErrorLocalized("WebApiExtensions", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorDuringUpdate_9EA379E510, new object?[] { ex.Message }));
                 }
             }));
 
-            return L("OK: Update triggered");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.OkUpdateTriggered_D8497E68E6);
         }
         catch (Exception ex)
         {
             lock (_updateLock) { _updateInProgress = false; }
-            return L($"ERROR: {ex.Message}");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Error_1F92D7BCC7, new object?[] { ex.Message });
         }
     }
 
@@ -562,7 +562,7 @@ public static class WebApiExtensions
         try
         {
             if (_main == null)
-                return L("ERROR: Main form not initialized");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorMainFormNotInitialized_31D1914C4B);
 
             Task.Run(async () =>
             {
@@ -573,11 +573,11 @@ public static class WebApiExtensions
                 }));
             });
 
-            return L("OK: Restart triggered");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.OkRestartTriggered_A50179C2AF);
         }
         catch (Exception ex)
         {
-            return L($"ERROR: {ex.Message}");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Error_1F92D7BCC7, new object?[] { ex.Message });
         }
     }
 
@@ -599,7 +599,7 @@ public static class WebApiExtensions
         }
         catch (Exception ex)
         {
-            return L($"ERROR: {ex.Message}");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Error_1F92D7BCC7, new object?[] { ex.Message });
         }
     }
 
@@ -608,11 +608,11 @@ public static class WebApiExtensions
         try
         {
             ExecuteMainFormMethod("SendAll", command);
-            return L($"OK: {command} command sent to all bots");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OkCommandSentToAll_BA5E0CC7FE, new object?[] { command });
         }
         catch (Exception ex)
         {
-            return L($"ERROR: Failed to execute {command} - {ex.Message}");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorFailedToExecute_1FAEAA40D8, new object?[] { command, ex.Message });
         }
     }
 
@@ -681,8 +681,8 @@ public static class WebApiExtensions
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("WebAPI", $"GetBotsList error: {ex.Message}");
-            return L($"ERROR: Failed to get bots list - {ex.Message}");
+            LogUtil.LogErrorLocalized("WebAPI", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.GetbotslistError_7DADDFCABF, new object?[] { ex.Message }));
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorFailedToGetBots_CBF5B3F201, new object?[] { ex.Message });
         }
     }
 
@@ -708,11 +708,11 @@ public static class WebApiExtensions
             var botController = controllers.FirstOrDefault(c =>
                 $"{c.State.Connection.IP}:{c.State.Connection.Port}" == botId);
 
-            return botController?.ReadBotState() ?? L("ERROR: Bot not found");
+            return botController?.ReadBotState() ?? global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorBotNotFound_5DCAC54140);
         }
         catch (Exception ex)
         {
-            return L($"ERROR: Failed to get status - {ex.Message}");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorFailedToGetStatus_A988443AE6, new object?[] { ex.Message });
         }
     }
 
@@ -753,7 +753,7 @@ public static class WebApiExtensions
         }
         catch (Exception ex)
         {
-            return L($"ERROR: Failed to get instance info - {ex.Message}");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorFailedToGetInstance_54032045EE, new object?[] { ex.Message });
         }
     }
 
@@ -762,43 +762,43 @@ public static class WebApiExtensions
         try
         {
             if (parts.Length < 3)
-                return L("ERROR: Invalid command format. Expected REMOTE_BUTTON:button:botIndex");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInvalidCommandFormatExpected_AA5D21EA8C);
 
             var button = parts[1];
             if (!int.TryParse(parts[2], out var botIndex))
-                return L("ERROR: Invalid bot index");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInvalidBotIndex_85B1DBD292);
 
             var controllers = GetBotControllers();
             if (botIndex < 0 || botIndex >= controllers.Count)
-                return L($"ERROR: Bot index {botIndex} out of range");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorBotIndexOutOf_BE0B5CF6F2, new object?[] { botIndex });
 
             var botController = controllers[botIndex];
             var botSource = botController.GetBot();
 
             if (botSource?.Bot == null)
-                return L($"ERROR: Bot at index {botIndex} not available");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorBotAtIndexNot_99CAEF4358, new object?[] { botIndex });
 
             if (!botSource.IsRunning)
-                return L($"ERROR: Bot at index {botIndex} is not running");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorBotAtIndexIs_513FC5B443, new object?[] { botIndex });
 
             var bot = botSource.Bot;
             if (bot.Connection is not ISwitchConnectionAsync connection)
-                return L("ERROR: Bot connection not available");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorBotConnectionNotAvailable_FCDCFB902D);
 
             var switchButton = MapButtonToSwitch(button);
             if (switchButton == null)
-                return L($"ERROR: Invalid button: {button}");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInvalidButton_C8EBB68D8D, new object?[] { button });
 
             var cmd = SwitchCommand.Click(switchButton.Value);
 
             // Execute the command synchronously since we're already in a background thread
             Task.Run(async () => await connection.SendAsync(cmd, CancellationToken.None)).Wait();
 
-            return L($"OK: Button {button} pressed on bot {botIndex}");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OkButtonPressedOnBot_2253DF9BCA, new object?[] { button, botIndex });
         }
         catch (Exception ex)
         {
-            return L($"ERROR: {ex.Message}");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Error_1F92D7BCC7, new object?[] { ex.Message });
         }
     }
 
@@ -807,31 +807,31 @@ public static class WebApiExtensions
         try
         {
             if (parts.Length < 3)
-                return L("ERROR: Invalid command format. Expected REMOTE_MACRO:macro:botIndex");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInvalidCommandFormatExpected_A3A74D9B33);
 
             var macro = parts[1];
             if (!int.TryParse(parts[2], out var botIndex))
-                return L("ERROR: Invalid bot index");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInvalidBotIndex_85B1DBD292);
 
             var controllers = GetBotControllers();
             if (botIndex < 0 || botIndex >= controllers.Count)
-                return L($"ERROR: Bot index {botIndex} out of range");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorBotIndexOutOf_BE0B5CF6F2, new object?[] { botIndex });
 
             var botController = controllers[botIndex];
             var botSource = botController.GetBot();
 
             if (botSource?.Bot == null)
-                return L($"ERROR: Bot at index {botIndex} not available");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorBotAtIndexNot_99CAEF4358, new object?[] { botIndex });
 
             if (!botSource.IsRunning)
-                return L($"ERROR: Bot at index {botIndex} is not running");
+                return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorBotAtIndexIs_513FC5B443, new object?[] { botIndex });
 
             // For now, just return success - macro implementation can be added later
-            return L($"OK: Macro {macro} executed on bot {botIndex}");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OkMacroExecutedOnBot_282BED7D3E, new object?[] { macro, botIndex });
         }
         catch (Exception ex)
         {
-            return L($"ERROR: {ex.Message}");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Error_1F92D7BCC7, new object?[] { ex.Message });
         }
     }
 
@@ -982,7 +982,7 @@ public static class WebApiExtensions
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("WebServer", $"Failed to create port file: {ex.Message}");
+            LogUtil.LogErrorLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToCreatePortFile_DB4D9E6CAF, new object?[] { ex.Message }));
         }
     }
 
@@ -999,7 +999,7 @@ public static class WebApiExtensions
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("WebServer", $"Failed to cleanup port file: {ex.Message}");
+            LogUtil.LogErrorLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToCleanupPortFile_D89F11A8AC, new object?[] { ex.Message }));
         }
     }
 
@@ -1103,7 +1103,7 @@ public static class WebApiExtensions
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("WebServer", $"Error stopping web server: {ex.Message}");
+            LogUtil.LogErrorLocalized("WebServer", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorStoppingWebServer_028F55DB56, new object?[] { ex.Message }));
         }
     }
 
@@ -1124,7 +1124,7 @@ public static class WebApiExtensions
             string operation = isPostRestart ? "restart" : "update";
             string logSource = isPostRestart ? "RestartManager" : "UpdateManager";
 
-            LogUtil.LogInfo($"Post-{operation} startup detected. Waiting for all instances to come online...", logSource);
+            LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PostStartupDetectedWaitingFor_16051EDF3E, new object?[] { operation }), logSource);
 
             if (isPostRestart) File.Delete(restartFlagPath);
             if (isPostUpdate) File.Delete(updateFlagPath);
@@ -1133,7 +1133,7 @@ public static class WebApiExtensions
         }
         catch (Exception ex)
         {
-            LogUtil.LogError("StartupManager", $"Error checking post-restart/update startup: {ex.Message}");
+            LogUtil.LogErrorLocalized("StartupManager", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorCheckingPostRestartUpdate_6FE0930AE4, new object?[] { ex.Message }));
         }
     }
 
@@ -1146,26 +1146,26 @@ public static class WebApiExtensions
         {
             try
             {
-                LogUtil.LogInfo($"Post-{operation} check attempt {attempt + 1}/{maxAttempts}", logSource);
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PostCheckAttempt_E71046A167, new object?[] { operation, attempt + 1, maxAttempts }), logSource);
 
                 // Start local bots
                 ExecuteMainFormMethod("SendAll", BotControlCommand.Start);
-                LogUtil.LogInfo("Start All command sent to local bots", logSource);
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.StartAllCommandSentTo_7735F6F971), logSource);
 
                 // Start remote instances
                 var instances = GetAllRunningInstances(0);
                 if (instances.Count > 0)
                 {
-                    LogUtil.LogInfo($"Found {instances.Count} remote instances online. Sending Start All command...", logSource);
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FoundRemoteInstancesOnlineSending_384721868E, new object?[] { instances.Count }), logSource);
                     await SendStartCommandsToRemoteInstancesAsync(instances, logSource);
                 }
 
-                LogUtil.LogInfo($"Post-{operation} Start All commands completed successfully", logSource);
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PostStartAllCommandsCompleted_9ED80733C8, new object?[] { operation }), logSource);
                 break;
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Error during post-{operation} startup attempt {attempt + 1}: {ex.Message}", logSource);
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorDuringPostStartupAttempt_2C2A03F029, new object?[] { operation, attempt + 1, ex.Message }), logSource);
                 if (attempt < maxAttempts - 1)
                     await Task.Delay(5000);
             }
@@ -1179,11 +1179,11 @@ public static class WebApiExtensions
             try
             {
                 var response = BotServer.QueryRemote(instance.Port, "STARTALL");
-                LogUtil.LogInfo($"Start command sent to port {instance.Port}: {response}", logSource);
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.StartCommandSentToPort_26DFB8F730, new object?[] { instance.Port, response }), logSource);
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Failed to send start command to port {instance.Port}: {ex.Message}", logSource);
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToSendStartCommand_5658C68391, new object?[] { instance.Port, ex.Message }), logSource);
             }
         }));
 

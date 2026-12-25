@@ -113,9 +113,9 @@ public static class SlashTradeHelper<T> where T : PKM, new()
                 var maxCount = SysCord<T>.Runner.Config.Queues.MaxQueueCount;
                 var fullEmbed = new EmbedBuilder()
                     .WithColor(DiscordColor.Red)
-                    .WithTitle("🚫 Queue Full")
-                    .WithDescription($"The queue is currently full ({maxCount}/{maxCount}). Please try again later when space becomes available.")
-                    .WithFooter("Queue will open up as trades are completed")
+                    .WithTitle(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.QueueFull_1C15DF5DF8))
+                    .WithDescription(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TheQueueIsCurrentlyFull_FB63062DA9, new object?[] { maxCount, maxCount }))
+                    .WithFooter(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.QueueWillOpenUpAs_0E694C1665))
                     .WithTimestamp(DateTimeOffset.Now)
                     .Build();
                 await context.Interaction.FollowupAsync(embed: fullEmbed, ephemeral: true).ConfigureAwait(false);
@@ -199,8 +199,8 @@ public static class SlashTradeHelper<T> where T : PKM, new()
                 report = report[..1500] + "\n… (truncated)";
 
             var message = pk.IsEgg
-                ? $"Invalid Showdown Set for the {speciesName} egg. Please review your information and try again.\n\nLegality Report:\n```\n{report}\n```"
-                : $"{speciesName} is not legal, and cannot be traded!\n\nLegality Report:\n```\n{report}\n```";
+                ? global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InvalidShowdownSetForThe_B00ADB7A6F, new object?[] { speciesName, report })
+                : global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IsNotLegalAndCannot_8B08C95592, new object?[] { speciesName, report });
 
             await RespondErrorAsync(context, message).ConfigureAwait(false);
             return false;
@@ -267,9 +267,9 @@ public static class SlashTradeHelper<T> where T : PKM, new()
                 var maxCount = SysCord<T>.Runner.Config.Queues.MaxQueueCount;
                 var fullEmbed = new EmbedBuilder()
                     .WithColor(DiscordColor.Red)
-                    .WithTitle("🚫 Queue Full")
-                    .WithDescription($"The queue is currently full ({maxCount}/{maxCount}). Please try again later when space becomes available.")
-                    .WithFooter("Queue will open up as trades are completed")
+                    .WithTitle(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.QueueFull_1C15DF5DF8))
+                    .WithDescription(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TheQueueIsCurrentlyFull_FB63062DA9, new object?[] { maxCount, maxCount }))
+                    .WithFooter(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.QueueWillOpenUpAs_0E694C1665))
                     .WithTimestamp(DateTimeOffset.Now)
                     .Build();
                 await context.Interaction.FollowupAsync(embed: fullEmbed, ephemeral: true).ConfigureAwait(false);
@@ -397,7 +397,7 @@ public static class SlashTradeHelper<T> where T : PKM, new()
             {
                 // A followup cannot carry a local attachment referenced by attachment:// from the channel,
                 // so acknowledge the interaction and post the embed + file to the channel like the prefix path.
-                await context.Interaction.FollowupAsync("✅ Added to the queue! Check your DMs for the trade code.", ephemeral: true).ConfigureAwait(false);
+                await context.Interaction.FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AddedToTheQueueCheck_286E204CCF), ephemeral: true).ConfigureAwait(false);
                 await context.Channel.SendFileAsync(embedData.EmbedImageUrl, embed: embed).ConfigureAwait(false);
                 await QueueHelper<T>.ScheduleFileDeletion(embedData.EmbedImageUrl, 0).ConfigureAwait(false);
             }

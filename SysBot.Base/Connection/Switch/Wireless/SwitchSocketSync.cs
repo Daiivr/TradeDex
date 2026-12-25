@@ -15,7 +15,7 @@ public sealed class SwitchSocketSync(IWirelessConnectionConfig cfg) : SwitchSock
 {
     public override void Connect()
     {
-        Log("Connecting to device...");
+        LogLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.ConnectingToDevice_CF683FC4C4));
         IAsyncResult result = Connection.BeginConnect(Info.IP, Info.Port, null, null);
         bool success = result.AsyncWaitHandle.WaitOne(5000, true);
         if (!success || !Connection.Connected)
@@ -24,13 +24,13 @@ public sealed class SwitchSocketSync(IWirelessConnectionConfig cfg) : SwitchSock
             throw new Exception("Failed to connect to device.");
         }
         Connection.EndConnect(result);
-        Log("Connected!");
+        LogLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.Connected_0045D8851E));
         Label = Name;
     }
 
     public override void Disconnect()
     {
-        Log("Disconnecting from device...");
+        LogLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.DisconnectingFromDevice_4A2907F30C));
         IAsyncResult result = Connection.BeginDisconnect(false, null, null);
         bool success = result.AsyncWaitHandle.WaitOne(5000, true);
         if (!success || Connection.Connected)
@@ -39,7 +39,7 @@ public sealed class SwitchSocketSync(IWirelessConnectionConfig cfg) : SwitchSock
             throw new Exception("Failed to disconnect from device.");
         }
         Connection.EndDisconnect(result);
-        Log("Disconnected!");
+        LogLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.Disconnected_26B297FA1B));
         InitializeSocket();
     }
 

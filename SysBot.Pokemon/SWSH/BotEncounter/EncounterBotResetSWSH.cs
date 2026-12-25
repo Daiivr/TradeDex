@@ -25,7 +25,7 @@ public sealed class EncounterBotResetSWSH(PokeBotState Config, PokeTradeHub<PK8>
         {
             PK8? pknew;
 
-            Log("Buscando un Pokémon...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.BuscandoUnPokMon_2C48541008));
             do
             {
                 await DoExtraCommands(Hub.Config.EncounterSWSH.EncounteringType, token).ConfigureAwait(false);
@@ -35,7 +35,7 @@ public sealed class EncounterBotResetSWSH(PokeBotState Config, PokeTradeHub<PK8>
             if (await HandleEncounter(pknew, token).ConfigureAwait(false))
                 return;
 
-            Log("No hay coincidencias, reiniciando el juego...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoHayCoincidenciasReiniciandoEl_B3BB571B16));
             await CloseGame(Hub.Config, token).ConfigureAwait(false);
             await StartGame(Hub.Config, token).ConfigureAwait(false);
         }

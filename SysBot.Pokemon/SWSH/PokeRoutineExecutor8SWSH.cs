@@ -27,7 +27,7 @@ public abstract class PokeRoutineExecutor8SWSH(PokeBotState Config) : PokeRoutin
     public async Task CleanExit(CancellationToken token)
     {
         await SetScreen(ScreenState.On, token).ConfigureAwait(false);
-        Log("Desconectando los controles al salir de la rutina.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DesconectandoLosControlesAlSalir_C4970AD883));
         await DetachController(token).ConfigureAwait(false);
     }
 
@@ -40,14 +40,14 @@ public abstract class PokeRoutineExecutor8SWSH(PokeBotState Config) : PokeRoutin
         await Click(HOME, 2_000 + timing.ExtraTimeReturnHome, token).ConfigureAwait(false);
         await Click(X, 1_000, token).ConfigureAwait(false);
         await Click(A, 5_000 + timing.ExtraTimeCloseGame, token).ConfigureAwait(false);
-        Log("¡Juego cerrado!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.JuegoCerrado_01B757EDF7));
     }
 
     public async Task EnsureConnectedToYComm(ulong overworldOffset, PokeTradeHubConfig config, CancellationToken token)
     {
         if (!await IsGameConnectedToYComm(token).ConfigureAwait(false))
         {
-            Log("Reconectando al Y-Comm...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ReconectandoAlComm_2F128A2D8E));
             await ReconnectToYComm(overworldOffset, config, token).ConfigureAwait(false);
         }
     }
@@ -98,7 +98,7 @@ public abstract class PokeRoutineExecutor8SWSH(PokeBotState Config) : PokeRoutin
         if (!game_version.SequenceEqual(SWSHGameVersion))
             throw new Exception($"La versión del juego no es compatible. Se esperaba la versión {SWSHGameVersion}, y la versión actual es {game_version}.");
 
-        Log("Obteniendo los datos del entrenador de la consola anfitriona...");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ObteniendoLosDatosDelEntrenador_92DB68F355));
         var sav = await GetFakeTrainerSAV(token).ConfigureAwait(false);
         InitSaveData(sav);
 
@@ -116,11 +116,11 @@ public abstract class PokeRoutineExecutor8SWSH(PokeBotState Config) : PokeRoutin
 
     public async Task InitializeHardware(IBotStateSettings settings, CancellationToken token)
     {
-        Log("Desconectando al iniciar.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DesconectandoAlIniciar_3731FD6424));
         await DetachController(token).ConfigureAwait(false);
         if (settings.ScreenOff)
         {
-            Log("Apagando la pantalla.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ApagandoLaPantalla_BFDCAF06DA));
             await SetScreen(ScreenState.Off, token).ConfigureAwait(false);
         }
         await SetController(ControllerType.ProController, token);
@@ -221,7 +221,7 @@ public abstract class PokeRoutineExecutor8SWSH(PokeBotState Config) : PokeRoutin
     public async Task ReOpenGame(PokeTradeHubConfig config, CancellationToken token)
     {
         // Reabrir el juego si recibimos un soft-ban
-        Log("¡Posible soft ban detectado, reabriendo el juego por si acaso!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PosibleSoftBanDetectadoReabriendo_BD94C46478));
         await CloseGame(config, token).ConfigureAwait(false);
         await StartGame(config, token).ConfigureAwait(false);
 
@@ -263,11 +263,11 @@ public abstract class PokeRoutineExecutor8SWSH(PokeBotState Config) : PokeRoutin
         var existing = await ReadBoxPokemon(0, 0, token).ConfigureAwait(false);
         if (existing.Species != 0 && existing.ChecksumValid)
         {
-            Log("¡La casilla de destino está ocupada! Guardando el Pokémon encontrado allí...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.LaCasillaDeDestinoEst_9FFE1863B4));
             DumpPokemon(DumpSetting.DumpFolder, "saved", existing);
         }
 
-        Log("Limpiando la casilla de destino para iniciar el bot.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.LimpiandoLaCasillaDeDestino_1E2306BB99));
         PK8 blank = new();
         await SetBoxPokemon(blank, 0, 0, token).ConfigureAwait(false);
     }
@@ -304,7 +304,7 @@ public abstract class PokeRoutineExecutor8SWSH(PokeBotState Config) : PokeRoutin
 
         await Click(A, 0_600, token).ConfigureAwait(false);
 
-        Log("¡Reiniciando el juego!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ReiniciandoElJuego_A8883B3921));
 
         // Switch Logo lag, skip cutscene, game load screen
         await Task.Delay(10_000 + timing.ExtraTimeLoadGame, token).ConfigureAwait(false);
@@ -322,14 +322,14 @@ public abstract class PokeRoutineExecutor8SWSH(PokeBotState Config) : PokeRoutin
             // Don't risk it if hub is set to avoid updates.
             if (timer <= 0 && !timing.AvoidSystemUpdate)
             {
-                Log("¡Aún no estamos dentro del juego, iniciando protocolo de rescate!");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoEstamosDentroDelJuego_0640665BAE));
                 while (!await IsOnOverworldTitle(token).ConfigureAwait(false) && !await IsInBattle(token).ConfigureAwait(false))
                     await Click(A, 6_000, token).ConfigureAwait(false);
                 break;
             }
         }
 
-        Log("¡De vuelta en el overworld!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DeVueltaEnElOverworld_C2D7DA47F4));
     }
 
     public Task UnSoftBan(CancellationToken token)
@@ -337,7 +337,7 @@ public abstract class PokeRoutineExecutor8SWSH(PokeBotState Config) : PokeRoutin
         // Al igual que en generaciones anteriores, el juego usa una marca de tiempo Unix
         // para determinar cuánto dura el soft ban, y una vez levantado
         // el juego restablece el valor a 0 (1970/01/01 12:00 AM (UTC))
-        Log("Soft ban detectado, eliminando restricción.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SoftBanDetectadoEliminandoRestricci_458BF7B157));
         var data = BitConverter.GetBytes(0);
         return Connection.WriteBytesAsync(data, SoftBanUnixTimespanOffset, token);
     }

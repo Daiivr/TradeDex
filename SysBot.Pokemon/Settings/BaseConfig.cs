@@ -15,7 +15,7 @@ public abstract class BaseConfig
     [Browsable(false)]
     private const string Debug = nameof(Debug);
 
-    [Category(FeatureToggle), Description("Cuando está habilitado, el bot presionará el botón B ocasionalmente cuando no esté procesando nada (para evitar suspenderse)."), DisplayName("Modo Anti Suspenso")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstHabilitadoElBot_FE60AFADE2), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ModoAntiSuspenso_9183D691B2)]
     public bool AntiIdle { get; set; } = true;
     [Category(Operation)]
     [TypeConverter(typeof(ExpandableObjectConverter))]
@@ -24,18 +24,18 @@ public abstract class BaseConfig
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public LegalitySettings Legality { get; set; } = new();
 
-    [Category(FeatureToggle), Description("Habilita registros de texto. Reinicie para aplicar los cambios."), DisplayName("Habilitar registros?")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.HabilitaRegistrosDeTextoReinicie_78BB25A32E), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.HabilitarRegistros_6043D447FB)]
     public bool LoggingEnabled { get; set; } = true;
 
-    [Category(FeatureToggle), Description("Número máximo de archivos de registro de texto antiguos que se conservarán. Establezca esto en <= 0 para deshabilitar la limpieza de registros. Reinicie para aplicar los cambios."), DisplayName("Maximo de Archivos de Registro")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MeroXimoDeArchivosDe_383C3F34B0), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MaximoDeArchivosDeRegistro_8C7F97EACF)]
     public int MaxArchiveFiles { get; set; } = 10;
 
     public abstract bool Shuffled { get; }
 
     [Browsable(false)]
-    [Category(Debug), Description("Omite la creación de bots cuando se inicia el programa; útil para probar integraciones.")]
+    [Category(Debug), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.OmiteLaCreaciDeBots_A238B7B874)]
     public bool SkipConsoleBotCreation { get; set; }
 
-    [Category(FeatureToggle), Description("Cuando esté habilitado, el bot ingresará el código comercial del trade a través del teclado (más rápido)."), DisplayName("Usar Teclado?")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstHabilitadoElBot_C02E201DFA), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.UsarTeclado_0FE0F67EBF)]
     public bool UseKeyboard { get; set; } = true;
 }

@@ -27,84 +27,84 @@ public class TimingSettings
     [Category(TimingsCategory), TypeConverter(typeof(ExpandableObjectConverter))]
     public ClosingGameSettingsCategory ClosingGameSettings { get; set; } = new();
 
-        [Description("Activa esto para rechazar actualizaciones del sistema entrantes.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ActivaEstoParaRechazarActualizaciones_9443CC77DF)]
     public bool AvoidSystemUpdate { get; set; } = true;
 
-        [Description("Tiempo extra en milisegundos para esperar entre intentos de reconexión. El tiempo base es de 30 segundos.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_4EA268AF2F)]
     public int ExtraReconnectDelay { get; set; }
 
-        [Description("[RaidBot] Tiempo extra en milisegundos para esperar después de aceptar a un amigo.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RaidbotTiempoExtraEnMilisegundos_B8A60E4B18)]
     public int ExtraTimeAddFriend { get; set; }
 
-        [Description("Tiempo extra en milisegundos para esperar después de hacer clic para cerrar el juego.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_143F6E08C0)]
     public int ExtraTimeCloseGame { get; set; }
 
     // Miscellaneous settings.
 
-        [Description("[SWSH/SV] Tiempo extra en milisegundos para esperar después de presionar + para conectarse a Y-Comm (SWSH) o L para conectarse en línea (SV).")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SwshSvTiempoExtraEn_5698ABA6DD)]
     public int ExtraTimeConnectOnline { get; set; }
 
-        [Description("[RaidBot] Tiempo extra en milisegundos para esperar después de eliminar a un amigo.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RaidbotTiempoExtraEnMilisegundos_EACD6CCB54)]
     public int ExtraTimeDeleteFriend { get; set; }
 
-        [Description("[RaidBot] Tiempo extra en milisegundos para esperar antes de cerrar el juego para reiniciar la incursión.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RaidbotTiempoExtraEnMilisegundos_318A76B6F5)]
     public int ExtraTimeEndRaid { get; set; }
 
-        [Description("[BDSP] Tiempo extra en milisegundos para esperar a que cargue la Sala Unión antes de intentar llamar a un intercambio.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.BdspTiempoExtraEnMilisegundos_D1A6255FA6)]
     public int ExtraTimeJoinUnionRoom { get; set; } = 500;
 
-        [Description("[BDSP] Tiempo extra en milisegundos para esperar a que cargue el mundo exterior después de salir de la Sala Unión.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.BdspTiempoExtraEnMilisegundos_732DB0030A)]
     public int ExtraTimeLeaveUnionRoom { get; set; } = 1000;
 
-        [Description("Tiempo extra en milisegundos para esperar antes de presionar A en la pantalla de título.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_AC49CD9EF5)]
     public int ExtraTimeLoadGame { get; set; } = 5000;
 
-        [Description("Tiempo extra en milisegundos para esperar a que el mundo exterior se cargue después de la pantalla de título.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_DCD3BF6CAE)]
     public int ExtraTimeLoadOverworld { get; set; } = 3000;
 
-        [Description("[SV] Tiempo extra en milisegundos para esperar a que cargue el Poké Portal.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SvTiempoExtraEnMilisegundos_6AF86815C8)]
     public int ExtraTimeLoadPortal { get; set; } = 1000;
 
     // Opening the game.
 
-        [Description("Activa esto si necesitas seleccionar un perfil al iniciar el juego.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ActivaEstoSiNecesitasSeleccionar_AF3E8F3E48)]
     public bool ProfileSelectionRequired { get; set; } = false;
 
-        [Description("Tiempo extra en milisegundos para esperar a que carguen los perfiles al iniciar el juego.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_740411111A)]
     public int ExtraTimeLoadProfile { get; set; }
 
-        [Description("Activa esto para agregar un retraso al mensaje emergente \"Verificando si el juego puede jugarse\".")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ActivaEstoParaAgregarUn_B58C8B6F38)]
     public bool CheckGameDelay { get; set; } = false;
 
-        [Description("Tiempo extra de espera para el mensaje emergente \"Verificando si el juego puede jugarse\".")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraDeEsperaPara_BF2A05AE1E)]
     public int ExtraTimeCheckGame { get; set; } = 200;
 
     // Raid-specific timings.
 
-        [Description("[RaidBot] Tiempo extra en milisegundos para esperar a que cargue la incursión después de hacer clic en el nido.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RaidbotTiempoExtraEnMilisegundos_1C4C71F253)]
     public int ExtraTimeLoadRaid { get; set; }
 
-        [Description("Tiempo extra en milisegundos para esperar a que cargue la caja después de encontrar un intercambio.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_890FC4CFFD)]
     public int ExtraTimeOpenBox { get; set; } = 1000;
 
-        [Description("Tiempo de espera después de abrir el teclado para ingresar el código durante los intercambios.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoDeEsperaDespuDe_61045F95B0)]
     public int ExtraTimeOpenCodeEntry { get; set; } = 1000;
 
-        [Description("[RaidBot] Tiempo extra en milisegundos para esperar después de hacer clic en \"Invitar a otros\" antes de seleccionar un Pokémon.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RaidbotTiempoExtraEnMilisegundos_7B963FD77C)]
     public int ExtraTimeOpenRaid { get; set; }
 
-        [Description("[BDSP] Tiempo extra en milisegundos para esperar a que cargue el menú Y al inicio de cada bucle de intercambio.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.BdspTiempoExtraEnMilisegundos_1CD95AF18F)]
     public int ExtraTimeOpenYMenu { get; set; } = 500;
 
     // Closing the game.
 
-        [Description("Tiempo extra en milisegundos para esperar después de presionar HOME para minimizar el juego.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_88E0EAD529)]
     public int ExtraTimeReturnHome { get; set; }
 
-        [Description("Tiempo de espera después de cada pulsación de tecla al navegar por los menús de Switch o ingresar el Código de Enlace.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoDeEsperaDespuDe_A2798D486F)]
     public int KeypressTime { get; set; } = 200;
 
-        [Description("Número de intentos para reconectar a una conexión de socket después de que se pierde la conexión. Configura esto en -1 para intentarlo indefinidamente.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MeroDeIntentosParaReconectar_0584B8EF77)]
     public int ReconnectAttempts { get; set; } = 30;
     public override string ToString() => "Configuración de Tiempos";
 }
@@ -113,37 +113,37 @@ public class MiscellaneousSettingsCategory
 {
     public override string ToString() => "Configuración Variada";
 
-    [Description("Activa esto para rechazar actualizaciones del sistema entrantes.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ActivaEstoParaRechazarActualizaciones_9443CC77DF)]
     public bool AvoidSystemUpdate { get; set; }
 
-    [Description("Tiempo extra en milisegundos para esperar entre intentos de reconexión. El tiempo base es de 30 segundos.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_4EA268AF2F)]
     public int ExtraReconnectDelay { get; set; }
 
-    [Description("[SWSH/SV/PLZA] Tiempo extra en milisegundos para esperar después de conectarse online.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SwshSvPlzaTiempoExtra_8542F20328)]
     public int ExtraTimeConnectOnline { get; set; }
 
-    [Description("[BDSP] Tiempo extra en milisegundos para esperar a que cargue la Sala Unión antes de intentar llamar a un intercambio.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.BdspTiempoExtraEnMilisegundos_D1A6255FA6)]
     public int ExtraTimeJoinUnionRoom { get; set; } = 500;
 
-    [Description("[BDSP] Tiempo extra en milisegundos para esperar a que cargue el mundo exterior después de salir de la Sala Unión.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.BdspTiempoExtraEnMilisegundos_732DB0030A)]
     public int ExtraTimeLeaveUnionRoom { get; set; } = 1000;
 
-    [Description("[SV] Tiempo extra en milisegundos para esperar a que cargue el Poké Portal.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SvTiempoExtraEnMilisegundos_6AF86815C8)]
     public int ExtraTimeLoadPortal { get; set; } = 1000;
 
-    [Description("Tiempo extra en milisegundos para esperar a que cargue la caja después de encontrar un intercambio.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_890FC4CFFD)]
     public int ExtraTimeOpenBox { get; set; } = 1000;
 
-    [Description("Tiempo de espera después de abrir el teclado para ingresar el código durante los intercambios.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoDeEsperaDespuDe_61045F95B0)]
     public int ExtraTimeOpenCodeEntry { get; set; } = 1000;
 
-    [Description("[BDSP] Tiempo extra en milisegundos para esperar a que cargue el menú Y al inicio de cada bucle de intercambio.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.BdspTiempoExtraEnMilisegundos_1CD95AF18F)]
     public int ExtraTimeOpenYMenu { get; set; } = 500;
 
-    [Description("Tiempo de espera después de cada pulsación de tecla al navegar por los menús de Switch o ingresar el Código de Enlace.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoDeEsperaDespuDe_A2798D486F)]
     public int KeypressTime { get; set; } = 200;
 
-    [Description("Número de intentos para reconectar a una conexión de socket después de que se pierde la conexión. Configura esto en -1 para intentarlo indefinidamente.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MeroDeIntentosParaReconectar_0584B8EF77)]
     public int ReconnectAttempts { get; set; } = 30;
 }
 
@@ -151,22 +151,22 @@ public class OpeningGameSettingsCategory
 {
     public override string ToString() => "Apertura del Juego";
 
-    [Description("Tiempo extra en milisegundos para esperar antes de presionar A en la pantalla de título.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_AC49CD9EF5)]
     public int ExtraTimeLoadGame { get; set; } = 5000;
 
-    [Description("Tiempo extra en milisegundos para esperar a que el mundo exterior se cargue después de la pantalla de título.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_DCD3BF6CAE)]
     public int ExtraTimeLoadOverworld { get; set; } = 3000;
 
-    [Description("Activa esto si necesitas seleccionar un perfil al iniciar el juego.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ActivaEstoSiNecesitasSeleccionar_AF3E8F3E48)]
     public bool ProfileSelectionRequired { get; set; } = true;
 
-    [Description("Tiempo extra en milisegundos para esperar a que carguen los perfiles al iniciar el juego.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_740411111A)]
     public int ExtraTimeLoadProfile { get; set; }
 
-    [Description("Activa esto para agregar un retraso al mensaje emergente \"Verificando si el juego puede jugarse\".")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ActivaEstoParaAgregarUn_B58C8B6F38)]
     public bool CheckGameDelay { get; set; } = false;
 
-    [Description("Tiempo extra de espera para el mensaje emergente \"Verificando si el juego puede jugarse\".")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraDeEsperaPara_BF2A05AE1E)]
     public int ExtraTimeCheckGame { get; set; } = 200;
 }
 
@@ -174,19 +174,19 @@ public class RaidSettingsCategory
 {
     public override string ToString() => "Tiempos Específicos de Incursiones";
 
-    [Description("[RaidBot] Tiempo extra en milisegundos para esperar después de aceptar a un amigo.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RaidbotTiempoExtraEnMilisegundos_B8A60E4B18)]
     public int ExtraTimeAddFriend { get; set; }
 
-    [Description("[RaidBot] Tiempo extra en milisegundos para esperar después de eliminar a un amigo.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RaidbotTiempoExtraEnMilisegundos_EACD6CCB54)]
     public int ExtraTimeDeleteFriend { get; set; }
 
-    [Description("[RaidBot] Tiempo extra en milisegundos para esperar antes de cerrar el juego para reiniciar la incursión.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RaidbotTiempoExtraEnMilisegundos_318A76B6F5)]
     public int ExtraTimeEndRaid { get; set; }
 
-    [Description("[RaidBot] Tiempo extra en milisegundos para esperar a que cargue la incursión después de hacer clic en el nido.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RaidbotTiempoExtraEnMilisegundos_1C4C71F253)]
     public int ExtraTimeLoadRaid { get; set; }
 
-    [Description("[RaidBot] Tiempo extra en milisegundos para esperar después de hacer clic en \"Invitar a otros\" antes de seleccionar un Pokémon.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RaidbotTiempoExtraEnMilisegundos_7B963FD77C)]
     public int ExtraTimeOpenRaid { get; set; }
 }
 
@@ -194,9 +194,9 @@ public class ClosingGameSettingsCategory
 {
     public override string ToString() => "Cierre del Juego";
 
-    [Description("Tiempo extra en milisegundos para esperar después de hacer clic para cerrar el juego.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_143F6E08C0)]
     public int ExtraTimeCloseGame { get; set; }
 
-    [Description("Tiempo extra en milisegundos para esperar después de presionar HOME para minimizar el juego.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_88E0EAD529)]
     public int ExtraTimeReturnHome { get; set; }
 }

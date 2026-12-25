@@ -168,14 +168,14 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
         {
             if (!ulong.TryParse(Hub.Config.Discord.UserDMsToBotForwarder, out forwardTargetId))
             {
-                LogUtil.LogInfo("SysCord", $"Invalid UserDMsToBotForwarder ID: {Hub.Config.Discord.UserDMsToBotForwarder}");
+                LogUtil.LogInfoLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InvalidUserdmstobotforwarderId_9CE5FEB6F3, new object?[] { Hub.Config.Discord.UserDMsToBotForwarder }));
             }
         }
 
         if (forwardTargetId != 0)
         {
             _dmRelayService = new DMRelayService(_client, forwardTargetId);
-            LogUtil.LogInfo("SysCord", $"DM relay active -> forwarding bot DMs to {forwardTargetId}");
+            LogUtil.LogInfoLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DmRelayActiveForwardingBot_A485E3C0BC, new object?[] { forwardTargetId }));
         }
 
 
@@ -219,7 +219,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
             {
                 _fatalGatewayClose = true;
                 _allowedPrivilegedIntents &= ~_requestedPrivilegedIntents;
-                LogUtil.LogError("SysCord", "Discord rechazó los intents privilegiados; se reiniciará el cliente sin ellos.");
+                LogUtil.LogErrorLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordRechazLosIntentsPrivilegiados_C67E685490));
                 return Task.CompletedTask;
             }
         }
@@ -228,7 +228,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
         // wedge the client into a "connected-but-deaf" or disposed state. Persistent
         // failures are detected by MonitorStatusAsync (which returns from MainAsync) and
         // handled by the supervisor loop in PokeBotRunnerImpl, which builds a fresh client.
-        LogUtil.LogText($"Discord connection lost. Reason: {exception?.Message ?? "Unknown"}. Awaiting automatic reconnect.");
+        LogUtil.LogTextLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordConnectionLostReasonAwaiting_F2843FFCAA, new object?[] { exception?.Message ?? "Unknown" }));
         return Task.CompletedTask;
     }
 
@@ -245,7 +245,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
         // Check if client is connected before attempting to announce
         if (_client.ConnectionState != ConnectionState.Connected)
         {
-            LogUtil.LogInfo("SysCord", "Cannot announce bot status: Discord client is not connected");
+            LogUtil.LogInfoLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CannotAnnounceBotStatusDiscord_4268914874));
             return;
         }
 
@@ -273,7 +273,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
                 // Check connection state before each channel operation
                 if (_client.ConnectionState != ConnectionState.Connected)
                 {
-                    LogUtil.LogInfo("SysCord", "Discord client disconnected during status announcement, aborting");
+                    LogUtil.LogInfoLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientDisconnectedDuringStatus_C582A6E3CE));
                     return;
                 }
 
@@ -314,31 +314,31 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
                         }
                         catch (HttpException ex) when (ex.DiscordCode == DiscordErrorCode.InsufficientPermissions)
                         {
-                            LogUtil.LogInfo("SysCord", $"Cannot update channel name for {channelId}: Missing Manage Channel permission");
+                            LogUtil.LogInfoLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CannotUpdateChannelNameFor_C8366E31BE, new object?[] { channelId }));
                         }
                         catch (HttpException ex) when (ex.DiscordCode == DiscordErrorCode.RequestEntityTooLarge)
                         {
-                            LogUtil.LogInfo("SysCord", $"Cannot update channel name for {channelId}: Rate limited");
+                            LogUtil.LogInfoLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CannotUpdateChannelNameFor_DBA6065E06, new object?[] { channelId }));
                         }
                         catch (Exception ex)
                         {
-                            LogUtil.LogInfo("SysCord", $"Failed to update channel name for {channelId}: {ex.Message}");
+                            LogUtil.LogInfoLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToUpdateChannelName_866B7D0206, new object?[] { channelId, ex.Message }));
                         }
                     }
                 }
                 else
                 {
-                    LogUtil.LogInfo("SysCord", $"Channel {channelId} is not a text channel or could not be found");
+                    LogUtil.LogInfoLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ChannelIsNotTextChannel_7A8AB13661, new object?[] { channelId }));
                 }
             }
             catch (ObjectDisposedException)
             {
-                LogUtil.LogInfo("SysCord", "Discord client was disposed during status announcement, aborting");
+                LogUtil.LogInfoLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientWasDisposedDuring_36161F50C3));
                 return;
             }
             catch (Exception ex)
             {
-                LogUtil.LogInfo("SysCord", $"AnnounceBotStatus: Exception in channel {channelId}: {ex.Message}");
+                LogUtil.LogInfoLocalized("SysCord", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AnnouncebotstatusExceptionInChannel_DC8E3BCA79, new object?[] { channelId, ex.Message }));
             }
         }
     }
@@ -353,7 +353,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
         }
         catch (Exception ex)
         {
-            LogUtil.LogText($"HandleBotStart: Exception when announcing bot start: {ex.Message}");
+            LogUtil.LogTextLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.HandlebotstartExceptionWhenAnnouncingBot_CD9C9F6CF5, new object?[] { ex.Message }));
         }
     }
 
@@ -365,7 +365,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
         }
         catch (Exception ex)
         {
-            LogUtil.LogText($"HandleBotStop: Exception when announcing bot stop: {ex.Message}");
+            LogUtil.LogTextLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.HandlebotstopExceptionWhenAnnouncingBot_C2B5CFAAE8, new object?[] { ex.Message }));
         }
     }
 
@@ -394,7 +394,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
         // Hook up the recovery events
         RecoveryNotificationHelper.HookRecoveryEvents(recoveryService);
         
-        LogUtil.LogInfo("Recovery notifications initialized for Discord", "Recovery");
+        LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.RecoveryNotificationsInitializedForDiscord_F7C0C2E6D4), "Recovery");
     }
 
     public async Task InitCommands()
@@ -544,9 +544,9 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
         catch (OperationCanceledException)
         {
             // Handle the cancellation and perform cleanup tasks
-            LogUtil.LogText("MainAsync: Bot is disconnecting due to cancellation...");
+            LogUtil.LogTextLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.MainasyncBotIsDisconnectingDue_04B763DF6B));
             await AnnounceBotStatus("Offline", EmbedColorOption.Red);
-            LogUtil.LogText("MainAsync: Cleanup tasks completed.");
+            LogUtil.LogTextLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.MainasyncCleanupTasksCompleted_28FD98E74E));
         }
         finally
         {
@@ -629,7 +629,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
         Console.WriteLine($"{DateTime.Now,-19} {text}");
         Console.ResetColor();
 
-        LogUtil.LogText($"SysCord: {text}");
+        LogUtil.LogTextLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Syscord_50AFE78E3C, new object?[] { text }));
 
         return Task.CompletedTask;
     }
@@ -959,7 +959,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
             }
             else if (DateTime.Now - lastConnected > DisconnectRestartThreshold)
             {
-                LogUtil.LogText($"Discord gateway has been unhealthy for over {DisconnectRestartThreshold.TotalSeconds:0}s. Ending session so a fresh client can be created.");
+                LogUtil.LogTextLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordGatewayHasBeenUnhealthy_DCD3019A33, new object?[] { DisconnectRestartThreshold.TotalSeconds }));
                 return;
             }
 
@@ -1012,7 +1012,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
         }
         catch (Exception ex)
         {
-            LogUtil.LogText($"MonitorStatusAsync: failed to set status: {ex.Message}");
+            LogUtil.LogTextLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.MonitorstatusasyncFailedToSetStatus_59C94F9720, new object?[] { ex.Message }));
             return false;
         }
     }

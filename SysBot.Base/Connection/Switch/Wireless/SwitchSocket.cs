@@ -68,6 +68,10 @@ public abstract class SwitchSocket : IConsoleConnection
 
     public void InitializeSocket() => Connection = new Socket(Type, Protocol);
 
+    public void LogLocalized(string message) => LogUtil.LogInfoLocalized(Label, message);
+    public void LogInfoLocalized(string message) => LogUtil.LogInfoLocalized(Label, message);
+    public void LogErrorLocalized(string message) => LogUtil.LogErrorLocalized(Label, message);
+
     public void Log(string message) => LogInfo(message);
 
     public void LogError(string message) => LogUtil.LogError(Label, message);

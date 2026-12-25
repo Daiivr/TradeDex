@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Base.AlreadyConnectedPriorSkippingInitial_81302CE37A" xml:space="preserve">
+    <value>Ya conectado antes, saltando la conexión inicial.</value>
+  </data>
+  <data name="Base.CalculatedBufferSizeIsInvalid_37FC6674F1" xml:space="preserve">
+    <value>El tamaño de la amortiguación calculado es inválido: {0} (duración: {1})</value>
+  </data>
+  <data name="Base.Connected_0045D8851E" xml:space="preserve">
+    <value>¡Conectado!</value>
+  </data>
+  <data name="Base.ConnectingToDevice_CF683FC4C4" xml:space="preserve">
+    <value>Conectando al dispositivo...</value>
+  </data>
+  <data name="Base.DisconnectedResettingSocket_D6FF1B5024" xml:space="preserve">
+    <value>Reiniciando el calcetín.</value>
+  </data>
+  <data name="Base.Disconnected_26B297FA1B" xml:space="preserve">
+    <value>¡Desconectado!</value>
+  </data>
+  <data name="Base.DisconnectingFromDevice_4A2907F30C" xml:space="preserve">
+    <value>Desconectarse del dispositivo...</value>
+  </data>
+  <data name="Base.ElBotHaEstadoEstable_E4E91FB726" xml:space="preserve">
+    <value>El bot {0} ha estado estable durante {1:F1} minutos. Restableciendo los intentos de recuperación.</value>
+  </data>
+  <data name="Base.ElBotHaExcedidoEl_3C16679551" xml:space="preserve">
+    <value>El bot {0} ha excedido el número máximo de intentos de recuperación ({1})</value>
+  </data>
+  <data name="Base.ElBotSeBloqueLas_0D618DDC52" xml:space="preserve">
+    <value>El bot {0} se bloqueó a las {1:yyyy-MM-dd HH:mm:ss}</value>
+  </data>
+  <data name="Base.ElBotSeHaBloqueado_5890064C1E" xml:space="preserve">
+    <value>El bot {0} se ha bloqueado {1} veces en los últimos {2} minutos. Deshabilitando la recuperación.</value>
+  </data>
+  <data name="Base.ElBotSeHaBloqueado_66793D9599" xml:space="preserve">
+    <value>¡El bot se ha bloqueado!</value>
+  </data>
+  <data name="Base.ElBotSeHaBloqueado_D06444CCC0" xml:space="preserve">
+    <value>¡El bot {0} se ha bloqueado inesperadamente!</value>
+  </data>
+  <data name="Base.ElBotSeHaDetenido_7707D08FF5" xml:space="preserve">
+    <value>El bot se ha detenido sin error.</value>
+  </data>
+  <data name="Base.ElBotSeHaRecuperado_E2B6F82CF2" xml:space="preserve">
+    <value>El bot {0} se ha recuperado correctamente</value>
+  </data>
+  <data name="Base.ErrorEnElMonitorDe_9D1EA0759C" xml:space="preserve">
+    <value>Error en el monitor de recuperación del bot: {0}</value>
+  </data>
+  <data name="Base.ErrorEnLaMonitorizaciDel_35EB3669A3" xml:space="preserve">
+    <value>Error en la monitorización del bot {0}: {1}</value>
+  </data>
+  <data name="Base.ErrorWhileGettingScreenshot_075FA8688B" xml:space="preserve">
+    <value>Error al recibir captura de pantalla: {0}</value>
+  </data>
+  <data name="Base.ExcepciOcurriMientrasSeIntentaba_9DD3E83370" xml:space="preserve">
+    <value>Excepción: {0} ocurrió mientras se intentaba hacer eco: {1} al reenviador: {2}</value>
+  </data>
+  <data name="Base.InitializingConnectionWithConsole_6170A2AF71" xml:space="preserve">
+    <value>Inicializando conexión con la consola...</value>
+  </data>
+  <data name="Base.IntentandoRecuperaciParaElBot_2397D98F01" xml:space="preserve">
+    <value>Intentando recuperación para el bot {0} (intento {1}/{2})</value>
+  </data>
+  <data name="Base.IntentandoRecuperaciParaIntento_38C608A959" xml:space="preserve">
+    <value>Intentando recuperación para {0} (intento {1})</value>
+  </data>
+  <data name="Base.InvalidLengthParameterMustBe_F29FEAAEBE" xml:space="preserve">
+    <value>Parámetro de longitud inválido: {0}. Debe ser no negativo.</value>
+  </data>
+  <data name="Base.LaRecuperaciFallParaEl_111A28117D" xml:space="preserve">
+    <value>La recuperación falló para el bot {0}: {1}</value>
+  </data>
+  <data name="Base.MalformedScreenshotDataReceived_84785741AE" xml:space="preserve">
+    <value>Datos de captura malformado recibidos: {0}</value>
+  </data>
+  <data name="Base.NoSePudoEscribirEn_DD6BCE490A" xml:space="preserve">
+    <value>No se pudo escribir en el log: {0}</value>
+  </data>
+  <data name="Base.NoSePudoIniciarEl_5969DB758A" xml:space="preserve">
+    <value>No se pudo iniciar el bot {0}: {1}</value>
+  </data>
+  <data name="Base.NoSePudoRecuperarDespu_CF3C47280B" xml:space="preserve">
+    <value>No se pudo recuperar {0} después de {1} intentos. Motivo: {2}</value>
+  </data>
+  <data name="Base.RecuperaciExitosaDeDespuDe_278FAC1199" xml:space="preserve">
+    <value>Recuperación exitosa de {0} después de {1} intento(s)</value>
+  </data>
+  <data name="Base.RentedBufferIsTooSmall_48B032EE79" xml:space="preserve">
+    <value>El búfer alquilado es demasiado pequeño. Solicitado: {0}, Got: {1}</value>
+  </data>
+  <data name="Base.ServicioDeRecuperaciDelBot_6DA6538DD9" xml:space="preserve">
+    <value>Servicio de recuperación del bot habilitado</value>
+  </data>
+  <data name="Base.ServicioDeRecuperaciDelBot_B129A3935D" xml:space="preserve">
+    <value>Servicio de recuperación del bot deshabilitado</value>
+  </data>
+  <data name="Base.ServicioDeRecuperaciDelBot_FB735D3F9D" xml:space="preserve">
+    <value>Servicio de recuperación del bot inicializado</value>
+  </data>
+  <data name="Base.SocketExceptionThrownWhileReceiving_E776DA6893" xml:space="preserve">
+    <value>Socket excepción thrown while receiving data:
+{0}</value>
+  </data>
+</root>

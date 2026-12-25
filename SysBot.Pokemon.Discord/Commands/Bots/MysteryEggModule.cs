@@ -131,7 +131,7 @@ namespace SysBot.Pokemon.Discord
                     catch { }
 
                     await Context.Channel.SendMessageAsync(AppLocalization.Format(LocalizationKeys.DiscordMysteryEggBatchError, Context.User.Mention));
-                    Base.LogUtil.LogError($"Batch Mystery Egg processing error: {ex.Message}", nameof(BatchMysteryEggAsync));
+                    Base.LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.BatchMysteryEggProcessingError_947DF0D5D3, new object?[] { ex.Message }), nameof(BatchMysteryEggAsync));
                 }
             });
 
@@ -218,7 +218,7 @@ namespace SysBot.Pokemon.Discord
                 {
                     try { await processingMessage.DeleteAsync(); } catch { }
                     await Context.Channel.SendMessageAsync(AppLocalization.Format(LocalizationKeys.DiscordMysteryEggBatchError, Context.User.Mention));
-                    LogUtil.LogError($"Batch MysteryEgg error: {ex.Message}", nameof(BatchTradeMysteryEggAsync));
+                    LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.BatchMysteryeggError_01A4DD1F33, new object?[] { ex.Message }), nameof(BatchTradeMysteryEggAsync));
                 }
             });
 

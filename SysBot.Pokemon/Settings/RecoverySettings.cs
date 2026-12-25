@@ -10,40 +10,40 @@ public class RecoverySettings
 {
     private const string Recovery = nameof(Recovery);
 
-    [Category(Recovery), Description("Habilita intentos de recuperacion automatica para bots bloqueados o detenidos.")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.HabilitaIntentosDeRecuperacionAutomatica_81B0ABFC3B)]
     public bool EnableRecovery { get; set; } = true;
 
-    [Category(Recovery), Description("Numero maximo de intentos consecutivos de recuperacion antes de abandonar un bot.")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.NumeroMaximoDeIntentosConsecutivos_C82A0E6545)]
     public int MaxRecoveryAttempts { get; set; } = 3;
 
-    [Category(Recovery), Description("Retraso inicial en segundos antes de intentar reiniciar un bot bloqueado.")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RetrasoInicialEnSegundosAntes_0C6AA07725)]
     public int InitialRecoveryDelaySeconds { get; set; } = 5;
 
-    [Category(Recovery), Description("Retraso maximo en segundos entre intentos de recuperacion (para espera exponencial).")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RetrasoMaximoEnSegundosEntre_AE8E783B0E)]
     public int MaxRecoveryDelaySeconds { get; set; } = 300; // 5 minutes
 
-    [Category(Recovery), Description("Multiplicador para la espera exponencial (por ejemplo, 2.0 duplica el retraso cada vez).")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MultiplicadorParaLaEsperaExponencial_AA9FF8BB78)]
     public double BackoffMultiplier { get; set; } = 2.0;
 
-    [Category(Recovery), Description("Ventana de tiempo en minutos para rastrear el historial de fallos. Los fallos fuera de esta ventana no cuentan.")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.VentanaDeTiempoEnMinutos_3990371FAD)]
     public int CrashHistoryWindowMinutes { get; set; } = 60; // 1 hour
 
-    [Category(Recovery), Description("Numero maximo de fallos permitidos dentro de la ventana de historial antes de apagar permanentemente.")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.NumeroMaximoDeFallosPermitidos_F4C48A29A8)]
     public int MaxCrashesInWindow { get; set; } = 5;
 
-    [Category(Recovery), Description("Habilita recuperacion para bots detenidos intencionalmente (util para desconexiones de red).")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.HabilitaRecuperacionParaBotsDetenidos_1D8538726E)]
     public bool RecoverIntentionalStops { get; set; } = false;
 
-    [Category(Recovery), Description("Retraso en segundos despues de una recuperacion exitosa antes de reiniciar el contador de intentos.")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RetrasoEnSegundosDespuesDe_A1F849F0D9)]
     public int SuccessfulRecoveryResetDelaySeconds { get; set; } = 300; // 5 minutes
 
-    [Category(Recovery), Description("Enviar notificaciones cuando un bot falla y se intenta recuperarlo.")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EnviarNotificacionesCuandoUnBot_20E795254C)]
     public bool NotifyOnRecoveryAttempt { get; set; } = true;
 
-    [Category(Recovery), Description("Enviar notificaciones cuando un bot no logra recuperarse despues de todos los intentos.")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EnviarNotificacionesCuandoUnBot_6AB2DF1A94)]
     public bool NotifyOnRecoveryFailure { get; set; } = true;
 
-    [Category(Recovery), Description("Tiempo minimo activo en segundos antes de considerar estable a un bot (reinicia los intentos de recuperacion).")]
+    [Category(Recovery), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoMinimoActivoEnSegundos_C25FFE0718)]
     public int MinimumStableUptimeSeconds { get; set; } = 600; // 10 minutes
 
     public override string ToString() => "Configuracion de recuperacion de bots";

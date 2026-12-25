@@ -30,74 +30,74 @@ public class QueueSettings
 
     private const string UserBias = nameof(UserBias);
 
-    [Category(FeatureToggle), Description("Permite a los usuarios salir de la cola mientras se intercambian."), DisplayName("Permitir a usuarios salir de la cola incluso si esta siendo procesado?")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.PermiteLosUsuariosSalirDe_6ED1BF9A9C), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.PermitirUsuariosSalirDeLa_451CC01C0B)]
     public bool CanDequeueIfProcessing { get; set; } = true;
 
-    [Category(FeatureToggle), Description("Alterna si los usuarios pueden unirse a la cola."), DisplayName("Permitir a los usuarios ponerse en cola?")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AlternaSiLosUsuariosPueden_78B711FC1F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.PermitirLosUsuariosPonerseEn_BE15189B48)]
     public bool CanQueue { get; set; } = true;
 
-    [Category(TimeBias), Description("Multiplica la cantidad de usuarios en cola para dar una estimación de cuánto tiempo llevará hasta que se procese al usuario.")]
+    [Category(TimeBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MultiplicaLaCantidadDeUsuarios_E06AC9C480)]
     public float EstimatedDelayFactor { get; set; } = 1.2f;
 
-    [Category(FeatureToggle), Description("Determina cómo el modo Flex procesará las colas."), DisplayName("Modo Flex")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DeterminaMoElModoFlex_CACFF18670), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ModoFlex_ACAC736539)]
     public FlexYieldMode FlexMode { get; set; } = FlexYieldMode.Weighted;
 
-    [Category(QueueToggle), Description("Modo programado: segundos de cierre antes de que se desbloquee la cola.")]
+    [Category(QueueToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ModoProgramadoSegundosDeCierre_7686873D01)]
     public int IntervalCloseFor { get; set; } = 15 * 60;
 
-    [Category(QueueToggle), Description("Modo programado: segundos de estar abierto antes de que se bloquee la cola.")]
+    [Category(QueueToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ModoProgramadoSegundosDeEstar_94D211A095)]
     public int IntervalOpenFor { get; set; } = 5 * 60;
 
     // General
-    [Category(FeatureToggle), Description("Evita agregar usuarios si ya hay tantos usuarios en la cola."), DisplayName("Numero maximo de usuarios en cola")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EvitaAgregarUsuariosSiYa_D748D90116), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.NumeroMaximoDeUsuariosEn_E06E713167)]
     public int MaxQueueCount { get; set; } = 200;
 
-    [Category(FeatureToggle), Description("Determina cuándo se activa y desactiva la cola."), DisplayName("Modo de alternancia de colas")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DeterminaCuNdoSeActiva_91F1FDBBA2), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ModoDeAlternanciaDeColas_3122F6E2AB)]
     public QueueOpening QueueToggleMode { get; set; } = QueueOpening.Threshold;
 
-    [Category(FeatureToggle), Description("Cuando esta habilitado, envia una notificacion embed a los canales de anuncios cuando la cola se cierra por capacidad maxima.")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstaHabilitadoEnviaUna_575C5CDEC0)]
     public bool NotifyOnQueueClose { get; set; } = true;
 
-    [Category(QueueToggle), Description("Modo de umbral: recuento de usuarios que provocarán el cierre de la cola.")]
+    [Category(QueueToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ModoDeUmbralRecuentoDe_EA4FC9409D)]
     public int ThresholdLock { get; set; } = 200;
 
-    [Category(QueueToggle), Description("Modo de umbral: recuento de usuarios que harán que se abra la cola")]
+    [Category(QueueToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ModoDeUmbralRecuentoDe_68363E67A6)]
     public int ThresholdUnlock { get; set; } = 0;
 
-    [Category(UserBias), Description("Sesga el peso de la cola de clonación en función de cuántos usuarios hay en la cola.")]
+    [Category(UserBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SesgaElPesoDeLa_6F8DC8CF42)]
     public int YieldMultCountClone { get; set; } = 100;
 
-    [Category(UserBias), Description("Sesga el peso de la cola de volcado en función de cuántos usuarios hay en la cola.")]
+    [Category(UserBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SesgaElPesoDeLa_4E3CFA4E16)]
     public int YieldMultCountDump { get; set; } = 100;
 
-    [Category(UserBias), Description("Sesga el peso de la cola Fix OT en función de cuántos usuarios hay en la cola.")]
+    [Category(UserBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SesgaElPesoDeLa_799C1E9331)]
     public int YieldMultCountFixOT { get; set; } = 100;
 
-    [Category(UserBias), Description("Sesga el peso de la cola de verificación de semillas en función de cuántos usuarios hay en la cola.")]
+    [Category(UserBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SesgaElPesoDeLa_7094B0709C)]
     public int YieldMultCountSeedCheck { get; set; } = 100;
 
-    [Category(UserBias), Description("Sesga el peso de la cola de comercio en función de cuántos usuarios hay en la cola.")]
+    [Category(UserBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SesgaElPesoDeLa_E82B1CA6CE)]
     public int YieldMultCountTrade { get; set; } = 100;
 
-    [Category(TimeBias), Description("Determina si el peso debe sumarse o multiplicarse por el peso total.")]
+    [Category(TimeBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DeterminaSiElPesoDebe_FC726231A6)]
     public FlexBiasMode YieldMultWait { get; set; } = FlexBiasMode.Multiply;
 
-    [Category(TimeBias), Description("Comprueba el tiempo transcurrido desde que el usuario se unió a la cola de clonación y aumenta el peso de la cola en consecuencia.")]
+    [Category(TimeBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CompruebaElTiempoTranscurridoDesde_B0BDD44C5A)]
     public int YieldMultWaitClone { get; set; } = 1;
 
-    [Category(TimeBias), Description("Comprueba el tiempo transcurrido desde que el usuario se unió a la cola de volcado y aumenta el peso de la cola en consecuencia.")]
+    [Category(TimeBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CompruebaElTiempoTranscurridoDesde_54C19BA5B4)]
     public int YieldMultWaitDump { get; set; } = 1;
 
-    [Category(TimeBias), Description("Comprueba el tiempo transcurrido desde que el usuario se unió a la cola Fix OT y aumenta el peso de la cola en consecuencia.")]
+    [Category(TimeBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CompruebaElTiempoTranscurridoDesde_7500D74856)]
     public int YieldMultWaitFixOT { get; set; } = 1;
 
-    [Category(TimeBias), Description("Comprueba el tiempo transcurrido desde que el usuario se unió a la cola de verificación de semillas y aumenta el peso de la cola en consecuencia.")]
+    [Category(TimeBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CompruebaElTiempoTranscurridoDesde_B9246D6594)]
     public int YieldMultWaitSeedCheck { get; set; } = 1;
 
     // Queue Toggle
     // Flex Users
     // Flex Time
-    [Category(TimeBias), Description("Comprueba el tiempo transcurrido desde que el usuario se unió a la cola de Comercio y aumenta el peso de la cola en consecuencia.")]
+    [Category(TimeBias), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CompruebaElTiempoTranscurridoDesde_1138082F75)]
     public int YieldMultWaitTrade { get; set; } = 1;
 
     /// <summary>

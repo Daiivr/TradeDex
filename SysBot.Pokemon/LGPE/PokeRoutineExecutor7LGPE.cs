@@ -27,10 +27,10 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
     {
         if (settings.ScreenOff)
         {
-            Log("Turning on screen.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TurningOnScreen_B8DB52D722));
             await SetScreen(ScreenState.On, token).ConfigureAwait(false);
         }
-        Log("Detaching controllers on routine exit.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DetachingControllersOnRoutineExit_AAD7955B40));
         await DetachController(token).ConfigureAwait(false);
     }
 
@@ -48,7 +48,7 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
         await Click(HOME, 2_000 + timing.ExtraTimeReturnHome, token).ConfigureAwait(false);
         await Click(X, 1_000, token).ConfigureAwait(false);
         await Click(A, 5_000 + timing.ExtraTimeCloseGame, token).ConfigureAwait(false);
-        Log("Closed out of the game!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ClosedOutOfTheGame_41CD9AE69B));
     }
 
     public ulong GetBoxOffset(int box) => BoxStart + (ulong)((SlotSize + GapSize) * SlotCount * box);
@@ -104,11 +104,11 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
 
     public async Task InitializeHardware(IBotStateSettings settings, CancellationToken token)
     {
-        Log("Desacoplando al iniciar.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DesacoplandoAlIniciar_3EF7C0C6A3));
         await DetachController(token).ConfigureAwait(false);
         if (settings.ScreenOff)
         {
-            Log("Apagando la pantalla.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ApagandoLaPantalla_BFDCAF06DA));
             await SetScreen(ScreenState.Off, token).ConfigureAwait(false);
         }
         await SetController(ControllerType.JoyRight1, token);
@@ -182,7 +182,7 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
     public async Task SetLure(bool activate, CancellationToken token)
     {
         var msg = activate ? "Activando" : "Desactivando";
-        Log($"{msg} Incienso Máximo.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InciensoXimo_81C814F24D, new object?[] { msg }));
 
         var lure_type = activate ? 902 : 0; // Max Lure
         var data = BitConverter.GetBytes(lure_type);
@@ -238,14 +238,14 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
 
         await Click(A, 0_600, token).ConfigureAwait(false);
 
-        Log("¡Reiniciando el juego!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ReiniciandoElJuego_A8883B3921));
         await Task.Delay(4_000 + timing.ExtraTimeLoadGame, token).ConfigureAwait(false);
         await DetachController(token).ConfigureAwait(false);
 
         while (!await IsOnOverworldStandard(token).ConfigureAwait(false))
             await Click(A, 1_000, token).ConfigureAwait(false);
 
-        Log("¡De vuelta en el overworld!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DeVueltaEnElOverworld_C2D7DA47F4));
     }
 
     public async Task WriteBoxPokemon(PB7 pk, int box, int slot, CancellationToken token)

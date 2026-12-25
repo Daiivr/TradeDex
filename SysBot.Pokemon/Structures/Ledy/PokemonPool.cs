@@ -125,7 +125,7 @@ public class PokemonPool<T>(BaseConfig Settings) : List<T>
             if (!la.Valid)
             {
                 var reason = la.Report();
-                LogUtil.LogInfo($"OMITIDO: El archivo proporcionado no es legal: {dest.FileName} -- {reason}", nameof(PokemonPool<T>));
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OmitidoElArchivoProporcionadoNo_E48F53E3CC, new object?[] { dest.FileName, reason }), nameof(PokemonPool<T>));
                 continue;
             }
 
@@ -160,7 +160,7 @@ public class PokemonPool<T>(BaseConfig Settings) : List<T>
             loadedAny = true;
         }
         if (surpriseBlocked == Count)
-            LogUtil.LogInfo(nameof(PokemonPool<T>), "El intercambio sorpresa fallará; no se pudo cargar ningún archivo compatible.");
+            LogUtil.LogInfoLocalized(nameof(PokemonPool<T>), global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElIntercambioSorpresaFallarNo_FFC2C780A1));
 
         return loadedAny;
     }

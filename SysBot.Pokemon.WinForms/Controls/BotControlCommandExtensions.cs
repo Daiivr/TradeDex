@@ -51,7 +51,7 @@ public static class BotControlCommandExtensions
         }
 
         if (!sent)
-            LogUtil.LogError($"[ScreenToggle] No matching bot found with IP: {ip} in any SysCord<T> runner", "RemoteControl");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ScreentoggleNoMatchingBotFound_D03BE6272B, new object?[] { ip }), "RemoteControl");
     }
 
     private static async Task TrySendScreenState<T>(string ip, bool turnOn) where T : PKM, new()
@@ -68,7 +68,7 @@ public static class BotControlCommandExtensions
         var cmd = SwitchCommand.SetScreen(turnOn ? ScreenState.On : ScreenState.Off, isCRLF);
 
         await connection.SendAsync(cmd, CancellationToken.None).ConfigureAwait(false);
-        LogUtil.LogInfo($"[ScreenToggle] Screen turned {(turnOn ? "on" : "off")} for {connection.Name}", "RemoteControl");
+        LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ScreentoggleScreenTurnedFor_B3B1E29CAC, new object?[] { (turnOn ? "on" : "off"), connection.Name }), "RemoteControl");
     }
 
     private class BotNotFoundException : Exception { }

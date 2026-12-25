@@ -41,7 +41,7 @@ public static class EmbedHelper
         }
         catch (HttpException ex) when (ex.DiscordCode.HasValue && ex.DiscordCode.Value == (DiscordErrorCode)40003)
         {
-            LogUtil.LogError($"Opening DMs too fast when creating DM channel for user {user.Username} ({user.Id}). Waiting 5 seconds...", "GetOrCreateDMAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OpeningDmsTooFastWhen_155D03C919, new object?[] { user.Username, user.Id }), "GetOrCreateDMAsync");
             await Task.Delay(5000).ConfigureAwait(false);
 
             // Try one more time after the delay
@@ -54,18 +54,18 @@ public static class EmbedHelper
             }
             catch (Exception retryEx)
             {
-                LogUtil.LogError($"Failed to create DM channel after retry: {retryEx.Message}", "GetOrCreateDMAsync");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToCreateDmChannel_FE9B5CC05B, new object?[] { retryEx.Message }), "GetOrCreateDMAsync");
                 return null;
             }
         }
         catch (ObjectDisposedException)
         {
-            LogUtil.LogError("Discord client is disposed. Cannot create DM channel.", "GetOrCreateDMAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientIsDisposedCannot_E8BE587E02), "GetOrCreateDMAsync");
             return null;
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Failed to create DM channel: {ex.Message}", "GetOrCreateDMAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToCreateDmChannel_E4A1F025A2, new object?[] { ex.Message }), "GetOrCreateDMAsync");
             return null;
         }
     }
@@ -78,7 +78,7 @@ public static class EmbedHelper
             var dm = await GetOrCreateDMAsync(user).ConfigureAwait(false);
             if (dm == null)
             {
-                LogUtil.LogError($"Could not create DM channel for user {user.Username} ({user.Id}). Skipping notification.", "SendNotificationEmbedAsync");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotCreateDmChannel_7E2E87DAE1, new object?[] { user.Username, user.Id }), "SendNotificationEmbedAsync");
                 return;
             }
 
@@ -95,16 +95,16 @@ public static class EmbedHelper
         }
         catch (ObjectDisposedException)
         {
-            LogUtil.LogError("Discord client disposed when sending notification embed.", "SendNotificationEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientDisposedWhenSending_9C993D257B), "SendNotificationEmbedAsync");
         }
         catch (HttpException ex) when (ex.DiscordCode.HasValue && ex.DiscordCode.Value == (DiscordErrorCode)40003)
         {
-            LogUtil.LogError($"Opening DMs too fast! User: {user.Username} ({user.Id})", "SendNotificationEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OpeningDmsTooFastUser_EBECC59460, new object?[] { user.Username, user.Id }), "SendNotificationEmbedAsync");
             _dmChannels.TryRemove(user.Id, out _);
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error sending notification embed: {ex.Message}", "SendNotificationEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorSendingNotificationEmbed_A355C06595, new object?[] { ex.Message }), "SendNotificationEmbedAsync");
         }
         finally
         {
@@ -120,7 +120,7 @@ public static class EmbedHelper
             var dm = await GetOrCreateDMAsync(user).ConfigureAwait(false);
             if (dm == null)
             {
-                LogUtil.LogError($"Could not create DM channel for user {user.Username} ({user.Id}). Skipping trade canceled message.", "SendTradeCanceledEmbedAsync");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotCreateDmChannel_100040BC14, new object?[] { user.Username, user.Id }), "SendTradeCanceledEmbedAsync");
                 return;
             }
 
@@ -137,16 +137,16 @@ public static class EmbedHelper
         }
         catch (ObjectDisposedException)
         {
-            LogUtil.LogError("Discord client disposed when sending trade canceled embed.", "SendTradeCanceledEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientDisposedWhenSending_7E605C4C41), "SendTradeCanceledEmbedAsync");
         }
         catch (HttpException ex) when (ex.DiscordCode.HasValue && ex.DiscordCode.Value == (DiscordErrorCode)40003)
         {
-            LogUtil.LogError($"Opening DMs too fast! User: {user.Username} ({user.Id})", "SendTradeCanceledEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OpeningDmsTooFastUser_EBECC59460, new object?[] { user.Username, user.Id }), "SendTradeCanceledEmbedAsync");
             _dmChannels.TryRemove(user.Id, out _);
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error sending trade canceled embed: {ex.Message}", "SendTradeCanceledEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorSendingTradeCanceledEmbed_803B62F7A5, new object?[] { ex.Message }), "SendTradeCanceledEmbedAsync");
         }
         finally
         {
@@ -162,7 +162,7 @@ public static class EmbedHelper
             var dm = await GetOrCreateDMAsync(user).ConfigureAwait(false);
             if (dm == null)
             {
-                LogUtil.LogError($"Could not create DM channel for user {user.Username} ({user.Id}). Skipping trade code message.", "SendTradeCodeEmbedAsync");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotCreateDmChannel_0E430FA616, new object?[] { user.Username, user.Id }), "SendTradeCodeEmbedAsync");
                 return;
             }
 
@@ -179,16 +179,16 @@ public static class EmbedHelper
         }
         catch (ObjectDisposedException)
         {
-            LogUtil.LogError("Discord client disposed when sending trade code embed.", "SendTradeCodeEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientDisposedWhenSending_680ABA57B9), "SendTradeCodeEmbedAsync");
         }
         catch (HttpException ex) when (ex.DiscordCode.HasValue && ex.DiscordCode.Value == (DiscordErrorCode)40003)
         {
-            LogUtil.LogError($"Opening DMs too fast! User: {user.Username} ({user.Id})", "SendTradeCodeEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OpeningDmsTooFastUser_EBECC59460, new object?[] { user.Username, user.Id }), "SendTradeCodeEmbedAsync");
             _dmChannels.TryRemove(user.Id, out _);
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error sending trade code embed: {ex.Message}", "SendTradeCodeEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorSendingTradeCodeEmbed_960DAB717E, new object?[] { ex.Message }), "SendTradeCodeEmbedAsync");
         }
         finally
         {
@@ -232,11 +232,11 @@ public static class EmbedHelper
         }
         catch (ObjectDisposedException)
         {
-            LogUtil.LogError("Discord client disposed when sending trade finished embed.", "SendTradeFinishedEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientDisposedWhenSending_EF79E7F037), "SendTradeFinishedEmbedAsync");
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error sending trade finished embed: {ex.Message}", "SendTradeFinishedEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorSendingTradeFinishedEmbed_F987377A6C, new object?[] { ex.Message }), "SendTradeFinishedEmbedAsync");
         }
     }
 
@@ -248,7 +248,7 @@ public static class EmbedHelper
             var dm = await GetOrCreateDMAsync(user).ConfigureAwait(false);
             if (dm == null)
             {
-                LogUtil.LogError($"Could not create DM channel for user {user.Username} ({user.Id}). Skipping trade initializing message.", "SendTradeInitializingEmbedAsync");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotCreateDmChannel_180F625A09, new object?[] { user.Username, user.Id }), "SendTradeInitializingEmbedAsync");
                 return;
             }
 
@@ -279,16 +279,16 @@ public static class EmbedHelper
         }
         catch (ObjectDisposedException)
         {
-            LogUtil.LogError("Discord client disposed when sending trade initializing embed.", "SendTradeInitializingEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientDisposedWhenSending_AB2C476066), "SendTradeInitializingEmbedAsync");
         }
         catch (HttpException ex) when (ex.DiscordCode.HasValue && ex.DiscordCode.Value == (DiscordErrorCode)40003)
         {
-            LogUtil.LogError($"Opening DMs too fast! User: {user.Username} ({user.Id})", "SendTradeInitializingEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OpeningDmsTooFastUser_EBECC59460, new object?[] { user.Username, user.Id }), "SendTradeInitializingEmbedAsync");
             _dmChannels.TryRemove(user.Id, out _);
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error sending trade initializing embed: {ex.Message}", "SendTradeInitializingEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorSendingTradeInitializingEmbed_67BE16E2AE, new object?[] { ex.Message }), "SendTradeInitializingEmbedAsync");
         }
         finally
         {
@@ -331,7 +331,7 @@ public static class EmbedHelper
             var dm = await GetOrCreateDMAsync(user).ConfigureAwait(false);
             if (dm == null)
             {
-                LogUtil.LogError($"Could not create DM channel for user {user.Username} ({user.Id}). Skipping trade searching message.", "SendTradeSearchingEmbedAsync");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotCreateDmChannel_811C11FE37, new object?[] { user.Username, user.Id }), "SendTradeSearchingEmbedAsync");
                 return;
             }
 
@@ -354,16 +354,16 @@ public static class EmbedHelper
         }
         catch (ObjectDisposedException)
         {
-            LogUtil.LogError("Discord client disposed when sending trade searching embed.", "SendTradeSearchingEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientDisposedWhenSending_ABE2E7CAC8), "SendTradeSearchingEmbedAsync");
         }
         catch (HttpException ex) when (ex.DiscordCode.HasValue && ex.DiscordCode.Value == (DiscordErrorCode)40003)
         {
-            LogUtil.LogError($"Opening DMs too fast! User: {user.Username} ({user.Id})", "SendTradeSearchingEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OpeningDmsTooFastUser_EBECC59460, new object?[] { user.Username, user.Id }), "SendTradeSearchingEmbedAsync");
             _dmChannels.TryRemove(user.Id, out _);
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error sending trade searching embed: {ex.Message}", "SendTradeSearchingEmbedAsync");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorSendingTradeSearchingEmbed_637462FAA4, new object?[] { ex.Message }), "SendTradeSearchingEmbedAsync");
         }
         finally
         {

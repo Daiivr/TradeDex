@@ -137,6 +137,12 @@ namespace SysBot.Pokemon
 
         public void SendNotification(PokeRoutineExecutor<TPoke> routine, TPoke obj, string message) => Notifier.SendNotification(routine, this, obj, message);
 
+        public void SendLocalizedNotification(PokeRoutineExecutor<TPoke> routine, string message) =>
+            Notifier.SendLocalizedNotification(routine, this, message);
+
+        public void SendLocalizedNotification(PokeRoutineExecutor<TPoke> routine, TPoke obj, string message) =>
+            Notifier.SendLocalizedNotification(routine, this, obj, message);
+
         public bool Equals(PokeTradeDetail<TPoke>? other)
         {
             if (other is null) return false;

@@ -22,7 +22,7 @@ namespace SysBot.Base.Util
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"No se pudo escribir en el log: {ex.Message}");
+                Console.WriteLine(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.NoSePudoEscribirEn_DD6BCE490A, new object?[] { ex.Message }));
             }
         }
     }

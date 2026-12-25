@@ -27,7 +27,7 @@ public abstract class PokeRoutineExecutor8LA : PokeRoutineExecutor<PA8>
     public async Task CleanExit(CancellationToken token)
     {
         await SetScreen(ScreenState.On, token).ConfigureAwait(false);
-        Log("Desacoplando los controles al salir de la rutina.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DesacoplandoLosControlesAlSalir_F0B41105CA));
         await DetachController(token).ConfigureAwait(false);
     }
 
@@ -40,7 +40,7 @@ public abstract class PokeRoutineExecutor8LA : PokeRoutineExecutor<PA8>
         await Click(HOME, 2_000 + timing.ExtraTimeReturnHome, token).ConfigureAwait(false);
         await Click(X, 1_000, token).ConfigureAwait(false);
         await Click(A, 5_000 + timing.ExtraTimeCloseGame, token).ConfigureAwait(false);
-        Log("¡Cerraste el juego!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CerrasteElJuego_70B7A71284));
     }
 
     public async Task<byte> GetCurrentBox(CancellationToken token)
@@ -102,11 +102,11 @@ public abstract class PokeRoutineExecutor8LA : PokeRoutineExecutor<PA8>
 
     public async Task InitializeHardware(IBotStateSettings settings, CancellationToken token)
     {
-        Log("Desacoplando al iniciar.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DesacoplandoAlIniciar_3EF7C0C6A3));
         await DetachController(token).ConfigureAwait(false);
         if (settings.ScreenOff)
         {
-            Log("Apagando la pantalla.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ApagandoLaPantalla_BFDCAF06DA));
             await SetScreen(ScreenState.Off, token).ConfigureAwait(false);
         }
         await SetController(ControllerType.ProController, token);
@@ -149,7 +149,7 @@ public abstract class PokeRoutineExecutor8LA : PokeRoutineExecutor<PA8>
 
     public async Task ReOpenGame(PokeTradeHubConfig config, CancellationToken token)
     {
-        Log("¡Error detectado, reiniciando el juego!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorDetectadoReiniciandoElJuego_6E280970C9));
         await CloseGame(config, token).ConfigureAwait(false);
         await StartGame(config, token).ConfigureAwait(false);
     }
@@ -206,7 +206,7 @@ public abstract class PokeRoutineExecutor8LA : PokeRoutineExecutor<PA8>
 
         await Click(A, 0_600, token).ConfigureAwait(false);
 
-        Log("¡Reiniciando el juego!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ReiniciandoElJuego_A8883B3921));
 
         // Switch Logo and game load screen
         await Task.Delay(12_000 + timing.ExtraTimeLoadGame, token).ConfigureAwait(false);
@@ -224,7 +224,7 @@ public abstract class PokeRoutineExecutor8LA : PokeRoutineExecutor<PA8>
             // Don't risk it if hub is set to avoid updates.
             if (timer <= 0 && !timing.AvoidSystemUpdate)
             {
-                Log("¡Aún no estamos en el juego, iniciando protocolo de rescate!");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoEstamosEnElJuego_95EFBAC468));
                 while (!await IsOnOverworldTitle(token).ConfigureAwait(false))
                     await Click(A, 6_000, token).ConfigureAwait(false);
                 break;
@@ -232,12 +232,12 @@ public abstract class PokeRoutineExecutor8LA : PokeRoutineExecutor<PA8>
         }
 
         await Task.Delay(timing.ExtraTimeLoadOverworld, token).ConfigureAwait(false);
-        Log("¡De vuelta en el overworld!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DeVueltaEnElOverworld_C2D7DA47F4));
     }
 
     public Task UnSoftBan(CancellationToken token)
     {
-        Log("Se detectó un soft ban, desbaneando.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SeDetectUnSoftBan_7A1CB9A5C3));
 
         // Write the value to 0.
         var data = BitConverter.GetBytes(0);

@@ -150,13 +150,13 @@ public class DiscordTradeNotifier<T> : IPokeTradeNotifier<T>, IDisposable
             catch (ObjectDisposedException)
             {
                 // Discord client was disposed, stop periodic updates
-                Base.LogUtil.LogError("Discord client disposed during periodic update. Stopping updates.", "StartPeriodicUpdates");
+                Base.LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientDisposedDuringPeriodic_4B5410F7B2), "StartPeriodicUpdates");
                 StopPeriodicUpdates();
             }
             catch (Exception ex)
             {
                 // Log any other errors but don't crash
-                Base.LogUtil.LogError($"Unexpected error in periodic trade update: {ex.Message}", "StartPeriodicUpdates");
+                Base.LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UnexpectedErrorInPeriodicTrade_DBEAD64708, new object?[] { ex.Message }), "StartPeriodicUpdates");
             }
         },
         null,
@@ -213,11 +213,11 @@ public class DiscordTradeNotifier<T> : IPokeTradeNotifier<T>, IDisposable
         }
         catch (ObjectDisposedException)
         {
-            Base.LogUtil.LogError("Discord client disposed when sending initial queue update.", "SendInitialQueueUpdate");
+            Base.LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientDisposedWhenSending_13F9A343C3), "SendInitialQueueUpdate");
         }
         catch (Exception ex)
         {
-            Base.LogUtil.LogError($"Unexpected error sending initial queue update: {ex.Message}", "SendInitialQueueUpdate");
+            Base.LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UnexpectedErrorSendingInitialQueue_A9E1EA5CD6, new object?[] { ex.Message }), "SendInitialQueueUpdate");
         }
     }
 
@@ -410,9 +410,11 @@ public class DiscordTradeNotifier<T> : IPokeTradeNotifier<T>, IDisposable
         return GetDisplaySpeciesName(Data);
     }
 
-    public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string message)
+    public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string message) => SendLocalizedNotification(routine, info, AppLocalization.LocalizeRuntimeMessage(message));
+
+    public void SendLocalizedNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string message)
     {
-        message = AppLocalization.LocalizeRuntimeMessage(message);
+
 
         // Add batch context to notifications if applicable
         if (TotalBatchTrades > 1 && !message.Contains("Trade") && !message.Contains("batch"))
@@ -437,9 +439,11 @@ public class DiscordTradeNotifier<T> : IPokeTradeNotifier<T>, IDisposable
         Trader.SendMessageAsync(msg).ConfigureAwait(false);
     }
 
-    public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message)
+    public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message) => SendLocalizedNotification(routine, info, result, AppLocalization.LocalizeRuntimeMessage(message));
+
+    public void SendLocalizedNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message)
     {
-        message = AppLocalization.LocalizeRuntimeMessage(message);
+
 
         // Always send the Pokemon if requested, regardless of trade type
         if (result.Species != 0 && (Hub.Config.Discord.ReturnPKMs || info.Type == PokeTradeType.Dump))

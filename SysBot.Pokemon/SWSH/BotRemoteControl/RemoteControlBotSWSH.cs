@@ -17,10 +17,10 @@ public class RemoteControlBotSWSH(PokeBotState Config) : PokeRoutineExecutor8SWS
     {
         try
         {
-            Log("Identificando los datos del entrenador de la consola host.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IdentificandoLosDatosDelEntrenador_3F024752EB));
             await IdentifyTrainer(token).ConfigureAwait(false);
 
-            Log("Iniciando el bucle principal, luego esperando comandos.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IniciandoElBuclePrincipalLuego_BA75DA0126));
             Config.IterateNextRoutine();
             while (!token.IsCancellationRequested)
             {
@@ -33,7 +33,7 @@ public class RemoteControlBotSWSH(PokeBotState Config) : PokeRoutineExecutor8SWS
             Log(e.Message);
         }
 
-        Log($"Finalizando el bucle {nameof(RemoteControlBotSWSH)}.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FinalizandoElBucle_8BCAA3BD14, new object?[] { nameof(RemoteControlBotSWSH) }));
         await HardStop().ConfigureAwait(false);
     }
 
@@ -45,7 +45,7 @@ public class RemoteControlBotSWSH(PokeBotState Config) : PokeRoutineExecutor8SWS
         await Task.Delay(2_000, t).ConfigureAwait(false);
         if (!t.IsCancellationRequested)
         {
-            Log("Reiniciando el bucle principal.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ReiniciandoElBuclePrincipal_3DE4AC3787));
             await MainLoop(t).ConfigureAwait(false);
         }
     }

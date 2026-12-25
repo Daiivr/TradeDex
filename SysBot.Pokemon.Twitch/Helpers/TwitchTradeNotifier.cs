@@ -50,9 +50,11 @@ namespace SysBot.Pokemon.Twitch
         public void SendIncompleteEtumrepEmbed(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string msg, IReadOnlyList<PA8> pkms)
         { }
 
-        public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string message)
+        public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string message) => SendLocalizedNotification(routine, info, Localize(message));
+
+    public void SendLocalizedNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string message)
         {
-            message = Localize(message);
+
             SendMessage($"@{info.Trainer.TrainerName}: {message}", Settings.NotifyDestination, info.Code);
         }
 
@@ -65,9 +67,11 @@ namespace SysBot.Pokemon.Twitch
             SendMessage(msg, Settings.NotifyDestination, info.Code);
         }
 
-        public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message)
+        public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message) => SendLocalizedNotification(routine, info, result, Localize(message));
+
+    public void SendLocalizedNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message)
         {
-            var msg = L(FileDetails, result.FileName, Localize(message));
+            var msg = L(FileDetails, result.FileName, message);
             SendMessage(msg, Settings.NotifyDestination, info.Code);
         }
 

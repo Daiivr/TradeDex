@@ -77,7 +77,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
 
         if (!string.IsNullOrWhiteSpace(set) && file != null)
         {
-            await FollowupAsync("❌ Provide a Showdown set or a file, not both.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ProvideShowdownSetOrFile_DCB0450FF2), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -105,7 +105,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
 
         if (string.IsNullOrWhiteSpace(modal.Showdown))
         {
-            await FollowupAsync("❌ No Showdown set provided.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoShowdownSetProvided_CD01B96944), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -114,7 +114,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
         {
             if (!int.TryParse(modal.Code.Trim(), out tradeCode) || tradeCode < 0 || tradeCode > 99999999)
             {
-                await FollowupAsync("❌ Trade code must be a number between 00000000 and 99999999.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TradeCodeMustBeNumber_B3E00734E8), ephemeral: true).ConfigureAwait(false);
                 return;
             }
         }
@@ -141,7 +141,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
         var converted = EntityConverter.ConvertToType(download.Data!, typeof(T), out _);
         if (converted is not T pk)
         {
-            await FollowupAsync($"❌ That file could not be converted to this bot's format ({typeof(T).Name}).", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ThatFileCouldNotBe_BEB67D9376, new object?[] { typeof(T).Name }), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -178,7 +178,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
 
             if (TradeExtensions<T>.ContainsAdText(content, out _))
             {
-                await FollowupAsync("❌ That set contains advertising text and was rejected.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThatSetContainsAdvertisingText_9ADE9DA930), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -208,7 +208,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashTradeModule<T>));
-            await FollowupAsync("❌ An unexpected problem happened with that Showdown set. Try `/convert` instead, or remove some information.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AnUnexpectedProblemHappenedWith_B30D1816EA), ephemeral: true).ConfigureAwait(false);
         }
     }
 
@@ -247,7 +247,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
 
         if (string.IsNullOrWhiteSpace(modal.Showdown))
         {
-            await FollowupAsync("❌ No Showdown set provided.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoShowdownSetProvided_CD01B96944), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -256,7 +256,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
         {
             if (!int.TryParse(modal.Code.Trim(), out var parsed) || parsed < 0 || parsed > 99999999)
             {
-                await FollowupAsync("❌ Trade code must be a number between 00000000 and 99999999.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TradeCodeMustBeNumber_B3E00734E8), ephemeral: true).ConfigureAwait(false);
                 return;
             }
             code = parsed;
@@ -287,8 +287,8 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
             if (result != LegalizationResult.Regenerated)
             {
                 await FollowupAsync(result == LegalizationResult.Timeout
-                    ? "❌ Egg generation took too long and the bot timed out."
-                    : "❌ Failed to generate an egg from that set. Try removing possible illegal lines and try again.",
+                    ? global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EggGenerationTookTooLong_03B90D0F2D)
+                    : global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToGenerateAnEgg_D61B2EABF0),
                     ephemeral: true).ConfigureAwait(false);
                 return;
             }
@@ -296,7 +296,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
             generated = EntityConverter.ConvertToType(generated, typeof(T), out _) ?? generated;
             if (generated is not T pk)
             {
-                await FollowupAsync("❌ I wasn't able to create an egg for that. Try removing possible illegal lines and try again.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.WasnAbleToCreateAn_7DEEFEA598), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -305,7 +305,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashTradeModule<T>));
-            await FollowupAsync("❌ An error occurred while processing that egg request.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AnErrorOccurredWhileProcessing_A323841563), ephemeral: true).ConfigureAwait(false);
         }
     }
 
@@ -341,7 +341,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
 
             if (generated == null)
             {
-                await FollowupAsync("❌ That set took too long to legalize.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThatSetTookTooLong_F4DD99E109), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -349,13 +349,13 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
 
             if (generated.HeldItem == 0)
             {
-                await FollowupAsync($"❌ {Context.User.Username}, the item you entered wasn't recognized.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TheItemYouEnteredWasn_9FF4DFF7C7, new object?[] { Context.User.Username }), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
             if (generated is not T pk)
             {
-                var reason = result == "Timeout" ? "That set took too long to generate." : "I wasn't able to create something from that.";
+                var reason = result == "Timeout" ? global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThatSetTookTooLong_E4A030B445) : global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.WasnAbleToCreateSomething_7781A91294);
                 await FollowupAsync($"❌ {reason}", ephemeral: true).ConfigureAwait(false);
                 return;
             }
@@ -368,7 +368,7 @@ public class SlashTradeModule<T> : InteractionModuleBase<SocketInteractionContex
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashTradeModule<T>));
-            await FollowupAsync("❌ An error occurred while processing that item trade.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AnErrorOccurredWhileProcessing_8D8412876A), ephemeral: true).ConfigureAwait(false);
         }
     }
 }

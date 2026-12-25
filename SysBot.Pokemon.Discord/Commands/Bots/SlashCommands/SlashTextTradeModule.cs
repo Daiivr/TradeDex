@@ -34,7 +34,7 @@ public class SlashTextTradeModule<T> : InteractionModuleBase<SocketInteractionCo
 
         if (!AllowedExtensions.Any(ext => file.Filename.EndsWith(ext, StringComparison.OrdinalIgnoreCase)))
         {
-            await FollowupAsync("❌ Only `.txt`, `.csv`, `.rtf`, `.docx` and `.pdf` files are supported.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.OnlyTxtCsvRtfDocx_409F0AD7BF), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -51,16 +51,16 @@ public class SlashTextTradeModule<T> : InteractionModuleBase<SocketInteractionCo
 
             if (blocks.Count == 0)
             {
-                await FollowupAsync("❌ No Showdown sets found in that file.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoShowdownSetsFoundIn_0D3042C9F7), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
             TradeModule<T>._pendingTextTrades[Context.User.Id] = blocks;
 
             var embed = new EmbedBuilder()
-                .WithTitle($"📄 Loaded {blocks.Count} set(s) from {file.Filename}")
+                .WithTitle(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LoadedSetFrom_BAC612BF6E, new object?[] { blocks.Count, file.Filename }))
                 .WithColor(Color.DarkPurple)
-                .WithFooter("Use /texttrade view index:<n> to preview, or /texttrade trade index:<n> to queue one.");
+                .WithFooter(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.UseTexttradeViewIndexTo_54CFFCFE39));
 
             foreach (var (block, i) in blocks.Take(20).Select((b, i) => (b, i + 1)))
             {
@@ -71,14 +71,14 @@ public class SlashTextTradeModule<T> : InteractionModuleBase<SocketInteractionCo
             }
 
             if (blocks.Count > 20)
-                embed.AddField("…", $"and {blocks.Count - 20} more.");
+                embed.AddField("…", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AndMore_699AD7123A, new object?[] { blocks.Count - 20 }));
 
             await FollowupAsync(embed: embed.Build(), ephemeral: true).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashTextTradeModule<T>));
-            await FollowupAsync($"❌ Could not read that file: {ex.Message}", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotReadThatFile_1B7FB16C7B, new object?[] { ex.Message }), ephemeral: true).ConfigureAwait(false);
         }
     }
 
@@ -112,14 +112,14 @@ public class SlashTextTradeModule<T> : InteractionModuleBase<SocketInteractionCo
 
         if (picks.Count == 0)
         {
-            await FollowupAsync("❌ Provide a set number, e.g. `1`, or several like `1 3 5`.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ProvideSetNumberOrSeveral_8D43BE6098), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
         int max = SlashBatchHelper<T>.MaxBatchSize();
         if (picks.Count > max)
         {
-            await FollowupAsync($"❌ You can only trade up to {max} Pokémon at a time. You selected {picks.Count}.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.YouCanOnlyTradeUp_E1B63A4547, new object?[] { max, picks.Count }), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -173,7 +173,7 @@ public class SlashTextTradeModule<T> : InteractionModuleBase<SocketInteractionCo
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashTextTradeModule<T>));
-            await FollowupAsync("❌ An error occurred while processing those sets.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AnErrorOccurredWhileProcessing_56EE32966C), ephemeral: true).ConfigureAwait(false);
         }
     }
 
@@ -193,9 +193,9 @@ public class SlashTextTradeModule<T> : InteractionModuleBase<SocketInteractionCo
             text = text[..3900] + "\n… (truncated)";
 
         var embed = new EmbedBuilder()
-            .WithTitle($"👀 Viewing Set #{index}")
+            .WithTitle(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ViewingSet_F17020AE87, new object?[] { index }))
             .WithDescription($"```text\n{text}\n```")
-            .WithFooter($"Use /texttrade trade index:{index} to queue this Pokémon.")
+            .WithFooter(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UseTexttradeTradeIndexTo_568D96141B, new object?[] { index }))
             .WithColor(Color.DarkPurple)
             .Build();
 

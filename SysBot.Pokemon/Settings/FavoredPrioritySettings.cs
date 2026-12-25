@@ -30,31 +30,31 @@ public class FavoredPrioritySettings : IFavoredCPQSetting
 
     private float _multiply = 0.5f;
 
-    [Category(Configure), Description("Insertado después de (usuarios desfavorecidos)^(exponente) usuarios desfavorecidos."), DisplayName("Exponente")]
+    [Category(Configure), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.InsertadoDespuDeUsuariosDesfavorecidos_06A9415B19), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Exponente_CA81C6F70D)]
     public float Exponent
     {
         get => _exponent;
         set => _exponent = Math.Max(_mexp, value);
     }
 
-    [Category(Configure), Description("Número de usuarios desfavorecidos que no se deben omitir. Esto sólo se aplica si hay un número significativo de usuarios desfavorecidos en la cola.")]
+    [Category(Configure), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MeroDeUsuariosDesfavorecidosQue_7B359D3FE6)]
     public int MinimumFreeAhead
     {
         get => _minimumFreeAhead;
         set => _minimumFreeAhead = Math.Max(_mfi, value);
     }
 
-    [Category(Configure), Description("Número mínimo de usuarios desfavorecidos en la cola para que se aplique {Minimum Free Ahead}. Cuando el número antes mencionado es mayor que este valor, un usuario favorecido no se coloca por delante de {Minimum Free Ahead} usuarios desfavorecidos.")]
+    [Category(Configure), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MeroNimoDeUsuariosDesfavorecidos_51A2F3185E)]
     public int MinimumFreeBypass => (int)Math.Ceiling(MinimumFreeAhead * MinimumFreeBypassFactor);
 
-    [Category(Configure), Description("Escalar que se multiplica por {Minimum Free Ahead} para determinar el valor de {Minimum Free Bypass}.")]
+    [Category(Configure), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EscalarQueSeMultiplicaPor_A3D2019B5F)]
     public float MinimumFreeBypassFactor
     {
         get => _bypassFactor;
         set => _bypassFactor = Math.Min(_bmax, Math.Max(_bmin, value));
     }
 
-    [Category(Operation), Description("Determina cómo se calcula la posición de inserción de los usuarios favorecidos. \"Ninguno\" evitará que se aplique cualquier favoritismo.")]
+    [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DeterminaMoSeCalculaLa_CFEDE8BD94)]
     public FavoredMode Mode { get; set; }
 
     [Browsable(false)]
@@ -78,7 +78,7 @@ public class FavoredPrioritySettings : IFavoredCPQSetting
         set => MinimumFreeAhead = value;
     }
 
-    [Category(Configure), Description("Multiplicar: Insertado después de (usuarios no favorecidos)*(multiplicar) usuarios no favorecidos. Configurar esto en 0.2 inserta después del 20% de los usuarios.")]
+    [Category(Configure), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MultiplicarInsertadoDespuDeUsuarios_90EF8171FA)]
     public float Multiply
     {
         get => _multiply;

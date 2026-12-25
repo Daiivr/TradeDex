@@ -54,7 +54,7 @@ public abstract class EncounterBotSWSH : PokeRoutineExecutor8SWSH, IEncounterBot
     public override async Task MainLoop(CancellationToken token)
     {
         var settings = Hub.Config.EncounterSWSH;
-        Log("Identificando los datos del entrenador de la consola host.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IdentificandoLosDatosDelEntrenador_3F024752EB));
         var sav = await IdentifyTrainer(token).ConfigureAwait(false);
         await InitializeHardware(settings, token).ConfigureAwait(false);
 
@@ -62,7 +62,7 @@ public abstract class EncounterBotSWSH : PokeRoutineExecutor8SWSH, IEncounterBot
 
         try
         {
-            Log($"Iniciando el bucle principal {GetType().Name}.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IniciandoElBuclePrincipal_D150E80043, new object?[] { GetType().Name }));
             Config.IterateNextRoutine();
 
             // Clear out any residual stick weirdness.
@@ -74,7 +74,7 @@ public abstract class EncounterBotSWSH : PokeRoutineExecutor8SWSH, IEncounterBot
             Log(e.Message);
         }
 
-        Log($"Finalizando el bucle {GetType().Name}.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FinalizandoElBucle_8BCAA3BD14, new object?[] { GetType().Name }));
         await HardStop().ConfigureAwait(false);
     }
 
@@ -100,7 +100,7 @@ public abstract class EncounterBotSWSH : PokeRoutineExecutor8SWSH, IEncounterBot
     {
         encounterCount++;
         var print = StopConditionSettings.GetPrintName(pk);
-        Log($"Encuentro: {encounterCount}{Environment.NewLine}{print}{Environment.NewLine}");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Encuentro_4539CA92C3, new object?[] { encounterCount, Environment.NewLine, print, Environment.NewLine }));
 
         var folder = IncrementAndGetDumpFolder(pk);
         if (DumpSetting.Dump && !string.IsNullOrEmpty(DumpSetting.DumpFolder))

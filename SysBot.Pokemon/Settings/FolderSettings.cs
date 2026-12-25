@@ -10,28 +10,28 @@ public class FolderSettings : IDumper
 
     private const string Files = nameof(Files);
 
-    [Category(Files), Description("Carpeta de origen: desde donde se seleccionan los archivos PKM a distribuir."), DisplayName("Carpeta de Distribución")]
+    [Category(Files), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CarpetaDeOrigenDesdeDonde_96EE19B2D7), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CarpetaDeDistribuci_29011333EE)]
     public string DistributeFolder { get; set; } = string.Empty;
 
-    [Category(FeatureToggle), Description("Cuando está habilitado, vuelca todos los archivos PKM recibidos (resultados comerciales) en la carpeta de volcado."), DisplayName("Habilitar el Volcado de Archivos (Dump)")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstHabilitadoVuelcaTodos_1FC2A9474E), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.HabilitarElVolcadoDeArchivos_99B99CA6A8)]
     public bool Dump { get; set; }
 
-    [Category(Files), Description("Carpeta de destino: donde se descargan todos los archivos PKM recibidos."), DisplayName("Carpeta de Volcado (Dump)")]
+    [Category(Files), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CarpetaDeDestinoDondeSe_57B474B861), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CarpetaDeVolcadoDump_D6388FBBE8)]
     public string DumpFolder { get; set; } = string.Empty;
 
-    [Category(Files), Description("Directorio donde se encuentran tus Pokemon con HOME Tracker."), DisplayName("Carpeta HOME-Ready")]
+    [Category(Files), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DirectorioDondeSeEncuentranTus_3D8FF7767D), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CarpetaHomeReady_5B58966BCC)]
     public string HOMEReadyPKMFolder { get; set; } = string.Empty;
 
-    [Category(Files), Description("Path to your Events Folder. Create a new folder called 'events' and copy the path here."), DisplayName("Events Folder")]
+    [Category(Files), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.PathToYourEventsFolder_F499529BE3), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EventsFolder_3CF7620819)]
     public string EventsFolder { get; set; } = string.Empty;
 
-    [Category(Files), Description("Path to your BattleReady Folder. Create a new folder called 'battleready' and copy the path here."), DisplayName("Battle-Ready Folder")]
+    [Category(Files), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.PathToYourBattlereadyFolder_E5E5EF9737), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.BattleReadyFolder_3312D508FF)]
     public string BattleReadyPKMFolder { get; set; } = string.Empty;
 
-    [Category(Files), Description("Directorio donde se encuentra tu ejecutable de PKHeX."), DisplayName("Carpeta de PKHeX")]
+    [Category(Files), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DirectorioDondeSeEncuentraTu_C360965C11), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CarpetaDePkhex_92EA9EC3D7)]
     public string PKHeXDirectory { get; set; } = string.Empty;
 
-    [Category(Files), Description("Directorio donde se encuentra Switch Remote For PC."), DisplayName("Ubicacion de Switch Remote for PC")]
+    [Category(Files), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DirectorioDondeSeEncuentraSwitch_60A11131BB), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.UbicacionDeSwitchRemoteFor_1B08DF2B46)]
     public string SwitchRemoteForPC { get; set; } = string.Empty;
 
     public void CreateDefaults(string path)

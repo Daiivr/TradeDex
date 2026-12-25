@@ -36,19 +36,19 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
     {
         if (Settings.TimeToWait is < 0 or > 180)
         {
-            Log("El tiempo de espera debe estar entre 0 y 180 segundos.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElTiempoDeEsperaDebe_007BD6937D));
             return;
         }
 
         try
         {
-            Log("Identificando los datos del entrenador de la consola anfitriona.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IdentificandoLosDatosDelEntrenador_43F70AC76B));
             await IdentifyTrainer(token).ConfigureAwait(false);
             await InitializeSessionOffsets(token).ConfigureAwait(false);
 
             await InitializeHardware(Settings, token).ConfigureAwait(false);
 
-            Log("Iniciando el ciclo principal de RaidBot.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IniciandoElCicloPrincipalDe_48816ABA6D));
             await InnerLoop(token).ConfigureAwait(false);
         }
         catch (Exception e)
@@ -56,7 +56,7 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
             Log(e.Message);
         }
 
-        Log($"Finalizando el ciclo de {nameof(RaidBotSWSH)}.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FinalizandoElCicloDe_0CF74CD318, new object?[] { nameof(RaidBotSWSH) }));
         await HardStop().ConfigureAwait(false);
     }
 
@@ -68,7 +68,7 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
         await Task.Delay(2_000, t).ConfigureAwait(false);
         if (!t.IsCancellationRequested)
         {
-            Log("Reiniciando el ciclo principal.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ReiniciandoElCicloPrincipal_B06735297C));
             await MainLoop(t).ConfigureAwait(false);
         }
     }
@@ -122,7 +122,7 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
         // Delete before adding to avoid deleting new friends.
         if (deleteFriends)
         {
-            Log("Eliminando amigos.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EliminandoAmigos_779FF02BDD));
             await NavigateFriendsMenu(true, token).ConfigureAwait(false);
             for (int i = 0; i < Settings.NumberFriendsToDelete; i++)
                 await DeleteFriend(token).ConfigureAwait(false);
@@ -132,14 +132,14 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
         // to Home and re-open the profile in case we ran out of friends to delete.
         if (deleteFriends && addFriends)
         {
-            Log("Navegando de regreso para agregar amigos.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NavegandoDeRegresoParaAgregar_17146CB94F));
             await Click(HOME, 2_000, token).ConfigureAwait(false);
             await NavigateToProfile(token).ConfigureAwait(false);
         }
 
         if (addFriends)
         {
-            Log("Agregando amigos.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AgregandoAmigos_8317BB1ED8));
             await NavigateFriendsMenu(false, token).ConfigureAwait(false);
             for (int i = 0; i < Settings.NumberFriendsToAdd; i++)
                 await AddFriend(token).ConfigureAwait(false);
@@ -189,7 +189,7 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
             var data = await Connection.ReadBytesAsync(RaidBossOffset, 2, token).ConfigureAwait(false);
             raidBossSpecies = BitConverter.ToUInt16(data, 0);
         }
-        Log($"Iniciando incursión para {(Species)raidBossSpecies}.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IniciandoIncursiPara_FD722948EF, new object?[] { (Species)raidBossSpecies }));
 
         if (code >= 0)
         {
@@ -197,7 +197,7 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
             await Click(PLUS, 1_000, token).ConfigureAwait(false);
             await EnterLinkCode(code, Hub.Config, token).ConfigureAwait(false);
             await Click(PLUS, 4_000, token).ConfigureAwait(false);
-            Log("Confirmando el Código de Enlace.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfirmandoElDigoDeEnlace_EA6F47459A));
             await Click(A, 2_000, token).ConfigureAwait(false);
         }
 
@@ -205,7 +205,7 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
             EchoUtil.Echo($"¡Envía una solicitud de amistad al Código de Amigo **{Settings.FriendCode}** para unirte! Los amigos serán agregados después de esta incursión.");
 
         // Invite others, confirm Pokémon and wait
-        Log("Invitando a otros a la incursión...");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.InvitandoOtrosLaIncursi_C7A281E555));
         await Click(A, 7_000 + Hub.Config.Timings.ExtraTimeOpenRaid, token).ConfigureAwait(false);
         await Click(DUP, 1_000, token).ConfigureAwait(false);
         await Click(A, 1_000, token).ConfigureAwait(false);
@@ -218,7 +218,7 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
         var timetowait = Settings.TimeToWait * 1_000;
         var timetojoinraid = 175_000 - timetowait;
 
-        Log("Esperando al grupo de incursión...");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EsperandoAlGrupoDeIncursi_8C6E8E8646));
 
         // Wait the minimum timer or until raid party fills up.
         while (timetowait > 0 && !await GetRaidPartyReady(token).ConfigureAwait(false))
@@ -242,14 +242,14 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
         for (int i = 0; i < 4; i++)
             PlayerReady[i] = false;
 
-        Log("Finalizando la rutina de incursión.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FinalizandoLaRutinaDeIncursi_474113F5FA));
         await Task.Delay(1_000 + Hub.Config.Timings.ExtraTimeEndRaid, token).ConfigureAwait(false);
     }
 
     // For pointer offsets that don't change per session are accessed frequently, so set these each time we start.
     private async Task InitializeSessionOffsets(CancellationToken token)
     {
-        Log("Almacenando en caché los offsets de la sesión...");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AlmacenandoEnCachLosOffsets_8508B2D9B9));
         OverworldOffset = await SwitchConnection.PointerAll(Offsets.OverworldPointer, token).ConfigureAwait(false);
     }
 
@@ -294,7 +294,7 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
             int code = Settings.GetRandomRaidCode();
             await HostRaidAsync(code, token).ConfigureAwait(false);
 
-            Log($"La incursión del anfitrión {encounterCount} ha finalizado.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LaIncursiDelAnfitriHa_DD8E1A672A, new object?[] { encounterCount }));
             Settings.AddCompletedRaids();
 
             await ResetGameAsync(token).ConfigureAwait(false);
@@ -359,7 +359,7 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
 
     private async Task ResetGameAsync(CancellationToken token)
     {
-        Log("Reiniciando la incursión reiniciando el juego");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ReiniciandoLaIncursiReiniciandoEl_C2644B70D3));
         await CloseGame(Hub.Config, token).ConfigureAwait(false);
 
         if (addFriends || deleteFriends)
@@ -369,6 +369,6 @@ public class RaidBotSWSH(PokeBotState Config, PokeTradeHub<PK8> Hub) : PokeRouti
         await InitializeSessionOffsets(token).ConfigureAwait(false);
 
         await EnsureConnectedToYComm(OverworldOffset, Hub.Config, token).ConfigureAwait(false);
-        Log("¡Reconectado a Y-Comm!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ReconectadoComm_D991BD65C1));
     }
 }

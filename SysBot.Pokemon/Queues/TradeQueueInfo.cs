@@ -291,7 +291,7 @@ public sealed record TradeQueueInfo<T>(PokeTradeHub<T> Hub)
     {
         lock (_sync)
         {
-            LogUtil.LogInfo(nameof(TradeQueueInfo<T>), $"Eliminando a {detail.Trade.Trainer.TrainerName}");
+            LogUtil.LogInfoLocalized(nameof(TradeQueueInfo<T>), global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Eliminando_5CBAE6FACA, new object?[] { detail.Trade.Trainer.TrainerName }));
             return UsersInQueue.Remove(detail);
         }
     }
@@ -312,8 +312,8 @@ public sealed record TradeQueueInfo<T>(PokeTradeHub<T> Hub)
                     // This prevents users from joining the queue multiple times
                     if (!allowMultiple)
                     {
-                        LogUtil.LogInfo(nameof(TradeQueueInfo<T>),
-                            $"Entrada duplicada bloqueada en la cola: El usuario {userID} ya tiene {existingEntries.Count} entrada(s) en la cola");
+                        LogUtil.LogInfoLocalized(nameof(TradeQueueInfo<T>),
+                            global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.EntradaDuplicadaBloqueadaEnLa_257B8F548F, new object?[] { userID, existingEntries.Count }));
                         return QueueResultAdd.AlreadyInQueue;
                     }
 
@@ -340,8 +340,8 @@ public sealed record TradeQueueInfo<T>(PokeTradeHub<T> Hub)
             {
                 var held = trade.Trade.TradeData.HeldItem;
                 var itemName = held > 0 ? GameInfo.GetStrings("en").Item[held] : "(ninguno)";
-                LogUtil.LogInfo(nameof(TradeQueueInfo<T>),
-                    $"Intercambio bloqueado para el usuario {userID}: el objeto '{itemName}' no está permitido");
+                LogUtil.LogInfoLocalized(nameof(TradeQueueInfo<T>),
+                    global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IntercambioBloqueadoParaElUsuario_609984BD9F, new object?[] { userID, itemName }));
                 return QueueResultAdd.NotAllowedItem;
             }
 
@@ -355,8 +355,8 @@ public sealed record TradeQueueInfo<T>(PokeTradeHub<T> Hub)
                         var held = trade.Trade.BatchTrades[i].HeldItem;
                         var itemName = held > 0 ? GameInfo.GetStrings("en").Item[held] : "(ninguno)";
                         var speciesName = GameInfo.Strings.Species[trade.Trade.BatchTrades[i].Species];
-                        LogUtil.LogInfo(nameof(TradeQueueInfo<T>),
-                            $"Intercambio por lote bloqueado para el usuario {userID}: el Pokémon #{i + 1} ({speciesName}) tiene el objeto '{itemName}', el cual no está permitido");
+                        LogUtil.LogInfoLocalized(nameof(TradeQueueInfo<T>),
+                            global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IntercambioPorLoteBloqueadoPara_87FC943B82, new object?[] { userID, i + 1, speciesName, itemName }));
                         return QueueResultAdd.NotAllowedItem;
                     }
                 }

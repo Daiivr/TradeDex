@@ -36,6 +36,13 @@ namespace SysBot.Base
             LastTime = DateTime.Now;
         }
 
+        public void LogLocalized(string message)
+        {
+            Connection.LogLocalized(message);
+            LastLogged = message;
+            LastTime = DateTime.Now;
+        }
+
         public abstract Task MainLoop(CancellationToken token);
 
         public abstract Task RebootAndStop(CancellationToken token);
@@ -57,7 +64,7 @@ namespace SysBot.Base
         public async Task RunAsync(CancellationToken token)
         {
             Connection.Connect();
-            Log("Initializing connection with console...");
+            LogLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.InitializingConnectionWithConsole_6170A2AF71));
             await InitialStartup(token).ConfigureAwait(false);
             await SetController(ControllerType.ProController, token);
             await MainLoop(token).ConfigureAwait(false);

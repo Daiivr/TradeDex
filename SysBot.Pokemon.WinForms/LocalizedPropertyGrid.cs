@@ -265,9 +265,9 @@ internal static class LocalizedPropertyGrid
 
     private sealed class LocalizedPropertyDescriptor(PropertyDescriptor parent) : PropertyDescriptor(parent)
     {
-        public override string DisplayName => LocalizeDisplayName(parent.DisplayName, parent.Name);
+        public override string DisplayName => parent.Attributes[typeof(ResourceDisplayNameAttribute)] is ResourceDisplayNameAttribute resource ? resource.DisplayName : LocalizeDisplayName(parent.DisplayName, parent.Name);
 
-        public override string Description => LocalizeDescription(parent.Description);
+        public override string Description => parent.Attributes[typeof(ResourceDescriptionAttribute)] is ResourceDescriptionAttribute resource ? resource.Description : LocalizeDescription(parent.Description);
 
         public override string Category => LocalizeCategory(parent.Category);
 

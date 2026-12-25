@@ -289,7 +289,7 @@ public static class QueueHelper<T> where T : PKM, new()
                 var embed = embedBuilder.Build();
                 if (embed == null)
                 {
-                    Console.WriteLine(AppLocalization.LocalizeRuntimeMessage("Error: Embed is null."));
+                    Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorEmbedIsNull_9CFB211642));
                     await context.Channel.SendMessageAsync(AppLocalization.Get(LocalizationKeys.DiscordTradeDetailsPrepareError));
                     return new TradeQueueResult(false);
                 }
@@ -930,7 +930,7 @@ public static class QueueHelper<T> where T : PKM, new()
 
                 if (!ballImageLoaded)
                 {
-                    Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Ball image could not be loaded: {ballImgUrl}"));
+                    Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.BallImageCouldNotBe_99A8C9CC9A, new object?[] { ballImgUrl }));
                 }
             }
         }
@@ -944,14 +944,14 @@ public static class QueueHelper<T> where T : PKM, new()
         using var speciesImage = await LoadImageFromUrl(speciesImageUrl);
         if (speciesImage == null)
         {
-            Console.WriteLine(AppLocalization.LocalizeRuntimeMessage("Species image could not be loaded."));
+            Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SpeciesImageCouldNotBe_643E5D133D));
             return (null, false);
         }
 
         var ballImage = await LoadImageFromUrl(ballImageUrl);
         if (ballImage == null)
         {
-            Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Ball image could not be loaded: {ballImageUrl}"));
+            Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.BallImageCouldNotBe_99A8C9CC9A, new object?[] { ballImageUrl }));
 #pragma warning disable CA1416 // Validate platform compatibility
             return ((System.Drawing.Image)speciesImage.Clone(), false);
 #pragma warning restore CA1416 // Validate platform compatibility
@@ -1022,14 +1022,14 @@ public static class QueueHelper<T> where T : PKM, new()
         HttpResponseMessage response = await client.GetAsync(url);
         if (!response.IsSuccessStatusCode)
         {
-            Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Failed to load image from {url}. Status code: {response.StatusCode}"));
+            Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToLoadImageFrom_E8F0765252, new object?[] { url, response.StatusCode }));
             return null;
         }
 
         Stream stream = await response.Content.ReadAsStreamAsync();
         if (stream == null || stream.Length == 0)
         {
-            Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"No data or empty stream received from {url}"));
+            Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NoDataOrEmptyStream_8949BABC33, new object?[] { url }));
             return null;
         }
 
@@ -1041,7 +1041,7 @@ public static class QueueHelper<T> where T : PKM, new()
         }
         catch (ArgumentException ex)
         {
-            Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Failed to create image from stream. URL: {url}, Exception: {ex}"));
+            Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToCreateImageFrom_A37EDCFAEE, new object?[] { url, ex }));
             return null;
         }
     }
@@ -1062,7 +1062,7 @@ public static class QueueHelper<T> where T : PKM, new()
             }
             catch (IOException ex)
             {
-                Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Error deleting file: {ex.Message}"));
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorDeletingFile_A564ADB3E9, new object?[] { ex.Message }));
             }
         }
     }
@@ -1127,7 +1127,7 @@ public static class QueueHelper<T> where T : PKM, new()
         }
         catch (Exception ex)
         {
-            Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Error processing image from {imagePath}. Error: {ex.Message}"));
+            Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorProcessingImageFromError_AD46FE8B28, new object?[] { imagePath, ex.Message }));
             return (255, 255, 255);
         }
     }

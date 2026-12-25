@@ -40,14 +40,14 @@ public class SlashEventModule<T> : InteractionModuleBase<SocketInteractionContex
         var eventData = SpecialRequestModule<T>.GetEventData(game);
         if (eventData == null)
         {
-            await FollowupAsync($"❌ Invalid generation or game: {game}", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InvalidGenerationOrGame_7F020105CF, new object?[] { game }), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
         var all = SpecialRequestModule<T>.GetFilteredEvents(eventData, species ?? string.Empty).ToArray();
         if (all.Length == 0)
         {
-            await FollowupAsync($"No events found for {game}{(string.IsNullOrWhiteSpace(species) ? string.Empty : $" matching '{species}'")}.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NoEventsFoundFor_1739BAB4A2, new object?[] { game, (string.IsNullOrWhiteSpace(species) ? string.Empty : $" matching '{species}'") }), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -55,8 +55,8 @@ public class SlashEventModule<T> : InteractionModuleBase<SocketInteractionContex
         page = Math.Clamp(page, 1, pageCount);
 
         var embed = new EmbedBuilder()
-            .WithTitle($"Available Events — {game.ToUpperInvariant()}")
-            .WithDescription($"Page {page} of {pageCount} · {all.Length} event(s)\nUse `/wondercard request game:{game} index:<number>` to queue one.")
+            .WithTitle(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AvailableEvents_24768BC22A, new object?[] { game.ToUpperInvariant() }))
+            .WithDescription(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PageOfEventUseWondercard_797C5860FD, new object?[] { page, pageCount, all.Length, game }))
             .WithColor(Color.Blue);
 
         foreach (var (index, info) in all.Skip((page - 1) * ItemsPerPage).Take(ItemsPerPage))
@@ -91,7 +91,7 @@ public class SlashEventModule<T> : InteractionModuleBase<SocketInteractionContex
         var pk = SpecialRequestModule<T>.ConvertEventToPKM(selected!);
         if (pk == null)
         {
-            await FollowupAsync("❌ That wondercard is not compatible with this bot's game.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThatWondercardIsNotCompatible_B18FF484DC), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -130,18 +130,18 @@ public class SlashEventModule<T> : InteractionModuleBase<SocketInteractionContex
         var pk = SpecialRequestModule<T>.ConvertEventToPKM(selected!, (byte?)language);
         if (pk == null)
         {
-            await FollowupAsync("❌ That wondercard is not compatible with this bot's game.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThatWondercardIsNotCompatible_B18FF484DC), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
         try
         {
             await Context.User.SendPKMAsync(pk).ConfigureAwait(false);
-            await FollowupAsync("✅ Sent to you by DM.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SentToYouByDm_AC34211902), ephemeral: true).ConfigureAwait(false);
         }
         catch (global::Discord.Net.HttpException)
         {
-            await FollowupAsync("❌ I couldn't DM you. Please check your **Server Privacy Settings** and try again.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldnDmYouPleaseCheck_6A57D74877), ephemeral: true).ConfigureAwait(false);
         }
     }
 

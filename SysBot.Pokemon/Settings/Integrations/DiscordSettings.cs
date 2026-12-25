@@ -72,66 +72,66 @@ public class DiscordSettings
         Custom
     }
 
-    [Category(Bot), TypeConverter(typeof(ExpandableObjectConverter)), DisplayName("Bot"), Description("Ajustes principales del bot de Discord.")]
+    [Category(Bot), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Bot_6FF6863018), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesPrincipalesDelBotDe_49AA8998E8)]
     [JsonIgnore]
     public BotSettingsCategory BotSettings => new(this);
 
-    [Category(Roles), TypeConverter(typeof(ExpandableObjectConverter)), DisplayName("Roles"), Description("Ajustes de roles que controlan acceso y prioridad en Discord.")]
+    [Category(Roles), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Roles_FBE9356DB3), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesDeRolesQueControlan_3786DA7DE3)]
     [JsonIgnore]
     public RoleSettingsCategory RoleSettings => new(this);
 
-    [Category(Channels), TypeConverter(typeof(ExpandableObjectConverter)), DisplayName("Canales"), Description("Ajustes de canales usados por el bot en Discord.")]
+    [Category(Channels), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Canales_64AFEEAB08), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesDeCanalesUsadosPor_9A6FBCB60C)]
     [JsonIgnore]
     public ChannelSettingsCategory ChannelSettings => new(this);
 
-    [Category(Emojis), TypeConverter(typeof(ExpandableObjectConverter)), DisplayName("Emojis"), Description("Ajustes de emojis usados por el bot en Discord.")]
+    [Category(Emojis), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Emojis_1EF0AA91B1), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesDeEmojisUsadosPor_77B39F3C45)]
     [JsonIgnore]
     public EmojiSettingsCategory EmojiSettings => new(this);
 
-    [Category(Moderation), TypeConverter(typeof(ExpandableObjectConverter)), DisplayName("Moderacion"), Description("Ajustes de listas negras, sudo y manejo de mensajes en Discord.")]
+    [Category(Moderation), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Moderacion_0F5C2895D4), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesDeListasNegrasSudo_5773625E5F)]
     [JsonIgnore]
     public ModerationSettingsCategory ModerationSettings => new(this);
 
-    [Browsable(false), Category(Bot), Description("Token de inicio de sesión del bot.")]
+    [Browsable(false), Category(Bot), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TokenDeInicioDeSesi_324086AE3E)]
     public string Token { get; set; } = string.Empty;
 
-    [Browsable(false), Category(Moderation), Description("Texto adicional para agregar al comienzo del Embed."), DisplayName("Texto adicional del embed")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TextoAdicionalParaAgregarAl_C8CC65001D), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.TextoAdicionalDelEmbed_1E15E86AAB)]
     public string[] AdditionalEmbedText { get; set; } = [];
 
-    [Browsable(false), Category(Moderation), Description("Deshabilitar esto eliminará la compatibilidad global con sudo.")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DeshabilitarEstoEliminarLaCompatibilidad_8514125A77)]
     public bool AllowGlobalSudo { get; set; } = true;
 
-    [Browsable(false), Category(Channels), Description("Canales que registrarán mensajes especiales, como anuncios."), DisplayName("Canales de Anuncios")]
+    [Browsable(false), Category(Channels), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesQueRegistrarMensajesEspeciales_D1C820CF4B), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesDeAnuncios_3870EB72EA)]
     public RemoteControlAccessList AnnouncementChannels { get; set; } = new();
 
-    [Browsable(false), Category(Channels), DisplayName("Canales de Registro de Abusos"), Description("Canales que registrarán los mensajes de abusos.")]
+    [Browsable(false), Category(Channels), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesDeRegistroDeAbusos_E6A8FB404E), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesQueRegistrarLosMensajes_20B75D556B)]
     public RemoteControlAccessList AbuseLogChannels { get; set; } = new();
 
-    [Browsable(false), Category(Channels), DisplayName("Ajustes de los Anuncios")]
+    [Browsable(false), Category(Channels), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesDeLosAnuncios_7C88B35B31)]
     public AnnouncementSettingsCategory AnnouncementSettings { get; set; } = new();
 
-    [Browsable(false), Category(Bot), Description("Indica el color del estado de presencia de Discord solo considerando los bots que son de tipo Trade.")]
+    [Browsable(false), Category(Bot), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IndicaElColorDelEstado_3C6A3EC4F6)]
     public bool BotColorStatusTradeOnly { get; set; } = true;
 
-    [Browsable(false), Category(Bot), Description("Enviará un estado embed para cuando el bot este online/offline a todos los canales incluidos en la lista blanca.")]
+    [Browsable(false), Category(Bot), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EnviarUnEstadoEmbedPara_656E707209)]
     public bool BotEmbedStatus { get; set; } = true;
 
-    [Browsable(false), Category(Bot), TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuraciones relacionadas con el estado del canal.")]
+    [Browsable(false), Category(Bot), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguracionesRelacionadasConElEstado_5787309260)]
     public ChannelStatusSettings ChannelStatusConfig { get; set; } = new();
 
-    [Browsable(false), Category(Bot), Description("Texto que se mostrara como estado personalizado del bot, junto al avatar."), DisplayName("Estado personalizado del bot")]
+    [Browsable(false), Category(Bot), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TextoQueSeMostraraComo_45736CB203), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EstadoPersonalizadoDelBot_1D5FAC5B90)]
     public string BotGameStatus { get; set; } = "Trading Pokémon";
 
-    [Category(Operation), Description("Habilita o deshabilita el sistema de XP para usuarios cuando usan comandos."), DisplayName("Sistema de XP")]
+    [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.HabilitaDeshabilitaElSistemaDe_4298009F1D), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.SistemaDeXp_12236D13F8)]
     public bool EnableXPSystem { get; set; } = false;
 
-    [Browsable(false), Category(Emojis), TypeConverter(typeof(ExpandableObjectConverter)), Description("Emojis que se usan en mensajes visibles de Discord. Si un valor se deja vacio, se usa el icono predeterminado."), DisplayName("Iconos de mensajes")]
+    [Browsable(false), Category(Emojis), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisQueSeUsanEn_F37F5FCCA6), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.IconosDeMensajes_7F7D40D9A3)]
     public MessageIconSettings MessageIcons { get; set; } = new();
 
     private List<Badge> _customBadgeEmojis = GetDefaultBadgeEmojis();
     private List<LeagueEmoji> _leagueEmojis = GetDefaultLeagueEmojis();
 
-    [Browsable(false), Category(Emojis), Description("Lista de emojis personalizados para insignias que se entregan al usuario luego de completar cierta cantidad de trades."), DisplayName("Insignias")]
+    [Browsable(false), Category(Emojis), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ListaDeEmojisPersonalizadosPara_7C1A62BA48), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Insignias_794EFF993F)]
     public List<Badge> CustomBadgeEmojis
     {
         get
@@ -146,7 +146,7 @@ public class DiscordSettings
         }
     }
 
-    [Browsable(false), Category(Emojis), Description("Lista de ligas del perfil segun el nivel de XP del usuario. Puedes usar emojis normales o emojis custom de Discord como <:bronze:1234567890>."), DisplayName("Ligas")]
+    [Browsable(false), Category(Emojis), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ListaDeLigasDelPerfil_ACA3589B52), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Ligas_16444D63C5)]
     public List<LeagueEmoji> LeagueEmojis
     {
         get
@@ -245,115 +245,115 @@ public class DiscordSettings
         return 99;
     }
 
-    [Browsable(false), Category(Bot), Description("Agregara un emoji online/offline al nombre del canal segun el estado actual. Solo canales en lista blanca."), DisplayName("Estado del canal")]
+    [Browsable(false), Category(Bot), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AgregaraUnEmojiOnlineOffline_31202DC9A2), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EstadoDelCanal_A8D08909FA)]
     public bool ChannelStatus { get; set; } = true;
 
-    [Browsable(false), Category(Channels), Description("Los canales con estos ID son los únicos canales donde el bot reconoce comandos.")]
+    [Browsable(false), Category(Channels), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosCanalesConEstosId_FC315B044F)]
     public RemoteControlAccessList ChannelWhitelist { get; set; } = new();
 
-    [Browsable(false), Category(Bot), Description("Prefijo de comando del bot.")]
+    [Browsable(false), Category(Bot), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.PrefijoDeComandoDelBot_39E93D3D1B)]
     public string CommandPrefix { get; set; } = "$";
 
-    [Browsable(false), Category(Bot), Description("Cuando esta en True, permite usar cualquiera de estos prefijos: $ ! . = % ~ - + , / ? * ^ < > ` ; :\nSi esta en False, vuelve al prefijo predeterminado con un mensaje indicando el prefijo correcto."), DisplayName("Permitir cualquier prefijo")]
+    [Browsable(false), Category(Bot), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstaEnTruePermite_D14EC4A56F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.PermitirCualquierPrefijo_39444A6F92)]
     public bool AllowAnyPrefix { get; set; } = false;
 
-    [Category(Bot), Description("ID opcional del servidor para registrar comandos slash inmediatamente."), DisplayName("Servidor de comandos slash")]
+    [Category(Bot), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdOpcionalDelServidorPara_19C1FE5B5C), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ServidorDeComandosSlash_2534856D9F)]
     public string SlashCommandGuildId { get; set; } = string.Empty;
 
-    [Category(Bot), Description("Permite comandos con una mención al bot cuando Discord no entrega el contenido de mensajes."), DisplayName("Permitir prefijo de mención")]
+    [Category(Bot), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.PermiteComandosConUnaMenci_15B36BEEA7), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.PermitirPrefijoDeMenci_15F54C74A1)]
     public bool AllowMentionPrefix { get; set; } = false;
 
-    [Category(Operation), Description("El bot puede responder con un conjunto de showdown en cualquier canal que el bot pueda ver, en lugar de solo los canales en los que el bot ha sido incluido en la lista blanca para ejecutarse. Haga esto solo si desea que el bot tenga más utilidad en canales que no son de bot.")]
+    [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ElBotPuedeResponderCon_172D6C303E)]
     public bool ConvertPKMReplyAnyChannel { get; set; } = false;
 
-    [Category(Operation), Description("El bot escucha los mensajes del canal para responder con un Showdown Set cada vez que se adjunta un archivo PKM (no con un comando).")]
+    [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ElBotEscuchaLosMensajes_2D3868A561)]
     public bool ConvertPKMToShowdownSet { get; set; } = true;
 
-    [Browsable(false), Category(Channels), Description("ID de usuario o de canal al que se reenviarán los DMs del bot. Déjalo vacío para desactivar."), DisplayName("Reenviar DMs")]
+    [Browsable(false), Category(Channels), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdDeUsuarioDeCanal_BF649286CF), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ReenviarDms_9EA3C4D97D)]
     public string UserDMsToBotForwarder { get; set; } = string.Empty;
 
-    [Browsable(false), Category(Moderation), Description("ID de usuario de Discord separados por comas que tendrán acceso sudo al Bot Hub."), DisplayName("Lista de Sudos Globales")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdDeUsuarioDeDiscord_783571F4E0), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ListaDeSudosGlobales_DBC225D945)]
     public RemoteControlAccessList GlobalSudoList { get; set; } = new();
 
-    [Browsable(false), Category(Moderation), Description("Mensaje personalizado con el que el bot responderá cuando un usuario lo salude. Utilice formato de cadena para mencionar al usuario en la respuesta.")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MensajePersonalizadoConElQue_8640091828)]
     public string HelloResponse { get; set; } = "Hi {0}!";
 
-    [Browsable(false), Category(Channels), Description("ID de canal que harán eco de los datos del bot de registro."), DisplayName("Canales de Registros")]
+    [Browsable(false), Category(Channels), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdDeCanalQueHar_077CED6F7A), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesDeRegistros_4518CFDC43)]
     public RemoteControlAccessList LoggingChannels { get; set; } = new();
 
-    [Category(Operation), TypeConverter(typeof(ExpandableObjectConverter)), Description("Opciones extras sobre el stream del host."), DisplayName("Opciones del Stream")]
+    [Category(Operation), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.OpcionesExtrasSobreElStream_42FF0AC728), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.OpcionesDelStream_541ACE95EE)]
     public StreamOptions Stream { get; set; } = new();
 
-    [Category(Operation), TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuracion de donaciones."), DisplayName("Opciones de Donacion")]
+    [Category(Operation), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguracionDeDonaciones_5A9F78C473), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.OpcionesDeDonacion_2C3733D9BD)]
     public DonationOptions Donation { get; set; } = new();
 
-    [Browsable(false), Category(Moderation), Description("Lista de módulos que no se cargarán cuando se inicie el bot (separados por comas).")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ListaDeDulosQueNo_C336714865)]
     public string ModuleBlacklist { get; set; } = string.Empty;
 
-    [Browsable(false), Category(Emojis), Description("Emoji personalizado para usar cuando el bot está offline.")]
+    [Browsable(false), Category(Emojis), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiPersonalizadoParaUsarCuando_238F94FE03)]
     public string OfflineEmoji { get; set; } = "❌";
 
-    [Browsable(false), Category(Emojis), Description("Emoji personalizado para usar cuando el bot está online.")]
+    [Browsable(false), Category(Emojis), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiPersonalizadoParaUsarCuando_1515567A0C)]
     public string OnlineEmoji { get; set; } = "✅";
 
-    [Browsable(false), Category(Moderation), Description("Responde a los usuarios si no se les permite utilizar un comando determinado en el canal. Cuando es falso, el bot los ignorará silenciosamente.")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RespondeLosUsuariosSiNo_74E813A242)]
     public bool ReplyCannotUseCommandInChannel { get; set; } = true;
 
-    [Browsable(false), Category(Moderation), Description("Enviará una respuesta aleatoria a un usuario que agradezca al bot.")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EnviarUnaRespuestaAleatoriaUn_B015213B21)]
     public bool ReplyToThanks { get; set; } = false;
 
-    [Browsable(false), Category(Moderation), Description("Devuelve al usuario los archivos PKM de Pokémon mostrados en el intercambio.")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DevuelveAlUsuarioLosArchivos_6FD4CA7DE9)]
     public bool ReturnPKMs { get; set; } = true;
 
-    [Browsable(false), Category(Moderation), Description("Cuando esta habilitado, el bot eliminara automaticamente mensajes de error y comandos de usuario despues de un retraso. Deshabilitalo para conservar todos los mensajes permanentemente."), DisplayName("Eliminacion de mensajes")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstaHabilitadoElBot_2C0AC02FA7), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EliminacionDeMensajes_F1224F1C92)]
     public bool MessageDeletionEnabled { get; set; } = true;
 
-    [Browsable(false), Category(Moderation), Description("Numero de segundos a esperar antes de eliminar mensajes de error/respuesta del bot. Solo aplica si MessageDeletionEnabled esta en true."), DisplayName("Retraso para eliminar mensajes")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.NumeroDeSegundosEsperarAntes_A492D10185), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.RetrasoParaEliminarMensajes_38D7F4FD7C)]
     public int ErrorMessageDeleteDelaySeconds { get; set; } = 10;
 
-    [Browsable(false), Category(Moderation), Description("Cuando esta habilitado, los mensajes de comandos del usuario se eliminaran junto con las respuestas del bot. Deshabilitalo para mantener visibles los comandos."), DisplayName("Eliminar comandos de usuario")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstaHabilitadoLosMensajes_DF760BBA75), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EliminarComandosDeUsuario_CE1BBD04B5)]
     public bool DeleteUserCommandMessages { get; set; } = true;
 
-    [Browsable(false), Category(Roles), Description("Los usuarios con este rol pueden ingresar a la cola de clonación.")]
+    [Browsable(false), Category(Roles), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_101D734256)]
     public RemoteControlAccessList RoleCanClone { get; set; } = new() { AllowIfEmpty = true };
 
-    [Browsable(false), Category(Roles), Description("Los usuarios con esta función pueden ingresar a la cola de Dump.")]
+    [Browsable(false), Category(Roles), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEstaFunci_0783BE30A1)]
     public RemoteControlAccessList RoleCanDump { get; set; } = new() { AllowIfEmpty = true };
 
-    [Browsable(false), Category(Roles), Description("Los usuarios con este rol pueden ingresar a la cola Fix OT.")]
+    [Browsable(false), Category(Roles), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_5AF45DECD5)]
     public RemoteControlAccessList RoleCanFixOT { get; set; } = new() { AllowIfEmpty = true };
 
-    [Browsable(false), Category(Roles), Description("Los usuarios con este rol pueden ingresar a la cola de verificación de semillas/solicitudes especiales.")]
+    [Browsable(false), Category(Roles), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_C5EF41D906)]
     public RemoteControlAccessList RoleCanSeedCheckorSpecialRequest { get; set; } = new() { AllowIfEmpty = true };
 
-    [Browsable(false), Category(Roles), Description("Los usuarios con este rol pueden ingresar a la cola de Trade.")]
+    [Browsable(false), Category(Roles), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_36ABE71641)]
     public RemoteControlAccessList RoleCanTrade { get; set; } = new() { AllowIfEmpty = true };
 
-    [Browsable(false), Category(Roles), Description("Los usuarios con este rol pueden utilizar las funciones Trade adicionales.")]
+    [Browsable(false), Category(Roles), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_A5CBAE53E3)]
     public RemoteControlAccessList RoleCanTradePlus { get; set; } = new() { AllowIfEmpty = true };
 
-    [Browsable(false), Category(Roles), Description("Los usuarios con este rol pueden unirse a la cola con una mejor posición.")]
+    [Browsable(false), Category(Roles), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_13F89D8651)]
     public RemoteControlAccessList RoleFavored { get; set; } = new() { AllowIfEmpty = false };
 
     // Whitelists
-    [Browsable(false), Category(Roles), Description("Los usuarios con este rol pueden controlar de forma remota la consola (si la ejecutan como Remote Control Bot).")]
+    [Browsable(false), Category(Roles), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_F02E018A6A)]
     public RemoteControlAccessList RoleRemoteControl { get; set; } = new() { AllowIfEmpty = false };
 
-    [Browsable(false), Category(Roles), Description("Los usuarios con este rol pueden omitir las restricciones de comandos.")]
+    [Browsable(false), Category(Roles), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_AF46D88E56)]
     public RemoteControlAccessList RoleSudo { get; set; } = new() { AllowIfEmpty = false };
 
     // Operation
-    [Browsable(false), Category(Moderation), Description("Los servidores con estos ID no podrán utilizar el bot abandonará el servidor.")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosServidoresConEstosId_DD3AF777DB)]
     public RemoteControlAccessList ServerBlacklist { get; set; } = new() { AllowIfEmpty = false };
 
-    [Browsable(false), Category(Channels), Description("Canales de registro que registrarán mensajes de inicio de operaciones.")]
+    [Browsable(false), Category(Channels), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesDeRegistroQueRegistrar_D8147B28A4)]
     public RemoteControlAccessList TradeStartingChannels { get; set; } = new();
 
-    [Browsable(false), Category(Channels), Description("Canal que registrara informacion detallada de errores de trade, incluyendo solicitudes del usuario y razones de fallo."), DisplayName("Canal de log completo de errores de trade")]
+    [Browsable(false), Category(Channels), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalQueRegistraraInformacionDetallada_B71D7EB5BF), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalDeLogCompletoDe_F0E753F0CD)]
     public RemoteControlAccessList FullTradeErrorLogChannels { get; set; } = new();
 
     // Startup
-    [Browsable(false), Category(Moderation), Description("Los usuarios con estos ID de usuario no pueden utilizar el bot.")]
+    [Browsable(false), Category(Moderation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEstosId_377B1E3046)]
     public RemoteControlAccessList UserBlacklist { get; set; } = new();
 
     public override string ToString() => "Configuración de integración de Discord";
@@ -362,56 +362,56 @@ public class DiscordSettings
     {
         public override string ToString() => "Ajustes del bot";
 
-        [Description("Token de inicio de sesión del bot.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TokenDeInicioDeSesi_324086AE3E)]
         public string Token
         {
             get => settings.Token;
             set => settings.Token = value;
         }
 
-        [Description("Prefijo de comando del bot.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.PrefijoDeComandoDelBot_39E93D3D1B)]
         public string CommandPrefix
         {
             get => settings.CommandPrefix;
             set => settings.CommandPrefix = value;
         }
 
-        [Description("Cuando esta en True, permite usar cualquiera de estos prefijos: $ ! . = % ~ - + , / ? * ^ < > ` ; :\nSi esta en False, vuelve al prefijo predeterminado con un mensaje indicando el prefijo correcto."), DisplayName("Permitir cualquier prefijo")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstaEnTruePermite_D14EC4A56F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.PermitirCualquierPrefijo_39444A6F92)]
         public bool AllowAnyPrefix
         {
             get => settings.AllowAnyPrefix;
             set => settings.AllowAnyPrefix = value;
         }
 
-        [Description("Texto que se mostrara como estado personalizado del bot, junto al avatar."), DisplayName("Estado personalizado del bot")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TextoQueSeMostraraComo_45736CB203), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EstadoPersonalizadoDelBot_1D5FAC5B90)]
         public string BotGameStatus
         {
             get => settings.BotGameStatus;
             set => settings.BotGameStatus = value;
         }
 
-        [Description("Enviará un estado embed para cuando el bot este online/offline a todos los canales incluidos en la lista blanca.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EnviarUnEstadoEmbedPara_656E707209)]
         public bool BotEmbedStatus
         {
             get => settings.BotEmbedStatus;
             set => settings.BotEmbedStatus = value;
         }
 
-        [Description("Indica el color del estado de presencia de Discord solo considerando los bots que son de tipo Trade.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IndicaElColorDelEstado_3C6A3EC4F6)]
         public bool BotColorStatusTradeOnly
         {
             get => settings.BotColorStatusTradeOnly;
             set => settings.BotColorStatusTradeOnly = value;
         }
 
-        [Description("Agregara un emoji online/offline al nombre del canal segun el estado actual. Solo canales en lista blanca."), DisplayName("Estado del canal")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AgregaraUnEmojiOnlineOffline_31202DC9A2), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EstadoDelCanal_A8D08909FA)]
         public bool ChannelStatus
         {
             get => settings.ChannelStatus;
             set => settings.ChannelStatus = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuraciones relacionadas con el estado del canal.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguracionesRelacionadasConElEstado_5787309260)]
         public ChannelStatusSettings ChannelStatusConfig
         {
             get => settings.ChannelStatusConfig;
@@ -424,63 +424,63 @@ public class DiscordSettings
     {
         public override string ToString() => "Ajustes de roles";
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los usuarios con este rol pueden ingresar a la cola de clonación.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_101D734256)]
         public RemoteControlAccessList RoleCanClone
         {
             get => settings.RoleCanClone;
             set => settings.RoleCanClone = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los usuarios con esta función pueden ingresar a la cola de Dump.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEstaFunci_0783BE30A1)]
         public RemoteControlAccessList RoleCanDump
         {
             get => settings.RoleCanDump;
             set => settings.RoleCanDump = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los usuarios con este rol pueden ingresar a la cola Fix OT.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_5AF45DECD5)]
         public RemoteControlAccessList RoleCanFixOT
         {
             get => settings.RoleCanFixOT;
             set => settings.RoleCanFixOT = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los usuarios con este rol pueden ingresar a la cola de verificación de semillas/solicitudes especiales.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_C5EF41D906)]
         public RemoteControlAccessList RoleCanSeedCheckorSpecialRequest
         {
             get => settings.RoleCanSeedCheckorSpecialRequest;
             set => settings.RoleCanSeedCheckorSpecialRequest = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los usuarios con este rol pueden ingresar a la cola de Trade.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_36ABE71641)]
         public RemoteControlAccessList RoleCanTrade
         {
             get => settings.RoleCanTrade;
             set => settings.RoleCanTrade = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los usuarios con este rol pueden utilizar las funciones Trade adicionales.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_A5CBAE53E3)]
         public RemoteControlAccessList RoleCanTradePlus
         {
             get => settings.RoleCanTradePlus;
             set => settings.RoleCanTradePlus = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los usuarios con este rol pueden unirse a la cola con una mejor posición.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_13F89D8651)]
         public RemoteControlAccessList RoleFavored
         {
             get => settings.RoleFavored;
             set => settings.RoleFavored = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los usuarios con este rol pueden controlar de forma remota la consola (si la ejecutan como Remote Control Bot).")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_F02E018A6A)]
         public RemoteControlAccessList RoleRemoteControl
         {
             get => settings.RoleRemoteControl;
             set => settings.RoleRemoteControl = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los usuarios con este rol pueden omitir las restricciones de comandos.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEsteRol_AF46D88E56)]
         public RemoteControlAccessList RoleSudo
         {
             get => settings.RoleSudo;
@@ -492,56 +492,56 @@ public class DiscordSettings
     {
         public override string ToString() => "Ajustes de canales";
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Canales que registrarán mensajes especiales, como anuncios."), DisplayName("Canales de Anuncios")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesQueRegistrarMensajesEspeciales_D1C820CF4B), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesDeAnuncios_3870EB72EA)]
         public RemoteControlAccessList AnnouncementChannels
         {
             get => settings.AnnouncementChannels;
             set => settings.AnnouncementChannels = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), DisplayName("Canales de Registro de Abusos"), Description("Canales que registrarán los mensajes de abusos.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesDeRegistroDeAbusos_E6A8FB404E), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesQueRegistrarLosMensajes_20B75D556B)]
         public RemoteControlAccessList AbuseLogChannels
         {
             get => settings.AbuseLogChannels;
             set => settings.AbuseLogChannels = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), DisplayName("Ajustes de los Anuncios")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesDeLosAnuncios_7C88B35B31)]
         public AnnouncementSettingsCategory AnnouncementSettings
         {
             get => settings.AnnouncementSettings;
             set => settings.AnnouncementSettings = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los canales con estos ID son los únicos canales donde el bot reconoce comandos.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosCanalesConEstosId_FC315B044F)]
         public RemoteControlAccessList ChannelWhitelist
         {
             get => settings.ChannelWhitelist;
             set => settings.ChannelWhitelist = value;
         }
 
-        [Description("ID de usuario o de canal al que se reenviarán los DMs del bot. Déjalo vacío para desactivar."), DisplayName("Reenviar DMs")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdDeUsuarioDeCanal_BF649286CF), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ReenviarDms_9EA3C4D97D)]
         public string UserDMsToBotForwarder
         {
             get => settings.UserDMsToBotForwarder;
             set => settings.UserDMsToBotForwarder = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("ID de canal que harán eco de los datos del bot de registro."), DisplayName("Canales de Registros")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdDeCanalQueHar_077CED6F7A), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesDeRegistros_4518CFDC43)]
         public RemoteControlAccessList LoggingChannels
         {
             get => settings.LoggingChannels;
             set => settings.LoggingChannels = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Canales de registro que registrarán mensajes de inicio de operaciones.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalesDeRegistroQueRegistrar_D8147B28A4)]
         public RemoteControlAccessList TradeStartingChannels
         {
             get => settings.TradeStartingChannels;
             set => settings.TradeStartingChannels = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Canal que registrara informacion detallada de errores de trade, incluyendo solicitudes del usuario y razones de fallo."), DisplayName("Canal de log completo de errores de trade")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalQueRegistraraInformacionDetallada_B71D7EB5BF), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CanalDeLogCompletoDe_F0E753F0CD)]
         public RemoteControlAccessList FullTradeErrorLogChannels
         {
             get => settings.FullTradeErrorLogChannels;
@@ -553,35 +553,35 @@ public class DiscordSettings
     {
         public override string ToString() => "Ajustes de emojis";
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Emojis que se usan en mensajes visibles de Discord. Si un valor se deja vacio, se usa el icono predeterminado."), DisplayName("Iconos de mensajes")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisQueSeUsanEn_F37F5FCCA6), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.IconosDeMensajes_7F7D40D9A3)]
         public MessageIconSettings MessageIcons
         {
             get => settings.MessageIcons;
             set => settings.MessageIcons = value;
         }
 
-        [Description("Lista de emojis personalizados para insignias que se entregan al usuario luego de completar cierta cantidad de trades."), DisplayName("Insignias")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ListaDeEmojisPersonalizadosPara_7C1A62BA48), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Insignias_794EFF993F)]
         public List<Badge> CustomBadgeEmojis
         {
             get => settings.CustomBadgeEmojis;
             set => settings.CustomBadgeEmojis = value;
         }
 
-        [Description("Lista de ligas del perfil segun el nivel de XP del usuario. Puedes usar emojis normales o emojis custom de Discord como <:bronze:1234567890>."), DisplayName("Ligas")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ListaDeLigasDelPerfil_ACA3589B52), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Ligas_16444D63C5)]
         public List<LeagueEmoji> LeagueEmojis
         {
             get => settings.LeagueEmojis;
             set => settings.LeagueEmojis = value;
         }
 
-        [Description("Emoji personalizado para usar cuando el bot está offline.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiPersonalizadoParaUsarCuando_238F94FE03)]
         public string OfflineEmoji
         {
             get => settings.OfflineEmoji;
             set => settings.OfflineEmoji = value;
         }
 
-        [Description("Emoji personalizado para usar cuando el bot está online.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiPersonalizadoParaUsarCuando_1515567A0C)]
         public string OnlineEmoji
         {
             get => settings.OnlineEmoji;
@@ -593,91 +593,91 @@ public class DiscordSettings
     {
         public override string ToString() => "Ajustes de moderacion";
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los servidores con estos ID no podrán utilizar el bot abandonará el servidor.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosServidoresConEstosId_DD3AF777DB)]
         public RemoteControlAccessList ServerBlacklist
         {
             get => settings.ServerBlacklist;
             set => settings.ServerBlacklist = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("Los usuarios con estos ID de usuario no pueden utilizar el bot.")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEstosId_377B1E3046)]
         public RemoteControlAccessList UserBlacklist
         {
             get => settings.UserBlacklist;
             set => settings.UserBlacklist = value;
         }
 
-        [Description("Lista de módulos que no se cargarán cuando se inicie el bot (separados por comas).")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ListaDeDulosQueNo_C336714865)]
         public string ModuleBlacklist
         {
             get => settings.ModuleBlacklist;
             set => settings.ModuleBlacklist = value;
         }
 
-        [Description("Deshabilitar esto eliminará la compatibilidad global con sudo.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DeshabilitarEstoEliminarLaCompatibilidad_8514125A77)]
         public bool AllowGlobalSudo
         {
             get => settings.AllowGlobalSudo;
             set => settings.AllowGlobalSudo = value;
         }
 
-        [TypeConverter(typeof(ExpandableObjectConverter)), Description("ID de usuario de Discord separados por comas que tendrán acceso sudo al Bot Hub."), DisplayName("Lista de Sudos Globales")]
+        [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdDeUsuarioDeDiscord_783571F4E0), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ListaDeSudosGlobales_DBC225D945)]
         public RemoteControlAccessList GlobalSudoList
         {
             get => settings.GlobalSudoList;
             set => settings.GlobalSudoList = value;
         }
 
-        [Description("Texto adicional para agregar al comienzo del Embed."), DisplayName("Texto adicional del embed")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TextoAdicionalParaAgregarAl_C8CC65001D), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.TextoAdicionalDelEmbed_1E15E86AAB)]
         public string[] AdditionalEmbedText
         {
             get => settings.AdditionalEmbedText;
             set => settings.AdditionalEmbedText = value;
         }
 
-        [Description("Mensaje personalizado con el que el bot responderá cuando un usuario lo salude. Utilice formato de cadena para mencionar al usuario en la respuesta.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MensajePersonalizadoConElQue_8640091828)]
         public string HelloResponse
         {
             get => settings.HelloResponse;
             set => settings.HelloResponse = value;
         }
 
-        [Description("Responde a los usuarios si no se les permite utilizar un comando determinado en el canal. Cuando es falso, el bot los ignorará silenciosamente.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.RespondeLosUsuariosSiNo_74E813A242)]
         public bool ReplyCannotUseCommandInChannel
         {
             get => settings.ReplyCannotUseCommandInChannel;
             set => settings.ReplyCannotUseCommandInChannel = value;
         }
 
-        [Description("Enviará una respuesta aleatoria a un usuario que agradezca al bot.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EnviarUnaRespuestaAleatoriaUn_B015213B21)]
         public bool ReplyToThanks
         {
             get => settings.ReplyToThanks;
             set => settings.ReplyToThanks = value;
         }
 
-        [Description("Devuelve al usuario los archivos PKM de Pokémon mostrados en el intercambio.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DevuelveAlUsuarioLosArchivos_6FD4CA7DE9)]
         public bool ReturnPKMs
         {
             get => settings.ReturnPKMs;
             set => settings.ReturnPKMs = value;
         }
 
-        [Description("Cuando esta habilitado, el bot eliminara automaticamente mensajes de error y comandos de usuario despues de un retraso. Deshabilitalo para conservar todos los mensajes permanentemente."), DisplayName("Eliminacion de mensajes")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstaHabilitadoElBot_2C0AC02FA7), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EliminacionDeMensajes_F1224F1C92)]
         public bool MessageDeletionEnabled
         {
             get => settings.MessageDeletionEnabled;
             set => settings.MessageDeletionEnabled = value;
         }
 
-        [Description("Numero de segundos a esperar antes de eliminar mensajes de error/respuesta del bot. Solo aplica si MessageDeletionEnabled esta en true."), DisplayName("Retraso para eliminar mensajes")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.NumeroDeSegundosEsperarAntes_A492D10185), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.RetrasoParaEliminarMensajes_38D7F4FD7C)]
         public int ErrorMessageDeleteDelaySeconds
         {
             get => settings.ErrorMessageDeleteDelaySeconds;
             set => settings.ErrorMessageDeleteDelaySeconds = value;
         }
 
-        [Description("Cuando esta habilitado, los mensajes de comandos del usuario se eliminaran junto con las respuestas del bot. Deshabilitalo para mantener visibles los comandos."), DisplayName("Eliminar comandos de usuario")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstaHabilitadoLosMensajes_DF760BBA75), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EliminarComandosDeUsuario_CE1BBD04B5)]
         public bool DeleteUserCommandMessages
         {
             get => settings.DeleteUserCommandMessages;
@@ -689,13 +689,13 @@ public class DiscordSettings
     {
         public override string ToString() => "Configuraciones relacionadas con el estado del canal.";
 
-        [Description("Añade emoji online/offline al nombre del canal en funcion de su estado actual. Solo canales en lista blanca."), DisplayName("Activar el estado del canal")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AdeEmojiOnlineOfflineAl_83CC98F6D7), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ActivarElEstadoDelCanal_BD94ED68C7)]
         public bool EnableChannelStatus { get; set; } = false;
 
-        [Description("Emoji personalizado para usar cuando el bot esta online.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiPersonalizadoParaUsarCuando_8636E66D02)]
         public string OnlineEmoji { get; set; } = "✅";
 
-        [Description("Emoji personalizado para usar cuando el bot esta offline.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiPersonalizadoParaUsarCuando_A27CF4D9BD)]
         public string OfflineEmoji { get; set; } = "❌";
     }
 
@@ -709,19 +709,19 @@ public class DiscordSettings
 
         public override string ToString() => "Iconos de mensajes";
 
-        [Description("Emoji usado para avisos o advertencias.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiUsadoParaAvisosAdvertencias_2A90BD2F24)]
         public string Warning { get; set; } = DefaultWarning;
 
-        [Description("Emoji usado para acciones exitosas.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiUsadoParaAccionesExitosas_783B686365)]
         public string Success { get; set; } = DefaultSuccess;
 
-        [Description("Emoji usado para errores o acciones fallidas.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiUsadoParaErroresAcciones_4A0241C055)]
         public string Error { get; set; } = DefaultError;
 
-        [Description("Emoji usado cuando se envia o intenta enviar un mensaje directo.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiUsadoCuandoSeEnvia_14A5AF67D4)]
         public string DirectMessage { get; set; } = DefaultDirectMessage;
 
-        [Description("Emoji usado para esperas, expiraciones o temporizadores.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiUsadoParaEsperasExpiraciones_5A00E1B4D0)]
         public string Waiting { get; set; } = DefaultWaiting;
 
         [JsonIgnore, Browsable(false)]
@@ -747,10 +747,10 @@ public class DiscordSettings
     {
         public override string ToString() => "(Collection)";
 
-        [Category(Operation), Description("Enlace de transmision."), DisplayName("Link al Stream")]
+        [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EnlaceDeTransmision_E2F5003668), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.LinkAlStream_575F80000C)]
         public string StreamLink { get; set; } = string.Empty;
 
-        [Category(Operation), Description("Opcion de icono para la transmision."), DisplayName("Icono de la plataforma de Stream")]
+        [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.OpcionDeIconoParaLa_FA28BA2929), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.IconoDeLaPlataformaDe_4905F4D1E9)]
         public StreamIconOption StreamIcon { get; set; } = StreamIconOption.Twitch;
 
         public static readonly Dictionary<StreamIconOption, string> StreamIconUrls = new()
@@ -767,23 +767,23 @@ public class DiscordSettings
     {
         public override string ToString() => "(Collection)";
 
-        [Category(Operation), Description("Enlace de donacion."), DisplayName("Link para Donaciones")]
+        [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EnlaceDeDonacion_5608239CEC), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.LinkParaDonaciones_3315615082)]
         public string DonationLink { get; set; } = string.Empty;
 
-        [Category(Operation), TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuracion de la barra de progreso."), DisplayName("Configuracion Extra")]
+        [Category(Operation), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguracionDeLaBarraDe_8B59BCEB34), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguracionExtra_0C211C6BBF)]
         public ProgressBarSettings ProgressBar { get; set; } = new();
 
         public class ProgressBarSettings
         {
             public override string ToString() => "(Configuracion de Barra de Donaciones)";
 
-            [Category(Operation), Description("Activa o desactiva la barra de progreso de donaciones."), DisplayName("Mostrar Barra de Progreso")]
+            [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ActivaDesactivaLaBarraDe_5E3EC01B9E), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarBarraDeProgreso_F12FE1B54E)]
             public bool ShowProgressBar { get; set; } = false;
 
-            [Category(Operation), Description("Meta de donacion."), DisplayName("Meta de Donaciones")]
+            [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MetaDeDonacion_43B18B885B), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MetaDeDonaciones_363EF2E52A)]
             public string DonationGoal { get; set; } = string.Empty;
 
-            [Category(Operation), Description("Donaciones actuales."), DisplayName("Donaciones Actuales")]
+            [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DonacionesActuales_F9A09933CB), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.DonacionesActuales_E03279A891)]
             public string DonationCurrent { get; set; } = string.Empty;
         }
     }
@@ -793,16 +793,16 @@ public class DiscordSettings
     {
         public EmbedColorOption AnnouncementEmbedColor { get; set; } = EmbedColorOption.Purple;
 
-        [Category("Embed Settings"), Description("Opción de miniatura para anuncios.")]
+        [Category("Embed Settings"), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.OpciDeMiniaturaParaAnuncios_C0C1FA4E5C)]
         public ThumbnailOption AnnouncementThumbnailOption { get; set; } = ThumbnailOption.Gengar;
 
-        [Category("Embed Settings"), Description("URL en miniatura personalizada para anuncios.")]
+        [Category("Embed Settings"), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.UrlEnMiniaturaPersonalizadaPara_09E6AA7593)]
         public string CustomAnnouncementThumbnailUrl { get; set; } = string.Empty;
 
-        [Category("Embed Settings"), Description("Habilite la selección aleatoria de colores para los anuncios.")]
+        [Category("Embed Settings"), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.HabiliteLaSelecciAleatoriaDe_DE8E1F195A)]
         public bool RandomAnnouncementColor { get; set; } = false;
 
-        [Category("Embed Settings"), Description("Habilite la selección aleatoria de miniaturas para anuncios.")]
+        [Category("Embed Settings"), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.HabiliteLaSelecciAleatoriaDe_A26018A107)]
         public bool RandomAnnouncementThumbnail { get; set; } = false;
 
         public override string ToString() => "Configuración de anuncios";

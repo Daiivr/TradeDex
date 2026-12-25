@@ -91,6 +91,10 @@ public abstract class SwitchUSB : IConsoleConnection
         }
     }
 
+    public void LogLocalized(string message) => LogUtil.LogInfoLocalized(Label, message);
+    public void LogInfoLocalized(string message) => LogUtil.LogInfoLocalized(Label, message);
+    public void LogErrorLocalized(string message) => LogUtil.LogErrorLocalized(Label, message);
+
     public void Log(string message) => LogInfo(message);
 
     public void LogError(string message) => LogUtil.LogError(Label, message);
@@ -144,7 +148,7 @@ public abstract class SwitchUSB : IConsoleConnection
                 var ec = reader.Read(buffer, transfSize, Math.Min(reader.ReadBufferSize, size - transfSize), 5000, out int lenVal);
                 if (ec != ErrorCode.None)
                 {
-                    LogError($"Error while getting screenshot: {UsbDevice.LastErrorString}");
+                    LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.ErrorWhileGettingScreenshot_075FA8688B, new object?[] { UsbDevice.LastErrorString }));
                     Disconnect();
                     break;
                 }

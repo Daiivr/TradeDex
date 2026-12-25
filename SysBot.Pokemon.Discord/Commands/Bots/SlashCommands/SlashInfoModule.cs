@@ -32,7 +32,7 @@ public class SlashInfoModule<T> : InteractionModuleBase<SocketInteractionContext
             Description = "TradeDex",
         };
 
-        builder.AddField("Info",
+        builder.AddField(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Info_DE956843A5),
             $"- {Format.Bold("Owner")}: {app.Owner} ({app.Owner.Id})\n" +
             $"- {Format.Bold("Original Repo")}: [SysBot.Net](https://github.com/kwsch/SysBot.NET)\n" +
             $"- {Format.Bold("This Bot")}: [TradeDex](https://github.com/Daiivr/TradeDex)\n" +
@@ -45,13 +45,13 @@ public class SlashInfoModule<T> : InteractionModuleBase<SocketInteractionContext
             $"- {Format.Bold("Core & ALM Version")}: {InfoModule.GetVersionInfo("PKHeX.Core")}\n" +
             $"- {Format.Bold("Contributers")}: Kaphotics, hexbyt3, Secludedly\n");
 
-        builder.AddField("Stats",
+        builder.AddField(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Stats_6A4C20F7BA),
             $"- {Format.Bold("Heap Size")}: {InfoModule.GetHeapSize()}MiB\n" +
             $"- {Format.Bold("Servers")}: {Context.Client.Guilds.Count}\n" +
             $"- {Format.Bold("Channels")}: {Context.Client.Guilds.Sum(g => g.Channels.Count)}\n" +
             $"- {Format.Bold("Users")}: {Context.Client.Guilds.Sum(g => g.MemberCount)}\n");
 
-        await FollowupAsync("Here's some info about me!", embed: builder.Build(), ephemeral: true).ConfigureAwait(false);
+        await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.HereSomeInfoAboutMe_9434D7880F), embed: builder.Build(), ephemeral: true).ConfigureAwait(false);
     }
 
     [SlashCommand("help", "List every slash command this bot offers.")]
@@ -63,10 +63,10 @@ public class SlashInfoModule<T> : InteractionModuleBase<SocketInteractionContext
         var commands = DiscoverCommands();
 
         var embed = new EmbedBuilder()
-            .WithTitle("TradeDex — Slash Commands")
-            .WithDescription($"{commands.Sum(g => g.Value.Count)} commands available. Type `/` in the message box to browse them with descriptions and autocomplete.")
+            .WithTitle(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TradedexSlashCommands_1C41E16F05))
+            .WithDescription(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CommandsAvailableTypeInThe_BE09C1ACE8, new object?[] { commands.Sum(g => g.Value.Count) }))
             .WithColor(new Color(114, 137, 218))
-            .WithFooter($"TradeDex {TradeBot.Version} · some commands require a role or are staff-only");
+            .WithFooter(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TradedexSomeCommandsRequireRole_9924C5D081, new object?[] { TradeBot.Version }));
 
         foreach (var group in commands.OrderBy(g => CategoryRank(g.Key)).ThenBy(g => g.Key, StringComparer.OrdinalIgnoreCase))
         {

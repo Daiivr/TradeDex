@@ -6,6 +6,8 @@ using System.Reflection;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using SysBot.Pokemon.Localization;
+using SysBot.Base;
+using System.Resources;
 using Xunit;
 
 namespace SysBot.Tests;
@@ -21,6 +23,7 @@ public class ResourceLocalizationTests : IDisposable
     {
         var keys = typeof(LocalizationKeys).GetFields(BindingFlags.Public | BindingFlags.Static)
             .Concat(typeof(TwitchLocalizationKeys).GetFields(BindingFlags.Public | BindingFlags.Static))
+            .Concat(typeof(UserMessageKeys).GetFields(BindingFlags.Public | BindingFlags.Static))
             .Where(f => f.IsLiteral && f.FieldType == typeof(string))
             .Select(f => (string)f.GetRawConstantValue()!).OrderBy(k => k, StringComparer.Ordinal).ToArray();
         var en = ResourceCatalog.GetAllMessages(AppLanguage.English);
@@ -35,6 +38,37 @@ public class ResourceLocalizationTests : IDisposable
             Assert.Equal(Placeholders(en[key], @"(?<!\{)\{(\d+)(?:[^{}]*?)\}(?!\})"), Placeholders(es[key], @"(?<!\{)\{(\d+)(?:[^{}]*?)\}(?!\})"));
         }
         Assert.Equal("unregistered.key", AppLocalization.Get("unregistered.key", AppLanguage.Spanish));
+    }
+
+    [Fact]
+    public void BaseMessagesUseBothExplicitCultures()
+    {
+        var keys = typeof(BaseMessageKeys).GetFields(BindingFlags.Public | BindingFlags.Static)
+            .Select(f => (string)f.GetRawConstantValue()!).ToArray();
+        var manager = new ResourceManager("SysBot.Base.Localization.Resources.Messages", typeof(BaseText).Assembly);
+        var en = manager.GetResourceSet(CultureInfo.InvariantCulture, true, false)!;
+        var es = manager.GetResourceSet(CultureInfo.GetCultureInfo("es"), true, false)!;
+        foreach (var key in keys)
+        {
+            Assert.NotNull(en.GetString(key));
+            Assert.NotNull(es.GetString(key));
+            AppLocalization.SetLanguage(AppLanguage.English);
+            Assert.Equal(en.GetString(key), BaseText.Get(key));
+            AppLocalization.SetLanguage(AppLanguage.Spanish);
+            Assert.Equal(es.GetString(key), BaseText.Get(key));
+            Assert.Equal(Placeholders(en.GetString(key)!, @"\{(\d+)(?:[^{}]*?)\}"), Placeholders(es.GetString(key)!, @"\{(\d+)(?:[^{}]*?)\}"));
+        }
+    }
+
+    [Fact]
+    public void ResourceAttributeValuesFollowSelectedLanguage()
+    {
+        var key = UserMessageKeys.Idioma_7B4691B522;
+        var attribute = new ResourceDisplayNameAttribute(key);
+        AppLocalization.SetLanguage(AppLanguage.English);
+        Assert.Equal("Language:", attribute.DisplayName);
+        AppLocalization.SetLanguage(AppLanguage.Spanish);
+        Assert.Equal("Idioma:", attribute.DisplayName);
     }
 
     [Fact]

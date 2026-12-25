@@ -30,7 +30,7 @@ public class TradeSettings : IBotStateSettings, ICountSettings
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public class EmojiInfo
     {
-        [Description("La cadena completa para el emoji.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LaCadenaCompletaParaEl_01E1756AB0)]
         public string EmojiString { get; set; } = string.Empty;
 
         public override string ToString()
@@ -39,16 +39,16 @@ public class TradeSettings : IBotStateSettings, ICountSettings
         }
     }
 
-    [Category(TradeConfig), Description("Ajustes relacionados con la configuración del trade."), DisplayName("Configuración del trade"), Browsable(true)]
+    [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesRelacionadosConLaConfiguraci_481D05912E), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDelTrade_B0A2A34881), Browsable(true)]
     public TradeSettingsCategory TradeConfiguration { get; set; } = new();
 
-    [Category(VGCPastesConfig), Description("Ajustes relacionados con la Configuración de VGCPastes."), DisplayName("Configuración de VGCPastes"), Browsable(true)]
+    [Category(VGCPastesConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesRelacionadosConLaConfiguraci_22CA83EE74), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeVgcpastes_0F48C060BF), Browsable(true)]
     public VGCPastesCategory VGCPastesConfiguration { get; set; } = new();
 
-    [Category(EmbedSettings), Description("Ajustes relacionados con el Trade Embed en Discord."), DisplayName("Configuración del Embed Trade"), Browsable(true)]
+    [Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesRelacionadosConElTrade_17C1AB46D3), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDelEmbedTrade_6BAFF7FDC8), Browsable(true)]
     public TradeEmbedSettingsCategory TradeEmbedSettings { get; set; } = new();
 
-    [Category(CountStats), Description("Ajustes relacionados con las estadísticas de recuento de trades."), DisplayName("Configuración de las estadísticas de recuento de trades"), Browsable(true)]
+    [Category(CountStats), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesRelacionadosConLasEstad_17D2F10EB1), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeLasEstadSticas_7BBA567B62), Browsable(true)]
     public CountStatsSettingsCategory CountStatsSettings { get; set; } = new();
 
     [Category(TradeConfig), TypeConverter(typeof(CategoryConverter<TradeSettingsCategory>))]
@@ -56,49 +56,49 @@ public class TradeSettings : IBotStateSettings, ICountSettings
     {
         public override string ToString() => "Ajustes de configuración de trade";
 
-        [Category(TradeConfig), Description("Código de enlace mínimo."), DisplayName("Código mínimo de enlace comercial")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DigoDeEnlaceNimo_852447887A), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.DigoNimoDeEnlaceComercial_185166CF58)]
         public int MinTradeCode { get; set; } = 0;
 
-        [Category(TradeConfig), Description("Código de enlace máximo."), DisplayName("Código de enlace comercial máximo")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DigoDeEnlaceXimo_04F18A291F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.DigoDeEnlaceComercialXimo_B81CAEEB10)]
         public int MaxTradeCode { get; set; } = 9999_9999;
 
-        [Category(TradeConfig), Description("Si se establece en True, el código de trade de los usuarios de Discord se almacenará y se utilizará repetidamente sin cambiar."), DisplayName("Almacenar y reutilizar códigos de Tradeo")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiSeEstableceEnTrue_96A397B20D), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.AlmacenarReutilizarDigosDeTradeo_F0B15C00B1)]
         public bool StoreTradeCodes { get; set; } = true;
 
-        [Category(TradeConfig), Description("Tiempo a esperar por un usuario en segundos."), DisplayName("Tiempo a esperar por un usuario (segundos)")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoEsperarPorUnUsuario_2523340194), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoEsperarPorUnUsuario_5C5B0333AD)]
         public int TradeWaitTime { get; set; } = 55;
 
-        [Category(TradeConfig), Description("Cantidad máxima de tiempo en segundos pulsando A para esperar a que se procese una operación."), DisplayName("Tiempo máximo de confirmación de la operación (segundos)")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CantidadXimaDeTiempoEn_CCBE2EB96B), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoXimoDeConfirmaciDe_661537AFB8)]
         public int MaxTradeConfirmTime { get; set; } = 45;
 
-        [Category(TradeConfig), Description("Seleccione la especie por defecto para \"ItemTrade\", si está configurado."), DisplayName("Especies por defecto para el Item Trade")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeleccioneLaEspeciePorDefecto_54B05153AD), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EspeciesPorDefectoParaEl_0E086127EE)]
         public Species ItemTradeSpecies { get; set; } = Species.None;
 
-        [Category(TradeConfig), Description("Item por defecto que se enviará si no se especifica ninguno."), DisplayName("Item por defecto para trades")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ItemPorDefectoQueSe_9A54957F60), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ItemPorDefectoParaTrades_7C180D0BB0)]
         public HeldItem DefaultHeldItem { get; set; } = HeldItem.None;
 
-        [Category(TradeConfig), Description("Si se establece en True, cada Pokemon válido vendrá con todos los Movimientos Reaprendibles sugeridos sin necesidad de utilizar un batch command."), DisplayName("Sugerir movimientos reaprendibles por defecto")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiSeEstableceEnTrue_211C4A3C62), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.SugerirMovimientosReaprendiblesPorDefecto_345C242E46)]
         public bool SuggestRelearnMoves { get; set; } = true;
 
-        [Category(TradeConfig), Description("Activar o desactivar los trades por lotes."), DisplayName("Permitir trades por lotes")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ActivarDesactivarLosTradesPor_64026D4EBB), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.PermitirTradesPorLotes_8DA120A00D)]
         public bool AllowBatchTrades { get; set; } = true;
 
-        [Category(TradeConfig), Description("Verifica el apodo y el OT para detectar spam."), DisplayName("Habilitar verificación de spam")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.VerificaElApodoElOt_E0D7D04B7B), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.HabilitarVerificaciDeSpam_4CF7CD3AA4)]
         public bool EnableSpamCheck { get; set; } = true;
 
-        [Category(TradeConfig), Description("Máximo de pokemons de un solo comercio. El modo por lotes se cerrará si esta configuración es inferior a 1"), DisplayName("Máximo de Pokémon por trades")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.XimoDePokemonsDeUn_ED035D958E), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.XimoDePokMonPor_C05FA2D9EA)]
         public int MaxPkmsPerTrade { get; set; } = 6;
 
-        [Category(TradeConfig), Description("Dump Trade: La rutina de dump se detendrá tras un número máximo de deumps de un mismo usuario."), DisplayName("Dumps máximos por operación")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DumpTradeLaRutinaDe_8BFD203B11), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.DumpsXimosPorOperaci_D49DD951EA)]
         public int MaxDumpsPerTrade { get; set; } = 25;
 
-        [Category(TradeConfig), Description("Dump Trade: La rutina de dump se detendrá después de pasar x segundos en el trade."), DisplayName("Tiempo máximo de dump (segundos)")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DumpTradeLaRutinaDe_1FD8FA0B35), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoXimoDeDumpSegundos_438F238678)]
         public int MaxDumpTradeTime { get; set; } = 60;
 
-        [Category(TradeConfig), Description("Dump Trade: Si está activada, la rutina de dump mostrará al usuario información sobre la comprobación de la legalidad."), DisplayName("Verificación de la legalidad del dumping")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DumpTradeSiEstActivada_3AEA98FA33), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.VerificaciDeLaLegalidadDel_CF2F5142A6)]
         public bool DumpTradeLegalityCheck { get; set; } = true;
 
-        [Category(TradeConfig), Description("Cuando esta habilitado, el bot cancelara automaticamente un trade si le ofrecen un Pokemon que va a evolucionar."), DisplayName("No permitir ofertas que evolucionan")]
+        [Category(TradeConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstaHabilitadoElBot_ACDB9E490F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.NoPermitirOfertasQueEvolucionan_8F7B800DEB)]
         public bool DisallowTradeEvolve { get; set; } = true;
 
         [Category(TradeConfig), Description("Ajustes LGPE.")]
@@ -143,15 +143,15 @@ public class TradeSettings : IBotStateSettings, ICountSettings
 
         private bool _useEmbeds = true;
 
-        [Category("General"), TypeConverter(typeof(ExpandableObjectConverter)), Description("Ajustes principales del embed de trade."), DisplayName("General")]
+        [Category("General"), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesPrincipalesDelEmbedDe_EFFB79BA66), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.General_0F21E8B9D6)]
         [JsonIgnore]
         public EmbedGeneralSettings General => new(this);
 
-        [Category("Emojis"), TypeConverter(typeof(ExpandableObjectConverter)), Description("Ajustes de emojis usados por el embed de trade."), DisplayName("Emojis")]
+        [Category("Emojis"), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AjustesDeEmojisUsadosPor_4F5E6AE170), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.Emojis_FA70A5D7D8)]
         [JsonIgnore]
         public EmbedEmojiSettings Emojis => new(this);
 
-        [Category("Contenido"), TypeConverter(typeof(ExpandableObjectConverter)), Description("Campos que se muestran dentro del embed de trade."), DisplayName("Contenido mostrado")]
+        [Category("Contenido"), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CamposQueSeMuestranDentro_7B9B658A87), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ContenidoMostrado_04BE5A7D04)]
         [JsonIgnore]
         public EmbedContentSettings Content => new(this);
 
@@ -159,21 +159,21 @@ public class TradeSettings : IBotStateSettings, ICountSettings
         {
             public override string ToString() => "Ajustes generales del embed";
 
-            [Description("Si es verdadero, mostrará hermosos embeds en sus canales de trade de discord de lo que el usuario este tradeando. False mostrará el texto por defecto."), DisplayName("Usar embeds")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiEsVerdaderoMostrarHermosos_27CBAFA925), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.UsarEmbeds_79F89F7BBF)]
             public bool UseEmbeds
             {
                 get => settings.UseEmbeds;
                 set => settings.UseEmbeds = value;
             }
 
-            [Description("Tamaño preferido de la imagen de la especie para embeds."), DisplayName("Tamaño de la imagen del Pokémon")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TamaPreferidoDeLaImagen_3311FA2185), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.TamaDeLaImagenDel_3ABADCCCFD)]
             public ImageSize PreferredImageSize
             {
                 get => settings.PreferredImageSize;
                 set => settings.PreferredImageSize = value;
             }
 
-            [TypeConverter(typeof(ExpandableObjectConverter)), Description("Opciones Extras para el embed"), DisplayName("Opciones Extras")]
+            [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.OpcionesExtrasParaElEmbed_1D0213DF3F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.OpcionesExtras_95508E5342)]
             public EmbedTxTOptions ExtraEmbedOptions
             {
                 get => settings.ExtraEmbedOptions;
@@ -185,70 +185,70 @@ public class TradeSettings : IBotStateSettings, ICountSettings
         {
             public override string ToString() => "Ajustes de emojis del embed";
 
-            [Description("Mostrará los iconos de tipo de movimiento junto a los movimientos en el Embed Trade (sólo Discord). Requiere que el usuario suba los emojis a su servidor."), DisplayName("¿Mostrar Emojis de Movimientos?")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarLosIconosDeTipo_1DA6E865BE), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarEmojisDeMovimientos_081240BC25)]
             public bool MoveTypeEmojis
             {
                 get => settings.MoveTypeEmojis;
                 set => settings.MoveTypeEmojis = value;
             }
 
-            [Description("Mostrará los iconos de Tera Tipo junto a los movimientos en el Embed Trade (sólo SV y Discord). Requiere que el usuario suba los emojis a su servidor."), DisplayName("¿Mostrar Emojis de Tipo Tera?")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarLosIconosDeTera_42ADB999D2), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarEmojisDeTipoTera_A9A391E240)]
             public bool UseTeraEmojis
             {
                 get => settings.UseTeraEmojis;
                 set => settings.UseTeraEmojis = value;
             }
 
-            [Description("Si es verdadero, se mostrarán los emojis para las escalas XXXS y XXXL en el Embed Trade."), DisplayName("¿Usar Emojis de Tamaño?")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiEsVerdaderoSeMostrar_FDEF2CA3BE), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.UsarEmojisDeTama_72F193DB13)]
             public bool UseScaleEmojis
             {
                 get => settings.UseScaleEmojis;
                 set => settings.UseScaleEmojis = value;
             }
 
-            [Description("Información personalizada de Emoji para los tipos de movimiento."), DisplayName("Emojis de Movimientos")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.InformaciPersonalizadaDeEmojiPara_33B90764A8), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisDeMovimientos_98568F4974)]
             public List<MoveTypeEmojiInfo> CustomTypeEmojis
             {
                 get => settings.CustomTypeEmojis;
                 set => settings.CustomTypeEmojis = value ?? [];
             }
 
-            [Description("Configuración de emojis para todos los tipos Tera, incluyendo 'Stellar'."), DisplayName("Emojis de Tipo Tera")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeEmojisParaTodos_E5EFF0E1F8), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisDeTipoTera_4289D59E1A)]
             public List<TeraTypeEmojiInfo> TeraTypeEmojis
             {
                 get => settings.TeraTypeEmojis;
                 set => settings.TeraTypeEmojis = value ?? [];
             }
 
-            [Description("Informacion del emoji para mostrar movimientos Plus aplicables en el embed de Discord."), DisplayName("Emoji de movimiento Plus")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.InformacionDelEmojiParaMostrar_317736C8DD), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiDeMovimientoPlus_32A1CD2076)]
             public EmojiInfo UsePlusMoveEmoji
             {
                 get => settings.UsePlusMoveEmoji;
                 set => settings.UsePlusMoveEmoji = value ?? new();
             }
 
-            [TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuración de emojis para las escalas XXXS y XXXL."), DisplayName("Emojis de tamaño")]
+            [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeEmojisParaLas_44065A374F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisDeTama_E219E13552)]
             public ScaleEmojisSettings ScaleEmojis
             {
                 get => settings.ScaleEmojis;
                 set => settings.ScaleEmojis = value ?? new();
             }
 
-            [TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuración de emojis para Pokémon Shiny."), DisplayName("Emojis Shiny")]
+            [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeEmojisParaPok_8BF09BB995), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisShiny_0A871C21B5)]
             public ShinyEmojisSettings ShinyEmojis
             {
                 get => settings.ShinyEmojis;
                 set => settings.ShinyEmojis = value ?? new();
             }
 
-            [TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuración de emojis para géneros."), DisplayName("Emojis de Género")]
+            [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeEmojisParaNeros_F6E806439C), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisDeNero_0A55C96B83)]
             public GenderEmojisSettings GenderEmojis
             {
                 get => settings.GenderEmojis;
                 set => settings.GenderEmojis = value ?? new();
             }
 
-            [TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuración de emojis para marcas especiales y estados."), DisplayName("Emojis de Marcas y Estados Especiales")]
+            [TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeEmojisParaMarcas_FFC6FAC34F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisDeMarcasEstadosEspeciales_8C6AA84159)]
             public SpecialMarksEmojisSettings SpecialMarksEmojis
             {
                 get => settings.SpecialMarksEmojis;
@@ -260,53 +260,53 @@ public class TradeSettings : IBotStateSettings, ICountSettings
         {
             public override string ToString() => "Campos visibles del embed";
 
-            [Description("Se mostrará la Escala en el Embed Trade (SV y Discord solamente). Requiere que el usuario suba los emojis a su servidor."), DisplayName("Mostrar Tamaño")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeMostrarLaEscalaEn_41CBF3B2B4), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarTama_84814752BE)]
             public bool ShowScale { get => settings.ShowScale; set => settings.ShowScale = value; }
 
-            [Description("Mostrará el Tera Tipo en el Embed Trade (sólo SV y Discord)."), DisplayName("Mostrar Tera Tipo")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarElTeraTipoEn_168D02DA46), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarTeraTipo_A75E16C15C)]
             public bool ShowTeraType { get => settings.ShowTeraType; set => settings.ShowTeraType = value; }
 
-            [Description("Se mostrará el nivel en el Embed Trade (Discord solamente)."), DisplayName("Mostrar Nivel")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeMostrarElNivelEn_EE6CA74F6F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarNivel_73825D6ACA)]
             public bool ShowLevel { get => settings.ShowLevel; set => settings.ShowLevel = value; }
 
-            [Description("Mostrara la Ball en el embed de trade (solo Discord)."), DisplayName("Mostrar Ball")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostraraLaBallEnEl_D09A390E1B), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarBall_24C1FCFF97)]
             public bool ShowBall { get => settings.ShowBall; set => settings.ShowBall = value; }
 
-            [Description("Mostrara el nivel de encuentro en el embed de trade (solo Discord)."), DisplayName("Mostrar nivel de encuentro")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostraraElNivelDeEncuentro_A931007F99), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarNivelDeEncuentro_9A8CCBC88B)]
             public bool ShowMetLevel { get => settings.ShowMetLevel; set => settings.ShowMetLevel = value; }
 
-            [Description("Mostrará MetDate en el Embed Trade (sólo Discord)."), DisplayName("Mostrar Fecha de Encuentro")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarMetdateEnElEmbed_8285B395EF), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarFechaDeEncuentro_31502442F2)]
             public bool ShowMetDate { get => settings.ShowMetDate; set => settings.ShowMetDate = value; }
 
-            [Description("Mostrara la ubicacion de encuentro en el embed de trade (solo Discord)."), DisplayName("Mostrar ubicacion de encuentro")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostraraLaUbicacionDeEncuentro_5E935EF6C4), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarUbicacionDeEncuentro_65390FD062)]
             public bool ShowMetLocation { get => settings.ShowMetLocation; set => settings.ShowMetLocation = value; }
 
-            [Description("Se mostrará Habilidad en el Embed Trade (Discord solamente)."), DisplayName("Mostrar Habilidad")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeMostrarHabilidadEnEl_7572A5196C), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarHabilidad_B7A818BB76)]
             public bool ShowAbility { get => settings.ShowAbility; set => settings.ShowAbility = value; }
 
-            [Description("Se mostrará la naturaleza en el Embed Trade (Discord solamente)."), DisplayName("Mostrar Naturaleza")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeMostrarLaNaturalezaEn_B8BA3ACBB4), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarNaturaleza_014237FCF2)]
             public bool ShowNature { get => settings.ShowNature; set => settings.ShowNature = value; }
 
-            [Description("Mostrará el idioma en el embed de intercambio (solo en Discord)."), DisplayName("Mostrar Idioma")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarElIdiomaEnEl_6772304245), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarIdioma_D28BD83530)]
             public bool ShowLanguage { get => settings.ShowLanguage; set => settings.ShowLanguage = value; }
 
-            [Description("Mostrará IVs en el Embed Trade (Discord solamente)."), DisplayName("Mostrar IVs")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarIvsEnElEmbed_AF454C44F4), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarIvs_63D561CA74)]
             public bool ShowIVs { get => settings.ShowIVs; set => settings.ShowIVs = value; }
 
-            [Description("Mostrará los EVs en el Embed Trade (sólo Discord)."), DisplayName("Mostrar EVs")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarLosEvsEnEl_9CB6F367E8), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarEvs_3FE89EECE3)]
             public bool ShowEVs { get => settings.ShowEVs; set => settings.ShowEVs = value; }
 
-            [Description("Mostrar GVs en el embed de intercambio (solo Discord)."), DisplayName("Mostrar GVs para PLA")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarGvsEnElEmbed_C2EEDA18A4), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarGvsParaPla_BBFB57772B)]
             public bool ShowGVs { get => settings.ShowGVs; set => settings.ShowGVs = value; }
 
-            [Description("Mostrar AVs en el embed de intercambio (solo Discord)."), DisplayName("Mostrar AVs para LGPE")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarAvsEnElEmbed_6C0D02F335), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarAvsParaLgpe_6EA79104A3)]
             public bool ShowAVs { get => settings.ShowAVs; set => settings.ShowAVs = value; }
 
-            [Description("Mostrará el Rastreador HOME en el embed de intercambio (solo en Discord)."), DisplayName("Mostrar Rastreador")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarElRastreadorHomeEn_A972F7F9F8), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarRastreador_812E1F2F40)]
             public bool ShowTracker { get => settings.ShowTracker; set => settings.ShowTracker = value; }
         }
 
-        [Browsable(false), Category(EmbedSettings), Description("Si es verdadero, mostrará hermosos embeds en sus canales de trade de discord de lo que el usuario este tradeando. False mostrará el texto por defecto."), DisplayName("Usar embeds")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiEsVerdaderoMostrarHermosos_27CBAFA925), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.UsarEmbeds_79F89F7BBF)]
         public bool UseEmbeds
         {
             get => _useEmbeds;
@@ -336,10 +336,10 @@ public class TradeSettings : IBotStateSettings, ICountSettings
             }
         }
 
-        [Browsable(false), Category(EmbedSettings), Description("Tamaño preferido de la imagen de la especie para embeds."), DisplayName("Tamaño de la imagen del Pokémon")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TamaPreferidoDeLaImagen_3311FA2185), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.TamaDeLaImagenDel_3ABADCCCFD)]
         public ImageSize PreferredImageSize { get; set; } = ImageSize.Size128x128;
 
-        [Browsable(false), Category(EmbedSettings), TypeConverter(typeof(ExpandableObjectConverter)), Description("Opciones Extras para el embed"), DisplayName("Opciones Extras")]
+        [Browsable(false), Category(EmbedSettings), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.OpcionesExtrasParaElEmbed_1D0213DF3F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.OpcionesExtras_95508E5342)]
         public EmbedTxTOptions ExtraEmbedOptions { get; set; } = new();
 
         public class EmbedTxTOptions
@@ -353,10 +353,10 @@ public class TradeSettings : IBotStateSettings, ICountSettings
 
             public override string ToString() => "(Collection)";
 
-            [Category(EmbedSettings), Description("URL que aparece al hacer click en el titulo de embed."), DisplayName("URL del título del Embed")]
+            [Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.UrlQueApareceAlHacer_AABD1BE8BE), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.UrlDelTuloDelEmbed_3A8D7501BC)]
             public string TradingBotUrl { get; set; } = string.Empty;
 
-            [Category(EmbedSettings), Description("Mensaje que aparece en el embed cuando el Pokémon solicitado no es nativo del juego actual."), DisplayName("Texto para Pokémon no nativo")]
+            [Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MensajeQueApareceEnEl_713924CCEC), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.TextoParaPokMonNo_F85BD07361)]
             public string NonNativeTexT
             {
                 get => IsDefaultNonNativeText(_nonNativeTexT)
@@ -378,16 +378,16 @@ public class TradeSettings : IBotStateSettings, ICountSettings
             }
         }
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrará los iconos de tipo de movimiento junto a los movimientos en el Embed Trade (sólo Discord). Requiere que el usuario suba los emojis a su servidor."), DisplayName("¿Mostrar Emojis de Movimientos?")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarLosIconosDeTipo_1DA6E865BE), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarEmojisDeMovimientos_081240BC25)]
         public bool MoveTypeEmojis { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrará los iconos de Tera Tipo junto a los movimientos en el Embed Trade (sólo Discord). Requiere que el usuario suba los emojis a su servidor."), DisplayName("¿Mostrar Emojis de Tipo Tera?")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarLosIconosDeTera_403192A23E), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarEmojisDeTipoTera_A9A391E240)]
         public bool UseTeraEmojis { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Si es verdadero, se mostrarán los emojis para las escalas XXXS y XXXL en el Embed Trade."), DisplayName("¿Usar Emojis de Tamaño?")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiEsVerdaderoSeMostrar_FDEF2CA3BE), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.UsarEmojisDeTama_72F193DB13)]
         public bool UseScaleEmojis { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Información personalizada de Emoji para los tipos de movimiento."), DisplayName("Emojis de Movimientos")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.InformaciPersonalizadaDeEmojiPara_33B90764A8), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisDeMovimientos_98568F4974)]
         public List<MoveTypeEmojiInfo> CustomTypeEmojis { get; set; } =
         [
             new(MoveType.Bug),
@@ -411,7 +411,7 @@ public class TradeSettings : IBotStateSettings, ICountSettings
             new(MoveType.Stellar)
         ];
 
-        [Browsable(false), Category(EmbedSettings), Description("Configuración de emojis para todos los tipos Tera, incluyendo 'Stellar'."), DisplayName("Emojis de Tipo Tera")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeEmojisParaTodos_E5EFF0E1F8), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisDeTipoTera_4289D59E1A)]
         public List<TeraTypeEmojiInfo> TeraTypeEmojis { get; set; } =
         [
             new(MoveType.Bug),
@@ -435,117 +435,117 @@ public class TradeSettings : IBotStateSettings, ICountSettings
             new(MoveType.Stellar)
         ];
 
-        [Browsable(false), Category(EmbedSettings), Description("Informacion del emoji para mostrar movimientos Plus aplicables en el embed de Discord."), DisplayName("Emoji de movimiento Plus")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.InformacionDelEmojiParaMostrar_317736C8DD), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiDeMovimientoPlus_32A1CD2076)]
         public EmojiInfo UsePlusMoveEmoji { get; set; } = new EmojiInfo();
 
-        [Browsable(false), Category(EmbedSettings), TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuración de emojis para las escalas XXXS y XXXL."), DisplayName("Emojis de tamaño")]
+        [Browsable(false), Category(EmbedSettings), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeEmojisParaLas_44065A374F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisDeTama_E219E13552)]
         public ScaleEmojisSettings ScaleEmojis { get; set; } = new();
 
         public class ScaleEmojisSettings
         {
             public override string ToString() => "(Collection)";
 
-            [Description("Emoji para la escala XXXS."), DisplayName("Emoji Escala XXXS")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiParaLaEscalaXxxs_0AC655602C), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiEscalaXxxs_853E1EB849)]
             public EmojiInfo ScaleXXXSEmoji { get; set; } = new();
 
-            [Description("Emoji para la escala XXXL."), DisplayName("Emoji Escala XXXL")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiParaLaEscalaXxxl_924B727CE5), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiEscalaXxxl_D8C4090A9A)]
             public EmojiInfo ScaleXXXLEmoji { get; set; } = new();
         }
 
-        [Browsable(false), Category(EmbedSettings), TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuración de emojis para Pokémon Shiny."), DisplayName("Emojis Shiny")]
+        [Browsable(false), Category(EmbedSettings), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeEmojisParaPok_8BF09BB995), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisShiny_0A871C21B5)]
         public ShinyEmojisSettings ShinyEmojis { get; set; } = new();
 
         public class ShinyEmojisSettings
         {
             public override string ToString() => "(Collection)";
 
-            [Description("Emoji para Pokémon con Shiny Square."), DisplayName("Emoji Shiny Square")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiParaPokMonCon_8F32631ED9), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiShinySquare_B6C589B832)]
             public EmojiInfo ShinySquareEmoji { get; set; } = new();
 
-            [Description("Emoji para Pokémon Shiny normal."), DisplayName("Emoji Shiny Normal")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiParaPokMonShiny_5436AFF74C), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiShinyNormal_D0E1499173)]
             public EmojiInfo ShinyNormalEmoji { get; set; } = new();
         }
 
-        [Browsable(false), Category(EmbedSettings), TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuración de emojis para géneros."), DisplayName("Emojis de Género")]
+        [Browsable(false), Category(EmbedSettings), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeEmojisParaNeros_F6E806439C), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisDeNero_0A55C96B83)]
         public GenderEmojisSettings GenderEmojis { get; set; } = new();
 
         public class GenderEmojisSettings
         {
             public override string ToString() => "(Collection)";
 
-            [Description("La cadena completa para el emoji de género masculino."), DisplayName("Emoji Masculino")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LaCadenaCompletaParaEl_2719C34AD3), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiMasculino_812819EF21)]
             public EmojiInfo MaleEmoji { get; set; } = new();
 
-            [Description("La cadena completa para el emoji de género femenino."), DisplayName("Emoji Femenino")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LaCadenaCompletaParaEl_69773FDF90), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiFemenino_54FF824F0F)]
             public EmojiInfo FemaleEmoji { get; set; } = new();
         }
 
-        [Browsable(false), Category(EmbedSettings), TypeConverter(typeof(ExpandableObjectConverter)), Description("Configuración de emojis para marcas especiales y estados."), DisplayName("Emojis de Marcas y Estados Especiales")]
+        [Browsable(false), Category(EmbedSettings), TypeConverter(typeof(ExpandableObjectConverter)), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDeEmojisParaMarcas_FFC6FAC34F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojisDeMarcasEstadosEspeciales_8C6AA84159)]
         public SpecialMarksEmojisSettings SpecialMarksEmojis { get; set; } = new();
 
         public class SpecialMarksEmojisSettings
         {
             public override string ToString() => "(Collection)";
 
-            [Description("Emoji utilizado para representar el estado de Regalo Misterioso."), DisplayName("Emoji de Regalo Misterioso")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiUtilizadoParaRepresentarEl_426CA06A01), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiDeRegaloMisterioso_B3A4D673F1)]
             public EmojiInfo MysteryGiftEmoji { get; set; } = new();
 
-            [Description("Emoji utilizado para representar la Marca Alfa."), DisplayName("Emoji de la Marca Alfa")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiUtilizadoParaRepresentarLa_948176A8A9), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiDeLaMarcaAlfa_C18A9DEBB4)]
             public EmojiInfo AlphaMarkEmoji { get; set; } = new();
 
-            [Description("Emoji utilizado para representar la Marca Imbatible."), DisplayName("Emoji de la Marca Imbatible")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiUtilizadoParaRepresentarLa_E758ABF9EF), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiDeLaMarcaImbatible_95A11B2947)]
             public EmojiInfo MightiestMarkEmoji { get; set; } = new();
 
-            [Description("Emoji utilizado para representar Pokémon Alfa en Legends: Arceus."), DisplayName("Emoji de Alfa PLA")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiUtilizadoParaRepresentarPok_584742BFDF), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiDeAlfaPla_4C0986D177)]
             public EmojiInfo AlphaPLAEmoji { get; set; } = new();
 
-            [Description("Emoji utilizado para representar Pokémon Gigantamax en Sword & Shield."), DisplayName("Emoji de Gigantamax")]
+            [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiUtilizadoParaRepresentarPok_0363EF897F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmojiDeGigantamax_D9D2D256C6)]
             public EmojiInfo GigantamaxEmoji { get; set; } = new();
         }
 
-        [Browsable(false), Category(EmbedSettings), Description("Se mostrará la Escala en el Embed Trade (SV y Discord solamente). Requiere que el usuario suba los emojis a su servidor."), DisplayName("Mostrar Tamaño")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeMostrarLaEscalaEn_41CBF3B2B4), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarTama_84814752BE)]
         public bool ShowScale { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrará el Tera Tipo en el Embed Trade (sólo SV y Discord)."), DisplayName("Mostrar Tera Tipo")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarElTeraTipoEn_168D02DA46), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarTeraTipo_A75E16C15C)]
         public bool ShowTeraType { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Se mostrará el nivel en el Embed Trade (Discord solamente)."), DisplayName("Mostrar Nivel")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeMostrarElNivelEn_EE6CA74F6F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarNivel_73825D6ACA)]
         public bool ShowLevel { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrara la Ball en el embed de trade (solo Discord)."), DisplayName("Mostrar Ball")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostraraLaBallEnEl_D09A390E1B), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarBall_24C1FCFF97)]
         public bool ShowBall { get; set; } = false;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrara el nivel de encuentro en el embed de trade (solo Discord)."), DisplayName("Mostrar nivel de encuentro")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostraraElNivelDeEncuentro_A931007F99), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarNivelDeEncuentro_9A8CCBC88B)]
         public bool ShowMetLevel { get; set; } = false;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrará MetDate en el Embed Trade (sólo Discord)."), DisplayName("Mostrar Fecha de Encuentro")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarMetdateEnElEmbed_8285B395EF), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarFechaDeEncuentro_31502442F2)]
         public bool ShowMetDate { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrara la ubicacion de encuentro en el embed de trade (solo Discord)."), DisplayName("Mostrar ubicacion de encuentro")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostraraLaUbicacionDeEncuentro_5E935EF6C4), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarUbicacionDeEncuentro_65390FD062)]
         public bool ShowMetLocation { get; set; } = false;
 
-        [Browsable(false), Category(EmbedSettings), Description("Se mostrará Habilidad en el Embed Trade (Discord solamente)."), DisplayName("Mostrar Habilidad")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeMostrarHabilidadEnEl_7572A5196C), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarHabilidad_B7A818BB76)]
         public bool ShowAbility { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Se mostrará la naturaleza en el Embed Trade (Discord solamente)."), DisplayName("Mostrar Naturaleza")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeMostrarLaNaturalezaEn_B8BA3ACBB4), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarNaturaleza_014237FCF2)]
         public bool ShowNature { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrará el idioma en el embed de intercambio (solo en Discord)."), DisplayName("Mostrar Idioma")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarElIdiomaEnEl_6772304245), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarIdioma_D28BD83530)]
         public bool ShowLanguage { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrará IVs en el Embed Trade (Discord solamente)."), DisplayName("Mostrar IVs")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarIvsEnElEmbed_AF454C44F4), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarIvs_63D561CA74)]
         public bool ShowIVs { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrará los EVs en el Embed Trade (sólo Discord)."), DisplayName("Mostrar EVs")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarLosEvsEnEl_9CB6F367E8), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarEvs_3FE89EECE3)]
         public bool ShowEVs { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrar GVs en el embed de intercambio (solo Discord)."), DisplayName("Mostrar GVs para PLA")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarGvsEnElEmbed_C2EEDA18A4), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarGvsParaPla_BBFB57772B)]
         public bool ShowGVs { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrar AVs en el embed de intercambio (solo Discord)."), DisplayName("Mostrar AVs para LGPE")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarAvsEnElEmbed_6C0D02F335), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarAvsParaLgpe_6EA79104A3)]
         public bool ShowAVs { get; set; } = true;
 
-        [Browsable(false), Category(EmbedSettings), Description("Mostrará el Rastreador HOME en el embed de intercambio (solo en Discord)."), DisplayName("Mostrar Rastreador")]
+        [Browsable(false), Category(EmbedSettings), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarElRastreadorHomeEn_A972F7F9F8), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.MostrarRastreador_812E1F2F40)]
         public bool ShowTracker { get; set; } = true;
     }
 
@@ -554,14 +554,14 @@ public class TradeSettings : IBotStateSettings, ICountSettings
     {
         public override string ToString() => "Ajustes de configuración de VGCPastes";
 
-        [Category(VGCPastesConfig), Description("Permitir a los usuarios solicitar y generar equipos utilizando la hoja de cálculo VGCPastes."), DisplayName("Permitir solicitudes VGCPaste")]
+        [Category(VGCPastesConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.PermitirLosUsuariosSolicitarGenerar_89EA032DAC), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.PermitirSolicitudesVgcpaste_BD02A80D91)]
         public bool AllowRequests { get; set; } = true;
 
-        [Category(VGCPastesConfig), Description("GID de la pestaña de la hoja de cálculo de la que desea extraer datos. Sugerencia: https://docs.google.com/spreadsheets/d/ID/gid=1837599752"), DisplayName("GID de la hoja de cálculo")]
+        [Category(VGCPastesConfig), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.GidDeLaPestaDe_E32BCEB896), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.GidDeLaHojaDe_A76A66C256)]
         public int GID { get; set; } = 1837599752;
     }
 
-    [Category(Miscellaneous), Description("Apaga la pantalla de la Switch durante las operaciones"), DisplayName("Apagar Pantalla")]
+    [Category(Miscellaneous), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ApagaLaPantallaDeLa_88FEB23817), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.ApagarPantalla_01A2EB7F27)]
     public bool ScreenOff { get; set; } = false;
 
     /// <summary>
@@ -611,28 +611,28 @@ public class TradeSettings : IBotStateSettings, ICountSettings
 
         private int _completedFixOTs;
 
-        [Category(CountStats), Description("Trades sorpresas finalizados")]
+        [Category(CountStats), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TradesSorpresasFinalizados_9F5C947D05)]
         public int CompletedSurprise
         {
             get => _completedSurprise;
             set => _completedSurprise = value;
         }
 
-        [Category(), Description("Trades de enlaces finalizados (distribución)")]
+        [Category(), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TradesDeEnlacesFinalizadosDistribuci_E076A64ED1)]
         public int CompletedDistribution
         {
             get => _completedDistribution;
             set => _completedDistribution = value;
         }
 
-        [Category(CountStats), Description("Trades de enlace completados (usuario específico)")]
+        [Category(CountStats), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TradesDeEnlaceCompletadosUsuario_A79677C67E)]
         public int CompletedTrades
         {
             get => _completedTrades;
             set => _completedTrades = value;
         }
 
-        [Category(CountStats), Description("Trades FixOT completados (Usuario específico)")]
+        [Category(CountStats), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TradesFixotCompletadosUsuarioEspec_2DC8739C8F)]
         public int CompletedFixOTs
         {
             get => _completedFixOTs;
@@ -640,28 +640,28 @@ public class TradeSettings : IBotStateSettings, ICountSettings
         }
 
         [Browsable(false)]
-        [Category(CountStats), Description("Trades de control de semillas finalizadas")]
+        [Category(CountStats), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TradesDeControlDeSemillas_1564EF90AE)]
         public int CompletedSeedChecks
         {
             get => _completedSeedChecks;
             set => _completedSeedChecks = value;
         }
 
-        [Category(CountStats), Description("Trades de clonacion completados (usuario específico)")]
+        [Category(CountStats), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TradesDeClonacionCompletadosUsuario_41AB4B430C)]
         public int CompletedClones
         {
             get => _completedClones;
             set => _completedClones = value;
         }
 
-        [Category(CountStats), Description("Trades de Dumps finalizados (usuario específico)")]
+        [Category(CountStats), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TradesDeDumpsFinalizadosUsuario_1F1EADB8A8)]
         public int CompletedDumps
         {
             get => _completedDumps;
             set => _completedDumps = value;
         }
 
-    [Description("Controla si los recuentos de estadísticas de operaciones se emiten durante las comprobaciones de estado."), DisplayName("Emitir Recuentos al Comprobar Estado")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ControlaSiLosRecuentosDe_C9EBEC926D), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmitirRecuentosAlComprobarEstado_936EEFB879)]
         public bool EmitCountsOnStatusCheck { get; set; }
 
         public void AddCompletedTrade() => Interlocked.Increment(ref _completedTrades);
@@ -699,7 +699,7 @@ public class TradeSettings : IBotStateSettings, ICountSettings
         }
     }
 
-    [Description("Controla si los recuentos de estadísticas de operaciones se emiten durante las comprobaciones de estado."), DisplayName("Emitir Recuentos al Comprobar Estado")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ControlaSiLosRecuentosDe_C9EBEC926D), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.EmitirRecuentosAlComprobarEstado_936EEFB879)]
     public bool EmitCountsOnStatusCheck
     {
         get => CountStatsSettings.EmitCountsOnStatusCheck;
@@ -758,9 +758,9 @@ public class TradeSettings : IBotStateSettings, ICountSettings
 
     public class MoveTypeEmojiInfo
     {
-        [Description("El tipo Tera.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ElTipoTera_1AF4FA1175)]
         public MoveType MoveType { get; set; }
-        [Description("La cadena de emojis de Discord para este tipo de tera.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LaCadenaDeEmojisDe_31DAF3BAFB)]
         public string EmojiCode { get; set; } = string.Empty;
         public MoveTypeEmojiInfo()
         { }
@@ -779,9 +779,9 @@ public class TradeSettings : IBotStateSettings, ICountSettings
 
     public class TeraTypeEmojiInfo
     {
-        [Description("El tipo Tera.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ElTipoTera_1AF4FA1175)]
         public MoveType MoveType { get; set; }
-        [Description("La cadena de emojis de Discord para este tipo de tera.")]
+        [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LaCadenaDeEmojisDe_31DAF3BAFB)]
         public string EmojiCode { get; set; }
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public TeraTypeEmojiInfo()

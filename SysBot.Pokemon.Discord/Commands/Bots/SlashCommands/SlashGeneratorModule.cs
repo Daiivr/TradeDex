@@ -36,7 +36,7 @@ public class SlashGeneratorModule<T> : InteractionModuleBase<SocketInteractionCo
         // LGPE has no breeding, so there is nothing to generate.
         if (typeof(T) == typeof(PB7))
         {
-            await FollowupAsync("❌ Mystery Eggs are not available for Let's Go Pikachu/Eevee, as the game does not support breeding.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.MysteryEggsAreNotAvailable_5D08BC8766), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -45,7 +45,7 @@ public class SlashGeneratorModule<T> : InteractionModuleBase<SocketInteractionCo
             var pk = MysteryEggModule<T>.GenerateLegalMysteryEgg();
             if (pk == null)
             {
-                await FollowupAsync("❌ I couldn't generate a mystery egg right now. Please try again.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldnGenerateMysteryEggRight_D302C66829), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -57,7 +57,7 @@ public class SlashGeneratorModule<T> : InteractionModuleBase<SocketInteractionCo
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashGeneratorModule<T>));
-            await FollowupAsync("❌ An error occurred while generating your mystery egg.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AnErrorOccurredWhileGenerating_DB74D86D5C), ephemeral: true).ConfigureAwait(false);
         }
     }
 
@@ -81,7 +81,7 @@ public class SlashGeneratorModule<T> : InteractionModuleBase<SocketInteractionCo
 
             if (pk == null)
             {
-                await FollowupAsync("Please try to find your Mystery Pokémon again! Whatever it is, it's still waiting for you!", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PleaseTryToFindYour_0C564DF7B5), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -93,7 +93,7 @@ public class SlashGeneratorModule<T> : InteractionModuleBase<SocketInteractionCo
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashGeneratorModule<T>));
-            await FollowupAsync("Please try to find your Mystery Pokémon again! Whatever it is, it's still waiting for you!", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PleaseTryToFindYour_0C564DF7B5), ephemeral: true).ConfigureAwait(false);
         }
     }
 
@@ -133,7 +133,7 @@ public class SlashGeneratorModule<T> : InteractionModuleBase<SocketInteractionCo
             var parts = ivs.Split('/', StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length != 6)
             {
-                await FollowupAsync("❌ IVs must be six values separated by `/`, e.g. `31/0/31/31/31/0`.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IvsMustBeSixValues_A9CFF37083), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -141,7 +141,7 @@ public class SlashGeneratorModule<T> : InteractionModuleBase<SocketInteractionCo
             {
                 if (!int.TryParse(parts[i].Trim(), out iv[i]) || iv[i] < 0 || iv[i] > 31)
                 {
-                    await FollowupAsync($"❌ Invalid IV `{parts[i].Trim()}`. Each value must be 0–31.", ephemeral: true).ConfigureAwait(false);
+                    await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InvalidIvEachValueMust_CC679B4E31, new object?[] { parts[i].Trim() }), ephemeral: true).ConfigureAwait(false);
                     return;
                 }
             }
@@ -178,7 +178,7 @@ public class SlashGeneratorModule<T> : InteractionModuleBase<SocketInteractionCo
 
             if (generated is not T raw)
             {
-                await FollowupAsync("❌ That Ditto took too long to legalize.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThatDittoTookTooLong_FB190E6141), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -193,7 +193,7 @@ public class SlashGeneratorModule<T> : InteractionModuleBase<SocketInteractionCo
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashGeneratorModule<T>));
-            await FollowupAsync("❌ An error occurred while creating your Ditto.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AnErrorOccurredWhileCreating_0B6C3B5012), ephemeral: true).ConfigureAwait(false);
         }
     }
 

@@ -22,7 +22,7 @@ public class LogModule : ModuleBase<SocketCommandContext>
                 AddLogChannel(c, ch.ID);
         }
 
-        LogUtil.LogInfo("Discord", "Added logging to Discord channel(s) on Bot startup.");
+        LogUtil.LogInfoLocalized("Discord", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AddedLoggingToDiscordChannel_7BA581D766));
     }
 
     [Command("logHere")]

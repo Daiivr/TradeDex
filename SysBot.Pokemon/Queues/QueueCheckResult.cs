@@ -30,10 +30,10 @@ public sealed record QueueCheckResult<T> where T : PKM, new()
     public string GetMessage()
     {
         if (!InQueue || Detail is null)
-            return $"⚠️ Actualmente no te encuentras en alguna cola de espera.";
+            return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ActualmenteNoTeEncuentrasEn_1CA3D7DC66);
 
         var position = $"{Position + BatchNumber - 1}/{QueueCount}";
-        var msg = $"Estás en la cola: **{Detail.Type}**! Posición: **{position} (ID {Detail.Trade.ID})**";
+        var msg = global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.EstEnLaColaPosici_4DEE290096, new object?[] { Detail.Type, position, Detail.Trade.ID });
 
         var pk = Detail.Trade.TradeData;
         if (pk.Species != 0)

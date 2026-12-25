@@ -24,6 +24,12 @@ public interface IPokeTradeNotifier<T> where T : PKM, new()
     /// <summary> Sends a notification when called with parameters. </summary>
     void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message);
 
+    void SendLocalizedNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string message) =>
+        SendNotification(routine, info, message);
+
+    void SendLocalizedNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message) =>
+        SendNotification(routine, info, result, message);
+
     /// <summary> Notifies when a trade bot notices the trade was canceled. </summary>
     void TradeCanceled(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, PokeTradeResult msg);
 

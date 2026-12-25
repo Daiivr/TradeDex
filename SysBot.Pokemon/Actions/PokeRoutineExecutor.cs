@@ -29,7 +29,7 @@ public abstract class PokeRoutineExecutor<T>(IConsoleBotManaged<IConsoleConnecti
         var data = new byte[pk.SIZE_PARTY];
         pk.WriteDecryptedDataParty(data);
         File.WriteAllBytes(fn, data);
-        LogUtil.LogInfo("Volcado", $"Archivo guardado: {fn}");
+        LogUtil.LogInfoLocalized("Volcado", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ArchivoGuardado_17D317AC8E, new object?[] { fn }));
     }
 
     public static void LogSuccessfulTrades(PokeTradeDetail<T> poke, ulong TrainerNID, string TrainerName)
@@ -43,7 +43,7 @@ public abstract class PokeRoutineExecutor<T>(IConsoleBotManaged<IConsoleConnecti
 
     public async Task CheckForRAMShiftingApps(CancellationToken token)
     {
-        Log("Los datos del trainer no son válidos.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.LosDatosDelTrainerNo_FA621B3BB3));
 
         bool found = false;
         var msg = "";
@@ -64,7 +64,7 @@ public abstract class PokeRoutineExecutor<T>(IConsoleBotManaged<IConsoleConnecti
         {
             msg += ".";
             Log(msg);
-            Log("Por favor, elimina las aplicaciones que interfieren y reinicia la Switch.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PorFavorEliminaLasAplicaciones_D62FFBE471));
         }
     }
 
@@ -113,7 +113,7 @@ public abstract class PokeRoutineExecutor<T>(IConsoleBotManaged<IConsoleConnecti
             // If ReconnectAttempts is set to -1, this should allow it to reconnect (essentially) indefinitely.
             for (int i = 0; i < (uint)attempts; i++)
             {
-                LogUtil.LogInfo($"Intentando reconectar... ({i + 1})", Connection.Label);
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IntentandoReconectar_C13E999841, new object?[] { i + 1 }), Connection.Label);
                 Connection.Reset();
                 if (Connection.Connected)
                     break;
@@ -163,13 +163,13 @@ public abstract class PokeRoutineExecutor<T>(IConsoleBotManaged<IConsoleConnecti
         if (previous != null)
         {
             var delta = DateTime.Now - previous.Time; // Time that has passed since last trade.
-            Log($"Última operación con NID: {TrainerNID} hace {delta.TotalMinutes:F1} minutos (OT: {TrainerName}).");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LtimaOperaciConNidHace_D5B5064E3C, new object?[] { TrainerNID, delta.TotalMinutes, TrainerName }));
 
             // Allows setting a cooldown for repeat trades. If the same user is encountered within the cooldown period for the same trade type, the user is warned and the trade will be ignored.
             var cd = AbuseSettings.TradeCooldown; // Time they must wait before trading again.
             if (cd != 0 && TimeSpan.FromMinutes(cd) > delta)
             {
-                Log($"Se encontró a {user.TrainerName} ignorando el enfriamiento de intercambio de {cd} minutos. Último encuentro hace {delta.TotalMinutes:F1} minutos.");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeEncontrIgnorandoElEnfriamiento_0A5B963112, new object?[] { user.TrainerName, cd, delta.TotalMinutes }));
                 return PokeTradeResult.SuspiciousActivity;
             }
 
@@ -180,7 +180,7 @@ public abstract class PokeRoutineExecutor<T>(IConsoleBotManaged<IConsoleConnecti
                 if (delta < TimeSpan.FromMinutes(AbuseSettings.TradeAbuseExpiration))
                 {
                     quit = true;
-                    Log($"Se encontró a {user.TrainerName} usando múltiples cuentas.\nAnteriormente intercambió con {previous.Name} ({previous.RemoteID}) hace {delta.TotalMinutes:F1} minutos en OT: {TrainerName}.");
+                    LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeEncontrUsandoLtiplesCuentas_712CA7AFC3, new object?[] { user.TrainerName, previous.Name, previous.RemoteID, delta.TotalMinutes, TrainerName }));
                 }
             }
         }

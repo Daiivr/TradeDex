@@ -33,7 +33,7 @@ public class SlashPokepasteModule<T> : InteractionModuleBase<SocketInteractionCo
 
         if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
         {
-            await FollowupAsync("❌ That doesn't look like a valid URL.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThatDoesnLookLikeValid_A37D7DED94), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -44,7 +44,7 @@ public class SlashPokepasteModule<T> : InteractionModuleBase<SocketInteractionCo
 
             if (sets.Count == 0)
             {
-                await FollowupAsync($"❌ No valid Showdown sets found at {url}", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NoValidShowdownSetsFound_A16853DE0C, new object?[] { url }), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -91,7 +91,7 @@ public class SlashPokepasteModule<T> : InteractionModuleBase<SocketInteractionCo
 
             if (generated.Count == 0)
             {
-                await FollowupAsync("❌ None of the sets in that paste could be generated.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoneOfTheSetsIn_5CE5F20837), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -108,28 +108,28 @@ public class SlashPokepasteModule<T> : InteractionModuleBase<SocketInteractionCo
             zipStream.Position = 0;
 
             var summary = new EmbedBuilder()
-                .WithTitle("PokePaste Team")
-                .WithDescription($"{generated.Count} of {sets.Count} set(s) generated.")
+                .WithTitle(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PokepasteTeam_FC9FAA25EF))
+                .WithDescription(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.OfSetGenerated_46C4F7DEC2, new object?[] { generated.Count, sets.Count }))
                 .WithColor(Color.Blue);
 
             if (skipped.Count > 0)
-                summary.AddField("Skipped", string.Join("\n", skipped.Take(10)));
+                summary.AddField(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Skipped_4E30A6AA51), string.Join("\n", skipped.Take(10)));
 
             try
             {
                 var dm = await Context.User.CreateDMChannelAsync().ConfigureAwait(false);
                 await dm.SendFileAsync(zipStream, "pokepasteteam.zip", embed: summary.Build()).ConfigureAwait(false);
-                await FollowupAsync($"✅ Sent you {generated.Count} Pokémon by DM.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SentYouPokMonBy_5A330167B8, new object?[] { generated.Count }), ephemeral: true).ConfigureAwait(false);
             }
             catch (global::Discord.Net.HttpException)
             {
-                await FollowupAsync("❌ I couldn't DM you the team. Please check your **Server Privacy Settings** and try again.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldnDmYouTheTeam_B0F1389A6D), ephemeral: true).ConfigureAwait(false);
             }
         }
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashPokepasteModule<T>));
-            await FollowupAsync($"❌ Could not read that PokePaste: {ex.Message}", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotReadThatPokepaste_57FE0109B7, new object?[] { ex.Message }), ephemeral: true).ConfigureAwait(false);
         }
     }
 }

@@ -11,40 +11,40 @@ public class StopConditionSettings
 {
     private const string StopConditions = nameof(StopConditions);
 
-    [Category(StopConditions), Description("Mantiene presionado el botón Capturar para grabar un clip de 30 segundos cuando Encounter Bot o Fossilbot encuentra un Pokémon coincidente.")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MantienePresionadoElBotCapturar_E026DF54EE)]
     public bool CaptureVideoClip { get; set; }
 
-    [Category(StopConditions), Description("Tiempo extra en milisegundos para esperar después de que un encuentro coincida antes de presionar Capturar para Encounter Bot o Fossilbot.")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoExtraEnMilisegundosPara_A753CA08B9)]
     public int ExtraTimeWaitCaptureVideo { get; set; } = 10000;
 
-    [Category(StopConditions), Description("Detente sólo en Pokémon que tengan una marca.")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DetenteLoEnPokMon_FAF3867639)]
     public bool MarkOnly { get; set; }
 
-    [Category(StopConditions), Description("Si no está vacía, la cadena proporcionada se antepondrá al mensaje de registro de resultados encontrados para las alertas de Echo para quien usted especifique. Para Discord, use <@número de ID de usuario> para mencionar.")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiNoEstVacLa_92D695ECA3)]
     public string MatchFoundEchoMention { get; set; } = string.Empty;
 
-    [Category(StopConditions), Description("Si se establece en VERDADERO, coincide con la configuración de Shiny Target y Target IVs. De lo contrario, busca coincidencias entre Shiny Target o Target IV.")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiSeEstableceEnVerdadero_5DC157327D)]
     public bool MatchShinyAndIV { get; set; } = true;
 
-    [Category(StopConditions), Description("Selecciona el tipo brillante en el que detenerse.")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeleccionaElTipoBrillanteEn_CFFDAF8695)]
     public TargetShinyType ShinyTarget { get; set; } = TargetShinyType.DisableOption;
 
-    [Category(StopConditions), Description("Solo se detiene en Pokémon con este ID de formulario. No hay restricciones si se deja en blanco.")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SoloSeDetieneEnPok_A487968968)]
     public int? StopOnForm { get; set; }
 
-    [Category(StopConditions), Description("Se detiene solo en Pokémon de esta especie. No hay restricciones si se configura en \"Ninguno\".")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SeDetieneSoloEnPok_AC70827531)]
     public Species StopOnSpecies { get; set; }
 
-    [Category(StopConditions), Description("IV máximos aceptados en el formato HP/Atk/Def/Sp A/Sp D/Spe. Utilice \"x\" para IV no marcados y \"/\" como separador.")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IvXimosAceptadosEnEl_28D86B2A1F)]
     public string TargetMaxIVs { get; set; } = "";
 
-    [Category(StopConditions), Description("IV mínimos aceptados en el formato HP/Atk/Def/Sp A/Sp D/Spe. Utilice \"x\" para IV no marcados y \"/\" como separador.")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IvNimosAceptadosEnEl_2A5A994AAC)]
     public string TargetMinIVs { get; set; } = "";
 
-    [Category(StopConditions), Description("Detente sólo en Pokémon de la naturaleza especificada.")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DetenteLoEnPokMon_4E6B97FF3C)]
     public Nature TargetNature { get; set; } = Nature.Random;
 
-    [Category(StopConditions), Description("Lista de marcas a ignorar separadas por comas. Utilice el nombre completo, p. \"Marca poco común, Marca del amanecer, Marca orgullosa\".")]
+    [Category(StopConditions), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ListaDeMarcasIgnorarSeparadas_ACE2838255)]
     public string UnwantedMarks { get; set; } = "";
 
     public static bool EncounterFound<T>(T pk, int[] targetminIVs, int[] targetmaxIVs, StopConditionSettings settings, IReadOnlyList<string>? marklist) where T : PKM

@@ -15,6 +15,7 @@ public interface IRoutineExecutor
     Task InitialStartup(CancellationToken token);
 
     void Log(string message);
+    void LogLocalized(string message) => Log(message);
 
     Task MainLoop(CancellationToken token);
 

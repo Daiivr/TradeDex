@@ -186,10 +186,14 @@ public static class LogUtil
         }
     }
 
-    public static void LogError(string identity, string message)
+    public static void LogError(string identity, string message) => LogErrorCore(identity, message, true);
+
+    public static void LogErrorLocalized(string identity, string message) => LogErrorCore(identity, message, false);
+
+    private static void LogErrorCore(string identity, string message, bool localize)
     {
-        identity = Localize(identity);
-        message = Localize(message);
+        if (localize) identity = Localize(identity);
+        if (localize) message = Localize(message);
 
         // Log to master log
         if (LogConfig.EnableMasterLog)
@@ -223,10 +227,14 @@ public static class LogUtil
         }
     }
 
-    public static void LogInfo(string identity, string message)
+    public static void LogInfo(string identity, string message) => LogInfoCore(identity, message, true);
+
+    public static void LogInfoLocalized(string identity, string message) => LogInfoCore(identity, message, false);
+
+    private static void LogInfoCore(string identity, string message, bool localize)
     {
-        identity = Localize(identity);
-        message = Localize(message);
+        if (localize) identity = Localize(identity);
+        if (localize) message = Localize(message);
 
         // Log to master log
         if (LogConfig.EnableMasterLog)
@@ -260,19 +268,27 @@ public static class LogUtil
         }
     }
 
-    public static void LogGeneric(string message, string identity)
+    public static void LogGeneric(string message, string identity) => LogGenericCore(message, identity, true);
+
+    public static void LogGenericLocalized(string message, string identity) => LogGenericCore(message, identity, false);
+
+    private static void LogGenericCore(string message, string identity, bool localize)
     {
-        message = Localize(message);
-        identity = Localize(identity);
+        if (localize) message = Localize(message);
+        if (localize) identity = Localize(identity);
 
         Logger.Log(NLog.LogLevel.Info, $"{identity} {message}");
-        Log(message, identity);
+        Log(message, identity, localize);
     }
 
-    public static void LogSuspicious(string identity, string message)
+    public static void LogSuspicious(string identity, string message) => LogSuspiciousCore(identity, message, true);
+
+    public static void LogSuspiciousLocalized(string identity, string message) => LogSuspiciousCore(identity, message, false);
+
+    private static void LogSuspiciousCore(string identity, string message, bool localize)
     {
-        identity = Localize(identity);
-        message = Localize(message);
+        if (localize) identity = Localize(identity);
+        if (localize) message = Localize(message);
 
         // Log to master log
         if (LogConfig.EnableMasterLog)
@@ -333,6 +349,8 @@ public static class LogUtil
 
     public static void LogText(string message) => Logger.Log(LogLevel.Info, Localize(message));
 
+    public static void LogTextLocalized(string message) => Logger.Log(LogLevel.Info, message);
+
     public static string LocalizeMessage(string message) => Localize(message);
 
     /// <summary>
@@ -356,10 +374,9 @@ public static class LogUtil
         return Path.Combine(botLogDir, fileName);
     }
 
-    private static void Log(string message, string identity)
+    private static void Log(string message, string identity, bool localize = true)
     {
-        message = Localize(message);
-        identity = Localize(identity);
+        if (localize) { message = Localize(message); identity = Localize(identity); }
 
         foreach (var fwd in Forwarders)
         {

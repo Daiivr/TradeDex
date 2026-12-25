@@ -62,7 +62,7 @@ public abstract class PokeRoutineExecutorBase(IConsoleBotManaged<IConsoleConnect
         // Flush any buffered logs to the trainer folder
         LogUtil.FlushBufferedLogs(earlyIdentifier, TrainerLabel);
 
-        Log($"{Connection.Name} identificado como {Connection.Label}, usando {GameLang}.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IdentificadoComoUsando_C61EBC4AC5, new object?[] { Connection.Name, Connection.Label, GameLang }));
     }
 
     protected bool IsValidTrainerData() => GameLang is > 0 and <= LanguageID.SpanishL && InGameName.Length > 0 && Version > 0;

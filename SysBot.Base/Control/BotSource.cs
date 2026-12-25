@@ -126,11 +126,11 @@ public class BotSource<T>(RoutineExecutor<T> Bot) : IDisposable
         var ae = finishedTask.Exception;
         if (ae == null)
         {
-            LogUtil.LogError("El bot se ha detenido sin error.", ident);
+            LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.ElBotSeHaDetenido_7707D08FF5), ident);
             return;
         }
 
-        LogUtil.LogError("¡El bot se ha bloqueado!", ident);
+        LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.ElBotSeHaBloqueado_66793D9599), ident);
 
         if (!string.IsNullOrEmpty(ae.Message))
             LogUtil.LogError("Mensaje agregado: " + ae.Message, ident);

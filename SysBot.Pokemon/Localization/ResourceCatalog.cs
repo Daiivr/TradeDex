@@ -12,7 +12,7 @@ namespace SysBot.Pokemon.Localization;
 /// <summary>Native .NET resources shared by the desktop, integrations and web UI.</summary>
 public static class ResourceCatalog
 {
-    private static readonly string[] MessageCatalogs = ["Common", "Desktop", "Logs", "Discord", "Twitch"];
+    private static readonly string[] MessageCatalogs = ["Common", "Desktop", "Logs", "Discord", "Twitch", "UserMessages"];
     private static readonly HashSet<string> CatalogNames = new([.. MessageCatalogs, "CommandSummaries", "LegacyRules", "Settings", "TradePortal", "BotControlPanel"], StringComparer.Ordinal);
     private static readonly ConcurrentDictionary<string, ResourceManager> Managers = new(StringComparer.Ordinal);
     private static readonly ConcurrentDictionary<(string Catalog, AppLanguage Language), IReadOnlyDictionary<string, string>> ExactTables = new();
@@ -29,6 +29,7 @@ public static class ResourceCatalog
 
     private static string CatalogFor(string key)
     {
+        if (key.StartsWith("User.", StringComparison.Ordinal)) return "UserMessages";
         if (key.StartsWith("Discord", StringComparison.Ordinal)) return "Discord";
         if (key.StartsWith("Twitch.", StringComparison.Ordinal)) return "Twitch";
         if (key.StartsWith("Log", StringComparison.Ordinal) && !key.StartsWith("Logs", StringComparison.Ordinal)) return "Logs";

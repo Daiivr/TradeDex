@@ -13,10 +13,10 @@ namespace SysBot.Pokemon
 
         // Startup
 
-        [Category(Startup), Description("Directorio de logs de Bilibili Danmakuji.")]
+        [Category(Startup), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DirectorioDeLogsDeBilibili_1C865DAE0E)]
         public string LogUrl { get; set; } = string.Empty;
 
-        [Category(Startup), Description("ID de la sala de directo.")]
+        [Category(Startup), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdDeLaSalaDe_E58F1BD2F2)]
         public int RoomId { get; set; } = 0;
     }
 }

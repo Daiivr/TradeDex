@@ -27,7 +27,7 @@ public class PokeTradeHub<T> where T : PKM, new()
         var pool = new PokemonPool<T>(config);
         Ledy = new LedyDistributor<T>(pool);
         BotSync = new BotSynchronizer(config.Distribution);
-        BotSync.BarrierReleasingActions.Add(() => LogUtil.LogInfo("Barrier", $"{BotSync.Barrier.ParticipantCount} bots liberados."));
+        BotSync.BarrierReleasingActions.Add(() => LogUtil.LogInfoLocalized("Barrier", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.BotsLiberados_1A55ECF5C6, new object?[] { BotSync.Barrier.ParticipantCount })));
 
         Queues = new TradeQueueManager<T>(this);
     }

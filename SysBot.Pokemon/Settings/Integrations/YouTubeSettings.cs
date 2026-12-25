@@ -13,27 +13,27 @@ public class YouTubeSettings
 
     private const string Startup = nameof(Startup);
 
-    [Category(Startup), Description("ID del canal al que enviar mensajes")]
+    [Category(Startup), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdDelCanalAlQue_3EBCD912C8)]
     public string ChannelID { get; set; } = string.Empty;
 
-    [Category(Startup), Description("ID de cliente del bot")]
+    [Category(Startup), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.IdDeClienteDelBot_27BB90C32A)]
     public string ClientID { get; set; } = string.Empty;
 
     // Startup
-    [Category(Startup), Description("Cliente Secreto del bot")]
+    [Category(Startup), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ClienteSecretoDelBot_82B4D6086A)]
     public string ClientSecret { get; set; } = string.Empty;
 
-    [Category(Startup), Description("Prefijo de comando de bot")]
+    [Category(Startup), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.PrefijoDeComandoDeBot_240F9CFE75)]
     public char CommandPrefix { get; set; } = '$';
 
-    [Category(Operation), Description("Mensaje enviado cuando se libera la Barrera.")]
+    [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.MensajeEnviadoCuandoSeLibera_666CB43E56)]
     public string MessageStart { get; set; } = string.Empty;
 
-    [Category(Operation), Description("Nombres de usuario de Sudo")]
+    [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.NombresDeUsuarioDeSudo_60256761E5)]
     public string SudoList { get; set; } = string.Empty;
 
     // Operation
-    [Category(Operation), Description("Los usuarios con estos nombres de usuario no pueden usar el bot.")]
+    [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LosUsuariosConEstosNombres_93F998B54B)]
     public string UserBlacklist { get; set; } = string.Empty;
 
     public bool IsSudo(string username)

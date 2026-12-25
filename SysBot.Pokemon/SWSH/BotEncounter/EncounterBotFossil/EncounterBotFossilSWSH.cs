@@ -30,31 +30,31 @@ public class EncounterBotFossilSWSH : EncounterBotSWSH
     {
         await SetupBoxState(DumpSetting, token).ConfigureAwait(false);
 
-        Log("Comprobando el recuento de items...");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ComprobandoElRecuentoDeItems_A852E85CE4));
         var pouchData = await Connection.ReadBytesAsync(ItemTreasureAddress, 80, token).ConfigureAwait(false);
         var counts = FossilCount.GetFossilCounts(pouchData);
         int reviveCount = counts.PossibleRevives(Settings.Species);
         if (reviveCount == 0)
         {
-            Log("Piezas fósiles insuficientes. Primero obtenga al menos una de cada pieza fósil requerida.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PiezasSilesInsuficientesPrimeroObtenga_645862EA50));
             return;
         }
-        Log($"Hay suficientes piezas fósiles disponibles para revivir {reviveCount} {Settings.Species}.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.HaySuficientesPiezasSilesDisponibles_98C216E0AD, new object?[] { reviveCount, Settings.Species }));
 
         while (!token.IsCancellationRequested)
         {
             if (encounterCount != 0 && encounterCount % reviveCount == 0)
             {
-                Log($"Se quedaron sin fósiles para revivir {Settings.Species}.");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeQuedaronSinSilesPara_5D52D81305, new object?[] { Settings.Species }));
                 if (Settings.InjectWhenEmpty)
                 {
-                    Log("Restaurando los datos originales de la bolsa.");
+                    LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.RestaurandoLosDatosOriginalesDe_11972F42B5));
                     await Connection.WriteBytesAsync(pouchData, ItemTreasureAddress, token).ConfigureAwait(false);
                     await Task.Delay(500, token).ConfigureAwait(false);
                 }
                 else
                 {
-                    Log("Los restos fósiles se han agotado. Reiniciando el juego.");
+                    LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.LosRestosSilesSeHan_E212AD63BE));
                     await CloseGame(Hub.Config, token).ConfigureAwait(false);
                     await StartGame(Hub.Config, token).ConfigureAwait(false);
                     await SetupBoxState(DumpSetting, token).ConfigureAwait(false);
@@ -62,26 +62,26 @@ public class EncounterBotFossilSWSH : EncounterBotSWSH
             }
 
             await ReviveFossil(counts, token).ConfigureAwait(false);
-            Log("Fósil revivió. Comprobando detalles...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SilReviviComprobandoDetalles_089A6968BB));
 
             var pk = await ReadBoxPokemon(0, 0, token).ConfigureAwait(false);
             if (pk.Species == 0 || !pk.ChecksumValid)
             {
-                Log("No se encontró ningún fósil en la casilla 1, ranura 1. Asegúrate de que el grupo esté lleno. Reiniciando bucle.");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoSeEncontrNingSil_EC502EF3EF));
                 continue;
             }
 
             if (await HandleEncounter(pk, token).ConfigureAwait(false))
                 return;
 
-            Log("Borrando la ranura de destino.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.BorrandoLaRanuraDeDestino_E151C73CC9));
             await SetBoxPokemon(Blank, 0, 0, token).ConfigureAwait(false);
         }
     }
 
     private async Task ReviveFossil(FossilCount count, CancellationToken token)
     {
-        Log("Iniciando rutina de recuperación de fósiles...");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IniciandoRutinaDeRecuperaciDe_3241E0A5C2));
         if (GameLang == LanguageID.Spanish)
             await Click(A, 0_900, token).ConfigureAwait(false);
 

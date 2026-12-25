@@ -1233,8 +1233,8 @@ public static class Helpers<T> where T : PKM, new()
     private static string BuildUnableParseSpeciesReport()
     {
         var message = AppLocalization.Language == AppLanguage.Spanish
-            ? "El nombre introducido no fue reconocido como un Pokemon válido."
-            : "The entered name was not recognized as a valid Pokemon.";
+            ? global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElNombreIntroducidoNoFue_BEF317109F)
+            : global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TheEnteredNameWasNot_82ABAAFC68);
 
         return $"### Error\n• {message}";
     }

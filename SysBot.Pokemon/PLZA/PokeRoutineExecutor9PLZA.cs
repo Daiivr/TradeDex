@@ -21,7 +21,7 @@ public abstract class PokeRoutineExecutor9PLZA(PokeBotState Config) : PokeRoutin
     public async Task CleanExit(CancellationToken token)
     {
         await SetScreen(ScreenState.On, token).ConfigureAwait(false);
-        Log("Desacoplando los controles al salir de la rutina.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DesacoplandoLosControlesAlSalir_F0B41105CA));
         await DetachController(token).ConfigureAwait(false);
     }
 
@@ -39,7 +39,7 @@ public abstract class PokeRoutineExecutor9PLZA(PokeBotState Config) : PokeRoutin
         await Click(HOME, 2_000 + timing.ExtraTimeReturnHome, token).ConfigureAwait(false);
         await Click(X, 1_000, token).ConfigureAwait(false);
         await Click(A, 5_000 + timing.ExtraTimeCloseGame, token).ConfigureAwait(false);
-        Log("¡Juego cerrado!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.JuegoCerrado_01B757EDF7));
     }
 
     public async Task<SAV9ZA> GetFakeTrainerSAV(CancellationToken token)
@@ -131,15 +131,15 @@ public abstract class PokeRoutineExecutor9PLZA(PokeBotState Config) : PokeRoutin
 
     public async Task InitializeHardware(IBotStateSettings settings, CancellationToken token)
     {
-        Log("Desacoplando al iniciar.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DesacoplandoAlIniciar_3EF7C0C6A3));
         await DetachController(token).ConfigureAwait(false);
         if (settings.ScreenOff)
         {
-            Log("Apagando la pantalla.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ApagandoLaPantalla_BFDCAF06DA));
             await SetScreen(ScreenState.Off, token).ConfigureAwait(false);
         }
         await SetController(ControllerType.ProController, token);
-        Log("Configurando esperas HID específicas de PLZA");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfigurandoEsperasHidEspecFicas_E5ED737496));
         await Connection.SendAsync(SwitchCommand.Configure(SwitchConfigureParameter.keySleepTime, KeyboardPressTime), token).ConfigureAwait(false);
         await Connection.SendAsync(SwitchCommand.Configure(SwitchConfigureParameter.pollRate, HidWaitTime), token).ConfigureAwait(false);
     }
@@ -161,7 +161,7 @@ public abstract class PokeRoutineExecutor9PLZA(PokeBotState Config) : PokeRoutin
         // This prevents SocketException from occurring when the socket is disconnected
         if (!await IsSocketConnected().ConfigureAwait(false))
         {
-            Connection.Log("El socket se desconectó, no se puede comprobar el estado en línea");
+            Connection.LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElSocketSeDesconectNo_1587562CDC));
             return false;
         }
 
@@ -172,7 +172,7 @@ public abstract class PokeRoutineExecutor9PLZA(PokeBotState Config) : PokeRoutin
             // If we got empty data back, the socket likely failed mid-read
             if (data.Length == 0)
             {
-                Connection.Log("Se recibieron datos vacíos al comprobar el estado de la conexión");
+                Connection.LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SeRecibieronDatosVacOs_E13E64B747));
                 return false;
             }
 
@@ -180,7 +180,7 @@ public abstract class PokeRoutineExecutor9PLZA(PokeBotState Config) : PokeRoutin
         }
         catch (Exception ex)
         {
-            Connection.LogError($"Error al comprobar el estado de la conexión: {ex.Message}");
+            Connection.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorAlComprobarElEstado_6223021417, new object?[] { ex.Message }));
             return false;
         }
     }
@@ -256,7 +256,7 @@ public abstract class PokeRoutineExecutor9PLZA(PokeBotState Config) : PokeRoutin
 
     public async Task ReOpenGame(PokeTradeHubConfig config, CancellationToken token)
     {
-        Log("¡Error detectado, reiniciando el juego!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorDetectadoReiniciandoElJuego_6E280970C9));
         await CloseGame(config, token).ConfigureAwait(false);
         await StartGame(config, token).ConfigureAwait(false);
     }
@@ -343,7 +343,7 @@ public abstract class PokeRoutineExecutor9PLZA(PokeBotState Config) : PokeRoutin
             await Task.Delay(2_000 + timing.ExtraTimeCheckGame, token).ConfigureAwait(false);
         }
 
-        Log("¡Reiniciando el juego!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ReiniciandoElJuego_A8883B3921));
 
         await Task.Delay(15_000 + timing.ExtraTimeLoadGame, token).ConfigureAwait(false);
 
@@ -359,7 +359,7 @@ public abstract class PokeRoutineExecutor9PLZA(PokeBotState Config) : PokeRoutin
             timer -= 1_000;
             if (timer <= 0 && !timing.AvoidSystemUpdate)
             {
-                Log("¡Aún no estamos en el juego, iniciando protocolo de rescate!");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoEstamosEnElJuego_95EFBAC468));
                 while (!await IsOnOverworldTitle(token).ConfigureAwait(false))
                 {
                     await Click(A, 6_000, token).ConfigureAwait(false);
@@ -370,7 +370,7 @@ public abstract class PokeRoutineExecutor9PLZA(PokeBotState Config) : PokeRoutin
         }
 
         await Task.Delay(5_000 + timing.ExtraTimeLoadOverworld, token).ConfigureAwait(false);
-        Log("¡De vuelta en el mundo exterior!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DeVueltaEnElMundo_9E0DBBFE0A));
     }
 
     protected virtual async Task EnterLinkCode(int code, PokeTradeHubConfig config, CancellationToken token)

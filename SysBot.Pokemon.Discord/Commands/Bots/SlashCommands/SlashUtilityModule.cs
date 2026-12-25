@@ -38,7 +38,7 @@ public class SlashUtilityModule<T> : InteractionModuleBase<SocketInteractionCont
         var content = SlashShowdownText.ToMultiline(set);
         if (string.IsNullOrWhiteSpace(content))
         {
-            await FollowupAsync("❌ No Showdown set provided.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoShowdownSetProvided_CD01B96944), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -50,11 +50,11 @@ public class SlashUtilityModule<T> : InteractionModuleBase<SocketInteractionCont
             else
                 await Context.Channel.ReplyWithLegalizedSetAsync<T>(content).ConfigureAwait(false);
 
-            await FollowupAsync("✅ Conversion posted below.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ConversionPostedBelow_C9F4FB79D4), ephemeral: true).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
-            await FollowupAsync($"❌ Could not convert that set: {ex.Message}", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotConvertThatSet_F5920BC584, new object?[] { ex.Message }), ephemeral: true).ConfigureAwait(false);
         }
     }
 
@@ -71,11 +71,11 @@ public class SlashUtilityModule<T> : InteractionModuleBase<SocketInteractionCont
         try
         {
             await Context.Channel.ReplyWithLegalizedSetAsync(file).ConfigureAwait(false);
-            await FollowupAsync("✅ Legalization result posted below.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.LegalizationResultPostedBelow_C4DB08742E), ephemeral: true).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
-            await FollowupAsync($"❌ Could not legalize that file: {ex.Message}", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotLegalizeThatFile_76163710A6, new object?[] { ex.Message }), ephemeral: true).ConfigureAwait(false);
         }
     }
 
@@ -116,7 +116,7 @@ public class SlashUtilityModule<T> : InteractionModuleBase<SocketInteractionCont
         var builder = new EmbedBuilder
         {
             Color = la.Valid ? Color.Green : Color.Red,
-            Description = $"Legality Report for {download.SanitizedFileName}:",
+            Description = global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LegalityReportFor_F46BA011C0, new object?[] { download.SanitizedFileName }),
         };
 
         builder.AddField(x =>
@@ -129,7 +129,7 @@ public class SlashUtilityModule<T> : InteractionModuleBase<SocketInteractionCont
             x.IsInline = false;
         });
 
-        await FollowupAsync("Here's the legality report!", embed: builder.Build()).ConfigureAwait(false);
+        await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.HereTheLegalityReport_B35A2F5045), embed: builder.Build()).ConfigureAwait(false);
     }
 
     // ===========================
@@ -151,7 +151,7 @@ public class SlashUtilityModule<T> : InteractionModuleBase<SocketInteractionCont
         }
 
         var embedBuilder = new EmbedBuilder()
-            .WithTitle("Hello!")
+            .WithTitle(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Hello_7B29F76B28))
             .WithDescription(msg)
             .WithColor(Color.Green);
 

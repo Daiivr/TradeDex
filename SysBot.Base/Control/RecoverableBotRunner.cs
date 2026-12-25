@@ -36,7 +36,7 @@ public class RecoverableBotRunner<T> : BotRunner<T> where T : class, IConsoleBot
         _recoveryService.RecoverySucceeded += OnRecoverySucceeded;
         _recoveryService.RecoveryFailed += OnRecoveryFailed;
 
-        LogUtil.LogInfo("Servicio de recuperación del bot inicializado", "Recuperación");
+        LogUtil.LogInfoLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.ServicioDeRecuperaciDelBot_FB735D3F9D), "Recuperación");
 
     }
 
@@ -116,22 +116,22 @@ public class RecoverableBotRunner<T> : BotRunner<T> where T : class, IConsoleBot
     // Event handlers for recovery events
     private void OnBotCrashed(object? sender, BotCrashEventArgs e)
     {
-        LogUtil.LogError($"El bot {e.BotName} se bloqueó a las {e.CrashTime:yyyy-MM-dd HH:mm:ss}", "Recuperación");
+        LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.ElBotSeBloqueLas_0D618DDC52, new object?[] { e.BotName, e.CrashTime }), "Recuperación");
     }
 
     private void OnRecoveryAttempted(object? sender, BotRecoveryEventArgs e)
     {
-        LogUtil.LogInfo($"Intentando recuperación para {e.BotName} (intento {e.AttemptNumber})", "Recuperación");
+        LogUtil.LogInfoLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.IntentandoRecuperaciParaIntento_38C608A959, new object?[] { e.BotName, e.AttemptNumber }), "Recuperación");
     }
 
     private void OnRecoverySucceeded(object? sender, BotRecoveryEventArgs e)
     {
-        LogUtil.LogInfo($"Recuperación exitosa de {e.BotName} después de {e.AttemptNumber} intento(s)", "Recuperación");
+        LogUtil.LogInfoLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.RecuperaciExitosaDeDespuDe_278FAC1199, new object?[] { e.BotName, e.AttemptNumber }), "Recuperación");
     }
 
     private void OnRecoveryFailed(object? sender, BotRecoveryEventArgs e)
     {
-        LogUtil.LogError($"No se pudo recuperar {e.BotName} después de {e.AttemptNumber} intentos. Motivo: {e.FailureReason}", "Recuperación");
+        LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.NoSePudoRecuperarDespu_CF3C47280B, new object?[] { e.BotName, e.AttemptNumber, e.FailureReason }), "Recuperación");
     }
 
     /// <summary>

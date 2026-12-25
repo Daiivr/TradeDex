@@ -7,10 +7,10 @@ public class SeedCheckSettings
 {
     private const string FeatureToggle = nameof(FeatureToggle);
 
-    [Category(FeatureToggle), Description("Permite devolver solo el cuadro brillante más cercano, los primeros cuadros brillantes de estrella y cuadrados, o los primeros tres cuadros brillantes.")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.PermiteDevolverSoloElCuadro_5D073ED76D)]
     public SeedCheckResults ResultDisplayMode { get; set; }
 
-    [Category(FeatureToggle), Description("Cuando está habilitada, las comprobaciones de semillas devolverán todos los resultados posibles en lugar de la primera coincidencia válida.")]
+    [Category(FeatureToggle), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstHabilitadaLasComprobaciones_9C0E85FE86)]
     public bool ShowAllZ3Results { get; set; }
 
     public override string ToString() => "Configuración de verificación de semillas";

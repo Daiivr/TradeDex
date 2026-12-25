@@ -132,7 +132,7 @@ public class RecoverableBotSource<T> : BotSource<T> where T : class, IConsoleBot
             if (!_isIntentionallyStopped && !IsStopping && !cancellationToken.IsCancellationRequested)
             {
                 _lastCrashTime = DateTime.UtcNow;
-                LogUtil.LogError($"¡El bot {Bot.Connection.Name} se ha bloqueado inesperadamente!", "Recuperación");
+                LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.ElBotSeHaBloqueado_D06444CCC0, new object?[] { Bot.Connection.Name }), "Recuperación");
 
                 // El servicio de recuperación manejará el reinicio si está habilitado
             }
@@ -143,7 +143,7 @@ public class RecoverableBotSource<T> : BotSource<T> where T : class, IConsoleBot
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error en la monitorización del bot {Bot.Connection.Name}: {ex.Message}", "Recuperación");
+            LogUtil.LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.ErrorEnLaMonitorizaciDel_35EB3669A3, new object?[] { Bot.Connection.Name, ex.Message }), "Recuperación");
         }
     }
 

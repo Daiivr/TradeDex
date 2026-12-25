@@ -1020,7 +1020,7 @@ public partial class TradeModule<T> : ModuleBase<SocketCommandContext> where T :
                 catch { }
 
                 await ReplyAsync(AppLocalization.Format(LocalizationKeys.DiscordTextTradeProcessingError, user.Mention));
-                Base.LogUtil.LogError($"Text trade processing error: {ex.Message}", nameof(ProcessTextTradeBatchAsync));
+                Base.LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TextTradeProcessingError_E7EA970B0C, new object?[] { ex.Message }), nameof(ProcessTextTradeBatchAsync));
             }
             finally
             {
@@ -1254,7 +1254,7 @@ public partial class TradeModule<T> : ModuleBase<SocketCommandContext> where T :
                 catch { }
 
                 await Context.Channel.SendMessageAsync(AppLocalization.Format(LocalizationKeys.DiscordBatchTradeProcessingError, Context.User.Mention));
-                Base.LogUtil.LogError($"Batch trade processing error: {ex.Message}", nameof(BatchTradeAsync));
+                Base.LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.BatchTradeProcessingError_91669702DE, new object?[] { ex.Message }), nameof(BatchTradeAsync));
             }
         });
 
@@ -1470,12 +1470,12 @@ public partial class TradeModule<T> : ModuleBase<SocketCommandContext> where T :
 
         catch (HttpException ex)
         {
-            Base.LogUtil.LogError($"Discord error in BatchTradeZip: {ex}", nameof(BatchTradeZipAsync));
+            Base.LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordErrorInBatchtradezip_9DECC274E4, new object?[] { ex }), nameof(BatchTradeZipAsync));
         }
 
         catch (Exception ex)
         {
-            Base.LogUtil.LogError($"BatchTradeZip fatal error: {ex}", nameof(BatchTradeZipAsync));
+            Base.LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.BatchtradezipFatalError_1BCB6759AA, new object?[] { ex }), nameof(BatchTradeZipAsync));
             try
             {
                 await Context.Channel.SendMessageAsync(

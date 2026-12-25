@@ -132,15 +132,15 @@ public class YouTubeBot<T> : IDisposable where T : PKM, new()
             return string.Empty; // sudo only commands
 
         if (args.Length > 0)
-            return Localize("Commands don't use arguments. Try again with just the command code.");
+            return global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CommandsDonUseArgumentsTry_8DA12C4744);
 
         return cmd switch
         {
             "pr" => (Info.Hub.Ledy.Pool.Reload(Hub.Config.Folder.DistributeFolder)
-                ? Localize($"Reloaded from folder. Pool count: {Info.Hub.Ledy.Pool.Count}")
-                : Localize("Failed to reload from folder.")),
+                ? global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ReloadedFromFolderPoolCount_A4FC86324B, new object?[] { Info.Hub.Ledy.Pool.Count })
+                : global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToReloadFromFolder_DE6DF0EC4E)),
 
-            "pc" => Localize($"The pool count is: {Info.Hub.Ledy.Pool.Count}"),
+            "pc" => global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ThePoolCountIs_B9E6EF882F, new object?[] { Info.Hub.Ledy.Pool.Count }),
 
             _ => string.Empty,
         };

@@ -152,7 +152,7 @@ public class TradeCodeStorage
             }
             catch (JsonException ex)
             {
-                LogUtil.LogError($"Failed to load {FileName}: {ex.Message}", "TradeCodeStorage");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToLoad_E3C336AC67, new object?[] { FileName, ex.Message }), "TradeCodeStorage");
                 _tradeCodeDetails = new Dictionary<ulong, TradeCodeDetails>();
             }
         }
@@ -183,15 +183,15 @@ public class TradeCodeStorage
         }
         catch (IOException ex)
         {
-            LogUtil.LogInfo("TradeCodeStorage", $"Error al guardar códigos comerciales para archivar: {ex.Message}");
+            LogUtil.LogInfoLocalized("TradeCodeStorage", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorAlGuardarDigosComerciales_FAFC6B5121, new object?[] { ex.Message }));
         }
         catch (UnauthorizedAccessException ex)
         {
-            LogUtil.LogInfo("TradeCodeStorage", $"Acceso denegado al guardar códigos comerciales en el archivo: {ex.Message}");
+            LogUtil.LogInfoLocalized("TradeCodeStorage", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AccesoDenegadoAlGuardarDigos_3EE332D702, new object?[] { ex.Message }));
         }
         catch (Exception ex)
         {
-            LogUtil.LogInfo("TradeCodeStorage", $"Se produjo un error al guardar códigos comerciales para archivar: {ex.Message}");
+            LogUtil.LogInfoLocalized("TradeCodeStorage", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeProdujoUnErrorAl_C825B48E62, new object?[] { ex.Message }));
         }
     }
 

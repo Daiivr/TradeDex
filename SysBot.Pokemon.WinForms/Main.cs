@@ -156,7 +156,7 @@ namespace SysBot.Pokemon.WinForms
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"[Font Initialization] Warning: {ex.Message}");
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FontInitializationWarning_AA9C17C1EC, new object?[] { ex.Message }));
             }
         }
 
@@ -202,7 +202,7 @@ namespace SysBot.Pokemon.WinForms
                 if (e.ExceptionObject is Exception ex)
                     LogUtil.LogSafe(ex, "Unhandled Exception");
                 else
-                    LogUtil.LogGeneric($"Non-Exception - Unhandled Exception: {e.ExceptionObject}", "Unhandled Exception");
+                    LogUtil.LogGenericLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NonExceptionUnhandledException_F69D111456, new object?[] { e.ExceptionObject }), global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.UnhandledException_F2774E37CE));
             };
 
 
@@ -216,8 +216,8 @@ namespace SysBot.Pokemon.WinForms
             {
                 // FontAwesome.Sharp library failed to load its embedded fonts
                 // This is a critical error, but we'll log it and let Program.cs handle it
-                Console.WriteLine($"[CRITICAL] FontAwesome.Sharp initialization failed: {ex.Message}");
-                Console.WriteLine($"[CRITICAL] Stack trace: {ex.StackTrace}");
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CriticalFontawesomeSharpInitializationFailed_A83031211C, new object?[] { ex.Message }));
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CriticalStackTrace_25198FF1E8, new object?[] { ex.StackTrace }));
                 throw; // Re-throw to let Program.cs catch and display user-friendly message
             }
 
@@ -252,7 +252,7 @@ namespace SysBot.Pokemon.WinForms
                 catch (Exception ex)
                 {
                     LogUtil.LogSafe(ex, "Main InitializeAsync");
-                    WinFormsUtil.Error($"Failed to initialize FusionBot UI:\n{ex.Message}");
+                    WinFormsUtil.Error(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToInitializeFusionbotUi_FD0A2C9BA4, new object?[] { ex.Message }));
                 }
             };
 
@@ -323,7 +323,7 @@ namespace SysBot.Pokemon.WinForms
                     {
                         if (string.IsNullOrWhiteSpace(bot.Connection?.IP) || bot.Connection.Port <= 0) // Check if the bot has a valid IP and port
                         {
-                            Console.WriteLine(AppLocalization.LocalizeRuntimeMessage("Skipping invalid bot with empty IP or port."));
+                            Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SkippingInvalidBotWithEmpty_03D4EACDAD));
                             continue;
                         }
                         bot.Initialize();
@@ -388,7 +388,7 @@ namespace SysBot.Pokemon.WinForms
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.LogError($"Failed to initialize web server: {ex.Message}", "System");
+                    LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToInitializeWebServer_564E26FDEE, new object?[] { ex.Message }), "System");
                 }
             });
         }
@@ -413,7 +413,7 @@ namespace SysBot.Pokemon.WinForms
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Update check failed: {ex.Message}", "System");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpdateCheckFailed_BC58ECC37F, new object?[] { ex.Message }), "System");
             }
         }
 
@@ -463,13 +463,13 @@ namespace SysBot.Pokemon.WinForms
         {
             if (Config.Mode == newMode)
             {
-                LogUtil.LogInfo($"Already in {newMode} mode - no change needed", "GameMode");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AlreadyInModeNoChange_A877B8D3A5, new object?[] { newMode }), "GameMode");
                 return;
             }
 
             try
             {
-                LogUtil.LogInfo($"Switching from {Config.Mode} to {newMode} mode...", "GameMode");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SwitchingFromToMode_06C058639E, new object?[] { Config.Mode, newMode }), "GameMode");
 
                 // Check if any bots are currently running
                 var runningBots = _botsForm.BotPanel.Controls.OfType<BotController>()
@@ -482,18 +482,18 @@ namespace SysBot.Pokemon.WinForms
                         $"There are {runningBots.Count} bot(s) currently running.\n\n" +
                         "Switching game modes will stop all running bots.\n\n" +
                         "Do you want to continue?",
-                        "Stop Running Bots?",
+                        global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.StopRunningBots_4BDDB0C179),
                         MessageBoxButtons.YesNo,
                         SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Warning);
 
                     if (result != DialogResult.Yes)
                     {
-                        LogUtil.LogInfo("Game mode switch cancelled by user", "GameMode");
+                        LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.GameModeSwitchCancelledBy_4EA5C74CB4), "GameMode");
                         return;
                     }
 
                     // Stop all running bots
-                    LogUtil.LogInfo("Stopping all running bots before mode switch...", "GameMode");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.StoppingAllRunningBotsBefore_3C2A6E0B75), "GameMode");
                     SendAll(WebApiCommand.Stop);
 
                     // Wait a moment for bots to stop
@@ -512,7 +512,7 @@ namespace SysBot.Pokemon.WinForms
                 // Stop integrations belonging to the old hub before switching modes.
                 (RunningEnvironment as IDisposable)?.Dispose();
                 RunningEnvironment = GetRunner(Config);
-                LogUtil.LogInfo($"Running environment recreated for {newMode}", "GameMode");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.RunningEnvironmentRecreatedFor_8F7A657109, new object?[] { newMode }), "GameMode");
 
                 // Update UI elements
                 if (InvokeRequired)
@@ -535,17 +535,17 @@ namespace SysBot.Pokemon.WinForms
 
                 // Reinitialize sprite system for the new mode
                 InitUtil.InitializeStubs(newMode);
-                LogUtil.LogInfo($"Sprite system initialized for {newMode}", "GameMode");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SpriteSystemInitializedFor_69E6357194, new object?[] { newMode }), "GameMode");
 
                 // Reload routine combobox with mode-specific routines
                 LoadControls();
-                LogUtil.LogInfo("Routine options updated for new mode", "GameMode");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.RoutineOptionsUpdatedForNew_D882BC15DA), "GameMode");
 
                 // Save the updated config to disk
                 SaveCurrentConfig();
-                LogUtil.LogInfo($"Config saved with new mode: {newMode}", "GameMode");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfigSavedWithNewMode_C16506E75A, new object?[] { newMode }), "GameMode");
 
-                LogUtil.LogInfo($"Successfully switched from {oldMode} to {newMode}", "GameMode");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SuccessfullySwitchedFromTo_9D74B34D5D, new object?[] { oldMode, newMode }), "GameMode");
                 SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(
                     $"{AppLocalization.Format(LocalizationKeys.BotsModeSwitchSuccessChanged, newMode)}\n\n" +
                     AppLocalization.Get(LocalizationKeys.BotsModeSwitchSuccessReady),
@@ -555,7 +555,7 @@ namespace SysBot.Pokemon.WinForms
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Failed to switch game mode: {ex.Message}", "GameMode");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToSwitchGameMode_9AB92D3E12, new object?[] { ex.Message }), "GameMode");
                 SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(
                     $"{AppLocalization.Format(LocalizationKeys.BotsFailedSwitchMode, ex.Message)}\n\n{AppLocalization.Get(LocalizationKeys.BotsModeSwitchReloadProgram)}",
                     AppLocalization.Get(LocalizationKeys.BotsModeSwitchErrorTitle),
@@ -702,7 +702,7 @@ namespace SysBot.Pokemon.WinForms
             if (!_botsForm.BotPanel.Controls.OfType<BotController>().Any(c => c.IsRunning()) && (ModifierKeys & Keys.Alt) == 0)
             // If not running and no Alt key pressed
             {
-                WinFormsUtil.Alert("Nothing's running, genius.");
+                WinFormsUtil.Alert(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NothingRunningGenius_E30AE13CDD));
                 return;
             }
 
@@ -713,15 +713,15 @@ namespace SysBot.Pokemon.WinForms
                 if (env.IsRunning)
                 {
                     WinFormsUtil.Alert(
-                        "Commanding all bots to Idle.",
-                        "Press Stop (without a modifier key) to hard-stop and unlock control, or press Stop with the modifier key again to resume.");
+                        global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CommandingAllBotsToIdle_0FDAC4BA5F),
+                        global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PressStopWithoutModifierKey_14E0E7F095));
                     cmd = WebApi.BotControlCommand.Idle;
                 }
                 else
                 {
                     WinFormsUtil.Alert(
-                        "Commanding all bots to resume their original task.",
-                        "Press Stop (without a modifier key) to hard-stop and unlock control.");
+                        global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CommandingAllBotsToResume_A8F81467C0),
+                        global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PressStopWithoutModifierKey_9E32D30B0F));
                     cmd = WebApi.BotControlCommand.Resume;
                 }
             }
@@ -742,7 +742,7 @@ namespace SysBot.Pokemon.WinForms
                 return;
             if (!AddBot(cfg))
             {
-                WinFormsUtil.Alert("Unable to add bot; ensure details are valid and not duplicate with an already existing bot.");
+                WinFormsUtil.Alert(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.UnableToAddBotEnsure_E02953182E));
                 return;
             }
             System.Media.SystemSounds.Asterisk.Play(); // Play a sound to indicate the bot was added successfully
@@ -879,22 +879,22 @@ namespace SysBot.Pokemon.WinForms
             var port = (int)_botsForm.PortBox.Value; // Get the port number from the PortBox
             if (string.IsNullOrWhiteSpace(ip))       // Check if the IP address is empty or whitespace
             {
-                WinFormsUtil.Error("IP address cannot be empty.");
+                WinFormsUtil.Error(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IpAddressCannotBeEmpty_8D50DA16BF));
                 return null;
             }
             if (!System.Net.IPAddress.TryParse(ip, out _))
             {
-                WinFormsUtil.Error($"Invalid IP address: {ip}");
+                WinFormsUtil.Error(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InvalidIpAddress_B39939046C, new object?[] { ip }));
                 return null;
             }
             if (_botsForm.ProtocolBox.SelectedValue == null)
             {
-                WinFormsUtil.Error("Please select a protocol.");
+                WinFormsUtil.Error(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PleaseSelectProtocol_B4C0918D76));
                 return null;
             }
             if (_botsForm.RoutineBox.SelectedValue == null)
             {
-                WinFormsUtil.Error("Please select a routine.");
+                WinFormsUtil.Error(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PleaseSelectRoutine_84CAE4ADAD));
                 return null;
             }
             this.StopWebServer(); // Stop the web server to free up resources before adding a new bot
@@ -1130,7 +1130,7 @@ namespace SysBot.Pokemon.WinForms
             }
             catch (Exception ex)
             {
-                Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"[Logo Load] Failed to load logo: {ex.Message}"));
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LogoLoadFailedToLoad_B97057C611, new object?[] { ex.Message }));
             }
         }
 
@@ -2024,11 +2024,11 @@ namespace SysBot.Pokemon.WinForms
                 // Check if user has chosen to hide the fonts link
                 if (Config.HideFontsLink)
                 {
-                    LogUtil.LogInfo("Fonts link is hidden per user preference", "System");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FontsLinkIsHiddenPer_D5366ED644), "System");
                     return;
                 }
 
-                LogUtil.LogInfo("Initializing Download Fonts link", "System");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.InitializingDownloadFontsLink_B203713BAC), "System");
 
                 downloadFontsLink = new LinkLabel
                 {
@@ -2055,11 +2055,11 @@ namespace SysBot.Pokemon.WinForms
                 panelTitleBar.Controls.Add(downloadFontsLink);
                 downloadFontsLink.BringToFront();
 
-                LogUtil.LogInfo("Download Fonts link initialized successfully", "System");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DownloadFontsLinkInitializedSuccessfully_7ED1E14CEC), "System");
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Failed to initialize Download Fonts link: {ex.Message}", "System");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToInitializeDownloadFonts_8CDCA20EDD, new object?[] { ex.Message }), "System");
             }
         }
 
@@ -2068,13 +2068,13 @@ namespace SysBot.Pokemon.WinForms
         {
             try
             {
-                LogUtil.LogInfo("Download Fonts link clicked (Click event)", "System");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DownloadFontsLinkClickedClick_FA438D234B), "System");
 
                 // Show custom dialog
                 using var dialog = new FontDownloadDialog();
                 var result = dialog.ShowDialog(this);
 
-                LogUtil.LogInfo($"Dialog result: {result}", "System");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DialogResult_8940DA39AD, new object?[] { result }), "System");
 
                 if (result == DialogResult.Yes)
                 {
@@ -2098,9 +2098,9 @@ namespace SysBot.Pokemon.WinForms
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Error in Download Fonts link click: {ex.Message}", "System");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInDownloadFontsLink_33491F305B, new object?[] { ex.Message }), "System");
                 WinFormsUtil.Error(
-                    "Error showing font download dialog:",
+                    global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorShowingFontDownloadDialog_31645FF9C7),
                     ex.Message,
                     "Stack trace:",
                     ex.StackTrace ?? string.Empty);
@@ -2112,13 +2112,13 @@ namespace SysBot.Pokemon.WinForms
         {
             try
             {
-                LogUtil.LogInfo("Download Fonts link clicked", "System");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DownloadFontsLinkClicked_6FC8D63D66), "System");
 
                 // Show custom dialog
                 using var dialog = new FontDownloadDialog();
                 var result = dialog.ShowDialog(this);
 
-                LogUtil.LogInfo($"Dialog result: {result}", "System");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DialogResult_8940DA39AD, new object?[] { result }), "System");
 
                 if (result == DialogResult.Yes)
                 {
@@ -2142,9 +2142,9 @@ namespace SysBot.Pokemon.WinForms
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Error in Download Fonts link click: {ex.Message}", "System");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInDownloadFontsLink_33491F305B, new object?[] { ex.Message }), "System");
                 WinFormsUtil.Error(
-                    "Error showing font download dialog:",
+                    global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorShowingFontDownloadDialog_31645FF9C7),
                     ex.Message,
                     "Stack trace:",
                     ex.StackTrace ?? string.Empty);
@@ -2173,7 +2173,7 @@ namespace SysBot.Pokemon.WinForms
                 var dialogResult = folderDialog.ShowDialog(this);
                 if (dialogResult != DialogResult.OK || string.IsNullOrWhiteSpace(folderDialog.SelectedPath))
                 {
-                    LogUtil.LogInfo("Font download cancelled by user", "System");
+                    LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FontDownloadCancelledByUser_FB13217E51), "System");
                     return;
                 }
 
@@ -2183,21 +2183,21 @@ namespace SysBot.Pokemon.WinForms
                 if (File.Exists(filePath))
                 {
                     var overwriteResult = SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(
-                        $"The file Fonts.7z already exists in this location.\n\nDo you want to overwrite it?",
-                        "File Exists",
+                        global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TheFileFontsAlreadyExists_81190302F4),
+                        global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FileExists_6C6058F716),
                         MessageBoxButtons.YesNo,
                         SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Question
                     );
 
                     if (overwriteResult != DialogResult.Yes)
                     {
-                        LogUtil.LogInfo("Font download cancelled - file already exists", "System");
+                        LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FontDownloadCancelledFileAlready_FD1B2D656A), "System");
                         return;
                     }
                 }
 
                 // Download the file
-                LogUtil.LogInfo($"Downloading fonts to: {filePath}", "System");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DownloadingFontsTo_898BB605DD, new object?[] { filePath }), "System");
 
                 using var client = new HttpClient();
                 client.Timeout = TimeSpan.FromMinutes(5);
@@ -2208,17 +2208,17 @@ namespace SysBot.Pokemon.WinForms
                 var fileBytes = await response.Content.ReadAsByteArrayAsync();
                 await File.WriteAllBytesAsync(filePath, fileBytes);
 
-                LogUtil.LogInfo($"Fonts downloaded successfully to: {filePath}", "System");
+                LogUtil.LogInfoLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FontsDownloadedSuccessfullyTo_99C75EB4BD, new object?[] { filePath }), "System");
                 WinFormsUtil.Alert(
-                    "Fonts downloaded successfully!",
-                    $"Location: {filePath}",
+                    global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FontsDownloadedSuccessfully_F5B7E4BEC3),
+                    global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.Location_BF1DDA74C5, new object?[] { filePath }),
                     "Please install the fonts and restart the program.");
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Failed to download fonts: {ex.Message}", "System");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToDownloadFonts_39D74C1A13, new object?[] { ex.Message }), "System");
                 WinFormsUtil.Error(
-                    "Failed to download fonts:",
+                    global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToDownloadFonts_B1526635F4),
                     ex.Message);
             }
         }
@@ -2240,7 +2240,7 @@ namespace SysBot.Pokemon.WinForms
             catch (Exception ex)
             {
                 WinFormsUtil.Error(
-                    "Failed to save configuration:",
+                    global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToSaveConfiguration_5E65B91AC1),
                     ex.Message);
             }
         }
@@ -2283,7 +2283,7 @@ namespace SysBot.Pokemon.WinForms
             }
             catch (Exception ex)
             {
-                LogUtil.LogError($"Error initializing FontDownloadDialog: {ex.Message}", "System");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorInitializingFontdownloaddialog_1AE00B73CC, new object?[] { ex.Message }), "System");
                 throw;
             }
         }
@@ -2291,7 +2291,7 @@ namespace SysBot.Pokemon.WinForms
         private void InitializeDialog()
         {
             // Form settings
-            this.Text = L("Download Fonts");
+            this.Text = global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DownloadFonts_39AFB097A4);
             this.Size = new Size(500, 240);
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.StartPosition = FormStartPosition.CenterParent;
@@ -2302,7 +2302,7 @@ namespace SysBot.Pokemon.WinForms
             // Message label
             lblMessage = new Label
             {
-                Text = L("Would you like to download the fonts used in this program in order to install them to display the text correctly?\n\nBe sure after you install the fonts that you reload the program."),
+                Text = global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.WouldYouLikeToDownload_3E38E954A4),
                 Location = new Point(20, 20),
                 Size = new Size(440, 80),
                 Font = new Font("Segoe UI", 9.75F),
@@ -2313,7 +2313,7 @@ namespace SysBot.Pokemon.WinForms
             // Checkbox
             chkDontShowAgain = new CheckBox
             {
-                Text = L("Do not display a link to Download Fonts again"),
+                Text = global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DoNotDisplayLinkTo_D45F21E83E),
                 Location = new Point(20, 110),
                 Size = new Size(350, 24),
                 Font = new Font("Segoe UI", 9F),
@@ -2324,7 +2324,7 @@ namespace SysBot.Pokemon.WinForms
             // Yes button
             btnYes = new Button
             {
-                Text = L("Yes"),
+                Text = global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Yes_69245F9C8D),
                 Location = new Point(280, 145),
                 Size = new Size(90, 30),
                 Font = new Font("Segoe UI", 9F),
@@ -2339,7 +2339,7 @@ namespace SysBot.Pokemon.WinForms
             // No button
             btnNo = new Button
             {
-                Text = L("No"),
+                Text = global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.No_F2FEFF576B),
                 Location = new Point(380, 145),
                 Size = new Size(90, 30),
                 Font = new Font("Segoe UI", 9F),

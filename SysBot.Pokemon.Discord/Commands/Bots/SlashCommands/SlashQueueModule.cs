@@ -33,7 +33,7 @@ public class SlashQueueModule<T> : InteractionModuleBase<SocketInteractionContex
         var entry = Info.GetDetail(userID);
 
         var message = entry == null
-            ? "You are not currently in the queue."
+            ? global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.YouAreNotCurrentlyIn_3F7222BB66)
             : Info.GetPositionString(userID, entry.UniqueTradeID, entry.Type);
 
         await FollowupAsync(message, ephemeral: true).ConfigureAwait(false);

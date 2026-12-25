@@ -192,7 +192,7 @@ public partial class BotServer
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Discord OAuth callback failed: {ex.Message}", "WebTrade");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordOauthCallbackFailed_B8D354C213, new object?[] { ex.Message }), "WebTrade");
             return BuildAuthCallbackHtml(false, "login-failed");
         }
     }
@@ -447,7 +447,7 @@ public partial class BotServer
                 var generated = sav.GetLegal(AutoLegalityWrapper.GetTemplate(set), out var result);
                 if (generated is not T typed)
                 {
-                    LogUtil.LogError($"Generated Pokemon type mismatch: {generated?.GetType().Name ?? "null"} ({result})", "WebTrade");
+                    LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.GeneratedPokemonTypeMismatch_800E7BE6A6, new object?[] { generated?.GetType().Name ?? "null", result }), "WebTrade");
                     return CreateErrorResponse("The generated Pokemon does not match the current bot mode.");
                 }
 
@@ -458,12 +458,12 @@ public partial class BotServer
         }
         catch (PkmLegalityException ex)
         {
-            LogUtil.LogError($"Web trade legality failed: {string.Join("; ", ex.Issues)}", "WebTrade");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.WebTradeLegalityFailed_9F8EF1CC0C, new object?[] { string.Join("; ", ex.Issues) }), "WebTrade");
             return CreateLegalityErrorResponse(ex.Issues);
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Web trade generation failed: {ex.Message}", "WebTrade");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.WebTradeGenerationFailed_82D650DCB3, new object?[] { ex.Message }), "WebTrade");
             return CreateErrorResponse($"Could not read that Pokemon: {ex.Message}");
         }
 
@@ -814,14 +814,12 @@ public partial class BotServer
     {
         bool isSpanish = AppLocalization.Language == AppLanguage.Spanish;
         string lang = isSpanish ? "es" : "en";
-        string title = isSpanish ? "TradeDex - Login" : "TradeDex Login";
+        string title = AppLocalization.Get(UserMessageKeys.PortalLoginTitle);
         string statusLabel = success
-            ? (isSpanish ? "Listo" : "Success")
-            : "Error";
+            ? AppLocalization.Get(UserMessageKeys.PortalLoginSuccess)
+            : AppLocalization.Get(UserMessageKeys.PortalLoginError);
         string statusClass = success ? "ok" : "err";
-        string closeText = isSpanish
-            ? "Puedes cerrar esta pestaña y volver a la página de trades."
-            : "You can close this tab and return to the trade page.";
+        string closeText = AppLocalization.Get(UserMessageKeys.PortalLoginClose);
         string safeMessage = WebUtility.HtmlEncode(LocalizeCallbackMessage(messageKey, isSpanish));
         string successLower = success ? "true" : "false";
 
@@ -1050,28 +1048,19 @@ public partial class BotServer
             """;
     }
 
-    private static string LocalizeCallbackMessage(string key, bool isSpanish) => (key, isSpanish) switch
+    private static string LocalizeCallbackMessage(string key, bool isSpanish) => AppLocalization.Get(key switch
     {
-        ("login-complete", true) => "Sesión iniciada correctamente.",
-        ("login-complete", false) => "Login complete.",
-        ("invalid-response", true) => "Discord no devolvió una respuesta de login válida.",
-        ("invalid-response", false) => "Discord did not return a valid login response.",
-        ("session-expired", true) => "La sesión de login expiró. Inténtalo de nuevo.",
-        ("session-expired", false) => "The login session expired. Please try again.",
-        ("server-settings", true) => "Los ajustes del WebServer no están disponibles.",
-        ("server-settings", false) => "WebServer settings are unavailable.",
-        ("rejected-code", true) => "Discord rechazó el código de login.",
-        ("rejected-code", false) => "Discord rejected the login code.",
-        ("no-token", true) => "Discord no devolvió un token de acceso.",
-        ("no-token", false) => "Discord did not return an access token.",
-        ("no-profile", true) => "No se pudo leer el perfil de Discord.",
-        ("no-profile", false) => "Could not read the Discord user profile.",
-        ("invalid-user", true) => "Discord devolvió un ID de usuario inválido.",
-        ("invalid-user", false) => "Discord returned an invalid user ID.",
-        ("login-failed", true) => "Falló el login al conectar con Discord.",
-        ("login-failed", false) => "Login failed while talking to Discord.",
+        "login-complete" => UserMessageKeys.PortalLoginLoginComplete,
+        "invalid-response" => UserMessageKeys.PortalLoginInvalidResponse,
+        "session-expired" => UserMessageKeys.PortalLoginSessionExpired,
+        "server-settings" => UserMessageKeys.PortalLoginServerSettings,
+        "rejected-code" => UserMessageKeys.PortalLoginRejectedCode,
+        "no-token" => UserMessageKeys.PortalLoginNoToken,
+        "no-profile" => UserMessageKeys.PortalLoginNoProfile,
+        "invalid-user" => UserMessageKeys.PortalLoginInvalidUser,
+        "login-failed" => UserMessageKeys.PortalLoginLoginFailed,
         _ => key
-    };
+    }, isSpanish ? AppLanguage.Spanish : AppLanguage.English);
 
     private sealed class WebTradeNotifier<T>(WebTradeSession session, string pokemonName, string spriteUrl, int code, int uniqueTradeId) : IPokeTradeNotifier<T>
         where T : PKM, new()
@@ -1080,27 +1069,27 @@ public partial class BotServer
 
         public Task SendInitialQueueUpdate()
         {
-            Update("queued", $"Your {pokemonName} trade is queued. Link code: {code:0000 0000}.");
+            Update("queued", AppLocalization.Format(UserMessageKeys.PortalTradeQueued, pokemonName, code));
             return Task.CompletedTask;
         }
 
         public void UpdateBatchProgress(int currentBatchNumber, T currentPokemon, int uniqueTradeID)
         {
-            Update("processing", $"Processing batch trade {currentBatchNumber}.");
+            Update("processing", AppLocalization.Format(UserMessageKeys.PortalTradeBatch, currentBatchNumber));
         }
 
         public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string message) =>
             Update(GetNotificationState(message), message);
 
         public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, PokeTradeSummary message) =>
-            Update(GetNotificationState(message.ToString()), message.ToString() ?? "Trade updated.");
+            Update(GetNotificationState(message.ToString()), message.ToString() ?? AppLocalization.Get(UserMessageKeys.PortalTradeUpdated));
 
         public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message) =>
             Update(GetNotificationState(message), message);
 
         public void TradeCanceled(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, PokeTradeResult msg)
         {
-            Update("cancelled", $"Trade cancelled: {msg.GetDescription()}");
+            Update("cancelled", AppLocalization.Format(UserMessageKeys.PortalTradeCancelled, AppLocalization.LocalizeRuntimeMessage(msg.GetDescription())));
             OnFinish?.Invoke(routine);
         }
 
@@ -1117,16 +1106,16 @@ public partial class BotServer
                     partyBytes);
             }
 
-            Update("finished", $"Trade finished. Enjoy your {pokemonName}.");
+            Update("finished", AppLocalization.Format(UserMessageKeys.PortalTradeFinished, pokemonName));
             AddTradeActivity(session.Username, pokemonName);
             OnFinish?.Invoke(routine);
         }
 
         public void TradeInitialize(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info) =>
-            Update("initializing", $"Loading trade menu for {pokemonName}. Use link code {code:0000 0000}.", routine.InGameName);
+            Update("initializing", AppLocalization.Format(UserMessageKeys.PortalTradeInitializing, pokemonName, code), routine.InGameName);
 
         public void TradeSearching(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info) =>
-            Update("searching", $"Searching with link code {code:0000 0000}. Bot trainer: {routine.InGameName}.", routine.InGameName);
+            Update("searching", AppLocalization.Format(UserMessageKeys.PortalTradeSearching, code, routine.InGameName), routine.InGameName);
 
         private void Update(string state, string message, string botName = "")
         {

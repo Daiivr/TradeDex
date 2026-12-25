@@ -107,14 +107,14 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         {
             await InitializeHardware(Hub.Config.Trade, token).ConfigureAwait(false);
 
-            Log("Identificando los datos del entrenador de la consola host.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IdentificandoLosDatosDelEntrenador_3F024752EB));
             var sav = await IdentifyTrainer(token).ConfigureAwait(false);
             RecentTrainerCache.SetRecentTrainer(sav);
 
             await RestartGameIfCantLeaveUnionRoom(token).ConfigureAwait(false);
             await InitializeSessionOffsets(token).ConfigureAwait(false);
             OnConnectionSuccess();
-            Log($"Iniciando el bucle principal {nameof(PokeTradeBotBS)}.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IniciandoElBuclePrincipal_D150E80043, new object?[] { nameof(PokeTradeBotBS) }));
             await InnerLoop(sav, token).ConfigureAwait(false);
         }
         catch (Exception e)
@@ -123,7 +123,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             throw;
         }
 
-        Log($"Finalizando el bucle {nameof(PokeTradeBotBS)}.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FinalizandoElBucle_8BCAA3BD14, new object?[] { nameof(PokeTradeBotBS) }));
 
         await HardStop().ConfigureAwait(false);
     }
@@ -137,7 +137,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         await Task.Delay(2_000, t).ConfigureAwait(false);
         if (!t.IsCancellationRequested)
         {
-            Log("Reiniciando el bucle principal.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ReiniciandoElBuclePrincipal_3DE4AC3787));
 
             await MainLoop(t).ConfigureAwait(false);
         }
@@ -224,21 +224,21 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             if (!toSend.ChecksumValid)
                 goClone.RefreshChecksum();
 
-            Log("Se aplicó solo el nombre de OT al Pokémon proveniente de GO.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SeAplicSoloElNombre_F8820513E5));
             await SetBoxPokemonAbsolute(BoxStartOffset, goClone, token, sav).ConfigureAwait(false);
             return goClone;
         }
 
         if (toSend is IHomeTrack pk && pk.HasTracker)
         {
-            Log("Rastreador HOME detectado. No se puede aplicar Auto OT.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.RastreadorHomeDetectadoNoSe_1A59BBD228));
             return toSend;
         }
 
         // Current handler cannot be past gen OT
         if (toSend.Generation != toSend.Format)
         {
-            Log("No se pueden aplicar los detalles del entrenador: el dueño actual no puede ser de diferente generación OT.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoSePuedenAplicarLos_08A5396F4F));
             return toSend;
         }
 
@@ -259,7 +259,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
         if (isMysteryGift && !hasDefaultTrainerInfo)
         {
-            Log("Se detectó un Regalo Misterioso con OT/TID/SID preestablecidos. Omitiendo AutoOT por completo.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SeDetectUnRegaloMisterioso_B92AB9F1B9));
             return toSend;
         }
 
@@ -267,7 +267,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
         if (isMysteryGift)
         {
-            Log("Se detectó un Regalo Misterioso. Solo se aplicará la información de OT, preservando el idioma.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SeDetectUnRegaloMisterioso_478D31A9ED));
             // Solo establecer la información relacionada al OT para Regalos Misteriosos sin OT/TID/SID preestablecidos
             cln.TrainerTID7 = trainerTID7;
             cln.TrainerSID7 = trainerSID7;
@@ -296,7 +296,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         var tradeBS = new LegalityAnalysis(cln);
         if (tradeBS.Valid)
         {
-            Log("El Pokémon es válido con la información del compañero de intercambio aplicada. Intercambiando detalles.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElPokMonEsLido_702FC3DF46));
             await SetBoxPokemonAbsolute(BoxStartOffset, cln, token, sav).ConfigureAwait(false);
             return cln;
         }
@@ -304,7 +304,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         {
             // Partner info made the Pokemon illegal. Restore the original in the box
             // so the box always matches the value returned to the confirm path.
-            Log("El Pokémon no es válido después de usar la información del compañero de intercambio.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElPokMonNoEs_6ADE812AA3));
             await SetBoxPokemonAbsolute(BoxStartOffset, toSend, token, sav).ConfigureAwait(false);
             return toSend;
         }
@@ -359,8 +359,8 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
                     var offered = await ReadPokemon(LinkTradePokemonOffset, BoxFormatSlotSize, token).ConfigureAwait(false);
                     if (offered != null && TradeEvolutions.WillTradeEvolve(offered.Species, offered.Form, offered.HeldItem, detail.TradeData.Species))
                     {
-                        Log("Intercambio cancelado porque el entrenador ofreció un Pokémon que evolucionaría al intercambiarlo.");
-                        detail.SendNotification(this, "Intercambio cancelado. No puedes intercambiar un Pokémon que vaya a evolucionar. Para evitar esto, dale a tu Pokémon una Piedra Eterna o intercambia un Pokémon diferente.");
+                        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IntercambioCanceladoPorqueElEntrenador_A31E6B0D14));
+                        detail.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IntercambioCanceladoNoPuedesIntercambiar_FF72E3DD7B));
                         return PokeTradeResult.TradeEvolveNotAllowed;
                     }
                 }
@@ -380,7 +380,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         while (!token.IsCancellationRequested && Config.NextRoutineType == PokeRoutineType.Idle)
         {
             if (waitCounter == 0)
-                Log("No hay tarea asignada. Esperando una nueva asignación de tarea.");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoHayTareaAsignadaEsperando_82ED62175B));
             waitCounter++;
             if (waitCounter % 10 == 0 && Hub.Config.AntiIdle)
                 await Click(B, 1_000, token).ConfigureAwait(false);
@@ -407,7 +407,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
                 await RestartGameIfCantLeaveUnionRoom(token).ConfigureAwait(false);
 
             string tradetype = $" ({detail.Type})";
-            Log($"Iniciando el siguiente {type}{tradetype} intercambio del Bot. Obteniendo datos...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IniciandoElSiguienteIntercambioDel_07C015E853, new object?[] { type, tradetype }));
             TradeProgressChanged?.Invoke(7);
 
             await Task.Delay(500, token).ConfigureAwait(false);
@@ -463,7 +463,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
         await Click(A, 1_000, token).ConfigureAwait(false); // Would you like to enter? Screen
 
-        Log("Seleccionando la sala de Código de Enlace.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SeleccionandoLaSalaDeDigo_BB3D898B66));
         TradeProgressChanged?.Invoke(14);
 
 
@@ -471,7 +471,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         await Click(DDOWN, 0_200, token).ConfigureAwait(false);
         await Click(DDOWN, 0_200, token).ConfigureAwait(false);
 
-        Log("Conectando a internet.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ConectandoInternet_31FBA43258));
         TradeProgressChanged?.Invoke(21);
 
         await Click(A, 0_050, token).ConfigureAwait(false);
@@ -495,7 +495,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         await Click(A, 0_500, token).ConfigureAwait(false);
         await Click(A, 0_500, token).ConfigureAwait(false);
 
-        Log("Guardando la partida.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.GuardandoLaPartida_D61165FBBD));
         TradeProgressChanged?.Invoke(28);
 
 
@@ -505,7 +505,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
         if (tradeType != PokeTradeType.Random)
             Hub.Config.Stream.StartEnterCode(this);
-        Log($"Ingresando el código de Intercambio por Enlace: {tradeCode:0000 0000}...");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IngresandoElDigoDeIntercambio_EB722456AE, new object?[] { tradeCode }));
         TradeProgressChanged?.Invoke(35);
 
         await EnterLinkCode(tradeCode, Hub.Config, token).ConfigureAwait(false);
@@ -516,7 +516,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
         await Click(PLUS, 0_600, token).ConfigureAwait(false);
         Hub.Config.Stream.EndEnterCode(this);
-        Log("Entrando a la Sala Unión.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EntrandoLaSalaUni_C97A8FF60E));
         TradeProgressChanged?.Invoke(42);
 
 
@@ -543,7 +543,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
         if (await IsUnionWork(UnionTalkingOffset, token).ConfigureAwait(false))
         {
-            Log("Saliendo de las cajas...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SaliendoDeLasCajas_AE969FF1DD));
 
             int tries = 30;
             while (await IsUnionWork(UnionTalkingOffset, token).ConfigureAwait(false))
@@ -575,7 +575,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
         if (await IsUnionWork(UnionGamingOffset, token).ConfigureAwait(false))
         {
-            Log("Saliendo de la Sala Unión...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SaliendoDeLaSalaUni_A7E84660C3));
 
             for (int i = 0; i < 3; ++i)
                 await Click(B, 0_200, token).ConfigureAwait(false);
@@ -624,12 +624,12 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         {
             detail.IsRetry = true;
             Hub.Queues.Enqueue(type, detail, Math.Min(priority, PokeTradePriorities.Tier2));
-            detail.SendNotification(this, "¡Ups! Algo ocurrió. Te volveré a poner en la cola para otro intento.");
+            detail.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.UpsAlgoOcurriTeVolver_BF6F9F9DE8));
 
         }
         else
         {
-            detail.SendNotification(this, $"¡Ups! Algo ocurrió. Cancelando el intercambio: {result.GetDescription()}.");
+            detail.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UpsAlgoOcurriCancelandoEl_74A0D4B115, new object?[] { result.GetDescription() }));
             TradeProgressChanged?.Invoke(0);
 
             detail.TradeCanceled(this, result);
@@ -639,19 +639,19 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
     private async Task<(PB8 toSend, PokeTradeResult check)> HandleClone(SAV8BS sav, PokeTradeDetail<PB8> poke, PB8 offered, CancellationToken token)
     {
         if (Hub.Config.Discord.ReturnPKMs)
-            poke.SendNotification(this, offered, $"Aquí tienes lo que me mostraste - {GameInfo.GetStrings("en").Species[offered.Species]}");
+            poke.SendLocalizedNotification(this, offered, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AquTienesLoQueMe_9D626B8F60, new object?[] { GameInfo.GetStrings("en").Species[offered.Species] }));
 
         var la = new LegalityAnalysis(offered);
         if (!la.Valid)
         {
-            Log($"La solicitud de clonación (de {poke.Trainer.TrainerName}) ha detectado un Pokémon inválido: {GameInfo.GetStrings("en").Species[offered.Species]}.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LaSolicitudDeClonaciDe_558171433E, new object?[] { poke.Trainer.TrainerName, GameInfo.GetStrings("en").Species[offered.Species] }));
 
             if (DumpSetting.Dump)
                 DumpPokemon(DumpSetting.DumpFolder, "hacked", offered);
 
             var report = la.Report();
             Log(report);
-            poke.SendNotification(this, "⚠️ Este Pokémon no es legal según las verificaciones de legalidad de PKHeX. Tengo prohibido clonarlo. Saliendo del intercambio.");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EstePokMonNoEs_92D469D6BB));
             TradeProgressChanged?.Invoke(0);
 
             poke.SendNotification(this, report);
@@ -663,8 +663,8 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         if (Hub.Config.Legality.ResetHOMETracker)
             clone.Tracker = 0;
 
-        poke.SendNotification(this, $"**✅ ¡Cloné tu {GameInfo.GetStrings("en").Species[clone.Species]}!**\nAhora presiona B para cancelar tu oferta y dame un Pokémon que no quieras.");
-        Log($"Se clonó un {GameInfo.GetStrings("en").Species[clone.Species]}. Esperando a que el usuario cambie su Pokémon...");
+        poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ClonTuAhoraPresionaPara_D2415AF49E, new object?[] { GameInfo.GetStrings("en").Species[clone.Species] }));
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeClonUnEsperandoQue_0F23ACD7C0, new object?[] { GameInfo.GetStrings("en").Species[clone.Species] }));
         TradeProgressChanged?.Invoke(84);
 
 
@@ -672,7 +672,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         var partnerFound = await ReadUntilChanged(LinkTradePokemonOffset, await SwitchConnection.ReadBytesAbsoluteAsync(LinkTradePokemonOffset, 8, token).ConfigureAwait(false), 15_000, 0_200, false, true, token).ConfigureAwait(false);
         if (!partnerFound)
         {
-            poke.SendNotification(this, "**¡HEY, CÁMBIALO AHORA O ME VOY!**");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.HeyMbialoAhoraMeVoy_1B4BAF6942));
 
             // They get one more chance
             partnerFound = await ReadUntilChanged(LinkTradePokemonOffset, await SwitchConnection.ReadBytesAbsoluteAsync(LinkTradePokemonOffset, 8, token).ConfigureAwait(false), 15_000, 0_200, false, true, token).ConfigureAwait(false);
@@ -681,7 +681,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         // In BDSP we check if we're still in the Union Room
         if (!await IsUnionWork(UnionGamingOffset, token).ConfigureAwait(false))
         {
-            Log("El usuario canceló el intercambio. Saliendo...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElUsuarioCancelElIntercambio_F83A6836CC));
             TradeProgressChanged?.Invoke(0);
 
             await EnsureOutsideOfUnionRoom(token).ConfigureAwait(false);
@@ -691,7 +691,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         var pk2 = await ReadPokemon(LinkTradePokemonOffset, BoxFormatSlotSize, token).ConfigureAwait(false);
         if (!partnerFound || pk2 is null || SearchUtil.HashByDetails(pk2) == SearchUtil.HashByDetails(offered))
         {
-            Log("El compañero de intercambio no cambió su Pokémon.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElCompaEroDeIntercambio_FF5A3D6C6A));
             TradeProgressChanged?.Invoke(0);
 
             await EnsureOutsideOfUnionRoom(token).ConfigureAwait(false);
@@ -709,13 +709,13 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         if (token.IsCancellationRequested) return (offered, PokeTradeResult.RoutineCancel);
 
         if (Hub.Config.Discord.ReturnPKMs)
-            poke.SendNotification(this, offered, $"Aquí tienes lo que me mostraste - {GameInfo.GetStrings("en").Species[offered.Species]}");
+            poke.SendLocalizedNotification(this, offered, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AquTienesLoQueMe_9D626B8F60, new object?[] { GameInfo.GetStrings("en").Species[offered.Species] }));
 
         var adOT = TradeExtensions<PB8>.HasAdName(offered, out _);
         var laInit = new LegalityAnalysis(offered);
         if (!adOT && laInit.Valid)
         {
-            poke.SendNotification(this, "✅ No se detectó anuncio en el Apodo o en el OT, y el Pokémon es legal. Saliendo del intercambio.");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoSeDetectAnuncioEn_041BAA6081));
             TradeProgressChanged?.Invoke(0);
 
             return (offered, PokeTradeResult.TrainerRequestBad);
@@ -742,10 +742,10 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
         if (!laInit.Valid)
         {
-            Log($"La solicitud de FixOT ha detectado un Pokémon ilegal de {name}: {GameInfo.GetStrings("en").Species[offered.Species]}");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LaSolicitudDeFixotHa_7382BD9035, new object?[] { name, GameInfo.GetStrings("en").Species[offered.Species] }));
             var report = laInit.Report();
             Log(laInit.Report());
-            poke.SendNotification(this, $"⚠️ **Los Pokémon mostrados no son legales. Intentando regenerar...**\n\n```{report}```");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LosPokMonMostradosNo_1704C32976, new object?[] { report }));
             if (DumpSetting.Dump)
                 DumpPokemon(DumpSetting.DumpFolder, "hacked", offered);
         }
@@ -770,19 +770,19 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         la = new LegalityAnalysis(clone);
         if (!la.Valid)
         {
-            poke.SendNotification(this, $"⚠️ Este Pokémon no es __**legal**__ según los controles de legalidad de __PKHeX__. No pude arreglar esto. Cancelando trade...");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EstePokMonNoEs_B047C80F9C));
             TradeProgressChanged?.Invoke(0);
 
             return (clone, PokeTradeResult.IllegalTrade);
         }
 
         TradeExtensions<PB8>.HasAdName(offered, out string detectedAd);
-        poke.SendNotification(this, $"{(!laInit.Valid ? "**Legalizado" : "**Apodo/OT corregido para")} {(Species)clone.Species}** (anuncio encontrado: {detectedAd})! ¡Ahora confirma el intercambio!");
+        poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AnuncioEncontradoAhoraConfirmaEl_3B8E4B343B, new object?[] { (!laInit.Valid ? "**Legalizado" : "**Apodo/OT corregido para"), (Species)clone.Species, detectedAd }));
         Log($"{(!laInit.Valid ? "Legalizado" : "Apodo/OT corregido para")} {GameInfo.GetStrings("en").Species[clone.Species]}!");
         TradeProgressChanged?.Invoke(84);
 
         await SetBoxPokemonAbsolute(BoxStartOffset, clone, token, sav).ConfigureAwait(false);
-        poke.SendNotification(this, "¡Ahora confirma el intercambio!");
+        poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AhoraConfirmaElIntercambio_1247D8C972));
         await Click(A, 0_800, token).ConfigureAwait(false);
         await Click(A, 6_000, token).ConfigureAwait(false);
 
@@ -791,8 +791,8 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         bool changed = pk2 == null || !comp.SequenceEqual(lastOffered) || clone.Species != pk2.Species || offered.OriginalTrainerName != pk2.OriginalTrainerName;
         if (changed)
         {
-            Log($"{name} cambió el Pokémon mostrado ({GameInfo.GetStrings("en").Species[clone.Species]}){(pk2 != null ? $" a {GameInfo.GetStrings("en").Species[pk2.Species]}" : "")}");
-            poke.SendNotification(this, "**¡Por favor envía el Pokémon que mostraste originalmente!**");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CambiElPokMonMostrado_3EB9670BEE, new object?[] { name, GameInfo.GetStrings("en").Species[clone.Species], (pk2 != null ? $" a {GameInfo.GetStrings("en").Species[pk2.Species]}" : "") }));
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PorFavorEnvElPok_51132C6407));
 
             bool verify = await ReadUntilChanged(LinkTradePokemonOffset, comp, 10_000, 0_200, false, true, token).ConfigureAwait(false);
             if (verify)
@@ -805,8 +805,8 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
         if (changed)
         {
-            poke.SendNotification(this, "El Pokémon fue cambiado y no se revirtió. Saliendo del intercambio.");
-            Log("El compañero de intercambio no quiso enviar su Pokémon con anuncio.");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElPokMonFueCambiado_B096247E6B));
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElCompaEroDeIntercambio_2BB538EAB4));
             TradeProgressChanged?.Invoke(0);
 
             return (offered, PokeTradeResult.TrainerTooSlow);
@@ -830,7 +830,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         {
             if (trade.Type == LedyResponseType.AbuseDetected)
             {
-                var msg = $"⚠️ Se ha detectado que {partner.TrainerName} está abusando de los intercambios de Ledy.";
+                var msg = global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeHaDetectadoQueEst_2ECE00B1EC, new object?[] { partner.TrainerName });
                 EchoUtil.Echo(msg);
 
                 return (toSend, PokeTradeResult.SuspiciousActivity);
@@ -839,7 +839,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             toSend = trade.Receive;
             poke.TradeData = toSend;
 
-            poke.SendNotification(this, "Injecting the requested Pokémon.");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.InjectingTheRequestedPokMon_CFCB5ADE1F));
             await Click(A, 0_800, token).ConfigureAwait(false);
             await SetBoxPokemonAbsolute(BoxStartOffset, toSend, token, sav).ConfigureAwait(false);
             await Task.Delay(2_500, token).ConfigureAwait(false);
@@ -847,7 +847,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         else if (config.LedyQuitIfNoMatch)
         {
             var nickname = offered.IsNicknamed ? $" (Apodo: \"{offered.Nickname}\")" : string.Empty;
-            poke.SendNotification(this, $"⚠️ No se encontró coincidencia para el {GameInfo.GetStrings("en").Species[offered.Species]}{nickname} ofrecido.");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NoSeEncontrCoincidenciaPara_4627814EBD, new object?[] { GameInfo.GetStrings("en").Species[offered.Species], nickname }));
             return (toSend, PokeTradeResult.TrainerRequestBad);
         }
 
@@ -864,7 +864,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
     {
         if (token.IsCancellationRequested) return;
 
-        Log("Caching session offsets...");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CachingSessionOffsets_DEE180A46C));
         BoxStartOffset = await SwitchConnection.PointerAll(Offsets.BoxStartPokemonPointer, token).ConfigureAwait(false);
         UnionGamingOffset = await SwitchConnection.PointerAll(Offsets.UnionWorkIsGamingPointer, token).ConfigureAwait(false);
         UnionTalkingOffset = await SwitchConnection.PointerAll(Offsets.UnionWorkIsTalkingPointer, token).ConfigureAwait(false);
@@ -961,7 +961,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
                 return PokeTradeResult.NoTrainerFound;
             }
         }
-        Log("Found a user talking to us!");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FoundUserTalkingToUs_39632C42F7));
         TradeProgressChanged?.Invoke(56);
 
         // Keep pressing A until TargetTranerParam (sic) is loaded (when we hit the box).
@@ -982,7 +982,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
                 return PokeTradeResult.TrainerTooSlow;
             }
         }
-        Log("Entering the box...");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EnteringTheBox_F0959CD84B));
         TradeProgressChanged?.Invoke(76);
 
 
@@ -1000,10 +1000,10 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         var tradePartner = await GetTradePartnerInfo(token).ConfigureAwait(false);
         var trainerNID = GetFakeNID(tradePartner?.TrainerName ?? string.Empty, tradePartner?.TrainerID ?? 0);
         RecordUtil<PokeTradeBotBS>.Record($"Iniciando\t{trainerNID:X16}\t{tradePartner?.TrainerName ?? "Desconocido"}\t{poke.Trainer.TrainerName}\t{poke.Trainer.ID}\t{poke.ID}\t{toSend.EncryptionConstant:X8}");
-        Log($"Se encontró compañero de Intercambio por Enlace: {tradePartner?.TrainerName ?? "Desconocido"}-{tradePartner?.TID7 ?? "0"} (ID: {trainerNID})");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeEncontrCompaEroDe_1251E15324, new object?[] { tradePartner?.TrainerName ?? "Desconocido", tradePartner?.TID7 ?? "0", trainerNID }));
         TradeProgressChanged?.Invoke(63);
 
-        poke.SendNotification(this, $"Entrenador encontrado: **{tradePartner?.TrainerName ?? "Desconocido"}**.\n\n▼\n Aquí está tu Información\n **TID**: __{tradePartner?.TID7 ?? "0"}__\n **SID**: __{tradePartner?.SID7 ?? "0"}__\n▲\n\n Esperando por un __Pokémon__...");
+        poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.EntrenadorEncontradoAquEstTu_803F022A82, new object?[] { tradePartner?.TrainerName ?? "Desconocido", tradePartner?.TID7 ?? "0", tradePartner?.SID7 ?? "0" }));
 
         var tradeCodeStorage = new TradeCodeStorage();
         var existingTradeDetails = tradeCodeStorage.GetTradeDetails(poke.Trainer.ID);
@@ -1072,7 +1072,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         if (poke.Type == PokeTradeType.Seed && itemReq == SpecialTradeType.None)
         {
             // Salir inmediatamente, no estamos intercambiando nada.
-            poke.SendNotification(this, "⚠️ ¡Sin objeto equipado o solicitud válida! Cancelando este intercambio.");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SinObjetoEquipadoSolicitudLida_1BEFFAA194));
             TradeProgressChanged?.Invoke(0);
 
             await EnsureOutsideOfUnionRoom(token).ConfigureAwait(false);
@@ -1086,23 +1086,23 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         {
             if (itemReq != SpecialTradeType.None)
             {
-                poke.SendNotification(this, "⚠️ Tu solicitud no es legal. Por favor intenta con un Pokémon o solicitud diferente.");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TuSolicitudNoEsLegal_C743826C31));
             }
             return update;
         }
 
         if (itemReq == SpecialTradeType.WonderCard)
-            poke.SendNotification(this, "✅ ¡Distribución exitosa!");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.DistribuciExitosa_39AD1C3098));
         else if (itemReq != SpecialTradeType.None && itemReq != SpecialTradeType.Shinify)
-            poke.SendNotification(this, "✅ ¡Solicitud especial completada con éxito!");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SolicitudEspecialCompletadaConXito_FDA943CB96));
         else if (itemReq == SpecialTradeType.Shinify)
-            poke.SendNotification(this, "✅ ¡Shinify completado! ¡Gracias por ser parte de la comunidad!");
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ShinifyCompletadoGraciasPorSer_E6D94CA7DC));
 
         // Check if the offered Pokemon will evolve upon trade BEFORE confirming
         if (Hub.Config.Trade.TradeConfiguration.DisallowTradeEvolve && TradeEvolutions.WillTradeEvolve(offered.Species, offered.Form, offered.HeldItem, toSend.Species))
         {
-            Log("Intercambio cancelado porque el entrenador ofreció un Pokémon que evolucionaría al intercambiarlo.");
-            poke.SendNotification(this, "⚠️ Intercambio cancelado. No puedes intercambiar un **Pokémon que vaya a evolucionar**. Para evitar esto, dale a tu Pokémon una Piedra Eterna o intercambia un Pokémon diferente.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IntercambioCanceladoPorqueElEntrenador_A31E6B0D14));
+            poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IntercambioCanceladoNoPuedesIntercambiar_EC46E49DD2));
             await EnsureOutsideOfUnionRoom(token).ConfigureAwait(false);
             return PokeTradeResult.TradeEvolveNotAllowed;
         }
@@ -1120,14 +1120,14 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         // Pokémon in b1s1 is same as the one they were supposed to receive (was never sent).
         if (SearchUtil.HashByDetails(received) == SearchUtil.HashByDetails(toSend) && received.Checksum == toSend.Checksum)
         {
-            Log("El usuario no completó el intercambio.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElUsuarioNoCompletEl_E090E617B8));
             TradeProgressChanged?.Invoke(0);
 
             return PokeTradeResult.TrainerTooSlow;
         }
 
         // As long as we got rid of our inject in b1s1, assume the trade went through.
-        Log("El usuario completó el intercambio.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElUsuarioCompletElIntercambio_FBF6E24442));
         poke.TradeFinished(this, received);
         TradeProgressChanged?.Invoke(100);
 
@@ -1137,7 +1137,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         // Aún necesitamos esperar la animación del intercambio.
         await Task.Delay(12_000, token).ConfigureAwait(false);
 
-        Log("Intentando salir de la Sala Unión.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IntentandoSalirDeLaSala_E0FD34F0F4));
         TradeProgressChanged?.Invoke(100);
         // Ahora salir de la Sala Unión.
         if (!await EnsureOutsideOfUnionRoom(token).ConfigureAwait(false))
@@ -1209,25 +1209,25 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             var allReceived = BatchTracker.GetReceivedPokemon(originalTrainerID);
             if (allReceived.Count > 0)
             {
-                poke.SendNotification(this, $"Enviándote los {allReceived.Count} Pokémon que me intercambiaste antes de la interrupción.");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.EnviNdoteLosPokMon_49A278A37C, new object?[] { allReceived.Count }));
 
-                Log($"Devolviendo {allReceived.Count} Pokémon al entrenador {originalTrainerID}.");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DevolviendoPokMonAlEntrenador_DD1E5FEF82, new object?[] { allReceived.Count, originalTrainerID }));
 
                 // Enviar cada Pokémon directamente en lugar de llamar a TradeFinished
                 for (int j = 0; j < allReceived.Count; j++)
                 {
                     var pokemon = allReceived[j];
                     var speciesName = SpeciesName.GetSpeciesName(pokemon.Species, 2);
-                    Log($"  - Devolviendo: {speciesName} (Checksum: {pokemon.Checksum:X8})");
+                    LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DevolviendoChecksum_F8B48F8AD4, new object?[] { speciesName, pokemon.Checksum }));
 
                     // Enviar el Pokémon directamente al notificador
-                    poke.SendNotification(this, pokemon, $"Pokémon que me intercambiaste: {speciesName}");
+                    poke.SendLocalizedNotification(this, pokemon, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PokMonQueMeIntercambiaste_69CC2547C7, new object?[] { speciesName }));
                     Thread.Sleep(500);
                 }
             }
             else
             {
-                Log($"No se encontraron Pokémon para devolver al entrenador {originalTrainerID}.");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NoSeEncontraronPokMon_0235444D2C, new object?[] { originalTrainerID }));
             }
 
             BatchTracker.ClearReceivedPokemon(originalTrainerID);
@@ -1281,7 +1281,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             {
                 // Intercambios subsecuentes: ya estamos en la pantalla de intercambio
                 // PRIMERO: Preparar el Pokémon ANTES de permitir que el usuario ofrezca
-                poke.SendNotification(this, $"✅ ¡Intercambio {completedTrades} completado! **NO OFREZCAS TODAVÍA** - Preparando tu próximo Pokémon ({completedTrades + 1}/{totalBatchTrades})...");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IntercambioCompletadoNoOfrezcasTodav_EC85D6CD76, new object?[] { completedTrades, completedTrades + 1, totalBatchTrades }));
 
 
                 // Esperar a que la animación del intercambio termine por completo
@@ -1302,7 +1302,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
                 await Task.Delay(1_000, token).ConfigureAwait(false);
 
                 // AHORA dile al usuario que puede ofrecer
-                poke.SendNotification(this, $"✅ **¡Listo!** Ahora puedes ofrecer tu Pokémon para el intercambio {currentTradeIndex + 1}/{totalBatchTrades}.");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ListoAhoraPuedesOfrecerTu_B87EC5A75A, new object?[] { currentTradeIndex + 1, totalBatchTrades }));
 
                 // Additional delay to ensure we're ready to detect offers
                 await Task.Delay(2_000, token).ConfigureAwait(false);
@@ -1318,7 +1318,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
                 if (--waitPartner <= 0)
                 {
-                    poke.SendNotification(this, $"⚠️ No se encontró ningún entrenador después del intercambio {completedTrades + 1}/{totalBatchTrades}. Cancelando los intercambios restantes.");
+                    poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NoSeEncontrNingEntrenador_E824F3F5AA, new object?[] { completedTrades + 1, totalBatchTrades }));
                     TradeProgressChanged?.Invoke(0);
 
                     SendCollectedPokemonAndCleanup();
@@ -1326,7 +1326,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
                     return PokeTradeResult.NoTrainerFound;
                 }
             }
-            Log("¡Encontramos un usuario hablando con nosotros!");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EncontramosUnUsuarioHablandoCon_5B2FBDAE33));
 
 
             while (!await IsPartnerParamLoaded(token).ConfigureAwait(false) && waitPartner > 0)
@@ -1344,7 +1344,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
                     break;
                 if (--waitPartner <= 0)
                 {
-                    poke.SendNotification(this, $"⚠️ El compañero de intercambio fue demasiado lento después del intercambio {completedTrades + 1}/{totalBatchTrades}. Cancelando los intercambios restantes.");
+                    poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ElCompaEroDeIntercambio_8518985808, new object?[] { completedTrades + 1, totalBatchTrades }));
                     TradeProgressChanged?.Invoke(0);
 
                     SendCollectedPokemonAndCleanup();
@@ -1353,13 +1353,13 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
                 }
             }
 
-            Log("Entrando a las cajas...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.EntrandoLasCajas_16DCF9A4F4));
 
             await Task.Delay(3_000, token).ConfigureAwait(false);
 
             if (!await IsPartnerParamLoaded(token).ConfigureAwait(false))
             {
-                poke.SendNotification(this, $"⚠️ El compañero de intercambio fue demasiado lento después del intercambio {completedTrades + 1}/{totalBatchTrades}. Cancelando los intercambios restantes.");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ElCompaEroDeIntercambio_8518985808, new object?[] { completedTrades + 1, totalBatchTrades }));
                 TradeProgressChanged?.Invoke(0);
 
                 SendCollectedPokemonAndCleanup();
@@ -1404,7 +1404,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             var partnerCheck = CheckPartnerReputation(this, poke, trainerNID, tradePartner?.TrainerName ?? string.Empty, AbuseSettings, token);
             if (partnerCheck != PokeTradeResult.Success)
             {
-                poke.SendNotification(this, $"⚠️ Actividad sospechosa detectada después del intercambio {completedTrades + 1}/{totalBatchTrades}. Cancelando los intercambios restantes.");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ActividadSospechosaDetectadaDespuDel_2493ED0FDD, new object?[] { completedTrades + 1, totalBatchTrades }));
                 TradeProgressChanged?.Invoke(0);
 
                 SendCollectedPokemonAndCleanup();
@@ -1412,20 +1412,20 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
                 return PokeTradeResult.SuspiciousActivity;
             }
 
-            Log($"Se encontró un compañero de Intercambio por Enlace: {tradePartner?.TrainerName ?? "Desconocido"}-{tradePartner?.TID7 ?? "0"} (ID: {trainerNID})");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeEncontrUnCompaEro_FEC201BE82, new object?[] { tradePartner?.TrainerName ?? "Desconocido", tradePartner?.TID7 ?? "0", trainerNID }));
             TradeProgressChanged?.Invoke(63);
 
 
             // First trade only - send partner found notification
             if (currentTradeIndex == 0)
             {
-                poke.SendNotification(this, $"Entrenador encontrado: **{tradePartner?.TrainerName ?? "Desconocido"}**.\n\n▼\n Aquí está tu Información\n **TID**: __{tradePartner?.TID7 ?? "0"}__\n **SID**: __{tradePartner?.SID7 ?? "0"}__\n▲\n\n Esperando por un __Pokémon__...");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.EntrenadorEncontradoAquEstTu_803F022A82, new object?[] { tradePartner?.TrainerName ?? "Desconocido", tradePartner?.TID7 ?? "0", tradePartner?.SID7 ?? "0" }));
             }
 
             // Esperar a que el usuario ofrezca un Pokémon
             if (currentTradeIndex == 0)
             {
-                poke.SendNotification(this, $"Por favor ofrece tu Pokémon para el intercambio 1/{totalBatchTrades}.");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PorFavorOfreceTuPok_A9584E8D96, new object?[] { totalBatchTrades }));
             }
 
             // Apply AutoOT for first trade if needed (already done for subsequent trades above)
@@ -1444,7 +1444,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             var offered = await ReadUntilPresent(LinkTradePokemonOffset, 25_000, 1_000, BoxFormatSlotSize, token).ConfigureAwait(false);
             if (offered == null || offered.Species == 0 || !offered.ChecksumValid)
             {
-                poke.SendNotification(this, $"⚠️ Se ofreció un Pokémon no válido después del intercambio {completedTrades + 1}/{totalBatchTrades}. Cancelando los intercambios restantes.");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeOfreciUnPokMon_B82348C43C, new object?[] { completedTrades + 1, totalBatchTrades }));
                 TradeProgressChanged?.Invoke(0);
 
                 SendCollectedPokemonAndCleanup();
@@ -1457,7 +1457,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             (toSend, update) = await GetEntityToSend(sav, poke, offered, toSend, trainer, null, token).ConfigureAwait(false);
             if (update != PokeTradeResult.Success)
             {
-                poke.SendNotification(this, $"⚠️ La verificación de actualización falló después del intercambio {completedTrades + 1}/{totalBatchTrades}. Cancelando los intercambios restantes.");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LaVerificaciDeActualizaciFall_8A490D77AB, new object?[] { completedTrades + 1, totalBatchTrades }));
                 TradeProgressChanged?.Invoke(0);
 
                 SendCollectedPokemonAndCleanup();
@@ -1465,14 +1465,14 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
                 return update;
             }
 
-            Log($"Confirming trade {currentTradeIndex + 1}/{totalBatchTrades}.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfirmingTrade_4E374E2757, new object?[] { currentTradeIndex + 1, totalBatchTrades }));
             Log(PokeTradeBotUtil.FormatFinalTrainerInfo(toSend));
             TradeProgressChanged?.Invoke(92);
 
             var tradeResult = await ConfirmAndStartTrading(poke, token).ConfigureAwait(false);
             if (tradeResult != PokeTradeResult.Success)
             {
-                poke.SendNotification(this, $"⚠️ La confirmación del intercambio falló después del intercambio {completedTrades + 1}/{totalBatchTrades}. Cancelando los intercambios restantes.");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LaConfirmaciDelIntercambioFall_7E2054D6BE, new object?[] { completedTrades + 1, totalBatchTrades }));
                 TradeProgressChanged?.Invoke(0);
 
                 SendCollectedPokemonAndCleanup();
@@ -1483,7 +1483,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             var received = await ReadPokemon(BoxStartOffset, BoxFormatSlotSize, token).ConfigureAwait(false);
             if (SearchUtil.HashByDetails(received) == SearchUtil.HashByDetails(toSend) && received.Checksum == toSend.Checksum)
             {
-                poke.SendNotification(this, $"⚠️ El compañero no completó el intercambio {completedTrades + 1}/{totalBatchTrades}. Cancelando los intercambios restantes.");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ElCompaEroNoComplet_7A7676700A, new object?[] { completedTrades + 1, totalBatchTrades }));
                 TradeProgressChanged?.Invoke(0);
 
                 SendCollectedPokemonAndCleanup();
@@ -1492,40 +1492,40 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             }
 
 
-            Log("El usuario completó el intercambio.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ElUsuarioCompletElIntercambio_FBF6E24442));
 
             UpdateCountsAndExport(poke, received, toSend);
             LogSuccessfulTrades(poke, trainerNID, tradePartner?.TrainerName ?? "Desconocido");
 
             BatchTracker.AddReceivedPokemon(originalTrainerID, received);
             completedTrades = currentTradeIndex + 1;
-            Log($"Se añadió el Pokémon recibido {received.Species} (Checksum: {received.Checksum:X8}) al registro por lotes para el entrenador {originalTrainerID} (Intercambio {completedTrades}/{totalBatchTrades})");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeAdiElPokMon_BE6DAAD343, new object?[] { received.Species, received.Checksum, originalTrainerID, completedTrades, totalBatchTrades }));
 
             if (completedTrades == totalBatchTrades)
             {
                 // Obtener todos los Pokémon recibidos antes de limpiar cualquier cosa
                 var allReceived = BatchTracker.GetReceivedPokemon(originalTrainerID);
-                Log($"Intercambios por lote completados. Se encontraron {allReceived.Count} Pokémon almacenados para el entrenador {originalTrainerID}");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.IntercambiosPorLoteCompletadosSe_AAF33142A7, new object?[] { allReceived.Count, originalTrainerID }));
                 TradeProgressChanged?.Invoke(100);
 
 
                 // Primero enviar notificación de que los intercambios han terminado
-                poke.SendNotification(this, "✅ ¡Todos los intercambios por lote han sido completados! ¡Gracias por intercambiar!");
+                poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TodosLosIntercambiosPorLote_5BB3644F66));
 
                 // Enviar de vuelta todos los Pokémon recibidos si ReturnPKMs está habilitado
                 if (Hub.Config.Discord.ReturnPKMs && allReceived.Count > 0)
                 {
-                    poke.SendNotification(this, $"✅ Aquí tienes los {allReceived.Count} Pokémon que me intercambiaste:");
+                    poke.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AquTienesLosPokMon_92FB51880E, new object?[] { allReceived.Count }));
 
                     // Enviar cada Pokémon directamente en lugar de llamar a TradeFinished
                     for (int j = 0; j < allReceived.Count; j++)
                     {
                         var pokemon = allReceived[j];
                         var speciesName = SpeciesName.GetSpeciesName(pokemon.Species, 2);
-                        Log($"  - Devolviendo: {speciesName} (Checksum: {pokemon.Checksum:X8})");
+                        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DevolviendoChecksum_F8B48F8AD4, new object?[] { speciesName, pokemon.Checksum }));
 
                         // Enviar el Pokémon directamente al notificador
-                        poke.SendNotification(this, pokemon, $"Pokémon que me intercambiaste: {speciesName}");
+                        poke.SendLocalizedNotification(this, pokemon, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PokMonQueMeIntercambiaste_69CC2547C7, new object?[] { speciesName }));
                         await Task.Delay(500, token).ConfigureAwait(false);
                     }
                 }
@@ -1577,11 +1577,11 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             {
                 detail.IsRetry = true;
                 Hub.Queues.Enqueue(type, detail, Math.Min(priority, PokeTradePriorities.Tier2));
-                detail.SendNotification(this, "⚠️ ¡Ups! Algo ocurrió durante tu intercambio por lotes. Te volveré a poner en la cola para otro intento.");
+                detail.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.UpsAlgoOcurriDuranteTu_30BFCF0770));
             }
             else
             {
-                detail.SendNotification(this, $"⚠️ El intercambio por lotes falló: {result}");
+                detail.SendLocalizedNotification(this, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ElIntercambioPorLotesFall_4A0187693A, new object?[] { result }));
                 TradeProgressChanged?.Invoke(0);
 
                 detail.TradeCanceled(this, result);
@@ -1634,7 +1634,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
 
             var la = new LegalityAnalysis(pk);
             var verbose = $"```{la.Report(true)}```";
-            Log($"El Pokémon mostrado es: {(la.Valid ? "Válido" : "Inválido")}.");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ElPokMonMostradoEs_428FB81536, new object?[] { (la.Valid ? "Válido" : "Inválido") }));
 
             ctr++;
             var msg = Hub.Config.Trade.TradeConfiguration.DumpTradeLegalityCheck ? verbose : $"File {ctr}";
@@ -1652,14 +1652,14 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
             detail.SendNotification(this, pk, msg);
         }
 
-        Log($"El ciclo de volcado terminó después de procesar {ctr} Pokémon.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ElCicloDeVolcadoTermin_38D1017593, new object?[] { ctr }));
         TradeProgressChanged?.Invoke(100);
 
         if (ctr == 0)
             return PokeTradeResult.TrainerTooSlow;
 
         TradeSettings.CountStatsSettings.AddCompletedDumps();
-        detail.Notifier.SendNotification(this, detail, $"✅ Se volcaron {ctr} Pokémon.");
+        detail.Notifier.SendLocalizedNotification(this, detail, global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeVolcaronPokMon_4C63433F3B, new object?[] { ctr }));
         detail.Notifier.TradeFinished(this, detail, detail.TradeData); // blank pk8
         return PokeTradeResult.Success;
     }
@@ -1671,7 +1671,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         // Move to middle of room
         await PressAndHold(DUP, 2_000, 0_250, token).ConfigureAwait(false);
         // Y-button trades always put us in a place where we can open the call menu without having to move.
-        Log("Intentando abrir el menú Y.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.IntentandoAbrirElMen_5B03D5A1C0));
         TradeProgressChanged?.Invoke(49);
 
         await Click(Y, 1_000, token).ConfigureAwait(false);
@@ -1709,12 +1709,12 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         if (shouldWait)
         {
             Hub.BotSync.Barrier.AddParticipant();
-            Log($"Se unió a la Barrera. Conteo: {Hub.BotSync.Barrier.ParticipantCount}");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeUniLaBarreraConteo_573FB7899E, new object?[] { Hub.BotSync.Barrier.ParticipantCount }));
         }
         else
         {
             Hub.BotSync.Barrier.RemoveParticipant();
-            Log($"Salió de la Barrera. Conteo: {Hub.BotSync.Barrier.ParticipantCount}");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SaliDeLaBarreraConteo_5E34C75C09, new object?[] { Hub.BotSync.Barrier.ParticipantCount }));
         }
     }
 
@@ -1760,7 +1760,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         }
 
         FailedBarrier++;
-        Log($"La sincronización de la Barrera agotó el tiempo después de {timeoutAfter} segundos. Continuando.");
+        LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.LaSincronizaciDeLaBarrera_601EFBDA55, new object?[] { timeoutAfter }));
     }
 
     private Task WaitForQueueStep(int waitCounter, CancellationToken token)
@@ -1769,7 +1769,7 @@ public class PokeTradeBotBS : PokeRoutineExecutor8BS, ICountBot, ITradeBot, IDis
         {
             // Updates the assets.
             Hub.Config.Stream.IdleAssets(this);
-            Log("Nada que revisar, esperando nuevos usuarios...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NadaQueRevisarEsperandoNuevos_49A30A6F65));
             TradeProgressChanged?.Invoke(0);
 
         }

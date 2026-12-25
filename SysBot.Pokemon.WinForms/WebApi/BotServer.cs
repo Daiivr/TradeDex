@@ -157,7 +157,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             {
                 _listener.Prefixes.Add($"http://+:{_port}/");
                 _listener.Start();
-                LogUtil.LogInfo($"Web server listening on all interfaces at port {_port}", "WebServer");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.WebServerListeningOnAll_9CD41184CD, new object?[] { _port }), "WebServer");
             }
             catch (HttpListenerException ex) when (ex.ErrorCode == 5)
             {
@@ -166,10 +166,10 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 _listener.Prefixes.Add($"http://127.0.0.1:{_port}/");
                 _listener.Start();
 
-                LogUtil.LogError($"Web server requires administrator privileges for network access. Currently limited to localhost only.", "WebServer");
-                LogUtil.LogInfo("To enable network access, either:", "WebServer");
-                LogUtil.LogInfo("1. Run this application as Administrator", "WebServer");
-                LogUtil.LogInfo($"2. Or run this command as admin: netsh http add urlacl url=http://+:{_port}/ user=Everyone", "WebServer");
+                LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.WebServerRequiresAdministratorPrivileges_7F3F19A740), "WebServer");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ToEnableNetworkAccessEither_450E71BBE7), "WebServer");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.RunThisApplicationAsAdministrator_C34311187D), "WebServer");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.OrRunThisCommandAs_583ED80361, new object?[] { _port }), "WebServer");
             }
 
             _running = true;
@@ -184,7 +184,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Failed to start web server: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.FailedToStartWebServer_7AB5FEA8EB, new object?[] { ex.Message }), "WebServer");
             throw;
         }
     }
@@ -204,7 +204,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error stopping web server: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorStoppingWebServer_028F55DB56, new object?[] { ex.Message }), "WebServer");
         }
     }
 
@@ -233,7 +233,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                     }
                     catch (Exception ex)
                     {
-                        LogUtil.LogError($"Error handling request: {ex.Message}", "WebServer");
+                        LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorHandlingRequest_5F706F6B07, new object?[] { ex.Message }), "WebServer");
                     }
                 });
             }
@@ -249,7 +249,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             {
                 if (_running)
                 {
-                    LogUtil.LogError($"Error in listener: {ex.Message}", "WebServer");
+                    LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorInListener_0C171AA2E0, new object?[] { ex.Message }), "WebServer");
                 }
             }
         }
@@ -281,14 +281,14 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 var responseContent = content?.ToString() ?? "Not Found";
                 if (request.Url?.LocalPath?.Contains("/bots") == true)
                 {
-                    LogUtil.LogInfo($"Bots API response: {responseContent[..Math.Min(200, responseContent.Length)]}", "WebAPI");
+                    LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.BotsApiResponse_8F9E666E61, new object?[] { responseContent[..Math.Min(200, responseContent.Length)] }), "WebAPI");
                 }
                 await SendResponseAsync(response, statusCode, responseContent, contentType);
             }
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error processing request: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorProcessingRequest_5C48042F0A, new object?[] { ex.Message }), "WebServer");
             await TrySendErrorResponseAsync(response, 500, "Internal Server Error");
         }
     }
@@ -486,7 +486,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             // Start or resume update
             var session = await UpdateManager.StartOrResumeUpdateAsync(_mainForm, _tcpPort, forceUpdate);
 
-            LogUtil.LogInfo($"Started update session with ID: {session.SessionId}, Force: {forceUpdate}", "WebServer");
+            LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.StartedUpdateSessionWithId_311C4DB2BB, new object?[] { session.SessionId, forceUpdate }), "WebServer");
 
             return JsonSerializer.Serialize(new
             {
@@ -498,12 +498,12 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 failedInstances = session.FailedInstances,
                 startTime = session.StartTime.ToString("o"),
                 success = true,
-                info = L("Update process started in background. Use /api/bot/update/active to check status.")
+                info = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateProcessStartedInBackground_AC83B44103)
             }, JsonOptions);
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Failed to start update: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.FailedToStartUpdate_72408B3C8B, new object?[] { ex.Message }), "WebServer");
             return CreateErrorResponse(ex.Message);
         }
     }
@@ -515,21 +515,21 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             // Validate port range - ensure it's within valid TCP port range
             if (port <= 0 || port > 65535)
             {
-                LogUtil.LogError($"Invalid port number: {port} (must be 1-65535)", "WebServer");
+                LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.InvalidPortNumberMustBe_1095C29DB3, new object?[] { port }), "WebServer");
                 return CreateErrorResponse($"Invalid port number: {port}. Port must be between 1 and 65535.");
             }
 
             // Additional validation - ensure port is not in reserved ranges
             if (port < 1024 && port != _tcpPort) // Allow only well-known ports that are explicitly configured
             {
-                LogUtil.LogError($"Attempted to update instance on reserved port: {port}", "WebServer");
+                LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.AttemptedToUpdateInstanceOn_D21453F378, new object?[] { port }), "WebServer");
                 return CreateErrorResponse($"Cannot update instances on reserved system ports (1-1023).");
             }
 
             // Check if this is the master instance trying to update itself
             if (port == _tcpPort)
             {
-                LogUtil.LogInfo($"Master instance (port {port}) update requested - redirecting to update all", "WebServer");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.MasterInstancePortUpdateRequested_A4E30E4E59, new object?[] { port }), "WebServer");
 
                 // For master instance, trigger update all instead
                 try
@@ -539,16 +539,16 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                     return JsonSerializer.Serialize(new
                     {
                         success = true,
-                        message = L("Master instance update initiated - updating all instances"),
+                        message = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.MasterInstanceUpdateInitiatedUpdating_822B46CBB2),
                         sessionId = session.SessionId,
                         redirectedToUpdateAll = true,
                         port,
-                        info = L("Use /api/bot/update/active to check status")
+                        info = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UseApiBotUpdateActive_F0160B76C8)
                     }, JsonOptions);
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.LogError($"Failed to start update for master instance: {ex.Message}", "WebServer");
+                    LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.FailedToStartUpdateFor_C6D01A4EC0, new object?[] { ex.Message }), "WebServer");
                     return CreateErrorResponse($"Failed to start update: {ex.Message}");
                 }
             }
@@ -559,13 +559,13 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
 
             if (targetInstance == null)
             {
-                LogUtil.LogError($"Instance with port {port} not found", "WebServer");
+                LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.InstanceWithPortNotFound_547CDED963, new object?[] { port }), "WebServer");
                 return CreateErrorResponse($"Instance with port {port} not found");
             }
 
             if (!targetInstance.IsOnline)
             {
-                LogUtil.LogError($"Instance with port {port} is not online", "WebServer");
+                LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.InstanceWithPortIsNot_FBE56DC6F9, new object?[] { port }), "WebServer");
                 return CreateErrorResponse($"Instance with port {port} is not online");
             }
 
@@ -579,25 +579,25 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 {
                     var instanceState = currentState.Instances.First(i => i.TcpPort == port);
 
-                    LogUtil.LogInfo($"Instance {port} is already updating. Status: {instanceState.Status}", "WebServer");
+                    LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.InstanceIsAlreadyUpdatingStatus_F303BD5E93, new object?[] { port, instanceState.Status }), "WebServer");
                     return JsonSerializer.Serialize(new
                     {
                         success = false,
-                        message = L($"Instance {port} is already being updated"),
+                        message = SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.InstanceIsAlreadyBeingUpdated_44E34907E6, new object?[] { port }),
                         status = instanceState.Status.ToString(),
                         error = instanceState.Error
                     }, JsonOptions);
                 }
 
                 // Another update is in progress but not for this instance
-                LogUtil.LogError($"Cannot update instance {port} - another update is in progress", "WebServer");
+                LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.CannotUpdateInstanceAnotherUpdate_1ED94F011F, new object?[] { port }), "WebServer");
                 return CreateErrorResponse("Another update is already in progress. Please wait for it to complete or clear the session.");
             }
 
             // Check if restart is in progress
             if (RestartManager.IsRestartInProgress)
             {
-                LogUtil.LogError($"Cannot update instance {port} - restart is in progress", "WebServer");
+                LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.CannotUpdateInstanceRestartIs_8C5C409CB6, new object?[] { port }), "WebServer");
                 return CreateErrorResponse("Cannot update while restart is in progress");
             }
 
@@ -621,56 +621,56 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                     }
                     catch (JsonException ex)
                     {
-                        LogUtil.LogError($"Failed to parse request body: {ex.Message}", "WebServer");
+                        LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.FailedToParseRequestBody_D4A83BE96B, new object?[] { ex.Message }), "WebServer");
                         // Continue without force flag
                     }
                 }
             }
             else if (request.ContentLength64 >= 1024)
             {
-                LogUtil.LogError($"Request body too large: {request.ContentLength64} bytes", "WebServer");
+                LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.RequestBodyTooLargeBytes_59FA8C21EE, new object?[] { request.ContentLength64 }), "WebServer");
                 return CreateErrorResponse("Request body too large");
             }
 
-            LogUtil.LogInfo($"Starting single instance update for port {port} (Force: {forceUpdate})", "WebServer");
+            LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.StartingSingleInstanceUpdateFor_DD66C7C254, new object?[] { port, forceUpdate }), "WebServer");
 
             // Start the update for the single instance
             var success = await UpdateManager.UpdateSingleInstanceAsync(_mainForm, port, _cts.Token);
 
             if (success)
             {
-                LogUtil.LogInfo($"Successfully updated instance on port {port}", "WebServer");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.SuccessfullyUpdatedInstanceOnPort_FBE5911DA5, new object?[] { port }), "WebServer");
 
                 return JsonSerializer.Serialize(new
                 {
                     success = true,
-                    message = L($"Instance on port {port} updated successfully"),
+                    message = SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.InstanceOnPortUpdatedSuccessfully_4D3342E5F4, new object?[] { port }),
                     port,
                     processId = targetInstance.ProcessId
                 }, JsonOptions);
             }
             else
             {
-                LogUtil.LogError($"Failed to update instance on port {port}", "WebServer");
+                LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.FailedToUpdateInstanceOn_D9BE9B33D9, new object?[] { port }), "WebServer");
 
                 return JsonSerializer.Serialize(new
                 {
                     success = false,
-                    message = L($"Failed to update instance on port {port}"),
+                    message = SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.FailedToUpdateInstanceOn_620DE1EB61, new object?[] { port }),
                     port,
-                    error = L("Update failed - check logs for details")
+                    error = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateFailedCheckLogsFor_1BC3C18C13)
                 }, JsonOptions);
             }
         }
         catch (OperationCanceledException)
         {
-            LogUtil.LogError($"Update for instance {port} was cancelled", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.UpdateForInstanceWasCancelled_E1AD0B01AC, new object?[] { port }), "WebServer");
             return CreateErrorResponse($"Update for instance {port} was cancelled");
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error updating single instance {port}: {ex.Message}", "WebServer");
-            LogUtil.LogError($"Stack trace: {ex.StackTrace}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorUpdatingSingleInstance_13F0783D76, new object?[] { port, ex.Message }), "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.StackTrace_AE798274C8, new object?[] { ex.StackTrace }), "WebServer");
             return CreateErrorResponse($"Failed to update instance: {ex.Message}");
         }
     }
@@ -774,7 +774,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 using var reader = new StreamReader(request.InputStream);
                 var body = await reader.ReadToEndAsync();
 
-                LogUtil.LogInfo($"Received restart schedule POST: {body}", "WebServer");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ReceivedRestartSchedulePost_66E38C5C46, new object?[] { body }), "WebServer");
 
                 // Use case-insensitive deserialization for RestartScheduleConfig
                 var restartConfigOptions = new JsonSerializerOptions
@@ -786,11 +786,11 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 var config = JsonSerializer.Deserialize<RestartScheduleConfig>(body, restartConfigOptions);
                 if (config == null)
                 {
-                    LogUtil.LogError($"Failed to deserialize RestartScheduleConfig from: {body}", "WebServer");
+                    LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.FailedToDeserializeRestartscheduleconfigFrom_EB76052CD4, new object?[] { body }), "WebServer");
                     return CreateErrorResponse("Invalid schedule configuration");
                 }
 
-                LogUtil.LogInfo($"Updating restart schedule - Enabled: {config.Enabled}, Time: {config.Time}", "WebServer");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.UpdatingRestartScheduleEnabledTime_2AA95FCA70, new object?[] { config.Enabled, config.Time }), "WebServer");
                 RestartManager.UpdateScheduleConfig(config);
 
                 var result = new
@@ -803,13 +803,13 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 return JsonSerializer.Serialize(result);
             }
 
-            LogUtil.LogError($"Invalid HTTP method: {request.HttpMethod}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.InvalidHttpMethod_C3CD54FE16, new object?[] { request.HttpMethod }), "WebServer");
             return CreateErrorResponse("Invalid method");
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error in UpdateRestartSchedule: {ex.Message}", "WebServer");
-            LogUtil.LogError($"Stack trace: {ex.StackTrace}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorInUpdaterestartschedule_DD2F20C692, new object?[] { ex.Message }), "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.StackTrace_AE798274C8, new object?[] { ex.StackTrace }), "WebServer");
             return CreateErrorResponse(ex.Message);
         }
     }
@@ -947,19 +947,19 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             // If we couldn't get version info from GitHub, provide fallback response
             if (string.IsNullOrEmpty(latestVersion) || latestVersion == "Unknown")
             {
-                LogUtil.LogInfo("Unable to fetch version from GitHub - using fallback", "WebServer");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UnableToFetchVersionFrom_9A1BE86820), "WebServer");
 
                 var response = new UpdateCheckResponse
                 {
-                    Version = L("Latest"),
-                    Changelog = $"## {L("Update Available")}\n\n" +
-                               $"{L("Unable to fetch changelog from GitHub repository.")}\n\n" +
-                               $"**{L("Update will proceed to the latest version from the repository.")}**\n\n" +
-                               $"{L("Possible reasons:")}\n" +
-                               $"- {L("GitHub API rate limit reached")}\n" +
-                               $"- {L("Network connectivity issues")}\n" +
-                               $"- {L("Repository access issues")}\n\n" +
-                               L("The update process will download the latest version directly from the GitHub releases."),
+                    Version = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Latest_74296A4B5F),
+                    Changelog = $"## {SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateAvailable_11C8DF2A62)}\n\n" +
+                               $"{SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UnableToFetchChangelogFrom_E28D867A25)}\n\n" +
+                               $"**{SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateWillProceedToThe_3E0429A1BA)}**\n\n" +
+                               $"{SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.PossibleReasons_E61403AB25)}\n" +
+                               $"- {SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.GithubApiRateLimitReached_0A2C78230A)}\n" +
+                               $"- {SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.NetworkConnectivityIssues_F0AAF264D4)}\n" +
+                               $"- {SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.RepositoryAccessIssues_9F0A9DFA11)}\n\n" +
+                               SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.TheUpdateProcessWillDownload_863FF4F2BA),
                     Available = true,  // Assume update is available even if we can't verify
                     Error = null
                 };
@@ -971,7 +971,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             {
                 Version = latestVersion,
                 Changelog = string.IsNullOrEmpty(changelog)
-                    ? L("No changelog available for this version.")
+                    ? SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.NoChangelogAvailableForThis_1A88C77C6B)
                     : changelog,
                 Available = updateAvailable
             };
@@ -980,15 +980,15 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error checking for updates: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorCheckingForUpdates_0AD87B4A2A, new object?[] { ex.Message }), "WebServer");
 
             var response = new UpdateCheckResponse
             {
-                Version = L("Latest"),
-                Changelog = $"## {L("Update Information Unavailable")}\n\n" +
-                           $"{L("Error")}: {ex.Message}\n\n" +
-                           $"**{L("You can still proceed with the update.")}**\n\n" +
-                           L("The update process will attempt to download and install the latest version from the GitHub repository."),
+                Version = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Latest_74296A4B5F),
+                Changelog = $"## {SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateInformationUnavailable_B89F98884B)}\n\n" +
+                           $"{SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Error_CCB13F406E)}: {ex.Message}\n\n" +
+                           $"**{SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.YouCanStillProceedWith_FA09BD2BBB)}**\n\n" +
+                           SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.TheUpdateProcessWillAttempt_DCF700F174),
                 Available = true,  // Allow update to proceed even on error
                 Error = null  // Don't expose error to frontend UI
             };
@@ -1223,7 +1223,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error scanning local processes: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorScanningLocalProcesses_C49F3CEBBF, new object?[] { ex.Message }), "WebServer");
         }
 
         return instances;
@@ -1371,13 +1371,13 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 };
 
                 var json = JsonSerializer.Serialize(response, JsonOptions);
-                LogUtil.LogInfo($"GetBots returning {json.Length} bytes for port {port}", "WebAPI");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.GetbotsReturningBytesForPort_AFF4B8FCD3, new object?[] { json.Length, port }), "WebAPI");
                 return json;
             }
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error in GetBots for port {port}: {ex.Message}", "WebAPI");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorInGetbotsForPort_D03BF6F880, new object?[] { port, ex.Message }), "WebAPI");
             return JsonSerializer.Serialize(new BotsResponse
             {
                 Bots = [],
@@ -1544,7 +1544,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error executing local command {command}: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorExecutingLocalCommand_EBF9A6E49F, new object?[] { command, ex.Message }), "WebServer");
             // Still return success as the command was queued
             var response = new CommandResponse
             {
@@ -1596,19 +1596,19 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             // Validate inputs
             if (port <= 0 || port > 65535)
             {
-                return L("ERROR: Invalid port number");
+                return SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ErrorInvalidPortNumber_AA4B99879B);
             }
 
             if (string.IsNullOrWhiteSpace(command) || command.Length > 1000)
             {
-                return L("ERROR: Invalid command");
+                return SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ErrorInvalidCommand_B15AA6E515);
             }
 
             // Sanitize command to prevent injection
             var sanitizedCommand = SanitizeCommand(command);
             if (sanitizedCommand == null)
             {
-                return L("ERROR: Command contains invalid characters");
+                return SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ErrorCommandContainsInvalidCharacters_49158CAB17);
             }
 
             using var client = new TcpClient();
@@ -1618,7 +1618,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             var connectTask = client.ConnectAsync("127.0.0.1", port);
             if (!connectTask.Wait(5000))
             {
-                return L("ERROR: Connection timeout");
+                return SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ErrorConnectionTimeout_5BFEC43B66);
             }
 
             using var stream = client.GetStream();
@@ -1634,7 +1634,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 response = string.Concat(response.AsSpan(0, 10000), "... [truncated]");
             }
 
-            return response ?? L("ERROR: No response");
+            return response ?? SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ErrorNoResponse_56F3A1E986);
         }
         catch (Exception ex)
         {
@@ -1689,7 +1689,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"GetBotControllers failed: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.GetbotcontrollersFailed_72F63908CE, new object?[] { ex.Message }), "WebServer");
             return new List<BotController>();
         }
     }
@@ -1729,7 +1729,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                     maxQueueCount = 30,
                     isFull = false,
                     canQueue = true,
-                    message = L("Queue information unavailable")
+                    message = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.QueueInformationUnavailable_4D0073733C)
                 }, JsonOptions);
             }
 
@@ -1743,7 +1743,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                     maxQueueCount = config.Hub.Queues.MaxQueueCount,
                     isFull = false,
                     canQueue = config.Hub.Queues.CanQueue,
-                    message = L("Queue system not initialized")
+                    message = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.QueueSystemNotInitialized_76198A856D)
                 }, JsonOptions);
             }
 
@@ -1756,7 +1756,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                     maxQueueCount = config.Hub.Queues.MaxQueueCount,
                     isFull = false,
                     canQueue = config.Hub.Queues.CanQueue,
-                    message = L("Queue info not available")
+                    message = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.QueueInfoNotAvailable_154E74A0D6)
                 }, JsonOptions);
             }
 
@@ -1777,14 +1777,14 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error getting queue status: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorGettingQueueStatus_8CC4943AE8, new object?[] { ex.Message }), "WebServer");
             return JsonSerializer.Serialize(new
             {
                 queueCount = 0,
                 maxQueueCount = 30,
                 isFull = false,
                 canQueue = false,
-                message = L("Error retrieving queue status")
+                message = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ErrorRetrievingQueueStatus_E25270DEE0)
             }, JsonOptions);
         }
     }
@@ -1838,19 +1838,19 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             {
                 // Check if master instance actually updated
                 var currentVersion = SysBot.Pokemon.Helpers.TradeBot.Version;
-                LogUtil.LogInfo($"Checking session state: current={currentVersion}, target={currentState.TargetVersion}, isComplete={currentState.IsComplete}", "WebServer");
+                LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.CheckingSessionStateCurrentTarget_2F54ABC152, new object?[] { currentVersion, currentState.TargetVersion, currentState.IsComplete }), "WebServer");
 
                 // If version matches target, force complete regardless of what the state says
                 if (currentVersion == currentState.TargetVersion)
                 {
                     if (!currentState.IsComplete || !currentState.Success)
                     {
-                        LogUtil.LogInfo("Force completing update session - version matches target", "WebServer");
+                        LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ForceCompletingUpdateSessionVersion_22CA4E0EA6), "WebServer");
                         UpdateManager.ForceCompleteSession();
                         return JsonSerializer.Serialize(new
                         {
                             success = true,
-                            message = L("Update completed successfully - all instances updated to target version"),
+                            message = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateCompletedSuccessfullyAllInstances_C025FAE22C),
                             action = "force_completed",
                             currentVersion,
                             targetVersion = currentState.TargetVersion
@@ -1863,7 +1863,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                         return JsonSerializer.Serialize(new
                         {
                             success = true,
-                            message = L("Update was already successful - session cleared"),
+                            message = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateWasAlreadySuccessfulSession_0E1C4084A5),
                             action = "cleared",
                             currentVersion
                         }, JsonOptions);
@@ -1871,7 +1871,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                 }
                 else
                 {
-                    LogUtil.LogInfo($"Version mismatch - clearing session (current={currentVersion}, target={currentState.TargetVersion})", "WebServer");
+                    LogUtil.LogInfoLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.VersionMismatchClearingSessionCurrent_37B43617A3, new object?[] { currentVersion, currentState.TargetVersion }), "WebServer");
                 }
             }
 
@@ -1880,13 +1880,13 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             return JsonSerializer.Serialize(new
             {
                 success = true,
-                message = L("Update session cleared"),
+                message = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateSessionCleared_91D1DB5D9C),
                 action = "cleared"
             }, JsonOptions);
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error clearing update session: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorClearingUpdateSession_F1B7258897, new object?[] { ex.Message }), "WebServer");
             return CreateErrorResponse(ex.Message);
         }
     }
@@ -1955,7 +1955,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error getting active updates: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ErrorGettingActiveUpdates_FEFEDCBD1B, new object?[] { ex.Message }), "WebServer");
             return CreateErrorResponse(ex.Message);
         }
     }
@@ -2001,7 +2001,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Failed to load icon: {ex.Message}", "WebServer");
+            LogUtil.LogErrorLocalized(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.FailedToLoadIcon_B269ED9424, new object?[] { ex.Message }), "WebServer");
             return null;
         }
     }
@@ -2166,7 +2166,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             return JsonSerializer.Serialize(new
             {
                 success = true,
-                message = L($"Button {button} pressed on bot {botIndex}"),
+                message = SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.ButtonPressedOnBot_2205D806AB, new object?[] { button, botIndex }),
                 button,
                 botIndex
             }, JsonOptions);
@@ -2245,7 +2245,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             return JsonSerializer.Serialize(new
             {
                 success = true,
-                message = L($"Macro executed successfully on bot {botIndex}"),
+                message = SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.MacroExecutedSuccessfullyOnBot_5CF54EB30D, new object?[] { botIndex }),
                 commandCount = commands.Count,
                 botIndex
             }, JsonOptions);

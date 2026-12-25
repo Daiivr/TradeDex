@@ -46,7 +46,7 @@ namespace SysBot.Pokemon.WinForms
         public static async Task<string> FetchChangelogAsync()
         {
             ReleaseInfo? latestRelease = await FetchLatestReleaseAsync();
-            return latestRelease?.Body ?? AppLocalization.LocalizeRuntimeMessage("Failed to fetch the latest release information.");
+            return latestRelease?.Body ?? global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToFetchTheLatest_F9FC4BADDF);
         }
 
         public static async Task<string?> FetchDownloadUrlAsync()
@@ -70,16 +70,16 @@ namespace SysBot.Pokemon.WinForms
                 if (!response.IsSuccessStatusCode)
                 {
                     string errorContent = await response.Content.ReadAsStringAsync();
-                    Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"GitHub API Error: {response.StatusCode} - {errorContent}"));
+                    Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.GithubApiError_E3D507FBB0, new object?[] { response.StatusCode, errorContent }));
 
                     // Provide more helpful error messages
                     if (response.StatusCode == System.Net.HttpStatusCode.Forbidden)
                     {
-                        Console.WriteLine(AppLocalization.LocalizeRuntimeMessage("GitHub API rate limit may have been exceeded. Try again later."));
+                        Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.GithubApiRateLimitMay_5A96A76D99));
                     }
                     else if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
                     {
-                        Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Repository {RepositoryOwner}/{RepositoryName} or latest release not found."));
+                        Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.RepositoryOrLatestReleaseNot_43A4677610, new object?[] { RepositoryOwner, RepositoryName }));
                     }
 
                     return null;
@@ -90,26 +90,26 @@ namespace SysBot.Pokemon.WinForms
 
                 if (releaseInfo != null)
                 {
-                    Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Successfully fetched release info: Version {releaseInfo.TagName}"));
+                    Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SuccessfullyFetchedReleaseInfoVersion_F987D9844A, new object?[] { releaseInfo.TagName }));
                 }
 
                 return releaseInfo;
             }
             catch (HttpRequestException ex)
             {
-                Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Network error fetching release info: {ex.Message}"));
-                Console.WriteLine(AppLocalization.LocalizeRuntimeMessage("Please check your internet connection and try again."));
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NetworkErrorFetchingReleaseInfo_1DCDE19637, new object?[] { ex.Message }));
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PleaseCheckYourInternetConnection_82FBBF7673));
                 return null;
             }
             catch (TaskCanceledException ex)
             {
-                Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Request timeout fetching release info: {ex.Message}"));
-                Console.WriteLine(AppLocalization.LocalizeRuntimeMessage("The request took too long. Please try again."));
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.RequestTimeoutFetchingReleaseInfo_21E11E2F02, new object?[] { ex.Message }));
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TheRequestTookTooLong_C2A6C1C2FB));
                 return null;
             }
             catch (Exception ex)
             {
-                Console.WriteLine(AppLocalization.LocalizeRuntimeMessage($"Unexpected error fetching release info: {ex.Message}"));
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UnexpectedErrorFetchingReleaseInfo_2EF59BCB5F, new object?[] { ex.Message }));
                 return null;
             }
         }

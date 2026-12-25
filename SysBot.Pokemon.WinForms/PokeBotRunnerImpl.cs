@@ -57,12 +57,12 @@ public class PokeBotRunnerImpl<T> : PokeBotRunner<T>, IDisposable where T : PKM,
             catch (Exception ex)
             {
                 consecutiveFailures++;
-                LogUtil.LogError($"Discord client terminated unexpectedly: {ex.Message}", "SysCord");
+                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.DiscordClientTerminatedUnexpectedly_FF1F1A00ED, new object?[] { ex.Message }), "SysCord");
             }
 
             // Backoff: 5s, 10s, 20s, 40s, capped at 60s. Avoids hammering Discord on a bad token.
             int delaySeconds = System.Math.Min(60, 5 * (int)System.Math.Pow(2, System.Math.Min(consecutiveFailures, 4)));
-            LogUtil.LogText($"Recreating Discord client in {delaySeconds}s...");
+            LogUtil.LogTextLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.RecreatingDiscordClientIn_C3DA833D7E, new object?[] { delaySeconds }));
             await Task.Delay(TimeSpan.FromSeconds(delaySeconds)).ConfigureAwait(false);
         }
     }

@@ -17,7 +17,7 @@ public static class EchoUtil
             }
             catch (Exception ex)
             {
-                LogUtil.LogInfo($"Excepción: {ex} ocurrió mientras se intentaba hacer eco: {message} al reenviador: {fwd}", "Echo");
+                LogUtil.LogInfoLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.ExcepciOcurriMientrasSeIntentaba_9DD3E83370, new object?[] { ex, message, fwd }), "Echo");
                 LogUtil.LogSafe(ex, "Echo");
             }
         }

@@ -14,18 +14,18 @@ public sealed class PokeTradeHubConfig : BaseConfig
 
     private const string Integration = nameof(Integration);
 
-    [Category(BotTrade), Description("Nombre del bot de Discord que está ejecutando el programa. Esto titulará la ventana para un reconocimiento más fácil. Requiere reiniciar el programa.")]
+    [Category(BotTrade), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.NombreDelBotDeDiscord_81E8338D72)]
     public string BotName { get; set; } = string.Empty;
 
     [Category(BotTrade)]
-    [Description("URL de imagen o directorio de archivo para un logo de 208x101 que se mostrará en la esquina superior izquierda. Requiere reiniciar el programa.")]
+    [global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.UrlDeImagenDirectorioDe_EECF140811)]
     public string BotLogoImage { get; set; } = string.Empty;
 
     [Category(Integration)]
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public DiscordSettings Discord { get; set; } = new();
 
-    [Category(BotTrade), Description("Configuración para intercambios de distribución en reposo.")]
+    [Category(BotTrade), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciParaIntercambiosDeDistribuci_60258A2A2D)]
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public DistributionSettings Distribution { get; set; } = new();
 
@@ -35,7 +35,7 @@ public sealed class PokeTradeHubConfig : BaseConfig
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public EncounterSettings EncounterSWSH { get; set; } = new();
 
-    [Category(Integration), Description("Permite que usuarios favorecidos entren a la cola con una posición más ventajosa que los no favorecidos.")]
+    [Category(Integration), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.PermiteQueUsuariosFavorecidosEntren_8CF8B239B6)]
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public FavoredPrioritySettings Favoritism { get; set; } = new();
     [Category(Operation)]
@@ -56,19 +56,19 @@ public sealed class PokeTradeHubConfig : BaseConfig
     public override bool Shuffled => Distribution.Shuffled;
 
     [Browsable(false)]
-    [Category(BotEncounter), Description("Condiciones de detención para EncounterBot.")]
+    [Category(BotEncounter), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CondicionesDeDetenciParaEncounterbot_B0DAF0D306)]
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public StopConditionSettings StopConditions { get; set; } = new();
 
-    [Category(Integration), Description("Configurar la generación de recursos para streaming.")]
+    [Category(Integration), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfigurarLaGeneraciDeRecursos_F96EAD314A)]
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public StreamSettings Stream { get; set; } = new();
 
     [Browsable(false)]
-    [Category(Integration), Description("Opción de tema elegida por el usuario.")]
+    [Category(Integration), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.OpciDeTemaElegidaPor_6CEE05741A)]
     public string ThemeOption { get; set; } = string.Empty;
 
-    [Category(Operation), Description("Agregar tiempo adicional para consolas Switch más lentas.")]
+    [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.AgregarTiempoAdicionalParaConsolas_0DB1EAE9A1)]
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public TimingSettings Timings { get; set; } = new();
 
@@ -88,11 +88,11 @@ public sealed class PokeTradeHubConfig : BaseConfig
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public YouTubeSettings YouTube { get; set; } = new();
 
-    [Category(Operation), Description("Configuración para la recuperación automática del bot después de fallos.")]
+    [Category(Operation), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciParaLaRecuperaciAutom_098455720F)]
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public RecoverySettings Recovery { get; set; } = new();
 
-    [Category(Integration), Description("Configuración del servidor del Panel de Control Web.")]
+    [Category(Integration), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ConfiguraciDelServidorDelPanel_9F95E4CC4C)]
     [TypeConverter(typeof(ExpandableObjectConverter))]
     public WebServerSettings WebServer { get; set; } = new();
 }

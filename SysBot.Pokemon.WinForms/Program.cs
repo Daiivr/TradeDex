@@ -60,7 +60,7 @@ namespace SysBot.Pokemon.WinForms
                 if (e.Exception is ArgumentException && e.Exception.Message.Contains("Font"))
                 {
                     // Log the font error but don't crash
-                    Console.WriteLine($"[Font Warning] {e.Exception.Message}");
+                    Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FontWarning_1891F6566C, new object?[] { e.Exception.Message }));
 
                     // Global fallback to avoid crashes from missing fonts
                     Application.UseWaitCursor = false;
@@ -79,12 +79,12 @@ namespace SysBot.Pokemon.WinForms
                 if (e.Exception is InvalidOperationException && e.Exception.Message.Contains("Font"))
                 {
                     // Log and handle Font Awesome loading errors
-                    Console.WriteLine($"[Font Warning] {e.Exception.Message}");
+                    Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FontWarning_1891F6566C, new object?[] { e.Exception.Message }));
                     return; // Handle gracefully, don't crash
                 }
 
                 // For other exceptions, log them but don't crash the entire application
-                Console.WriteLine($"[Unhandled Exception] {e.Exception.GetType().Name}: {e.Exception.Message}");
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.UnhandledException_5207CAA6E4, new object?[] { e.Exception.GetType().Name, e.Exception.Message }));
                 Console.WriteLine(e.Exception.StackTrace);
             };
 
@@ -147,8 +147,8 @@ namespace SysBot.Pokemon.WinForms
             catch (Exception ex)
             {
                 // Log font loading errors but don't fail startup
-                Console.WriteLine($"[Font Loading Warning] Some fonts failed to load: {ex.Message}");
-                Console.WriteLine("[Font Loading Warning] Application will use fallback fonts.");
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FontLoadingWarningSomeFonts_1CF13420FB, new object?[] { ex.Message }));
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.FontLoadingWarningApplicationWill_A10604B3A6));
             }
         }
 
@@ -164,7 +164,7 @@ namespace SysBot.Pokemon.WinForms
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"[FontAwesome Warning] Icon font initialization failed: {ex.Message}");
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FontawesomeWarningIconFontInitialization_28D9EA2C51, new object?[] { ex.Message }));
                 FormsIconHelper.ThrowOnNullFonts = false;
             }
         }

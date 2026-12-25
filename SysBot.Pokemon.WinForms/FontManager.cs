@@ -53,14 +53,14 @@ namespace SysBot.Pokemon.WinForms
             }
 
             _fontsLoaded = true;
-            Console.WriteLine($"[FontManager] Successfully loaded {_fonts.Count} font families.");
+            Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FontmanagerSuccessfullyLoadedFontFamilies_1D70700185, new object?[] { _fonts.Count }));
         }
 
         public static Font Get(string fontFamilyName, float size, FontStyle style = FontStyle.Regular)
         {
             if (!_fontsLoaded)
             {
-                Console.WriteLine($"[FontManager] Warning: Fonts not yet loaded, attempting to access '{fontFamilyName}'");
+                Console.WriteLine(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FontmanagerWarningFontsNotYet_25B1C0C33F, new object?[] { fontFamilyName }));
             }
 
             if (!_fonts.TryGetValue(fontFamilyName, out var family))

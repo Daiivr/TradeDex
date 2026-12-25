@@ -34,7 +34,7 @@ namespace SysBot.Pokemon.WinForms
 
             InitializeComponent();
             ConfigureDynamicUpdateInfo();
-            labelChangelogTitle.Text = $"{L("Changelog")} ({newVersion}):";
+            labelChangelogTitle.Text = $"{SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Changelog_ED652AD207)} ({newVersion}):";
             DarkScrollHelper.Apply(changelogBrowser);
             DarkScrollHelper.ApplyNativeTree(changelogBrowser);
             Load += async (sender, e) => await FetchAndDisplayChangelog();
@@ -50,21 +50,21 @@ namespace SysBot.Pokemon.WinForms
         {
             if (isUpdateRequired)
             {
-                labelUpdateInfo.Text = L("A required update is available. You must update to continue using this application.");
+                labelUpdateInfo.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.RequiredUpdateIsAvailableYou_7389E12489);
                 ControlBox = false;
             }
             else if (isUpdateAvailable)
             {
-                labelUpdateInfo.Text = L("A new version is available. Please download the latest version.");
+                labelUpdateInfo.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.NewVersionIsAvailablePlease_4EAD15F4DE);
             }
             else
             {
-                labelUpdateInfo.Text = L("You are on the latest version. You can re-download if needed.");
-                buttonDownload.Text = L("Re-Download Latest Version");
+                labelUpdateInfo.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.YouAreOnTheLatest_FDD1BEBEEA);
+                buttonDownload.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ReDownloadLatestVersion_9CE8933786);
             }
 
             if (string.IsNullOrWhiteSpace(buttonDownload.Text))
-                buttonDownload.Text = L("Download Update");
+                buttonDownload.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.DownloadUpdate_18AF6E5923);
         }
 
         private void InitializeComponent()
@@ -128,7 +128,7 @@ namespace SysBot.Pokemon.WinForms
                 ForeColor = theme.ForeColor,
                 Location = new Point(46, 0),
                 Size = new Size(532, 40),
-                Text = L("Update"),
+                Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Update_7953D5BF33),
             };
             TextChanged += (_, _) => titleLabel.Text = Text;
             titleBar.Controls.Add(titleIcon);
@@ -173,7 +173,7 @@ namespace SysBot.Pokemon.WinForms
             labelUpdateInfo.Name = "labelUpdateInfo";
             labelUpdateInfo.Size = new Size(158, 20);
             labelUpdateInfo.TabIndex = 0;
-            labelUpdateInfo.Text = L("Checking for updates...");
+            labelUpdateInfo.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.CheckingForUpdates_E512407E02);
             //
             // labelChangelogTitle
             //
@@ -184,7 +184,7 @@ namespace SysBot.Pokemon.WinForms
             labelChangelogTitle.Name = "labelChangelogTitle";
             labelChangelogTitle.Size = new Size(85, 18);
             labelChangelogTitle.TabIndex = 3;
-            labelChangelogTitle.Text = L("Changelog:").ToUpperInvariant();
+            labelChangelogTitle.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Changelog_A656F17510).ToUpperInvariant();
             //
             // changelogBrowser — GitHub-style rendered markdown, anchored to all four sides.
             //
@@ -200,7 +200,7 @@ namespace SysBot.Pokemon.WinForms
             changelogBrowser.Size = new Size(666, 180);
             changelogBrowser.TabIndex = 2;
             changelogBrowser.WebBrowserShortcutsEnabled = true;
-            changelogBrowser.DocumentText = BuildChangelogHtml(L("Loading changelog..."));
+            changelogBrowser.DocumentText = BuildChangelogHtml(SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.LoadingChangelog_8C58BF3435));
             changelogBrowser.DocumentCompleted += (_, _) => DarkScrollHelper.ApplyNativeTree(changelogBrowser);
             changelogBrowser.Navigating += ChangelogBrowser_Navigating;
             //
@@ -218,7 +218,7 @@ namespace SysBot.Pokemon.WinForms
             buttonDownload.Name = "buttonDownload";
             buttonDownload.Size = new Size(706, 46);
             buttonDownload.TabIndex = 1;
-            buttonDownload.Text = L("Download Update");
+            buttonDownload.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.DownloadUpdate_18AF6E5923);
             buttonDownload.UseVisualStyleBackColor = false;
             buttonDownload.Click += ButtonDownload_Click;
 
@@ -267,7 +267,7 @@ namespace SysBot.Pokemon.WinForms
 
         private void UpdateFormText()
         {
-            Text = isUpdateAvailable ? $"{L("Update Available")} ({newVersion})" : L("Re-Download Latest Version");
+            Text = isUpdateAvailable ? $"{SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateAvailable_11C8DF2A62)} ({newVersion})" : SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ReDownloadLatestVersion_9CE8933786);
         }
 
         private async Task FetchAndDisplayChangelog()
@@ -653,7 +653,7 @@ namespace SysBot.Pokemon.WinForms
         public async Task PerformUpdateAsync()
         {
             buttonDownload.Enabled = false;
-            buttonDownload.Text = L("Downloading...");
+            buttonDownload.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Downloading_260BE98D31);
             try
             {
                 string? downloadUrl = await UpdateChecker.FetchDownloadUrlAsync();
@@ -665,18 +665,18 @@ namespace SysBot.Pokemon.WinForms
                 }
                 else
                 {
-                    SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(L("Failed to fetch the download URL. Please check your internet connection and try again."),
-                        L("Download Error"), MessageBoxButtons.OK, SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Error);
+                    SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.FailedToFetchTheDownload_60284F8DC5),
+                        SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.DownloadError_48A1AF912C), MessageBoxButtons.OK, SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Error);
                 }
             }
             catch (Exception ex)
             {
-                SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(L($"Update failed: {ex.Message}"), L("Update Error"), MessageBoxButtons.OK, SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Error);
+                SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.UpdateFailed_A1196605DE, new object?[] { ex.Message }), SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateError_0A2F5408EE), MessageBoxButtons.OK, SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Error);
             }
             finally
             {
                 buttonDownload.Enabled = true;
-                buttonDownload.Text = isUpdateAvailable ? L("Download Update") : L("Re-Download Latest Version");
+                buttonDownload.Text = isUpdateAvailable ? SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.DownloadUpdate_18AF6E5923) : SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.ReDownloadLatestVersion_9CE8933786);
             }
         }
 
@@ -738,7 +738,7 @@ namespace SysBot.Pokemon.WinForms
             }
             catch (Exception ex)
             {
-                SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(L($"Failed to install update: {ex.Message}"), L("Update Error"), MessageBoxButtons.OK, SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Error);
+                SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(SysBot.Pokemon.Localization.AppLocalization.Format(SysBot.Pokemon.Localization.UserMessageKeys.FailedToInstallUpdate_6E17651CEB, new object?[] { ex.Message }), SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.UpdateError_0A2F5408EE), MessageBoxButtons.OK, SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Error);
             }
         }
 

@@ -11,36 +11,36 @@ public class DistributionSettings : ISynchronizationSetting
 
     private const string Synchronize = nameof(Synchronize);
 
-    [Category(Distribute), Description("Cuando está habilitado, los bots inactivos de Link Trade distribuirán aleatoriamente archivos PKM desde la carpeta de distribución."), DisplayName("Distribuir mientas el bot esta inactivo?")]
+    [Category(Distribute), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstHabilitadoLosBots_7CE8BBFA6D), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.DistribuirMientasElBotEsta_290B7C784B)]
     public bool DistributeWhileIdle { get; set; } = true;
 
-    [Category(Distribute), Description("Si se establece en true, las operaciones de intercambio de nicks de Random Ledy se cancelarán en lugar de intercambiar una entidad aleatoria del grupo.")]
+    [Category(Distribute), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.SiSeEstableceEnTrue_53F4711D5E)]
     public bool LedyQuitIfNoMatch { get; set; }
 
-    [Category(Distribute), Description("Cuando se establece en algo distinto a Ninguno, los intercambios aleatorios requerirán esta especie además de la coincidencia del apodo.")]
+    [Category(Distribute), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoSeEstableceEnAlgo_8D38DB849B)]
     public Species LedySpecies { get; set; } = Species.None;
 
-    [Category(Distribute), Description("El código de enlace comercial de distribución utiliza el rango mínimo y máximo en lugar del código comercial fijo."), DisplayName("Usar un codigo aleatorio para la distribución?")]
+    [Category(Distribute), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ElDigoDeEnlaceComercial_2D8BD3091F), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.UsarUnCodigoAleatorioPara_5C0846EB9B)]
     public bool RandomCode { get; set; }
 
-    [Category(Distribute), Description("Para BDSP, el robot de distribución irá a una sala específica y permanecerá allí hasta que se detenga."), DisplayName("Permanecer en la sala Unión (BDSP)")]
+    [Category(Distribute), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.ParaBdspElRobotDe_94289913B3), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.PermanecerEnLaSalaUni_2EB988E464)]
     public bool RemainInUnionRoomBDSP { get; set; } = true;
 
     // Distribute
-    [Category(Distribute), Description("Cuando está activada, la DistributionFolder se producirá aleatoriamente en lugar de en la misma secuencia."), DisplayName("Aleatorizar los archivos de distribución?.")]
+    [Category(Distribute), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.CuandoEstActivadaLaDistributionfolder_C941FAA7CF), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.AleatorizarLosArchivosDeDistribuci_07186A991C)]
     public bool Shuffled { get; set; }
 
-    [Category(Synchronize), Description("Link Trade: Usando múltiples bots de distribución -- todos los bots confirmarán su código de comercio al mismo tiempo. Cuando es Local, los bots continuarán cuando todos estén en la barrera. En Remoto, algo más debe indicar a los bots que continúen."), DisplayName("Sincronizar Bots")]
+    [Category(Synchronize), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LinkTradeUsandoLtiplesBots_748607D697), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.SincronizarBots_E575EB6090)]
     public BotSyncOption SynchronizeBots { get; set; } = BotSyncOption.LocalSync;
 
     // Synchronize
-    [Category(Synchronize), Description("Link Trade: Usando múltiples bots de distribución -- una vez que todos los bots estén listos para confirmar el código de comercio, el Hub esperará X milisegundos antes de liberar a todos los bots."), DisplayName("Sincronizar el retraso de la barrera")]
+    [Category(Synchronize), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LinkTradeUsandoLtiplesBots_20178B29EC), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.SincronizarElRetrasoDeLa_CFFA5CA4C3)]
     public int SynchronizeDelayBarrier { get; set; }
 
-    [Category(Synchronize), Description("Link Trade: Usando múltiples bots de distribución -- cuánto tiempo (segundos) esperará un bot para sincronizarse antes de continuar de todos modos."), DisplayName("Tiempo de espera de sincronización")]
+    [Category(Synchronize), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.LinkTradeUsandoLtiplesBots_F423320E12), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.TiempoDeEsperaDeSincronizaci_222B398DB2)]
     public double SynchronizeTimeout { get; set; } = 90;
 
-    [Category(Distribute), Description("Código de enlace comercial a usar en la distribución."), DisplayName("Codigo de distribución")]
+    [Category(Distribute), global::SysBot.Pokemon.Localization.ResourceDescription(global::SysBot.Pokemon.Localization.UserMessageKeys.DigoDeEnlaceComercialUsar_BB83654E54), global::SysBot.Pokemon.Localization.ResourceDisplayName(global::SysBot.Pokemon.Localization.UserMessageKeys.CodigoDeDistribuci_73C3426CE9)]
     public int TradeCode { get; set; } = 7196;
 
     public override string ToString() => "Configuración comercial de distribución";

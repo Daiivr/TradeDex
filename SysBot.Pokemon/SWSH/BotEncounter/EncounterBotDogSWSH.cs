@@ -19,7 +19,7 @@ public sealed class EncounterBotDogSWSH(PokeBotState Config, PokeTradeHub<PK8> H
     {
         while (!token.IsCancellationRequested)
         {
-            Log("Buscando un nuevo perro...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.BuscandoUnNuevoPerro_ACFD4EBCF8));
 
             // At the start of each loop, an A press is needed to exit out of a prompt.
             await Click(A, 0_100, token).ConfigureAwait(false);
@@ -29,11 +29,11 @@ public sealed class EncounterBotDogSWSH(PokeBotState Config, PokeTradeHub<PK8> H
             while (!await IsInBattle(token).ConfigureAwait(false))
                 await Click(A, 0_300, token).ConfigureAwait(false);
 
-            Log("¡Comenzó el encuentro! Comprobando detalles...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ComenzElEncuentroComprobandoDetalles_4B26634193));
             var pk = await ReadUntilPresent(LegendaryPokemonOffset, 2_000, 0_200, BoxFormatSlotSize, token).ConfigureAwait(false);
             if (pk == null)
             {
-                Log("Se detectaron datos no válidos. Reiniciando bucle.");
+                LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.SeDetectaronDatosNoLidos_8DBD798947));
                 continue;
             }
 
@@ -50,7 +50,7 @@ public sealed class EncounterBotDogSWSH(PokeBotState Config, PokeTradeHub<PK8> H
             if (await HandleEncounter(pk, token).ConfigureAwait(false))
                 return;
 
-            Log("Huyendo...");
+            LogLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Huyendo_0EA736282F));
             await FleeToOverworld(token).ConfigureAwait(false);
 
             // Extra delay to be sure we're fully out of the battle.

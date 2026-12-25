@@ -11,6 +11,8 @@
 // LOCALIZATION
 // ============================================================================
 
+const CONTROL_EN = /*__BOT_CONTROL_KEY_EN__*/ {};
+const CONTROL_ES = /*__BOT_CONTROL_KEY_ES__*/ {};
 const ES_TRANSLATIONS = /*__BOT_CONTROL_ES__*/ {};
 
 class I18n {
@@ -38,6 +40,9 @@ class I18n {
     }
 
     t(text) {
+        if (text !== null && text !== undefined && Object.hasOwn(CONTROL_EN, text)) {
+            return (this.isSpanish() ? CONTROL_ES : CONTROL_EN)[text] ?? CONTROL_EN[text];
+        }
         if (!this.isSpanish() || text === null || text === undefined) {
             return text;
         }
@@ -214,8 +219,8 @@ class ThemeManager {
             const button = document.createElement('button');
             button.className = 'theme-toggle-btn floating-theme-toggle';
             button.innerHTML = this.currentTheme === 'dark' ? '☀️' : '🌙';
-            button.title = t('Toggle theme');
-            button.setAttribute('aria-label', t('Toggle theme'));
+            button.title = t('Text.0138');
+            button.setAttribute('aria-label', t('Text.0138'));
             button.addEventListener('click', () => this.toggleTheme());
             document.body.appendChild(button);
         }
@@ -422,7 +427,7 @@ class StatusManager {
      */
     getInstanceStatus(instance) {
         if (!instance.botStatuses || instance.botStatuses.length === 0) {
-            return { status: 'stopped', text: t('Stopped') };
+            return { status: 'stopped', text: t('Text.0125') };
         }
 
         const statuses = instance.botStatuses.map(b => this.getStatusClass(b.status));
@@ -435,18 +440,18 @@ class StatusManager {
         const total = instance.botStatuses.length;
 
         if (counts.running === total) {
-            return { status: 'running', text: t('All Running') };
+            return { status: 'running', text: t('Text.0004') };
         } else if (counts.idle === total) {
-            return { status: 'idle', text: t('All Idle') };
+            return { status: 'idle', text: t('Text.0003') };
         } else if (counts.stopped === total) {
-            return { status: 'stopped', text: t('All Stopped') };
+            return { status: 'stopped', text: t('Text.0005') };
         } else if (counts.running > 0) {
             return { status: 'mixed', text: t(`${counts.running}/${total} Running`) };
         } else if (counts.idle > 0) {
             return { status: 'mixed', text: t(`${counts.idle}/${total} Idle`) };
         }
 
-        return { status: 'stopped', text: t('Stopped') };
+        return { status: 'stopped', text: t('Text.0125') };
     }
 }
 
@@ -692,8 +697,8 @@ class InstanceRenderer {
         const isOnline = instance.isOnline || false;
         const statusClass = isOnline ? 'online' : 'offline';
         const statusIndicator = isOnline ?
-            `<span class="online-indicator"></span>${t('Connected')}` :
-            `<span class="offline-indicator"></span>${t('Disconnected')}`;
+            `<span class="online-indicator"></span>${t('Text.0022')}` :
+            `<span class="offline-indicator"></span>${t('Text.0030')}`;
 
         const instanceStatus = this.statusManager.getInstanceStatus(instance);
         const animationClass = isMobile ? '' : 'animate-in';
@@ -718,15 +723,15 @@ class InstanceRenderer {
                         <button class="action-menu-button" 
                                 data-port="${instance.port}" 
                                 ${!isOnline ? 'disabled' : ''}
-                                aria-label="${t('Open actions menu')}">
-                            ⚡ ${t('Actions')}
+                                aria-label="${t('Text.0076')}">
+                            ⚡ ${t('Text.0001')}
                         </button>
                         <button class="update-button" 
                                 data-port="${instance.port}" 
                                 ${!isOnline ? 'disabled' : ''}
-                                aria-label="${t('Update instance')}"
+                                aria-label="${t('Text.0161')}"
                                 onclick="window.botControlPanel.updateManager.updateInstance(${instance.port})">
-                            🔄 ${t('Update')}
+                            🔄 ${t('Text.0147')}
                         </button>
                     </div>
                 </div>
@@ -744,19 +749,19 @@ class InstanceRenderer {
         return `
             <div class="instance-info">
                 <div class="info-item">
-                    <span class="info-label">${t('Version')}</span>
+                    <span class="info-label">${t('Text.0171')}</span>
                     <span class="info-value">${this.escapeHtml(instance.version)}</span>
                 </div>
                 <div class="info-item">
-                    <span class="info-label">${t('Mode')}</span>
+                    <span class="info-label">${t('Text.0068')}</span>
                     <span class="info-value">${this.escapeHtml(instance.mode)}</span>
                 </div>
                 <div class="info-item">
-                    <span class="info-label">${t('Process ID')}</span>
+                    <span class="info-label">${t('Text.0080')}</span>
                     <span class="info-value">${instance.processId}</span>
                 </div>
                 <div class="info-item">
-                    <span class="info-label">${t('Connection')}</span>
+                    <span class="info-label">${t('Text.0023')}</span>
                     <span class="info-value">${statusIndicator}</span>
                 </div>
             </div>
@@ -773,7 +778,7 @@ class InstanceRenderer {
             return `
                 <div class="bot-status">
                     <div class="info-label" style="margin-bottom: 0.5rem;">
-                        ${t('BOTS')} (${instance.botStatuses.length})
+                        ${t('Text.0011')} (${instance.botStatuses.length})
                     </div>
                     ${instance.botStatuses.map((bot, index) => `
                         <div class="bot-status-item">
@@ -791,10 +796,10 @@ class InstanceRenderer {
         } else if (instance.botCount > 0) {
             return `
                 <div class="bot-status">
-                    <div class="info-label">${t('BOTS')}</div>
+                    <div class="info-label">${t('Text.0011')}</div>
                     <div class="bot-status-item">
                         <span class="bot-name">${t(`Bot Count: ${instance.botCount}`)}</span>
-                        <span class="bot-state">${t('Status Unknown')}</span>
+                        <span class="bot-state">${t('Text.0121')}</span>
                     </div>
                 </div>
             `;
@@ -816,8 +821,8 @@ class InstanceRenderer {
         const connectionValue = card.querySelector('.info-item:nth-child(4) .info-value');
         if (connectionValue) {
             connectionValue.innerHTML = isOnline ?
-                `<span class="online-indicator"></span>${t('Connected')}` :
-                `<span class="offline-indicator"></span>${t('Disconnected')}`;
+                `<span class="online-indicator"></span>${t('Text.0022')}` :
+                `<span class="offline-indicator"></span>${t('Text.0030')}`;
         }
 
         // Update instance status badge
@@ -865,7 +870,7 @@ class InstanceRenderer {
     renderEmptyState() {
         return `
             <div class="error-message">
-                ⚠️ ${t('No bot instances found. Make sure at least one instance of TradeDex is running.')}
+                ⚠️ ${t('Text.0071')}
             </div>
         `;
     }
@@ -1679,7 +1684,7 @@ class UpdateManager {
 
                     // Show progress modal
                     this.showModal('progress');
-                    document.getElementById('progress-modal-title').textContent = t('Updating All Instances');
+                    document.getElementById('progress-modal-title').textContent = t('Text.0164');
 
                     // Initialize update state for update all
                     const updateState = this.app.state.get('updateState');
@@ -1724,28 +1729,28 @@ class UpdateManager {
             const currentVersion = instancesData.instances?.[0]?.version || 'Unknown';
 
             document.getElementById('current-version').textContent = currentVersion;
-            document.getElementById('new-version').textContent = t('Checking...');
+            document.getElementById('new-version').textContent = t('Text.0020');
             document.getElementById('changelog-content').innerHTML = '<div class="spinner"></div>';
 
             const checkResponse = await fetch(this.app.api.endpoints.updateCheck);
-            let updateInfo = { version: 'Latest', changelog: t('Checking for updates...'), available: true };
+            let updateInfo = { version: 'Latest', changelog: t('Text.0019'), available: true };
 
             if (checkResponse.ok) {
                 updateInfo = await checkResponse.json();
             } else {
                 const statusText = checkResponse.statusText || 'Network error';
-                updateInfo.changelog = `⚠️ ${t('Unable to connect to update server')} (${t(statusText)})\n\n${t('You can still proceed with the update. The system will attempt to download the latest version from the repository.')}`;
+                updateInfo.changelog = `⚠️ ${t('Text.0144')} (${t(statusText)})\n\n${t('Text.0177')}`;
                 console.warn('Update check failed:', checkResponse.status, statusText);
             }
 
             // Update version display
-            document.getElementById('new-version').textContent = updateInfo.version || t('Latest');
+            document.getElementById('new-version').textContent = updateInfo.version || t('Text.0057');
 
             // Format and display changelog
             const changelogElement = document.getElementById('changelog-content');
             if (changelogElement) {
                 // Convert basic markdown-style formatting to HTML
-                let formattedChangelog = (updateInfo.changelog || t('No changelog available'))
+                let formattedChangelog = (updateInfo.changelog || t('Text.0073'))
                     .replace(/\n/g, '<br>')
                     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
                     .replace(/^##\s+(.+)$/gm, '<h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--primary-color);">$1</h4>')
@@ -1756,14 +1761,14 @@ class UpdateManager {
 
         } catch (error) {
             console.error('Error checking updates:', error);
-            document.getElementById('new-version').textContent = t('Latest');
+            document.getElementById('new-version').textContent = t('Text.0057');
             const changelogElement = document.getElementById('changelog-content');
             if (changelogElement) {
                 changelogElement.innerHTML = `
                     <div style="color: var(--warning-yellow);">
-                        ⚠️ <strong>${t('Update Information Unavailable')}</strong><br><br>
-                        ${t('Error')}: ${this.escapeHtml(error.message)}<br><br>
-                        ${t('You can still proceed with the update. The system will attempt to download and install the latest version from the GitHub repository.')}
+                        ⚠️ <strong>${t('Text.0151')}</strong><br><br>
+                        ${t('Text.0033')}: ${this.escapeHtml(error.message)}<br><br>
+                        ${t('Text.0176')}
                     </div>
                 `;
             }
@@ -1797,7 +1802,7 @@ class UpdateManager {
             const response = await this.app.api.post(this.app.api.endpoints.updateAll, { force: true });
 
             if (!response.ok && !response.sessionId) {
-                throw new Error(t('Failed to start update'));
+                throw new Error(t('Text.0042'));
             }
 
             updateState.id = response.sessionId;
@@ -1861,7 +1866,7 @@ class UpdateManager {
                     success: true,
                     successCount: instancesResponse.instances?.length || 0,
                     failureCount: 0,
-                    message: t('Update completed successfully')
+                    message: t('Text.0156')
                 });
                 return;
             }
@@ -1900,7 +1905,7 @@ class UpdateManager {
         if (progressDetails) {
             let details = status.message || '';
             if (status.currentUpdatingInstance) {
-                details = `${t('Updating:')} ${status.currentUpdatingInstance} - ${t(details)}`;
+                details = `${t('Text.0168')} ${status.currentUpdatingInstance} - ${t(details)}`;
             }
             progressDetails.textContent = t(details);
         }
@@ -1985,7 +1990,7 @@ class UpdateManager {
                 const logHtml = progress.instances.map(inst => {
                     const statusClass = inst.allIdle ? 'success' : 'warning';
                     const statusIcon = inst.allIdle ? '✅' : '⏳';
-                    const idleInfo = `${inst.idleBots}/${inst.totalBots} ${t('Idle').toLowerCase()}`;
+                    const idleInfo = `${inst.idleBots}/${inst.totalBots} ${t('Text.0049').toLowerCase()}`;
                     
                     let html = `<div class="idle-instance ${statusClass}">`;
                     html += `<span class="instance-name">${statusIcon} ${inst.name}:</span>`;
@@ -2029,12 +2034,12 @@ class UpdateManager {
                     case 'Completed':
                         statusClass = 'completed';
                         statusIcon = '✅';
-                        statusText = t('Updated');
+                        statusText = t('Text.0163');
                         break;
                     case 'Updating':
                         statusClass = 'updating';
                         statusIcon = '🔄';
-                        statusText = t('Updating...');
+                        statusText = t('Text.0167');
                         break;
                     case 'Failed':
                         statusClass = 'failed';
@@ -2044,10 +2049,10 @@ class UpdateManager {
                     default:
                         statusClass = 'pending';
                         statusIcon = '⏳';
-                        statusText = t('Pending');
+                        statusText = t('Text.0077');
                 }
                 
-                const instanceName = inst.isMaster ? t('Master') : t(`Instance ${inst.tcpPort}`);
+                const instanceName = inst.isMaster ? t('Text.0065') : t(`Instance ${inst.tcpPort}`);
                 const isCurrent = status.currentUpdatingInstance === instanceName;
                 
                 return `<div class="timeline-item ${statusClass} ${isCurrent ? 'current' : ''}">
@@ -2057,7 +2062,7 @@ class UpdateManager {
                 </div>`;
             }).join('');
             
-            timeline.innerHTML = `<div class="timeline-header">${t('Update Progress:')}</div>${timelineHtml}`;
+            timeline.innerHTML = `<div class="timeline-header">${t('Text.0153')}</div>${timelineHtml}`;
             timeline.style.display = 'block';
         } else if (status.phase !== 'Idling') {
             timeline.style.display = 'none';
@@ -2085,7 +2090,7 @@ class UpdateManager {
         
         if (status.success) {
             // Update UI to show success
-            if (progressStatus) progressStatus.textContent = `✅ ${t('Update Complete!')}`;
+            if (progressStatus) progressStatus.textContent = `✅ ${t('Text.0149')}`;
             if (progressDetails) progressDetails.textContent = t(`Successfully updated ${status.successCount || 'all'} instance(s)`);
             if (progressBar) {
                 progressBar.style.width = '100%';
@@ -2101,7 +2106,7 @@ class UpdateManager {
             }, 2000);
         } else {
             // Update UI to show failure
-            if (progressStatus) progressStatus.textContent = `❌ ${t('Update Failed')}`;
+            if (progressStatus) progressStatus.textContent = `❌ ${t('Text.0150')}`;
             if (progressDetails) progressDetails.textContent = t(`Update completed with ${status.failureCount || 'some'} error(s)`);
             if (progressBar) {
                 progressBar.style.background = 'var(--danger-red)';
@@ -2190,7 +2195,7 @@ class RestartManager {
         }
 
         this.showModal('progress');
-        document.getElementById('progress-modal-title').textContent = t('Restart in Progress');
+        document.getElementById('progress-modal-title').textContent = t('Text.0095');
 
         // Track restart phases
         this.restartPhases = [
@@ -2237,7 +2242,7 @@ class RestartManager {
             try {
                 const elapsed = Date.now() - startTime;
                 if (elapsed > maxWaitTime) {
-                    throw new Error(t('Restart timeout - process took too long'));
+                    throw new Error(t('Text.0097'));
                 }
 
                 // Try to get restart status
@@ -2930,7 +2935,7 @@ class RemoteControl {
         selector.innerHTML = '';
         
         if (!bots || bots.length === 0) {
-            selector.innerHTML = `<option value="">${t('No bots available')}</option>`;
+            selector.innerHTML = `<option value="">${t('Text.0072')}</option>`;
             return;
         }
         

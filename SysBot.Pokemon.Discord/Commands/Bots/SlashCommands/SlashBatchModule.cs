@@ -64,7 +64,7 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
         {
             if (!int.TryParse(modal.Code.Trim(), out var parsed) || parsed < 0 || parsed > 99999999)
             {
-                await FollowupAsync("❌ Trade code must be a number between 00000000 and 99999999.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TradeCodeMustBeNumber_B3E00734E8), ephemeral: true).ConfigureAwait(false);
                 return;
             }
             code = parsed;
@@ -94,13 +94,13 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
 
         if (blocks.Count == 0)
         {
-            await FollowupAsync("❌ No Showdown sets found. Separate each one with `---`.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoShowdownSetsFoundSeparate_143503FD1C), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
         if (blocks.Count > max)
         {
-            await FollowupAsync($"❌ You can only trade up to {max} Pokémon at a time. You provided {blocks.Count}.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.YouCanOnlyTradeUp_E0310D7D2B, new object?[] { max, blocks.Count }), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -162,7 +162,7 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
         var ext = Path.GetExtension(archive.Filename).ToLowerInvariant();
         if (!ArchiveExtensions.Contains(ext))
         {
-            await FollowupAsync("❌ Only **.zip**, **.rar** and **.7z** archives are accepted.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.OnlyZipRarAndArchives_AF4CC52616), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -186,14 +186,14 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
 
             if (files.Count == 0)
             {
-                await FollowupAsync("❌ No PKM files found in that archive.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoPkmFilesFoundIn_70506E8D77), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
             int max = SlashBatchHelper<T>.MaxBatchSize();
             if (files.Count > max)
             {
-                await FollowupAsync($"❌ That archive holds {files.Count} PKM files, but only {max} can be traded at a time.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ThatArchiveHoldsPkmFiles_FDC64EEB77, new object?[] { files.Count, max }), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -250,7 +250,7 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashBatchModule<T>));
-            await FollowupAsync($"❌ Could not process that archive: {ex.Message}", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldNotProcessThatArchive_F1D9A45BB3, new object?[] { ex.Message }), ephemeral: true).ConfigureAwait(false);
         }
         finally
         {
@@ -275,7 +275,7 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
 
         if (typeof(T) == typeof(PB7))
         {
-            await FollowupAsync("❌ Mystery Eggs are not available for Let's Go Pikachu/Eevee, as the game does not support breeding.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.MysteryEggsAreNotAvailable_5D08BC8766), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -285,7 +285,7 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
         int max = SlashBatchHelper<T>.MaxBatchSize();
         if (count > max)
         {
-            await FollowupAsync($"❌ You can only request between 1 and {max} Mystery Eggs per batch.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.YouCanOnlyRequestBetween_94A1394CBE, new object?[] { max }), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -299,7 +299,7 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
 
         if (eggs.Count == 0)
         {
-            await FollowupAsync("❌ I couldn't generate any mystery eggs right now. Please try again.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.CouldnGenerateAnyMysteryEggs_FFEA7E95F0), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -335,7 +335,7 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
         int max = SlashBatchHelper<T>.MaxBatchSize();
         if (count > max)
         {
-            await FollowupAsync($"❌ You can only request between 1 and {max} Mystery Pokémon per batch.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.YouCanOnlyRequestBetween_EBB5749B0D, new object?[] { max }), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -350,7 +350,7 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
 
         if (mons.Count == 0)
         {
-            await FollowupAsync("Please try to find your Mystery Pokémon again! Whatever they are, they're still waiting for you!", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.PleaseTryToFindYour_B5F5D4DC8B), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -384,7 +384,7 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
         int max = SlashBatchHelper<T>.MaxBatchSize();
         if (count > max)
         {
-            await FollowupAsync($"❌ You can only request up to {max} items at a time.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.YouCanOnlyRequestUp_3A179B45BD, new object?[] { max }), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -401,20 +401,20 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
             var generated = sav.GetLegal(template, out _);
             if (generated == null)
             {
-                await FollowupAsync("❌ That set took too long to legalize.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThatSetTookTooLong_F4DD99E109), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
             generated = EntityConverter.ConvertToType(generated, typeof(T), out _) ?? generated;
             if (generated.HeldItem == 0)
             {
-                await FollowupAsync($"❌ {Context.User.Username}, the item you entered wasn't recognized.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.TheItemYouEnteredWasn_9FF4DFF7C7, new object?[] { Context.User.Username }), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
             if (generated is not T first)
             {
-                await FollowupAsync("❌ I wasn't able to create something from that.", ephemeral: true).ConfigureAwait(false);
+                await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.WasnAbleToCreateSomething_57FEC144CF), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -446,7 +446,7 @@ public class SlashBatchModule<T> : InteractionModuleBase<SocketInteractionContex
         catch (Exception ex)
         {
             LogUtil.LogSafe(ex, nameof(SlashBatchModule<T>));
-            await FollowupAsync("❌ An error occurred while processing that item batch trade.", ephemeral: true).ConfigureAwait(false);
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AnErrorOccurredWhileProcessing_BD6C1C4F20), ephemeral: true).ConfigureAwait(false);
         }
     }
 }

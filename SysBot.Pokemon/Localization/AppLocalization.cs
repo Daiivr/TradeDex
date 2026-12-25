@@ -16,6 +16,7 @@ public static class AppLocalization
     static AppLocalization()
     {
         LogUtil.MessageLocalizer = LocalizeLogMessage;
+        BaseText.CultureProvider = () => Culture;
     }
 
     public static AppLanguage Language
@@ -69,7 +70,7 @@ public static class AppLocalization
 
     public static string Get(string key) => Get(key, Language);
 
-    public static string Format(string key, params object[] args)
+    public static string Format(string key, params object?[] args)
     {
         // Capture one language so a concurrent UI language switch cannot mix culture and template.
         var language = Language;

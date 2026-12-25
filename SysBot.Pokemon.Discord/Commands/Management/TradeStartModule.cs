@@ -49,7 +49,7 @@ public class TradeStartModule<T> : ModuleBase<SocketCommandContext> where T : PK
                 AddLogChannel(c, ch.ID);
         }
 
-        LogUtil.LogInfo("Discord", "Added Trade Start Notification to Discord channel(s) on Bot startup.");
+        LogUtil.LogInfoLocalized("Discord", global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AddedTradeStartNotificationTo_1602FCF11F));
     }
 #pragma warning restore RCS1158
 

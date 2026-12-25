@@ -29,13 +29,13 @@ public class SlashTradeCodeModule<T> : InteractionModuleBase<SocketInteractionCo
             var storage = new TradeCodeStorage();
             bool success = storage.DeleteTradeCode(Context.User.Id);
             await FollowupAsync(success
-                ? "Your trade code has been successfully deleted."
-                : "You don't have a stored trade code to delete.", ephemeral: true).ConfigureAwait(false);
+                ? global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.YourTradeCodeHasBeen_FE44D6CD60)
+                : global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.YouDonHaveStoredTrade_1B4916041A), ephemeral: true).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error deleting trade code for user {Context.User.Id}: {ex.Message}", nameof(SlashTradeCodeModule<T>));
-            await FollowupAsync("An error occurred while deleting your trade code. Please try again later.", ephemeral: true).ConfigureAwait(false);
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorDeletingTradeCodeFor_734A11489F, new object?[] { Context.User.Id, ex.Message }), nameof(SlashTradeCodeModule<T>));
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AnErrorOccurredWhileDeleting_5DCF42F47A), ephemeral: true).ConfigureAwait(false);
         }
     }
 
@@ -57,13 +57,13 @@ public class SlashTradeCodeModule<T> : InteractionModuleBase<SocketInteractionCo
             var storage = new TradeCodeStorage();
             int parsed = int.Parse(code);
             await FollowupAsync(storage.UpdateTradeCode(Context.User.Id, parsed)
-                ? "Your trade code has been successfully updated."
-                : "You don't have a trade code set. Use a trade command to generate one first.", ephemeral: true).ConfigureAwait(false);
+                ? global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.YourTradeCodeHasBeen_3EA2551C4B)
+                : global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.YouDonHaveTradeCode_76B11FD033), ephemeral: true).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error changing trade code for user {Context.User.Id}: {ex.Message}", nameof(SlashTradeCodeModule<T>));
-            await FollowupAsync("An error occurred while changing your trade code. Please try again later.", ephemeral: true).ConfigureAwait(false);
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorChangingTradeCodeFor_E7DFA851F7, new object?[] { Context.User.Id, ex.Message }), nameof(SlashTradeCodeModule<T>));
+            await FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.AnErrorOccurredWhileChanging_4B04930DC9), ephemeral: true).ConfigureAwait(false);
         }
     }
 
@@ -76,19 +76,19 @@ public class SlashTradeCodeModule<T> : InteractionModuleBase<SocketInteractionCo
 
         if (code.Length != 8)
         {
-            errorMessage = "Trade code must be exactly 8 digits long.";
+            errorMessage = global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TradeCodeMustBeExactly_1E5E306BCE);
             return false;
         }
 
         if (!Regex.IsMatch(code, @"^\d{8}$"))
         {
-            errorMessage = "Trade code must contain only digits.";
+            errorMessage = global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TradeCodeMustContainOnly_953B3DB13D);
             return false;
         }
 
         if (IsEasilyGuessableCode(code))
         {
-            errorMessage = "Trade code is too easy to guess. Please choose a more complex code.";
+            errorMessage = global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.TradeCodeIsTooEasy_650C22A8D0);
             return false;
         }
 

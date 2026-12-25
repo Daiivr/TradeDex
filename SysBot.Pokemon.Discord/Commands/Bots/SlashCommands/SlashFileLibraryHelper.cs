@@ -47,8 +47,8 @@ public static class SlashFileLibraryHelper<T> where T : PKM, new()
         {
             await context.Interaction.FollowupAsync(
                 string.IsNullOrWhiteSpace(folderPath)
-                    ? "This bot does not have this feature set up."
-                    : $"No {itemType} are available.",
+                    ? global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThisBotDoesNotHave_1F97C34C42)
+                    : global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NoAreAvailable_C629A04B5F, new object?[] { itemType }),
                 ephemeral: true).ConfigureAwait(false);
             return;
         }
@@ -61,7 +61,7 @@ public static class SlashFileLibraryHelper<T> where T : PKM, new()
 
         if (matches.Length == 0)
         {
-            await context.Interaction.FollowupAsync($"No {itemType} found matching '{filter}'.", ephemeral: true).ConfigureAwait(false);
+            await context.Interaction.FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NoFoundMatching_54FCE29C93, new object?[] { itemType, filter }), ephemeral: true).ConfigureAwait(false);
             return;
         }
 
@@ -71,7 +71,7 @@ public static class SlashFileLibraryHelper<T> where T : PKM, new()
         var embed = new EmbedBuilder()
             .WithTitle($"Available {char.ToUpper(itemType[0]) + itemType[1..]}"
                        + (string.IsNullOrWhiteSpace(filter) ? string.Empty : $" — Filter: '{filter}'"))
-            .WithDescription($"Page {page} of {pageCount} · {matches.Length} result(s)\nUse `/{requestCommand} index:<number>` to request one.")
+            .WithDescription(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.PageOfResultUseIndex_FC6129CDF5, new object?[] { page, pageCount, matches.Length, requestCommand }))
             .WithColor(Color.Blue);
 
         foreach (var (name, index) in matches.Skip((page - 1) * ItemsPerPage).Take(ItemsPerPage))
@@ -87,8 +87,8 @@ public static class SlashFileLibraryHelper<T> where T : PKM, new()
         {
             await context.Interaction.FollowupAsync(
                 string.IsNullOrWhiteSpace(folderPath)
-                    ? "This bot does not have this feature set up."
-                    : $"No {itemType} are available.",
+                    ? global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ThisBotDoesNotHave_1F97C34C42)
+                    : global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.NoAreAvailable_C629A04B5F, new object?[] { itemType }),
                 ephemeral: true).ConfigureAwait(false);
             return;
         }
@@ -96,7 +96,7 @@ public static class SlashFileLibraryHelper<T> where T : PKM, new()
         if (index < 1 || index > files.Length)
         {
             await context.Interaction.FollowupAsync(
-                $"Invalid {itemType} index. Use `/{listCommand}` to see valid numbers (1–{files.Length}).",
+                global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.InvalidIndexUseToSee_1DC5693DE3, new object?[] { itemType, listCommand, files.Length }),
                 ephemeral: true).ConfigureAwait(false);
             return;
         }
@@ -113,7 +113,7 @@ public static class SlashFileLibraryHelper<T> where T : PKM, new()
             var pk = Helpers<T>.GetRequest(download);
             if (pk == null)
             {
-                await context.Interaction.FollowupAsync($"Failed to convert that {itemType} file to this bot's PKM type.", ephemeral: true).ConfigureAwait(false);
+                await context.Interaction.FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToConvertThatFile_13B7C5A0BE, new object?[] { itemType }), ephemeral: true).ConfigureAwait(false);
                 return;
             }
 
@@ -125,7 +125,7 @@ public static class SlashFileLibraryHelper<T> where T : PKM, new()
         }
         catch (Exception ex)
         {
-            await context.Interaction.FollowupAsync($"An error occurred: {ex.Message}", ephemeral: true).ConfigureAwait(false);
+            await context.Interaction.FollowupAsync(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AnErrorOccurred_6113911841, new object?[] { ex.Message }), ephemeral: true).ConfigureAwait(false);
         }
     }
 }

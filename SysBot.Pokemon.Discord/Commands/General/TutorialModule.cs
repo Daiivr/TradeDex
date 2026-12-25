@@ -166,7 +166,7 @@ public class TutorialModule : ModuleBase<SocketCommandContext>
                         $"# Clone\nUsa `{prefix}clone` para clonar el Pokemon que muestres.\n\n**Flujo:**\n1. El bot te da un codigo.\n2. Muestra el Pokemon que quieres clonar.\n3. Cancela esa oferta cuando el bot lo indique.\n4. Entrega un descarte para recibir la copia."));
 
             case "fix":
-                return builder.WithAuthor("Fix", IconUrl)
+                return builder.WithAuthor(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Fix_B57E075A61), IconUrl)
                     .WithDescription(T($"# Fix\nUse `{prefix}fix` to clean advertising nicknames or unwanted names.\n\nThe bot clones the Pokemon, cleans the nickname when possible, and returns a corrected copy.",
                         $"# Fix\nUsa `{prefix}fix` para limpiar apodos publicitarios o nombres no deseados.\n\nEl bot clona el Pokemon, limpia el apodo cuando sea posible y te devuelve una copia corregida."));
 
@@ -196,7 +196,7 @@ public class TutorialModule : ModuleBase<SocketCommandContext>
                         $"# Regalos Misteriosos\nUsa `{prefix}srp <juego> [pagina|indice]` para listar o pedir wondercards.\n\n**Ejemplos:**\n```{prefix}srp gen9\n{prefix}srp swsh page2\n{prefix}srp gen9 10```\n\nPuedes pedir eventos de otros juegos y el bot intentara legalizarlos para el juego activo."));
 
             case "item":
-                return builder.WithAuthor("Item Trade", IconUrl)
+                return builder.WithAuthor(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.ItemTrade_E08E6F8588), IconUrl)
                     .WithDescription(T($"# Item Trade\nUse `{prefix}item <item>` or `{prefix}it <item>` to receive the requested item.\n\n**Example:**\n```{prefix}item Armor Ball```\n\nFor item batches, use `{prefix}ibt <item> <count>` if enabled.",
                         $"# Item Trade\nUsa `{prefix}item <item>` o `{prefix}it <item>` para recibir el item solicitado.\n\n**Ejemplo:**\n```{prefix}item Armor Ball```\n\nPara lotes de items usa `{prefix}ibt <item> <cantidad>` si esta habilitado."));
 

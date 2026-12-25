@@ -61,7 +61,7 @@ public partial class BotController : UserControl
     public BotController()
     {
         InitializeComponent();
-        btnActions.Text = "MENU";
+        btnActions.Text = global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Menu_3D6916EECB);
         InitializeContextMenu();
         AppLocalization.LanguageChanged += (_, _) => ApplyLocalization();
         ApplyLocalization();
@@ -690,7 +690,7 @@ public partial class BotController : UserControl
     {
         if (Runner?.Config.SkipConsoleBotCreation != false)
         {
-            LogUtil.LogError("No bots were created because SkipConsoleBotCreation is on!", "Hub");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.NoBotsWereCreatedBecause_0329668BFC), "Hub");
             return;
         }
 
@@ -829,7 +829,7 @@ public partial class BotController : UserControl
         }
         catch (Exception ex)
         {
-            LogUtil.LogError($"Error reading bot state: {ex.Message}", "BotController");
+            LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorReadingBotState_0D1ED9055E, new object?[] { ex.Message }), "BotController");
             return "ERROR";
         }
     }

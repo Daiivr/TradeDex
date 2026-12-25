@@ -31,7 +31,7 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
     {
         if (IsConnectionAlive())
         {
-            Log("Already connected prior, skipping initial connection.");
+            LogLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.AlreadyConnectedPriorSkippingInitial_81302CE37A));
             return;
         }
 
@@ -39,7 +39,7 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
         // has already connected cannot be reused, so reconnect with a fresh instance.
         InitializeSocket();
 
-        Log("Connecting to device...");
+        LogLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.ConnectingToDevice_CF683FC4C4));
         IAsyncResult result = Connection.BeginConnect(Info.IP, Info.Port, null, null);
         bool success = result.AsyncWaitHandle.WaitOne(5000, true);
         if (!success || !Connection.Connected)
@@ -48,13 +48,13 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
             throw new Exception("Failed to connect to device.");
         }
         Connection.EndConnect(result);
-        Log("Connected!");
+        LogLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.Connected_0045D8851E));
         Label = Name;
     }
 
     public override void Disconnect()
     {
-        Log("Disconnecting from device...");
+        LogLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.DisconnectingFromDevice_4A2907F30C));
         IAsyncResult result = Connection.BeginDisconnect(false, null, null);
         bool success = result.AsyncWaitHandle.WaitOne(5000, true);
         if (!success || Connection.Connected)
@@ -63,7 +63,7 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
             throw new Exception("Failed to disconnect from device.");
         }
         Connection.EndDisconnect(result);
-        Log("Disconnected! Resetting Socket.");
+        LogLocalized(global::SysBot.Base.BaseText.Get(global::SysBot.Base.BaseMessageKeys.DisconnectedResettingSocket_D6FF1B5024));
         InitializeSocket();
     }
 
@@ -118,7 +118,7 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
         }
         catch (Exception e)
         {
-            LogError($"Malformed screenshot data received: {e.Message}");
+            LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.MalformedScreenshotDataReceived_84785741AE, new object?[] { e.Message }));
             throw; // Rethrow the exception to the caller
         }
     }
@@ -232,7 +232,7 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
             }
             catch (Exception ex)
             {
-                LogError($"Socket exception thrown while receiving data:\n{ex.Message}");
+                LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.SocketExceptionThrownWhileReceiving_E776DA6893, new object?[] { ex.Message }));
                 return Array.Empty<byte>();
             }
 
@@ -273,7 +273,7 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
         // Validate input parameters
         if (length < 0)
         {
-            LogError($"Invalid length parameter: {length}. Must be non-negative.");
+            LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.InvalidLengthParameterMustBe_F29FEAAEBE, new object?[] { length }));
             throw new ArgumentOutOfRangeException(nameof(length), length, "Length must be non-negative.");
         }
 
@@ -287,7 +287,7 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
 
         if (size <= 0)
         {
-            LogError($"Calculated buffer size is invalid: {size} (length: {length})");
+            LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.CalculatedBufferSizeIsInvalid_37FC6674F1, new object?[] { size, length }));
             throw new InvalidOperationException($"Invalid buffer size calculated: {size}");
         }
 
@@ -296,7 +296,7 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
         {
             if (buffer.Length < size)
             {
-                LogError($"Rented buffer is too small. Requested: {size}, Got: {buffer.Length}");
+                LogErrorLocalized(global::SysBot.Base.BaseText.Format(global::SysBot.Base.BaseMessageKeys.RentedBufferIsTooSmall_48B032EE79, new object?[] { size, buffer.Length }));
                 throw new InvalidOperationException(
                     $"Buffer pool returned insufficient buffer size. Requested: {size}, Got: {buffer.Length}");
             }

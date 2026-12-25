@@ -123,9 +123,10 @@ function switchEditorView(change) {
     change();
     const to = editor.offsetHeight;
     if (!from || !to || from === to) return;
+    // Only clip the changing height. Galar’s slanted heading and tabs extend past both side edges.
     editorResize = editor.animate([
-        { height:from + 'px', overflow:'clip' },
-        { height:to + 'px', overflow:'clip' },
+        { height:from + 'px', overflowY:'clip' },
+        { height:to + 'px', overflowY:'clip' },
     ], { duration:220, easing:'cubic-bezier(.2,.78,.2,1)' });
 }
 
@@ -571,15 +572,11 @@ function clearPrivateUi() {
     $('login-panel').hidden = false;
     $('trade-panel').hidden = true;
     $('trade-terminal').hidden = true;
-    $('active-trade').hidden = true;
-    $('empty-trade').hidden = false;
     $('cancel-button').hidden = true;
     $('request-title').textContent = t('requestTitle');
     $('terminal-list').replaceChildren();
     $('terminal-code').textContent = '';
     $('terminal-pokemon').textContent = '';
-    $('trade-code').textContent = '';
-    $('trade-pokemon').textContent = '';
     $('trade-pokemon-image').removeAttribute('src');
     $('trade-pokemon-image').hidden = true;
     $('trade-message').textContent = '';
@@ -1882,8 +1879,6 @@ function renderQueue(result) {
     const trade = result.activeTrade;
     renderPrimaryTradePanel(trade);
 
-    $('empty-trade').hidden = Boolean(trade);
-    $('active-trade').hidden = !trade;
     const stateKey = getEffectiveTradeState(trade);
     $('cancel-button').hidden = !trade || ['finished', 'cancelled'].includes(stateKey);
 
@@ -1892,8 +1887,6 @@ function renderQueue(result) {
         return;
     }
 
-    applyStateBadge($('trade-state'), stateKey);
-    $('trade-pokemon').textContent = cleanPokemonName(trade.pokemon) || t('pokemonLabel');
     const image = $('trade-pokemon-image');
     if (trade.spriteUrl) {
         image.src = trade.spriteUrl;
@@ -1901,7 +1894,6 @@ function renderQueue(result) {
     } else {
         image.hidden = true;
     }
-    $('trade-code').textContent = tradeCodeText(trade);
     document.body?.classList.toggle('trade-active', !['finished', 'cancelled'].includes(stateKey));
     $('trade-message').textContent = '';
     $('trade-message').hidden = true;
@@ -2278,7 +2270,7 @@ function getTerminalLines(trade) {
     }
 
     if (['initializing', 'searching', 'partner', 'processing', 'finished'].includes(stateKey)) {
-        lines.push({ id: 'prepare', text: t('terminalPrepare'), kind: stateKey === 'initializing' ? 'active' : 'system' });
+        lines.push({ id: 'prepare', text: t(state.mode === 'SV' ? 'terminalPrepare' : 'terminalPrepareOther'), kind: stateKey === 'initializing' ? 'active' : 'system' });
     }
 
     if (['searching', 'partner', 'processing', 'finished'].includes(stateKey)) {
@@ -2802,7 +2794,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('showdown-set').addEventListener('input', invalidatePreview);
     $('ignore-autoot').addEventListener('change', invalidatePreview);
     $('terminal-copy-code').addEventListener('click', () => copyTradeCode('terminal-code'));
-    $('trade-copy-code').addEventListener('click', () => copyTradeCode('trade-code'));
     $('station-link').addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();

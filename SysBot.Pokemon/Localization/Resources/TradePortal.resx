@@ -332,6 +332,9 @@ Timid Nature
   <data name="terminalPrepare" xml:space="preserve">
     <value>[BOT] Loading the trade menu. Open Poke Portal &gt; Link Trade on your console.</value>
   </data>
+  <data name="terminalPrepareOther" xml:space="preserve">
+    <value>[BOT] Preparing the trade. Open the trade menu in your game.</value>
+  </data>
   <data name="terminalQueue" xml:space="preserve">
     <value>[QUEUE] Your {pokemon} trade was added. Assigned code: {code}.</value>
   </data>

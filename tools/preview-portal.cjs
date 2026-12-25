@@ -37,7 +37,7 @@ const server=http.createServer((req,res)=>{
    '/api/trade/auth/me':{authenticated:!guest,user:{username:'Alex'}},'/api/trade/auth/config':{discordConfigured:true},
    '/api/trade/profile':{success:true,tradeCode:'24081337',tradeCount:28,ot:'Alex',tid:240813,sid:1337,lastTrade:'Eevee',username:'Alex'},
    '/api/trade/catalog':{success:true,gameMode:mode,catalog:catalog(mode)},'/api/trade/files':{success:true,files:[]},
-   '/api/trade/activity':{success:true,activity:[]},'/api/trade/history':{success:true,history:[]}
+   '/api/trade/activity':{success:true,activity:[]},'/api/trade/history':{success:true,entries:[]}
   };
   return send(routes[url.pathname]||{success:false,error:'This is a design preview. No trades are sent.'});
  }
@@ -53,4 +53,5 @@ const server=http.createServer((req,res)=>{
  const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
  send(fs.readFileSync(file),mime[path.extname(file)]||'application/octet-stream');
 });
-server.listen(4173,'127.0.0.1',()=>console.log('TradeDex design preview: http://127.0.0.1:4173 (fixture data only)'));
+const port = Number(process.env.PORTAL_PREVIEW_PORT || 4173);
+server.listen(port,'127.0.0.1',()=>console.log('TradeDex design preview: http://127.0.0.1:'+port+' (fixture data only)'));

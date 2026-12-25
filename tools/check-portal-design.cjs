@@ -2,10 +2,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const output = path.resolve(__dirname, '../previews');
+const output = process.env.PORTAL_SCREENSHOTS || path.resolve(__dirname, '../previews');
 const modes = ['SV','SWSH','BDSP','LA','LGPE','PLZA'];
 const species = ['Sprigatito','Scorbunny','Piplup','Rowlet','Eevee','Chikorita'];
-const host = 'http://127.0.0.1:4173';
+const host = 'http://127.0.0.1:' + Number(process.env.PORTAL_PREVIEW_PORT || 4173);
 const errors = [];
 async function check(browser,mode,i) {
  const page = await browser.newPage({reducedMotion:'reduce',viewport:{width:1440,height:900}});
@@ -146,6 +146,124 @@ async function check(browser,mode,i) {
   await $('#builder-clear-stats').click();
   assert.deepEqual(await $('.iv-slider').evaluateAll(list=>list.map(e=>e.getAttribute('aria-valuetext'))),Array(6).fill('Auto'));
  }
+ async function checkMotion(){
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await tab('training');
+  await page.evaluate(()=>document.getAnimations().filter(a=>Number.isFinite(a.effect.getComputedTiming().endTime)).forEach(a=>a.finish()));
+  const frames=await page.evaluate(()=>{
+   const editor=document.querySelector('#workbench');
+   const select=name=>document.querySelector('#workbench-tab-'+name).click();
+   const hit=selector=>{
+    const element=document.querySelector(selector);
+    const r=element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(r.left+2,r.bottom-5));
+   };
+   select('details');
+   editor.scrollIntoView({block:'center',behavior:'instant'});
+   const sampled=[65,155].map(ms=>{
+    for(const animation of editor.getAnimations({subtree:true})){
+     animation.pause();
+     animation.currentTime=ms;
+    }
+    return {resizing:editor.getAnimations().some(a=>a.effect.getKeyframes().some(f=>f.height)),
+     overflow:getComputedStyle(editor).overflowX,header:hit('.edit-heading'),tab:hit('#workbench-tab-details')};
+   });
+   for(const animation of editor.getAnimations({subtree:true}))animation.play();
+   for(const name of ['moves','training','game','details'])select(name);
+   return sampled;
+  });
+  for(const frame of frames){
+   assert.equal(frame.overflow,'visible',mode+' clips the sides of the editor');
+   if(mode==='SWSH')assert(frame.resizing && frame.header && frame.tab,'Galar corners cut off mid-switch '+JSON.stringify(frame));
+  }
+  await page.waitForFunction(()=>!document.querySelector('#workbench').getAnimations().length);
+  assert(await $('#workbench-details').isVisible());
+  await page.emulateMedia({reducedMotion:'reduce'});
+ }
+ async function checkLabels(width){
+  const broken=await $('.workbench-tabs button').evaluateAll(buttons=>buttons.filter(b=>{
+   const range=document.createRange();
+   range.selectNodeContents(b.querySelector('span'));
+   return b.scrollWidth>b.clientWidth+1 || range.getClientRects().length>1;
+  }).map(b=>b.innerText));
+  assert.deepEqual(broken,[],mode+' clipped Spanish tabs at '+width+'px: '+broken);
+ }
+ async function checkPreview(){
+  await fill();
+  await page.route('**/api/trade/preview',route=>route.fulfill({json:{
+   success:true,previewToken:'fixture',tradeType:'specific',pokemon:species[i],level:50,
+   nature:'Adamant',moves:['Growl','Tackle','Swift','Protect']
+  }}));
+  await $('#preview-button').click();
+  await $('#preview-card').waitFor();
+  assert.equal(await $('#preview-name').textContent(),species[i]);
+  assert(await $('#submit-button').isEnabled());
+  for(const width of [1440,768,390,320]){
+   await page.setViewportSize({width,height:844});
+   await fits('verified preview');
+  }
+  await $('#builder-level').fill('51');
+  assert(await $('#preview-card').isHidden());
+  assert(await $('#submit-button').isDisabled());
+ }
+ async function checkSessionPages(){
+  await page.route('**/api/trade/history',route=>route.fulfill({json:{success:true,entries:[
+   {gameMode:mode,tradeType:'specific',sentPokemon:species[i],receivedPokemon:'Ditto',completedAt:'2026-01-02T12:00:00Z',fileId:'example',fileName:'Ditto.pkm'}
+  ]}}));
+  await page.goto(host+'/trade/history?mode='+mode+'&lang=es');
+  await $('.history-card').waitFor();
+  await fits('history');
+  await $('#history-search').fill('no matches');
+  assert.equal(await $('.history-card').count(),0);
+  await $('#history-search').fill('ditto');
+  assert.equal(await $('.history-card').count(),1);
+  assert.equal(await $('.history-download').getAttribute('href'),'/api/trade/files/example');
+  await $('#back-to-trade').click();
+  for(const [button,popup] of [['download-button','download-popover'],['guide-button','guide-popover'],['profile-trainer','trainer-popover']]){
+   await $('#'+button).click();
+   await $('#'+popup).waitFor();
+   const bounds=await $('#'+popup).boundingBox();
+   assert(bounds.x>=0 && bounds.x+bounds.width<=321,mode+' '+popup+' clipped on mobile');
+   await page.keyboard.press('Escape');
+   assert(!await $('#'+popup).isVisible());
+  }
+  await page.setViewportSize({width:667,height:320});
+  await $('#profile-code').click();
+  await fits('landscape profile');
+  const box=await $('#code-editor').boundingBox();
+  assert(box.y>=0 && box.y+box.height<=321,'code editor clipped '+JSON.stringify(box));
+  await page.keyboard.press('Escape');
+  let state='searching';
+  await page.route('**/api/trade/queue',async route=>{
+   const response=await route.fetch();
+   const data=await response.json();
+   data.activeTrade={state,pokemon:species[i],code:'24081337',position:1,total:2,
+    pictocodes:mode==='LGPE'?['Charmander','Bulbasaur','Jigglypuff']:[]};
+   await route.fulfill({response,json:data});
+  });
+  await page.route('**/api/trade/cancel',route=>{
+   state='cancelled';
+   return route.fulfill({json:{success:true}});
+  });
+  await page.setViewportSize({width:320,height:844});
+  await page.goto(host+'/trade?mode='+mode+'&lang=es');
+  await $('#trade-terminal').waitFor();
+  await fits('active trade');
+  const initial=await $('#trade-terminal').boundingBox();
+  assert.equal(await $('#terminal-pokemon').textContent(),species[i]);
+  assert.equal(await $('.copy-code:visible').count(),1);
+  // Lines type in order. Check the preparation instructions once the next line starts.
+  await page.waitForFunction(()=>document.querySelector('[data-line-id="search"] .terminal-text')?.textContent.length>0);
+  assert.equal((await $('#terminal-list').innerText()).includes('Poke Portal'),mode==='SV');
+  assert.equal((await $('#trade-terminal').boundingBox()).width,initial.width);
+  await page.setViewportSize({width:1440,height:900});
+  await fits('desktop trade');
+  await $('#cancel-button').click();
+  await $('#new-trade-button').waitFor();
+  assert(!await $('#cancel-button').isVisible());
+  await $('#new-trade-button').click();
+  await $('#trade-panel').waitFor();
+ }
  async function tab(name){
   await $('#workbench-tab-'+name).click();
   assert(await $('#workbench-'+name).isVisible());
@@ -167,6 +285,7 @@ async function check(browser,mode,i) {
  await shot(launcher?'-editor':'');
  await checkOptions();
  await checkMenus();
+ await checkMotion();
  await $('#regional-feature-shortcut').click();
  assert(await $('#workbench-game').isVisible());
  await tab('training');
@@ -208,14 +327,17 @@ async function check(browser,mode,i) {
  }
  await visit('&lang=es');
  assert.equal(await $('html').getAttribute('lang'),'es');
- for(const width of [320,390,768,1024,1440]){
+ for(const width of [320,390,768,820,1024,1152,1440]){
   await page.setViewportSize({width,height:900});
   if(launcher && await $('#menu-back').isVisible())await $('#menu-back').click();
   await fits('Spanish');
   if(launcher)await choose('specific');
   await fits('Spanish editor');
+  await checkLabels(width);
   if(width===390)await checkMenus();
  }
+ await checkPreview();
+ await checkSessionPages();
  await visit('&guest=1');
  assert(await $('#login-button').isVisible());
  assert(!await $('#trade-panel').isVisible());

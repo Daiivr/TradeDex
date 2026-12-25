@@ -123,43 +123,6 @@
     <main id="main" class="shell">
         <section class="workspace" id="trade-workspace">
             <aside class="sidebar region-sidebar"><div class="rail-heading"><span class="rail-symbol" aria-hidden="true">◉</span><div><strong data-i18n="stationDashboard">Trainer dashboard</strong><small data-i18n="stationDashboardHint">Your trade session</small></div></div>
-                <section class="status-panel">
-                    <header class="panel-header">
-                        <div>
-                            <p class="eyebrow" data-i18n="liveStatus">Live status</p>
-                            <h2 class="display-3" data-i18n="currentTrade">Current trade</h2>
-                        </div>
-                        <button id="cancel-button" class="text-button" type="button" hidden data-i18n="cancel">Cancel</button>
-                    </header>
-                    <div id="empty-trade" class="empty-state">
-                        <svg class="empty-state-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-                            <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.2"/>
-                            <path d="M3 32 H61" stroke="currentColor" stroke-width="1.2"/>
-                            <circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/>
-                            <circle cx="32" cy="32" r="3" fill="currentColor"/>
-                        </svg>
-                        <p data-i18n="emptyTrade">Your queued trade will appear here.</p>
-                    </div>
-                    <div id="active-trade" class="active-trade" hidden>
-                        <div class="trade-status-row">
-                            <span id="trade-state" class="state-badge">Queued</span>
-                        </div>
-                        <div class="trade-summary">
-                            <div class="pokemon-art">
-                                <img id="trade-pokemon-image" alt="" hidden>
-                            </div>
-                            <h3 id="trade-pokemon" class="display-3">Pokemon</h3>
-                        </div>
-                        <div class="code-box" id="trade-code"></div>
-                        <button id="trade-copy-code" class="text-button copy-code" type="button" data-i18n="copyCode">Copy code</button>
-                        <p id="trade-message"></p>
-                        <div class="progress-track">
-                            <span id="queue-progress"></span>
-                        </div>
-                        <p id="trade-position" class="help-text"></p>
-                    </div>
-                </section>
-
                 <section class="profile-panel">
                     <header class="panel-header">
                         <h2 class="display-3" data-i18n="profile">Profile</h2>
@@ -435,9 +398,15 @@
 
                 <section id="trade-terminal" class="terminal" hidden>
                     <header class="terminal-header">
+                        <img id="trade-pokemon-image" alt="" hidden>
                         <span id="terminal-state" class="state-badge">Queued</span>
                         <span id="terminal-pokemon" class="terminal-pokemon">Pokemon</span>
                     </header>
+                    <p id="trade-message" role="status" hidden></p>
+                    <div class="progress-track">
+                        <span id="queue-progress"></span>
+                    </div>
+                    <p id="trade-position" class="help-text"></p>
                     <div class="terminal-screen" role="log" aria-live="polite">
                         <ol id="terminal-list" class="terminal-list"></ol>
                     </div>
@@ -447,6 +416,7 @@
                             <strong id="terminal-code" class="terminal-code"></strong>
                             <button id="terminal-copy-code" class="text-button copy-code" type="button" data-i18n="copyCode">Copy code</button>
                         </div>
+                        <button id="cancel-button" class="text-button" type="button" hidden data-i18n="cancel">Cancel</button>
                         <button id="new-trade-button" type="button" class="primary-button" hidden data-i18n="requestAnotherTrade">Request another trade</button>
                     </footer>
                 </section>

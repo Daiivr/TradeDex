@@ -23,15 +23,27 @@ Drag an IV thumb, type a number or press the arrows. Holding an arrow repeats th
 
 [Try the controls](http://127.0.0.1:4173/previews/training.html?mode=PLZA) with the local preview server. The selector in this preview belongs to the gallery. The live app still follows the connected bot. Short menu and tab transitions follow the device’s reduced-motion preference.
 
+## Following a trade
+
+After joining the queue, players can check progress, copy the link code and cancel from the same panel. Let's Go displays pictocodes. The Poké Portal prompt appears only for Scarlet and Violet. When the trade ends, select **Request another trade** to return to the editor.
+
 ## Local preview
 
 From the extracted project directory run `node tools/preview-portal.cjs` and open [the gallery](http://127.0.0.1:4173/previews/index.html). The server binds to localhost and simulates a trainer and a one-species catalog for each game. No Discord or bot connection is made. Trade submissions return a preview-only message.
 
-Open `previews/index.html` directly for offline screenshots. Links with an arrow require the preview server. To repeat the browser checks, install Playwright or set `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` to local installations. Start the preview server, then run `node tools/check-portal-design.cjs`.
+Open `previews/index.html` directly for offline screenshots. Links with an arrow require the preview server. To repeat the browser checks, install Playwright or set `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` to local installations. Start the preview server, then run `node tools/check-portal-design.cjs`. Set `PORTAL_SCREENSHOTS` to a separate folder to keep the gallery screenshots unchanged. If port 4173 is busy, set `PORTAL_PREVIEW_PORT` to the same available port for both commands.
 
 ## Implementation
 
-The game templates in `TradePortal.html` move the existing controls into different positions. `TradePortal.js` handles mode changes and navigation. `TradePortal.Regions.css` defines the menus above the existing base styles. `BotServer.cs` serves embedded resources, including the local fonts and art. Build the WinForms project to include the changes. The original ZIP and parent checkout have been preserved.
+The game templates in `TradePortal.html` move the existing controls into different positions. `TradePortal.js` handles mode changes and navigation. `TradePortal.Regions.css` defines the menus above the existing base styles. `BotServer.cs` serves embedded resources, including the local fonts and art.
+
+## Publishing with Cloudflare Tunnel
+
+Build the WinForms project from `feat/trade-portal-regions` and restart TradeDex with the updated executable. Route the public hostname to the local TradeDex service (by default `http://localhost:8080`). Leave the tunnel path empty and keep the gallery on port 4173 private.
+
+The portal’s WAF Block rule needs exceptions for `/TradePortal.Regions.css`, `/portal-scenes/` and `/trade-icons/pkhex-25.12.21/`. The latter two are path prefixes. Follow the [English guide](Cloudflare-Tunnel-Trade-Portal.md) or [Spanish guide](Cloudflare-Tunnel-Portal-de-Intercambios-ES.md) to protect admin routes and verify each resource.
+
+Compare the [desktop](../previews/all-regions.png) and [mobile](../previews/all-mobile.png) samples with the live game reported by `/api/trade/status`. Bot language, available routines and Discord permissions determine which actions players see. The live catalog and HOME sprites may differ from the sample data.
 
 ## References and artwork provenance
 
@@ -55,5 +67,6 @@ Outfit, Fraunces and Barlow Condensed are served locally as WOFF2. Their SIL Ope
 - WinForms .NET 10 build succeeds (existing project warnings remain).
 - 20 existing JavaScript portal tests pass.
 - 75 portal and resource-localization .NET tests pass.
-- Browser checks exercise all six modes, desktop and 390/320 px layouts, builder tabs, Spanish, and signed-out views without horizontal page overflow or browser exceptions.
+- Chromium checks cover all six games in English and Spanish at widths from 320 to 1440 px. They exercise the builder, alternate trades, signed-out screens, popovers, history search, queue updates and cancellation.
+- The motion check pauses tab changes at 65 and 155 ms to verify both slanted Galar edges, then switches tabs rapidly. The other layout checks run with reduced motion.
 - Browser checks use sample data. Live Discord login and Switch trading were not tested.

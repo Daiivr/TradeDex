@@ -11,11 +11,23 @@ Portal para usuarios:     http://localhost:8080/trade
 
 Para una instalación pública, publica solamente el hostname del portal de intercambios y bloquea las rutas del panel administrativo.
 
+### Si ya tienes un portal en funcionamiento
+
+Conserva el túnel actual. Compila y reinicia TradeDex como se indica en la sección 1. Si tu regla WAF ya bloquea todo excepto las rutas del portal, agrega estas tres alternativas **dentro del grupo `not (...)`** junto a la excepción del CSS existente.
+
+```text
+or http.request.uri.path eq "/TradePortal.Regions.css"
+or starts_with(http.request.uri.path, "/portal-scenes/")
+or starts_with(http.request.uri.path, "/trade-icons/pkhex-25.12.21/")
+```
+
+Estas rutas sirven los diseños regionales, las fuentes, los fondos, las ilustraciones y los iconos de PKHeX. Respeta las mayúsculas y minúsculas. Revisa la regla completa de la sección 5, sobre todo si tu lista anterior incluye `/`. Sustituye `trade.example.com` por tu hostname público en toda la guía.
+
 ## Elegir Una Configuración
 
 | Configuración | URL pública | Uso recomendado |
 | --- | --- | --- |
-| Cloudflare Tunnel con dominio | `https://trade.ejemplo.com/trade` | Usuarios reales e inicio de sesión con Discord |
+| Cloudflare Tunnel con dominio | `https://trade.example.com/trade` | Usuarios reales e inicio de sesión con Discord |
 | Quick Tunnel sin dominio | URL aleatoria de `trycloudflare.com` | Pruebas locales breves solamente |
 
 Un sitio público estable requiere un dominio agregado a Cloudflare. Un Quick Tunnel cambia de URL al reiniciarse y no es apropiado para un portal público con autenticación OAuth.
@@ -28,6 +40,14 @@ Un sitio público estable requiere un dominio agregado a Cloudflare. Un Quick Tu
 - Para iniciar sesión con Discord: una aplicación en el Discord Developer Portal.
 
 ## 1. Activar el Servidor Web de TradeDex
+
+Para usar los [seis menús de juego](Trade-Portal-Design.md), descarga la versión más reciente de la rama `feat/trade-portal-regions`. Instala el SDK de .NET 10 en Windows y ejecuta este comando en PowerShell desde la raíz del repositorio.
+
+```powershell
+dotnet publish SysBot.Pokemon.WinForms/SysBot.Pokemon.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish-portal
+```
+
+Termina los intercambios pendientes, guarda una copia de la instalación y los ajustes y cierra TradeDex. Instala todo el contenido de `publish-portal`, conserva tu configuración y abre el nuevo `TradeDex_<version>.exe`. El ejecutable incorpora los recursos web. Si solo editas el CSS en disco o reinicias `cloudflared`, seguirá activa la interfaz anterior.
 
 En la aplicación TradeDex/FusionBot, abre **Web Server Settings** y configura:
 
@@ -52,55 +72,31 @@ No continúes hasta que el portal de intercambios cargue localmente.
 ### 2.1 Agregar el dominio a Cloudflare
 
 1. Abre el panel de Cloudflare y entra a **Websites**.
-2. Agrega tu dominio, por ejemplo `ejemplo.com`.
+2. Agrega tu dominio, por ejemplo `example.com`.
 3. En el registrador donde compraste el dominio, reemplaza sus nameservers por los dos nameservers asignados por Cloudflare.
 4. Espera hasta que Cloudflare muestre el dominio como **Active**.
 
 Si el dominio no aparece como opción al crear la ruta de aplicación pública, todavía no está activo en la misma cuenta de Cloudflare.
 
-### 2.2 Crear el tunnel
+### 2.2 Crear el túnel
 
-Los nombres de las opciones del panel pueden cambiar ligeramente, pero actualmente la ubicación es:
+En el [panel de túneles de Cloudflare](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/), abre **Networking → Tunnels** y crea un túnel llamado `tradedex`. Elige Windows y ejecuta el comando de instalación de Cloudflare en PowerShell como administrador en la PC de TradeDex. Mantén en privado el token del conector. Espera a que su estado sea **Healthy**.
 
-```text
-Zero Trust > Networks > Connectors > Cloudflare Tunnels
-```
+### 2.3 Configurar la ruta del hostname público
 
-1. Crea un Cloudflare Tunnel y asígnale un nombre, por ejemplo `tradedex`.
-2. Elige el método de instalación del conector para **Windows**.
-3. En la PC donde corre TradeDex, abre PowerShell como administrador y ejecuta el comando de instalación generado por Cloudflare.
-4. Regresa a la página del tunnel y confirma que el estado del conector sea **Healthy**.
+**Antes de activar la ruta pública**, implementa la redirección y las reglas de seguridad de las secciones 4 y 5. De lo contrario, el panel de administración local podría quedar expuesto al público.
 
-Importante: ejecuta `cloudflared` en la misma PC que TradeDex si la URL del servicio será `localhost:8080`. `localhost` siempre representa la computadora donde se está ejecutando el conector del tunnel.
-
-### 2.3 Publicar el hostname para usuarios
-
-Dentro del tunnel `tradedex`, abre:
+Abre **Networking → Tunnels → tradedex → Routes → Add route → Published application**. Usa tu propio hostname y puerto local.
 
 ```text
-Published application routes
-```
-
-No uses **Hostname routes** para este sitio público. Esa sección corresponde a escenarios de rutas privadas o Cloudflare One Client.
-
-Agrega una ruta de aplicación publicada:
-
-```text
-Subdomain: trade
-Domain:    ejemplo.com
-Path:      dejar vacío
-
+Subdomain:    trade
+Domain:       example.com
+Path:         (dejar vacío)
 Service type: HTTP
 Service URL:  localhost:8080
 ```
 
-El portal público quedará disponible en:
-
-```text
-https://trade.ejemplo.com/trade
-```
-
-No agregues `/trade` en la URL del servicio. Cloudflare debe reenviar el sitio completo hacia `http://localhost:8080`; la ruta del navegador es la que selecciona el portal de intercambios.
+Visita `https://trade.example.com/trade`. Envía todo el tráfico del hostname al servicio local. Si filtras por ruta o agregas `/trade` a la URL de origen, no llegarán las solicitudes de archivos y API en la raíz del sitio. Mantén privada la galería de ejemplo en `127.0.0.1:4173`. Simula las solicitudes y no procesa intercambios.
 
 ### 2.4 Solucionar `Bad Request - Invalid Hostname`
 
@@ -124,7 +120,7 @@ Esto hace que la solicitud reenviada coincida con el listener HTTP local que Tra
 Cuando el hostname público funcione, configura esta URL de callback en **ambos** lugares indicados abajo:
 
 ```text
-https://trade.ejemplo.com/api/trade/auth/callback
+https://trade.example.com/api/trade/auth/callback
 ```
 
 En **Web Server Settings** de TradeDex/FusionBot:
@@ -132,7 +128,7 @@ En **Web Server Settings** de TradeDex/FusionBot:
 ```text
 DiscordOAuthClientId     = el client ID de tu aplicación de Discord
 DiscordOAuthClientSecret = el client secret de tu aplicación de Discord
-DiscordOAuthRedirectUri  = https://trade.ejemplo.com/api/trade/auth/callback
+DiscordOAuthRedirectUri  = https://trade.example.com/api/trade/auth/callback
 ```
 
 En Discord Developer Portal:
@@ -144,107 +140,88 @@ Your Application > OAuth2 > Redirects
 Agrega exactamente la misma URL de callback:
 
 ```text
-https://trade.ejemplo.com/api/trade/auth/callback
+https://trade.example.com/api/trade/auth/callback
 ```
 
 No agregues `/trade` a la URL de callback OAuth.
 
-## 4. Redirigir la Raíz del Hostname al Portal de Intercambios
+## 4. Redirigir solo la raíz pública
 
-De forma predeterminada, la ruta local `/` corresponde al panel administrativo del bot, mientras que `/trade` corresponde al portal para usuarios. Crea una redirección para que las personas que escriban solo el hostname lleguen al portal de intercambios.
-
-En la zona de Cloudflare de `ejemplo.com`, ve a:
+Crea una [redirección individual](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/create-dashboard/) con una expresión de filtro personalizada. Reemplaza el hostname tanto en el filtro como en el destino.
 
 ```text
-Rules > Redirect Rules > Create rule
+(http.host eq "trade.example.com" and http.request.uri.path eq "/")
 ```
 
-Crea una redirección:
+Usa una redirección estática **302** a `https://trade.example.com/trade`. Deja intactas todas las demás rutas, incluida la de retorno de Discord. [Las redirecciones individuales se ejecutan antes de las reglas personalizadas del WAF](https://developers.cloudflare.com/ruleset-engine/reference/phases-list/). Una vez activa la redirección, elimina la excepción de `/` de la regla WAF anterior si existe. Si la redirección deja de funcionar, la regla siguiente bloqueará el acceso a la página de administración.
+
+## 5. Bloquear las rutas ajenas al portal en el hostname público
+
+En tu zona, abre **Security rules → Create rule → Custom rules** o edita la [regla personalizada del WAF](https://developers.cloudflare.com/waf/custom-rules/create-dashboard/) existente. Selecciona **Edit expression**, pega la expresión completa y sustituye `trade.example.com` por tu hostname. Elige **Block** e implementa la regla. Actualiza la regla anterior en el mismo lugar para evitar que siga bloqueando los recursos.
 
 ```text
-Rule name: Redirect trade root to trade portal
-```
-
-Expresión personalizada:
-
-```text
-(http.host eq "trade.ejemplo.com" and http.request.uri.path eq "/")
-```
-
-Configuración de redirección:
-
-```text
-Type:        Static redirect
-Destination: https://trade.ejemplo.com/trade
-Status code: 302
-```
-
-Después de probar la configuración, puedes usar `301` para una redirección permanente. Durante la configuración inicial, `302` es más conveniente porque los navegadores la almacenan en caché con menor agresividad.
-
-## 5. Bloquear las Rutas Administrativas en el Hostname Público
-
-Una redirección solo facilita la navegación; no funciona como control de acceso. Un usuario aún podría solicitar rutas administrativas directamente si no se bloquean.
-
-En la zona de Cloudflare de `ejemplo.com`, ve a:
-
-```text
-Security > WAF > Custom rules > Create rule
-```
-
-Crea una regla llamada:
-
-```text
-Block non-trade routes on public portal
-```
-
-Usa la siguiente expresión, reemplazando `trade.ejemplo.com` por tu hostname:
-
-```text
-(http.host eq "trade.ejemplo.com" and not (
-    http.request.uri.path eq "/"
-    or http.request.uri.path eq "/trade"
-    or http.request.uri.path eq "/trade/"
-    or http.request.uri.path eq "/trade/history"
-    or http.request.uri.path eq "/TradePortal.css"
-    or http.request.uri.path eq "/TradePortal.js"
-    or http.request.uri.path eq "/icon.ico"
-    or http.request.uri.path eq "/sv_mode_image.png"
-    or http.request.uri.path eq "/plza_mode_image.png"
-    or http.request.uri.path eq "/swsh_mode_image.png"
-    or http.request.uri.path eq "/bdsp_mode_image.png"
-    or http.request.uri.path eq "/pla_mode_image.png"
-    or http.request.uri.path eq "/lgpe_mode_image.png"
-    or http.request.uri.path eq "/NormalPokeball.svg"
-    or http.request.uri.path eq "/Pokeball1SVG.svg"
-    or http.request.uri.path eq "/Pokeball2SVG.svg"
-    or http.request.uri.path eq "/Pokeball3SVG.svg"
-    or http.request.uri.path eq "/Pokeball4SVG.svg"
-    or http.request.uri.path eq "/Pokeball5SVG.svg"
-    or http.request.uri.path eq "/Pokeball6SVG.svg"
-    or http.request.uri.path eq "/Pokeball7SVG.svg"
-    or http.request.uri.path eq "/Pokeball8SVG.svg"
-    or http.request.uri.path eq "/Pokeball9SVG.svg"
+(http.host eq "trade.example.com" and not (
+    http.request.uri.path in {
+        "/trade" "/trade/" "/trade/history"
+        "/TradePortal.css" "/TradePortal.Regions.css" "/TradePortal.js" "/icon.ico"
+        "/api/bot/localization"
+        "/sv_mode_image.png" "/plza_mode_image.png" "/swsh_mode_image.png"
+        "/bdsp_mode_image.png" "/pla_mode_image.png" "/lgpe_mode_image.png"
+        "/NormalPokeball.svg" "/Pokeball1SVG.svg" "/Pokeball2SVG.svg"
+        "/Pokeball3SVG.svg" "/Pokeball4SVG.svg" "/Pokeball5SVG.svg"
+        "/Pokeball6SVG.svg" "/Pokeball7SVG.svg" "/Pokeball8SVG.svg" "/Pokeball9SVG.svg"
+    }
+    or starts_with(http.request.uri.path, "/portal-scenes/")
+    or starts_with(http.request.uri.path, "/trade-icons/pkhex-25.12.21/")
     or starts_with(http.request.uri.path, "/api/trade/")
-    or http.request.uri.path eq "/api/bot/localization"
-    or http.request.uri.path eq "/api/trade/status"
 ))
 ```
 
-Establece la acción en:
+Las excepciones se aplican solo a esta regla de bloqueo. Mantén activos los demás controles del WAF y la autenticación de TradeDex. No agregues una regla **Skip**. El prefijo `/api/trade/` incluye el estado, el inicio de sesión, el retorno de Discord y la cola. Dentro de `/api/bot/` solo se publica `/api/bot/localization`. Mantén privados `/api/bot/instances` y el panel de control. Para administrar el bot usa `http://localhost:8080/` o un hostname separado protegido con Cloudflare Access.
+
+### 5.1 Mantener actualizadas las páginas y las respuestas de la API
+
+En **Caching → Cache Rules**, crea una [regla de caché](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/) con **Cache eligibility → Bypass cache** para esta expresión. Colócala después de cualquier regla general que fuerce el almacenamiento en caché. [En caso de conflicto prevalece el último ajuste](https://developers.cloudflare.com/cache/how-to/cache-rules/order/).
 
 ```text
-Block
+(http.host eq "trade.example.com" and (
+    http.request.uri.path in {"/" "/trade" "/trade/" "/trade/history" "/api/bot/localization"}
+    or starts_with(http.request.uri.path, "/api/trade/")
+))
 ```
 
-El portal usa `/api/trade/status` para consultar únicamente el modo de juego y la disponibilidad de la cola. Bloquea el endpoint administrativo de instancias en el hostname público.
+Conserva los parámetros de consulta en la clave de caché de los archivos estáticos. El portal usa `?v=` en el CSS y JavaScript para cargar los archivos de cada nueva compilación. Evita las reglas que eliminen esos parámetros o reescriban otras rutas a `/trade`.
 
-El hostname público ya no podrá usarse para administrar el bot. Usa el panel de control local:
+### 5.2 Verificar el portal local y el público
 
-```text
-http://localhost:8080/
+Una vez activa la ruta, reemplaza el hostname y ejecuta estas comprobaciones de solo lectura en PowerShell en la PC de TradeDex. Muestran el estado, el tipo de contenido y la URL sin guardar el cuerpo de las respuestas, enviar cookies de sesión ni seguir redirecciones.
+
+```powershell
+$origins = @('http://localhost:8080', 'https://trade.example.com')
+$paths = @(
+    '/trade', '/trade/history', '/TradePortal.css', '/TradePortal.Regions.css',
+    '/TradePortal.js', '/portal-scenes/body.woff2', '/portal-scenes/906.png',
+    '/portal-scenes/sinnoh.jpg', '/trade-icons/pkhex-25.12.21/type-00.png',
+    '/api/bot/localization', '/api/trade/status'
+)
+foreach ($origin in $origins) {
+    foreach ($path in $paths) {
+        curl.exe --silent --show-error --max-time 20 --output NUL --write-out "%{http_code} %{content_type} %{url_effective}\n" "$origin$path"
+    }
+}
 ```
 
-Si necesitas acceso administrativo remoto, publícalo en otro hostname protegido con autenticación de Cloudflare Access, nunca en el hostname público de usuarios.
+Espera un **200** en ambos orígenes. Compara el tipo de contenido antes del parámetro de codificación, si aparece.
+
+| Recurso | Tipo esperado |
+| --- | --- |
+| Portal e historial | `text/html` |
+| Ambas hojas de estilo | `text/css` |
+| Script | `text/javascript` |
+| Fuente, ilustraciones, iconos y fondos | `font/woff2`, `image/png` o `image/jpeg` según el archivo |
+| Localización y estado | `application/json` |
+
+En la pestaña Red de una ventana privada, comprueba que la ruta **pública** `/` devuelva **302** hacia `/trade` y que `/BotControlPanel.js` y `/api/bot/instances` devuelvan **403**. Si se carga alguna de las dos rutas administrativas, desactiva la ruta pública y corrige la regla de bloqueo antes de compartir el portal.
 
 ## 6. Configuración Sin Dominio: Quick Tunnel Temporal
 
@@ -335,16 +312,28 @@ El tunnel alcanza TradeDex, pero Windows rechaza el encabezado Host público. Co
 HTTP Host Header: localhost:8080
 ```
 
-### La página carga pero faltan imágenes o scripts
+### Faltan el diseño, las fuentes, las imágenes o los controles
 
-La regla WAF de bloqueo está denegando archivos estáticos necesarios. Comprueba que la lista de rutas permitidas incluya el JavaScript, CSS, icono, imágenes de modo y SVG de Pokeballs del Portal de Intercambios, tal como aparecen en la expresión WAF anterior.
+Compara las comprobaciones locales y públicas de la sección 5.2. En la pestaña Red del navegador, revisa la URL exacta que falla, incluido el parámetro `?v=`.
+
+| Resultado | Qué revisar |
+| --- | --- |
+| 404 local | Comprueba la ruta, las mayúsculas, la compilación instalada y el ejecutable en uso. Reinicia la versión actualizada de TradeDex. |
+| 200 local, 403 público | Busca la ruta en los eventos de seguridad de Cloudflare. Revisa la regla de bloqueo y las reglas anteriores que sigan activas. |
+| 200 local, 404 público | Revisa el hostname del túnel, el campo Path vacío, el puerto del servicio y las reescrituras de URL. |
+| Redirección o 200 con HTML para un script, estilo o imagen | Busca una página de inicio de sesión o un desafío en la respuesta. Comprueba que solo se redirija `/`. |
+| Tipos correctos pero archivos antiguos | Fuerza una recarga y compara las URL con versión de ambas páginas. Revisa la clave de caché y `CF-Cache-Status`. Solo si Cloudflare sigue sirviendo contenido antiguo, [purga la URL afectada](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/) con sus parámetros de consulta exactos. |
+
+### El menú carga pero falta el Pokémon seleccionado o el avatar de Discord
+
+La galería usa imágenes de ejemplo. Las imágenes de Pokémon en el portal público pueden proceder de `raw.githubusercontent.com/Secludedly/ZE-FusionBot-HOME-Images/`. Los avatares de Discord y los iconos alternativos pueden proceder de `cdn.discordapp.com`. Si la consola del navegador indica que la política de seguridad de contenido bloqueó una imagen, revisa su URL en la directiva `img-src`. Estas solicitudes externas no pasan por el hostname del portal. Agregarlas a su regla WAF no tendrá efecto.
 
 ### El inicio de sesión con Discord falla después de mover el portal a la URL pública
 
 Comprueba que aparezca exactamente la misma URL en los ajustes de TradeDex y en Discord Developer Portal:
 
 ```text
-https://trade.ejemplo.com/api/trade/auth/callback
+https://trade.example.com/api/trade/auth/callback
 ```
 
 ### El dominio no aparece al agregar una ruta de aplicación publicada
@@ -375,7 +364,11 @@ El portal valida un set de Showdown o archivo de PKHeX antes de ponerlo en cola.
 
 ## Creador de Pokémon y tipos de intercambio adicionales
 
-El creador guiado utiliza los catálogos de PKHeX del juego activo, con etiquetas en español o inglés y valores canónicos de Showdown. Puedes elegir especie y forma con ilustración, tipos, estadísticas base, género y habilidades de la especie, nivel, naturaleza, objeto, variocolor, alfa y teratipo en juegos compatibles y hasta cuatro movimientos con iconos de tipo. El editor de entrenamiento permite IV opcionales de 0 a 31 y EV convencionales de 0 a 252 por estadística, con máximo de 510. Los EV se ocultan para Leyendas: Arceus y Let’s Go. Deja los valores vacíos para la generación automática o usa el editor avanzado para las mecánicas de entrenamiento específicas. La vista previa de legalidad muestra el Pokémon generado con sus IV, EV, género y tipos de movimientos. Las ilustraciones usan la misma fuente de imágenes HOME que la vista previa, con una Poké Ball si no están disponibles. Se conserva el editor de Showdown y la carga de archivos PKHeX. El servidor valida cada solicitud.
+Usa el catálogo de PKHeX del juego para elegir la especie y forma, revisar las estadísticas base y seleccionar hasta cuatro movimientos. Los menús desplegables de cada juego admiten nombres en español o inglés y los de Showdown. Usa las flechas e Intro para elegir una opción o Escape para cerrar la lista.
+
+En **Entrenamiento**, arrastra los controles de IV, escribe un valor o mantén pulsada una flecha para repetir el ajuste. Los IV van de 0 a 31. Un campo vacío solicita la generación automática y el extremo izquierdo fija un cero. Pulsa Supr o Retroceso en el control deslizante para volver al modo automático. Los EV convencionales admiten de 0 a 252 por estadística y 510 en total. Hisui ofrece niveles de esfuerzo (0–10) y Kanto valores de despertar (0–200) en la misma pestaña.
+
+También puedes usar el editor de Showdown y subir archivos PKHeX. El servidor comprueba la legalidad y las restricciones de intercambio antes de entrar en cola. Revisa el Pokémon generado y sus estadísticas reales en la vista previa de legalidad.
 
 | Solicitud | Juegos admitidos en el portal web |
 | --- | --- |
@@ -390,7 +383,9 @@ El portal no ofrece tipos incompatibles. Clonación, FixOT y lotes requieren los
 
 ## Estaciones regionales de intercambio
 
-El juego activo del bot selecciona automáticamente una estación regional: Paldea, Galar, Sinnoh, Hisui, Kanto o Ciudad Luminalia. El portal sigue el idioma seleccionado en el bot. El editor separa Detalles, Entrenamiento, Movimientos y Características del juego; el borrador y el resultado validado aparecen junto al editor en escritorio y debajo en móviles.
+TradeDex obtiene el juego desde `/api/trade/status` y sigue el idioma del bot. Galar muestra la tarjeta de la Liga y los botones circulares, Sinnoh una cuadrícula de aplicaciones y Kanto el menú del compañero. En estos tres juegos, elige un intercambio para abrir el editor. Paldea abre el panel de conexión, Hisui un diario de campo y Ciudad Luminalia el menú del equipo.
+
+Las [seis capturas](../previews/all-regions.png) usan datos de ejemplo. El portal real depende del juego activo, los bots disponibles y los permisos de Discord. El catálogo y las imágenes de HOME pueden diferir de la galería. Si una imagen no está disponible, aparece una Poké Ball.
 
 | Juego | Características específicas |
 | --- | --- |

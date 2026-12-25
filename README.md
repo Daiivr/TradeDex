@@ -405,7 +405,9 @@ The characteristic shown by a Pokémon depends on its IVs and other internal val
 
 ## Local control panel and Trade Portal
 
-When the web server is enabled, the local control panel uses `http://localhost:8080` by default. The Trade Portal can provide a browser-based way to interact with trading features. Read the [English setup guide](docs/Cloudflare-Tunnel-Trade-Portal.md) or [Spanish setup guide](docs/Cloudflare-Tunnel-Portal-de-Intercambios-ES.md) before exposing it beyond your own computer.
+With the web server enabled, open `http://localhost:8080/` for local administration or `http://localhost:8080/trade` for the [six game menus](docs/Trade-Portal-Design.md). The active bot selects the game. [View the desktop previews](previews/all-regions.png) or [phone previews](previews/all-mobile.png).
+
+**Upgrading a Cloudflare Tunnel installation?** Build `feat/trade-portal-regions` and restart TradeDex with the new executable. Include `/TradePortal.Regions.css` and the prefixes `/portal-scenes/` and `/trade-icons/pkhex-25.12.21/` in the public portal’s path exceptions. The [English guide](docs/Cloudflare-Tunnel-Trade-Portal.md) and [Spanish guide](docs/Cloudflare-Tunnel-Portal-de-Intercambios-ES.md) include the full WAF Block rule, cache settings and checks for missing assets. Keep the admin panel private.
 
 ## Build from source
 

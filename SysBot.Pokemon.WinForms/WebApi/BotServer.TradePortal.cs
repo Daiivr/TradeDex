@@ -758,9 +758,16 @@ public partial class BotServer
             level = pk.CurrentLevel,
             shiny = pk.IsShiny,
             egg = pk.IsEgg,
+            gender = pk.Gender,
+            types = new[] { (int)pk.PersonalInfo.Type1, (int)pk.PersonalInfo.Type2 }.Distinct().ToArray(),
+            teraType = pk is PK9 pk9 ? ((int)pk9.TeraType == 99 ? 18 : (int?)pk9.TeraType) : null,
+            ivs = new[] { pk.IV_HP, pk.IV_ATK, pk.IV_DEF, pk.IV_SPA, pk.IV_SPD, pk.IV_SPE },
+            evs = pk is PA8 or PB7 ? null : new[] { pk.EV_HP, pk.EV_ATK, pk.EV_DEF, pk.EV_SPA, pk.EV_SPD, pk.EV_SPE },
             ability = pk.Ability < strings.abilitylist.Length ? strings.abilitylist[pk.Ability] : string.Empty,
             nature = (int)pk.Nature < strings.natures.Length ? strings.natures[(int)pk.Nature] : string.Empty,
             item = pk.HeldItem > 0 && pk.HeldItem < strings.itemlist.Length ? strings.itemlist[pk.HeldItem] : string.Empty,
+            moveTypes = new[] { pk.Move1, pk.Move2, pk.Move3, pk.Move4 }
+                .Where(move => move > 0 && move < strings.movelist.Length).Select(move => (int)MoveInfo.GetType(move, pk.Context)).ToArray(),
             moves = new[] { pk.Move1, pk.Move2, pk.Move3, pk.Move4 }
                 .Where(move => move > 0 && move < strings.movelist.Length).Select(move => strings.movelist[move]).ToArray()
         };

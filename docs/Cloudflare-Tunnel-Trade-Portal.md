@@ -377,7 +377,7 @@ The web portal validates a Showdown set or PKHeX file before queueing. The previ
 
 ## Guided Pokémon builder and extra trade types
 
-The portal includes a guided builder using game-specific PKHeX species and form catalogs, with English or Spanish labels and canonical Showdown values. Choose a Pokémon, optional nature, item, ability where supported, level, shiny, Alpha where supported, and up to four moves. The original Showdown editor and PKHeX upload remain available. Every generated or uploaded Pokémon still undergoes server-side legality and trade restrictions.
+The portal includes a guided builder using game-specific PKHeX species and form catalogs, with English or Spanish labels and canonical Showdown values. Choose a species/form with live artwork, type badges, base stats, species-specific gender and abilities, level, nature, held item, shiny, Alpha and Tera type where supported, and up to four typed moves. The visual training editor supports optional IVs from 0–31 and conventional EVs from 0–252 per stat, 510 total; EV fields are hidden for Legends: Arceus and Let’s Go. Leave values blank for automatic generation or use the advanced editor for game-specific training mechanics. The legality preview shows the actual generated Pokémon, including IVs, EVs, gender and move types. Artwork uses the same HOME sprite source as portal trade previews, with a Poké Ball fallback when unavailable. The original Showdown editor and PKHeX upload remain available. Every generated or uploaded Pokémon still undergoes server-side legality and trade restrictions.
 
 | Request | Supported games in the web portal |
 | --- | --- |

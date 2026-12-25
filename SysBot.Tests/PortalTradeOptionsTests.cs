@@ -77,6 +77,40 @@ public class PortalTradeOptionsTests
         if (mode is ProgramMode.LGPE or ProgramMode.LA)
             Assert.Empty(en.Items);
     }
+    [Fact]
+    public void BuilderCatalogExposesLocalizedTypesGenderStatsAbilitiesAndSprites()
+    {
+        var en = WebPokemonBuilderCatalog.Get(ProgramMode.SV, spanish: false);
+        var es = WebPokemonBuilderCatalog.Get(ProgramMode.SV, spanish: true);
+        var pikachu = Assert.Single(en.Pokemon.Where(p => p.Value == "Pikachu"));
+        Assert.Equal(new int[] { 12 }, pikachu.Types);
+        Assert.Equal(new int[] { 0, 1 }, pikachu.Genders);
+        Assert.Equal(new[] { 35, 55, 40, 50, 50, 90 }, pikachu.BaseStats);
+        Assert.Contains("Static", pikachu.Abilities);
+        Assert.Contains("Lightning Rod", pikachu.Abilities);
+        Assert.Equal(2, pikachu.Sprites.Length);
+        Assert.All(pikachu.Sprites, sprite => {
+            Assert.EndsWith("_n.png", sprite.Normal);
+            Assert.EndsWith("_r.png", sprite.Shiny);
+        });
+        var magnemite = Assert.Single(en.Pokemon.Where(p => p.Value == "Magnemite"));
+        Assert.Equal(new int[] { 2 }, magnemite.Genders);
+        Assert.Equal(new int[] { 12, 8 }, magnemite.Types);
+        Assert.Contains(es.Moves, move => move.Value == "Thunderbolt" && move.Label != move.Value && move.Type == 12);
+        Assert.Contains(es.Types, type => type.Value == "Electric" && type.Label != type.Value && type.Type == 12);
+        Assert.Contains(en.Types, type => type.Value == "Stellar" && type.Type == 18);
+    }
+
+    [Fact]
+    public void BuilderShowdownGenderTrainingAndTeraSyntaxRoundTrips()
+    {
+        var parsed = new ShowdownSet("Pikachu (F) @ Light Ball\nAbility: Static\nLevel: 50\nTera Type: Electric\nEVs: 4 HP / 252 SpA / 252 Spe\nIVs: 0 Atk / 31 Spe\nTimid Nature\n- Thunderbolt");
+        Assert.Equal((byte)1, parsed.Gender);
+        Assert.Equal(MoveType.Electric, parsed.TeraType);
+        Assert.Equal(0, parsed.IVs[1]);
+        Assert.Equal(508, parsed.EVs.Sum());
+    }
+
     [Theory]
     [InlineData("Trainer found: **Dai_1.2**.\n **TID**: __000123__\n **SID**: __004321__", "Dai_1.2", "000123", "004321")]
     [InlineData("Entrenador encontrado: **Dai, TID**.\n **TID**: __000123__\n **SID**: __004321__", "Dai, TID", "000123", "004321")]

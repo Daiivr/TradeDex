@@ -6,10 +6,12 @@ using PKHeX.Core;
 
 namespace SysBot.Pokemon.Helpers;
 
-public sealed record BuilderChoice(string Value, string Label);
-public sealed record BuilderPokemon(string Value, string Label, ushort Species, byte Form);
+public sealed record BuilderChoice(string Value, string Label, int? Type = null);
+public sealed record BuilderSprite(byte Gender, string Normal, string Shiny);
+public sealed record BuilderPokemon(string Value, string Label, ushort Species, byte Form, int[] Types,
+    int[] Genders, int[] BaseStats, string[] Abilities, BuilderSprite[] Sprites);
 public sealed record BuilderCatalog(ProgramMode GameMode, IReadOnlyList<BuilderPokemon> Pokemon,
-    IReadOnlyList<BuilderChoice> Natures, IReadOnlyList<BuilderChoice> Abilities, IReadOnlyList<BuilderChoice> Items, IReadOnlyList<BuilderChoice> Moves);
+    IReadOnlyList<BuilderChoice> Natures, IReadOnlyList<BuilderChoice> Abilities, IReadOnlyList<BuilderChoice> Items, IReadOnlyList<BuilderChoice> Moves, IReadOnlyList<BuilderChoice> Types);
 
 public static class WebPokemonBuilderCatalog
 {
@@ -46,7 +48,16 @@ public static class WebPokemonBuilderCatalog
                 // Keep only names that can round-trip into the real Showdown parser for the selected form.
                 var parsed = new ShowdownSet(value);
                 if (parsed.Species != species || parsed.Form != form) continue;
-                pokemon.Add(new BuilderPokemon(value, label, species, form));
+                var personal = table.GetFormEntry(species, form);
+                int[] genders = personal.Genderless ? [2] : personal.OnlyFemale ? [1] : personal.OnlyMale ? [0] : [0, 1];
+                string[] abilities = mode is ProgramMode.LGPE or ProgramMode.LA or ProgramMode.PLZA ? [] :
+                    Enumerable.Range(0, personal.AbilityCount).Select(personal.GetAbilityAtIndex)
+                        .Where(id => id > 0 && id < english.abilitylist.Length)
+                        .Select(id => english.abilitylist[id]).Distinct().ToArray();
+                var sprites = genders.Select(gender => CreateSprite(mode, species, form, (byte)gender)).ToArray();
+                pokemon.Add(new BuilderPokemon(value, label, species, form,
+                    new[] { (int)personal.Type1, (int)personal.Type2 }.Distinct().ToArray(), genders,
+                    [personal.HP, personal.ATK, personal.DEF, personal.SPA, personal.SPD, personal.SPE], abilities, sprites));
             }
         }
 
@@ -57,10 +68,36 @@ public static class WebPokemonBuilderCatalog
                 .Select(x => new BuilderChoice(x.value, x.index < translated.Length ? translated[x.index] : x.value))
                 .DistinctBy(x => x.Value).OrderBy(x => x.Label, StringComparer.CurrentCultureIgnoreCase).ToArray();
 
+        var moveTypes = MoveInfo.GetTypeTable(context).ToArray();
+        var moves = Choices(english.movelist, local.movelist,
+            i => i < moveTypes.Length && MoveInfo.IsMoveKnowable((ushort)i))
+            .Select(choice => choice with { Type = MoveInfo.GetType((ushort)Array.IndexOf(english.movelist, choice.Value), context) }).ToArray();
+        var types = english.Types.Take(19).Select((name, id) => new BuilderChoice(name,
+            id < local.Types.Count ? local.Types[id] : name, id)).ToArray();
+
         return new BuilderCatalog(mode, pokemon.OrderBy(p => p.Label, StringComparer.CurrentCultureIgnoreCase).ToArray(),
             Choices(english.natures, local.natures, start: 0),
             mode is ProgramMode.LGPE or ProgramMode.LA or ProgramMode.PLZA ? [] : Choices(english.abilitylist, local.abilitylist),
             mode is ProgramMode.LGPE or ProgramMode.LA ? [] : Choices(english.itemlist, local.itemlist, i => ItemRestrictions.IsHeldItemAllowed((ushort)i, context)),
-            Choices(english.movelist, local.movelist));
+            moves, types);
+    }
+
+    private static BuilderSprite CreateSprite(ProgramMode mode, ushort species, byte form, byte gender)
+    {
+        PKM pk = mode switch
+        {
+            ProgramMode.SWSH => new PK8(), ProgramMode.BDSP => new PB8(),
+            ProgramMode.LA => new PA8(), ProgramMode.SV => new PK9(),
+            ProgramMode.LGPE => new PB7(), ProgramMode.PLZA => new PA9(),
+            _ => throw new ArgumentOutOfRangeException(nameof(mode))
+        };
+        pk.Species = species;
+        pk.Form = form;
+        pk.Gender = gender;
+        pk.PID = 0x12345678;
+        var normal = TradeExtensions<PK9>.PokeImg(pk.Clone(), false, false, TradeSettings.ImageSize.Size256x256);
+        pk.SetShiny();
+        var shiny = TradeExtensions<PK9>.PokeImg(pk.Clone(), false, false, TradeSettings.ImageSize.Size256x256);
+        return new BuilderSprite(gender, normal, shiny);
     }
 }

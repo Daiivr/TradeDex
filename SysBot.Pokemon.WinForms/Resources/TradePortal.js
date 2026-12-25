@@ -41,6 +41,40 @@ const state = {
 };
 
 const $ = (id) => document.getElementById(id);
+const STAT_KEYS = ['hp','atk','def','spa','spd','spe'];
+const STAT_NAMES = ['HP','Atk','Def','SpA','SpD','Spe'];
+const TYPE_ICONS = ['●','✊','➶','☣','⛰','⬟','✿','♟','⚙','♨','◆','❧','ϟ','◉','❄','♞','◐','✦','✧'];
+const TYPE_KEYS = ['Normal','Fighting','Flying','Poison','Ground','Rock','Bug','Ghost','Steel','Fire','Water','Grass','Electric','Psychic','Ice','Dragon','Dark','Fairy','Stellar'];
+const hasEVs = () => !['LA', 'LGPE'].includes(state.mode);
+const genderLabel = gender => t(['builderMale','builderFemale','builderGenderless'][gender] || 'builderOptional');
+const genderIcon = gender => ['♂','♀','⚲'][gender] || '◌';
+function selectedChoice(choices, input) {
+    const value = findBuilderChoice(choices, input);
+    return choices?.find(choice => choice.value === value);
+}
+function appendType(container, id, iconOnly = false) {
+    if (!Number.isInteger(id) || id < 0 || id >= TYPE_KEYS.length) return;
+    const badge = document.createElement('span');
+    badge.className = 'type-badge type-' + id + (iconOnly ? ' type-icon-only' : '');
+    const label = state.builderCatalog?.types?.find(x => x.type === id)?.label || t('type' + TYPE_KEYS[id]);
+    badge.title = label;
+    badge.setAttribute('aria-label', label);
+    const icon = document.createElement('span');
+    icon.textContent = TYPE_ICONS[id];
+    icon.className = 'type-symbol';
+    icon.setAttribute('aria-hidden', 'true');
+    badge.append(icon);
+    if (!iconOnly) {
+        const text = document.createElement('span');
+        text.textContent = label;
+        badge.append(text);
+    }
+    container.append(badge);
+}
+function renderTypeList(container, ids = []) {
+    container.replaceChildren();
+    for (const id of ids) appendType(container, id);
+}
 
 const ES = /*__TRADE_PORTAL_ES__*/ {};
 
@@ -370,6 +404,7 @@ async function initAuth() {
             $('user-avatar').hidden = false;
         }
         await Promise.all([refreshProfile(), refreshRecentFiles()]);
+        if (epoch === state.authEpoch) setBuilderActive(true);
     } else {
         const config = await api('/api/trade/auth/config');
         if (epoch !== state.authEpoch) return;
@@ -630,10 +665,12 @@ function renderTradeTypeLayout() {
 function changeTradeType() {
     const selected = $('trade-type').value;
     state.tradeType = selected || 'specific';
-    if (state.tradeType !== 'specific') {
-        state.builderActive = false;
-        clearPkmFile();
+    if (state.tradeType === 'specific') {
+        setBuilderActive(true);
+        return;
     }
+    state.builderActive = false;
+    clearPkmFile();
     invalidatePreview();
     renderTradeTypeLayout();
 }
@@ -650,10 +687,11 @@ function setBuilderActive(active) {
 }
 
 function clearBuilderInputs() {
-    for (const id of ['pokemon', 'level', 'nature', 'ability', 'item', 'move-1', 'move-2', 'move-3', 'move-4'])
+    for (const id of ['pokemon', 'level', 'nature', 'ability', 'item', 'gender', 'tera', 'move-1', 'move-2', 'move-3', 'move-4', ...STAT_KEYS.flatMap(key => ['iv-' + key, 'ev-' + key])])
         $('builder-' + id).value = '';
     $('builder-shiny').checked = false;
     $('builder-alpha').checked = false;
+    updateBuilderVisuals();
 }
 
 function populateDatalist(id, choices) {
@@ -672,6 +710,7 @@ async function loadBuilderCatalog() {
     if (state.builderCatalog?.gameMode === state.mode) return state.builderCatalog;
     if (state.builderCatalogPromise) return state.builderCatalogPromise;
     $('builder-status').textContent = t('builderLoading');
+    const mode = state.mode;
     state.builderCatalogPromise = (async () => {
         const result = await api('/api/trade/catalog', { timeout: 20000 });
         if (!result.success || !result.catalog) {
@@ -679,7 +718,7 @@ async function loadBuilderCatalog() {
             return null;
         }
         const catalog = result.catalog;
-        if (result.gameMode && result.gameMode !== state.mode) {
+        if (mode !== state.mode || (result.gameMode && result.gameMode !== state.mode)) {
             $('builder-status').textContent = t('builderLoadFailed');
             return null;
         }
@@ -694,10 +733,13 @@ async function loadBuilderCatalog() {
         $('builder-item-field').hidden = !catalog.items?.length;
         $('builder-alpha-field').hidden = !['LA', 'PLZA'].includes(state.mode);
         $('builder-status').textContent = t('builderIntro');
+        const tera = $('builder-tera');
+        tera.replaceChildren(new Option(t('builderOptional'), ''), ...(catalog.types || []).filter(choice => choice.type < 19).map(choice => new Option(choice.label, choice.value)));
+        updateBuilderVisuals(true);
         return catalog;
     })();
     try { return await state.builderCatalogPromise; }
-    finally { state.builderCatalogPromise = null; }
+    finally { state.builderCatalogPromise = null; if (state.authenticated && state.builderActive && mode !== state.mode) void loadBuilderCatalog(); }
 }
 
 function findBuilderChoice(choices, value) {
@@ -706,10 +748,103 @@ function findBuilderChoice(choices, value) {
     return choices?.find(choice => [choice.label, choice.value].some(text => String(text).toLocaleLowerCase(isSpanish() ? 'es' : 'en') === normalized))?.value ?? null;
 }
 
+function updateBuilderVisuals(refreshChoices = false) {
+    const catalog = state.builderCatalog;
+    const species = selectedChoice(catalog?.pokemon, $('builder-pokemon').value);
+    const genderSelect = $('builder-gender');
+    const currentGender = genderSelect.value;
+    const genders = species?.genders || [];
+    const signature = genders.join(',');
+    if (genderSelect.dataset.signature !== signature || refreshChoices) {
+        genderSelect.dataset.signature = signature;
+        const options = [new Option('◌ ' + t('builderOptional'), '')];
+        for (const gender of genders) options.push(new Option(genderIcon(gender) + ' ' + genderLabel(gender), String(gender)));
+        genderSelect.replaceChildren(...options);
+        genderSelect.value = genders.length === 1 ? String(genders[0]) : genders.includes(Number(currentGender)) && currentGender !== '' ? currentGender : '';
+    }
+    genderSelect.disabled = genders.length < 2;
+    const abilities = catalog?.abilities || [];
+    const allowed = species?.abilities ? abilities.filter(choice => species.abilities.includes(choice.value)) : abilities;
+    const abilityField = $('builder-ability');
+    if (refreshChoices || abilityField.dataset.species !== (species?.value || '')) {
+        abilityField.dataset.species = species?.value || '';
+        populateDatalist('builder-ability-list', allowed);
+        if (abilityField.value && !selectedChoice(allowed, abilityField.value)) abilityField.value = '';
+    }
+    $('builder-ability-field').hidden = !allowed.length;
+    $('builder-item-field').hidden = !catalog?.items?.length;
+    $('builder-alpha-field').hidden = !['LA','PLZA'].includes(state.mode);
+    $('builder-tera-field').hidden = state.mode !== 'SV';
+    $('builder-tera').disabled = state.mode !== 'SV';
+    $('builder-dex').textContent = species?.species ? '#' + String(species.species).padStart(4, '0') : '—';
+    $('builder-name').textContent = species?.label || t('builderChoosePokemon');
+    renderTypeList($('builder-types'), species?.types);
+    const sprite = species?.sprites?.find(item => String(item.gender) === genderSelect.value) || species?.sprites?.[0];
+    const shiny = $('builder-shiny').checked;
+    const url = sprite?.[shiny ? 'shiny' : 'normal'];
+    const image = $('builder-image');
+    if (url && image.dataset.url !== url) {
+        image.dataset.url = url;
+        image.src = url;
+        image.hidden = false;
+    } else if (!url) {
+        image.removeAttribute('src');
+        image.dataset.url = '';
+        image.hidden = true;
+    }
+    $('builder-image-shiny').hidden = !shiny || !species;
+    STAT_KEYS.forEach((key, i) => {
+        const base = species?.baseStats?.[i];
+        $('builder-base-' + key).textContent = base ?? '—';
+        $('builder-bar-' + key).style.width = (Number.isFinite(base) ? Math.min(100, base / 180 * 100) : 0) + '%';
+        const ev = $('builder-ev-' + key);
+        ev.hidden = !hasEVs();
+        ev.disabled = !hasEVs();
+    });
+    $('builder-ev-head').hidden = !hasEVs();
+    $('builder-ev-budget').hidden = !hasEVs();
+    $('builder-no-ev').hidden = hasEVs();
+    const total = STAT_KEYS.reduce((sum, key) => sum + (Number($('builder-ev-' + key).value) || 0), 0);
+    $('builder-ev-total').textContent = total + ' / 510';
+    $('builder-ev-bar').style.width = Math.min(100, Math.max(0, total / 510 * 100)) + '%';
+    $('builder-ev-budget').classList.toggle('over-budget', total > 510);
+    let count = 0;
+    for (let i = 1; i <= 4; i++) {
+        const move = selectedChoice(catalog?.moves, $('builder-move-' + i).value);
+        if (move) count++;
+        const container = $('builder-move-icon-' + i);
+        container.replaceChildren();
+        if (move) appendType(container, move.type, true);
+    }
+    $('builder-move-count').textContent = count + ' / 4';
+    const tera = selectedChoice(catalog?.types, $('builder-tera').value);
+    $('builder-tera-icon').replaceChildren();
+    if (tera) appendType($('builder-tera-icon'), tera.type, true);
+}
+
+function setBuilderStats(maximizeIvs = false) {
+    for (const key of STAT_KEYS) {
+        $('builder-iv-' + key).value = maximizeIvs ? '31' : '';
+        if (!maximizeIvs) $('builder-ev-' + key).value = '';
+    }
+    invalidatePreview();
+    updateBuilderVisuals();
+}
+
+function readBuilderStats(prefix, limit) {
+    const entries = STAT_KEYS.map((key, i) => {
+        const raw = String($('builder-' + prefix + '-' + key).value || '').trim();
+        const value = raw === '' ? null : Number(raw);
+        return { name: STAT_NAMES[i], value, bad: raw !== '' && (!Number.isInteger(value) || value < 0 || value > limit) };
+    });
+    if (entries.some(entry => entry.bad)) return null;
+    return entries;
+}
+
 function buildShowdownSet() {
     const catalog = state.builderCatalog;
-    const species = findBuilderChoice(catalog?.pokemon, $('builder-pokemon').value);
-    if (!species) {
+    const choice = selectedChoice(catalog?.pokemon, $('builder-pokemon').value);
+    if (!choice) {
         showInlineTradeError(null, 'builderChoosePokemon');
         return null;
     }
@@ -719,11 +854,18 @@ function buildShowdownSet() {
         showInlineTradeError(null, 'builderLevelInvalid');
         return null;
     }
+    const gender = $('builder-gender').value;
+    if (gender !== '' && (!['0','1','2'].includes(gender) || (choice.genders && !choice.genders.includes(Number(gender))))) {
+        showInlineTradeError(null, 'builderGenderInvalid');
+        return null;
+    }
     const nature = findBuilderChoice(catalog.natures, $('builder-nature').value);
-    const ability = findBuilderChoice(catalog.abilities, catalog.abilities?.length ? $('builder-ability').value : '');
+    const allowedAbilities = choice.abilities ? catalog.abilities?.filter(option => choice.abilities.includes(option.value)) : catalog.abilities;
+    const ability = findBuilderChoice(allowedAbilities, allowedAbilities?.length ? $('builder-ability').value : '');
     const item = findBuilderChoice(catalog.items, catalog.items?.length ? $('builder-item').value : '');
+    const tera = state.mode === 'SV' ? findBuilderChoice(catalog.types, $('builder-tera').value) : '';
     const moves = [1,2,3,4].map(i => findBuilderChoice(catalog.moves, $('builder-move-' + i).value));
-    if ([nature, ability, item, ...moves].some(value => value === null)) {
+    if ([nature, ability, item, tera, ...moves].some(value => value === null)) {
         showInlineTradeError(null, 'builderChooseOption');
         return null;
     }
@@ -732,11 +874,21 @@ function buildShowdownSet() {
         showInlineTradeError(null, 'builderDuplicateMoves');
         return null;
     }
-    const lines = [species + (item ? ' @ ' + item : '')];
+    const ivs = readBuilderStats('iv', 31);
+    const evs = hasEVs() ? readBuilderStats('ev', 252) : [];
+    if (!ivs || !evs || evs.reduce((sum, entry) => sum + (entry.value || 0), 0) > 510) {
+        showInlineTradeError(null, !ivs ? 'builderIvInvalid' : 'builderEvInvalid');
+        return null;
+    }
+    const fields = (entries) => entries.filter(entry => entry.value !== null).map(entry => entry.value + ' ' + entry.name).join(' / ');
+    const lines = [choice.value + (gender === '0' ? ' (M)' : gender === '1' ? ' (F)' : '') + (item ? ' @ ' + item : '')];
     if (ability) lines.push('Ability: ' + ability);
     if (levelText) lines.push('Level: ' + level);
     if ($('builder-shiny').checked) lines.push('Shiny: Yes');
     if (['LA', 'PLZA'].includes(state.mode) && $('builder-alpha').checked) lines.push('Alpha: Yes');
+    if (tera) lines.push('Tera Type: ' + tera);
+    if (fields(evs)) lines.push('EVs: ' + fields(evs));
+    if (fields(ivs)) lines.push('IVs: ' + fields(ivs));
     if (nature) lines.push(nature + ' Nature');
     for (const move of selectedMoves) lines.push('- ' + move);
     return lines.join('\n');
@@ -813,7 +965,36 @@ function renderPreview(result) {
     $('preview-nature').textContent = first?.nature || '-';
     $('preview-ability').textContent = first?.ability || '-';
     $('preview-item').textContent = first?.item || '-';
-    $('preview-moves').textContent = (first?.moves || []).join(' · ') || '-';
+    renderTypeList($('preview-types'), first?.types);
+    $('preview-gender-row').hidden = first?.gender === undefined;
+    $('preview-gender').textContent = first?.gender === undefined ? '—' : genderIcon(first.gender) + ' ' + genderLabel(first.gender);
+    $('preview-tera-row').hidden = !Number.isInteger(first?.teraType);
+    renderTypeList($('preview-tera'), Number.isInteger(first?.teraType) ? [first.teraType] : []);
+    const moves = $('preview-moves');
+    moves.replaceChildren();
+    for (const [index, move] of (first?.moves || []).entries()) {
+        const row = document.createElement('span');
+        row.className = 'preview-move';
+        appendType(row, first.moveTypes?.[index], true);
+        const text = document.createElement('span');
+        text.textContent = move;
+        row.append(text);
+        moves.append(row);
+    }
+    if (!first?.moves?.length) moves.textContent = '—';
+    const stats = $('preview-stats');
+    stats.replaceChildren();
+    $('preview-stat-row').hidden = !first?.ivs?.length;
+    if (first?.ivs?.length) STAT_NAMES.forEach((name, i) => {
+        const cell = document.createElement('span');
+        cell.className = 'preview-stat';
+        const heading = document.createElement('small');
+        heading.textContent = t('stat' + name);
+        const value = document.createElement('strong');
+        value.textContent = String(first.ivs[i] ?? '—') + ' IV' + (Array.isArray(first.evs) ? ' / ' + first.evs[i] + ' EV' : '');
+        cell.append(heading, value);
+        stats.append(cell);
+    });
     const list = $('preview-batch-list');
     list.replaceChildren();
     list.hidden = items.length <= 1;
@@ -984,10 +1165,13 @@ async function pollQueue() {
         const result = await api(state.authenticated ? '/api/trade/queue' : '/api/trade/status', { timeout: 12000 });
         if (epoch !== state.authEpoch || version !== state.queueVersion) return;
         if (result.httpStatus === 401 && state.authenticated) return expireSession();
+        $('hero-ready-label').textContent = result.success && result.ready !== false ? t('onlineLabel') : t('unavailable');
+        $('hero-ready-dot').classList.toggle('offline', !result.success || result.ready === false);
         if (result.success) applyTradeCapabilities(result.tradeTypes);
         if (result.success && result.gameMode && String(result.gameMode).toUpperCase() !== state.mode) {
             state.mode = String(result.gameMode).toUpperCase();
             state.builderCatalog = null;
+            clearBuilderInputs();
             invalidatePreview();
             if (state.builderActive) void loadBuilderCatalog();
         }
@@ -1904,8 +2088,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('builder-tab').addEventListener('click', () => setBuilderActive(true));
     $('advanced-tab').addEventListener('click', () => setBuilderActive(false));
     $('builder-export').addEventListener('click', exportBuilderSet);
-    $('builder-panel').addEventListener('input', invalidatePreview);
-    $('builder-panel').addEventListener('change', invalidatePreview);
+    const builderChanged = () => { invalidatePreview(); updateBuilderVisuals(); };
+    $('builder-panel').addEventListener('input', builderChanged);
+    $('builder-panel').addEventListener('change', builderChanged);
+    $('builder-max-ivs').addEventListener('click', () => setBuilderStats(true));
+    $('builder-clear-stats').addEventListener('click', () => setBuilderStats());
+    $('builder-image').addEventListener('error', () => { $('builder-image').hidden = true; });
     $('showdown-set').addEventListener('input', invalidatePreview);
     $('ignore-autoot').addEventListener('change', invalidatePreview);
     $('terminal-copy-code').addEventListener('click', () => copyTradeCode('terminal-code'));
@@ -1939,8 +2127,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('new-trade-button').addEventListener('click', () => {
         state.composerOpen = true;
         clearPkmFile();
-        $('showdown-set').focus();
-        pollQueue();
+        pollQueue().then(() => $(state.builderActive ? 'builder-pokemon' : 'showdown-set').focus());
     });
     $('guide-button').addEventListener('click', () => toggleGuide());
     $('download-button').addEventListener('click', () => toggleDownloads());

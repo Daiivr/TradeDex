@@ -130,10 +130,10 @@
     <value>Follow the live terminal: it tells you when to search the code, who was found, and what to confirm.</value>
   </data>
   <data name="heroText" xml:space="preserve">
-    <value>Log in once, paste your Pokemon Showdown set or upload a PKHeX file, then follow the live instructions until the trade is complete.</value>
+    <value>Build, validate and trade your Pokémon in one place.</value>
   </data>
   <data name="heroTitle" xml:space="preserve">
-    <value>Trade without Discord chat</value>
+    <value>Your next Pokémon awaits</value>
   </data>
   <data name="ignoreAutoOt" xml:space="preserve">
     <value>Do not apply cached AutoOT</value>
@@ -601,7 +601,7 @@ Level: 50</value>
     <value>Showdown / PKHeX</value>
   </data>
   <data name="builderIntro" xml:space="preserve">
-    <value>Choose a Pokémon and any optional details. TradeDex validates your choices before adding it to the queue.</value>
+    <value>Choose your Pokémon, customize its details and check legality before trading.</value>
   </data>
   <data name="builderPokemon" xml:space="preserve">
     <value>Pokémon species or form</value>
@@ -643,7 +643,7 @@ Level: 50</value>
     <value>Could not load the Pokémon catalog. You can still use Showdown.</value>
   </data>
   <data name="builderChoosePokemon" xml:space="preserve">
-    <value>Choose a Pokémon from the game’s species list.</value>
+    <value>Choose a Pokémon</value>
   </data>
   <data name="builderChooseOption" xml:space="preserve">
     <value>Choose valid options from the suggestions or leave optional fields blank.</value>
@@ -761,5 +761,176 @@ Level: 50</value>
   </data>
   <data name="reasonTradeEvolveNotAllowed" xml:space="preserve">
     <value>Pokémon that will evolve cannot be traded.</value>
+  </data>
+  <data name="builderBasics" xml:space="preserve">
+    <value>Identity &amp; attributes</value>
+  </data>
+  <data name="builderGender" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="builderMale" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="builderFemale" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="builderGenderless" xml:space="preserve">
+    <value>Genderless</value>
+  </data>
+  <data name="builderGenderInvalid" xml:space="preserve">
+    <value>Choose a gender available for this Pokémon.</value>
+  </data>
+  <data name="builderTera" xml:space="preserve">
+    <value>Tera type</value>
+  </data>
+  <data name="builderStats" xml:space="preserve">
+    <value>Training &amp; stats</value>
+  </data>
+  <data name="builderStatsHint" xml:space="preserve">
+    <value>Leave IVs and EVs blank for automatic values. Base stats describe the species; the preview shows the generated Pokémon.</value>
+  </data>
+  <data name="builderStat" xml:space="preserve">
+    <value>Stat</value>
+  </data>
+  <data name="builderBase" xml:space="preserve">
+    <value>Base</value>
+  </data>
+  <data name="builderIVs" xml:space="preserve">
+    <value>IV</value>
+  </data>
+  <data name="builderEVs" xml:space="preserve">
+    <value>EV</value>
+  </data>
+  <data name="builderMaxIvs" xml:space="preserve">
+    <value>All IVs 31</value>
+  </data>
+  <data name="builderClearStats" xml:space="preserve">
+    <value>Reset stats</value>
+  </data>
+  <data name="builderEvTotal" xml:space="preserve">
+    <value>EV total</value>
+  </data>
+  <data name="builderNoEv" xml:space="preserve">
+    <value>This game does not use conventional EVs. Use the advanced editor for game-specific training values.</value>
+  </data>
+  <data name="builderIvInvalid" xml:space="preserve">
+    <value>IVs must be whole numbers from 0 to 31.</value>
+  </data>
+  <data name="builderEvInvalid" xml:space="preserve">
+    <value>EVs must be whole numbers from 0 to 252, with a total of 510 or less.</value>
+  </data>
+  <data name="builderMoves" xml:space="preserve">
+    <value>Moveset</value>
+  </data>
+  <data name="statHP" xml:space="preserve">
+    <value>HP</value>
+  </data>
+  <data name="builderIVHP" xml:space="preserve">
+    <value>HP IV</value>
+  </data>
+  <data name="builderEVHP" xml:space="preserve">
+    <value>HP EV</value>
+  </data>
+  <data name="statAtk" xml:space="preserve">
+    <value>Attack</value>
+  </data>
+  <data name="builderIVAtk" xml:space="preserve">
+    <value>Attack IV</value>
+  </data>
+  <data name="builderEVAtk" xml:space="preserve">
+    <value>Attack EV</value>
+  </data>
+  <data name="statDef" xml:space="preserve">
+    <value>Defense</value>
+  </data>
+  <data name="builderIVDef" xml:space="preserve">
+    <value>Defense IV</value>
+  </data>
+  <data name="builderEVDef" xml:space="preserve">
+    <value>Defense EV</value>
+  </data>
+  <data name="statSpA" xml:space="preserve">
+    <value>Sp. Atk</value>
+  </data>
+  <data name="builderIVSpA" xml:space="preserve">
+    <value>Sp. Atk IV</value>
+  </data>
+  <data name="builderEVSpA" xml:space="preserve">
+    <value>Sp. Atk EV</value>
+  </data>
+  <data name="statSpD" xml:space="preserve">
+    <value>Sp. Def</value>
+  </data>
+  <data name="builderIVSpD" xml:space="preserve">
+    <value>Sp. Def IV</value>
+  </data>
+  <data name="builderEVSpD" xml:space="preserve">
+    <value>Sp. Def EV</value>
+  </data>
+  <data name="statSpe" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="builderIVSpe" xml:space="preserve">
+    <value>Speed IV</value>
+  </data>
+  <data name="builderEVSpe" xml:space="preserve">
+    <value>Speed EV</value>
+  </data>
+  <data name="typeNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="typeFire" xml:space="preserve">
+    <value>Fire</value>
+  </data>
+  <data name="typeWater" xml:space="preserve">
+    <value>Water</value>
+  </data>
+  <data name="typeElectric" xml:space="preserve">
+    <value>Electric</value>
+  </data>
+  <data name="typeGrass" xml:space="preserve">
+    <value>Grass</value>
+  </data>
+  <data name="typeIce" xml:space="preserve">
+    <value>Ice</value>
+  </data>
+  <data name="typeFighting" xml:space="preserve">
+    <value>Fighting</value>
+  </data>
+  <data name="typePoison" xml:space="preserve">
+    <value>Poison</value>
+  </data>
+  <data name="typeGround" xml:space="preserve">
+    <value>Ground</value>
+  </data>
+  <data name="typeFlying" xml:space="preserve">
+    <value>Flying</value>
+  </data>
+  <data name="typePsychic" xml:space="preserve">
+    <value>Psychic</value>
+  </data>
+  <data name="typeBug" xml:space="preserve">
+    <value>Bug</value>
+  </data>
+  <data name="typeRock" xml:space="preserve">
+    <value>Rock</value>
+  </data>
+  <data name="typeGhost" xml:space="preserve">
+    <value>Ghost</value>
+  </data>
+  <data name="typeDragon" xml:space="preserve">
+    <value>Dragon</value>
+  </data>
+  <data name="typeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="typeSteel" xml:space="preserve">
+    <value>Steel</value>
+  </data>
+  <data name="typeFairy" xml:space="preserve">
+    <value>Fairy</value>
+  </data>
+  <data name="typeStellar" xml:space="preserve">
+    <value>Stellar</value>
   </data>
 </root>

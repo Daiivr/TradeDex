@@ -375,7 +375,7 @@ El portal valida un set de Showdown o archivo de PKHeX antes de ponerlo en cola.
 
 ## Creador de Pokémon y tipos de intercambio adicionales
 
-El creador guiado utiliza los catálogos de PKHeX del juego activo, con etiquetas en español o inglés y valores canónicos de Showdown. Puedes elegir especie, forma, naturaleza, objeto y habilidad cuando sean compatibles, nivel, variocolor, alfa en juegos compatibles y hasta cuatro movimientos. Se conserva el editor de Showdown y la carga de archivos PKHeX. El servidor valida cada solicitud.
+El creador guiado utiliza los catálogos de PKHeX del juego activo, con etiquetas en español o inglés y valores canónicos de Showdown. Puedes elegir especie y forma con ilustración, tipos, estadísticas base, género y habilidades de la especie, nivel, naturaleza, objeto, variocolor, alfa y teratipo en juegos compatibles y hasta cuatro movimientos con iconos de tipo. El editor de entrenamiento permite IV opcionales de 0 a 31 y EV convencionales de 0 a 252 por estadística, con máximo de 510. Los EV se ocultan para Leyendas: Arceus y Let’s Go. Deja los valores vacíos para la generación automática o usa el editor avanzado para las mecánicas de entrenamiento específicas. La vista previa de legalidad muestra el Pokémon generado con sus IV, EV, género y tipos de movimientos. Las ilustraciones usan la misma fuente de imágenes HOME que la vista previa, con una Poké Ball si no están disponibles. Se conserva el editor de Showdown y la carga de archivos PKHeX. El servidor valida cada solicitud.
 
 | Solicitud | Juegos admitidos en el portal web |
 | --- | --- |

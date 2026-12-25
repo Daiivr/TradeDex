@@ -8,21 +8,26 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 
 function harness() {
     const nodes = new Map();
+    function element(tag = '') {
+        return { tagName: tag, textContent: '', value: '', hidden: false, disabled: false, checked: false,
+            classList: { toggle() {}, remove() {}, add() {} }, setAttribute() {}, removeAttribute() {}, closest() { return null; },
+            replaceChildren(...children) { this.children = children; }, append(...children) { this.children ||= []; this.children.push(...children); },
+            appendChild(child) { this.append(child); }, focus() {}, style: {}, dataset: {} };
+    }
     function node(id) {
-        if (!nodes.has(id)) nodes.set(id, {
-            textContent: id === 'queue-state' ? 'checking' : '', value: '', hidden: false, disabled: false,
-            classList: { toggle() {}, remove() {}, add() {} },
-            setAttribute() {}, removeAttribute() {}, closest() { return null; },
-            replaceChildren() {}, append() {}, appendChild() {}, focus() {}, style: {}, dataset: {}
-        });
+        if (!nodes.has(id)) {
+            nodes.set(id, element(id));
+            nodes.get(id).textContent = id === 'queue-state' ? 'checking' : '';
+        }
         return nodes.get(id);
     }
     const mock = { authenticated: false, offline: false, queueRequests: 0, statusRequests: 0, previewRequests: 0, previewPayload: null, logoutMethod: '', delayQueue: null };
     const profile = { success: true, tradeCode: '12345678', tradeCount: 11, ot: 'Synthetic Trainer', tid: 123456, sid: 4000, lastTrade: 'Eevee', username: 'Synthetic' };
     const sandbox = {
         AbortController,
+        Option: function(label, value) { this.textContent = label; this.value = value; },
         window: { addEventListener() {}, setTimeout() {} },
-        document: { getElementById: node, addEventListener() {}, documentElement: { lang: 'en' }, querySelectorAll() { return []; } },
+        document: { getElementById: node, createElement: element, createDocumentFragment: () => element('fragment'), addEventListener() {}, documentElement: { lang: 'en' }, querySelectorAll() { return []; } },
         setTimeout() { return 1; }, clearTimeout() {}, setInterval() { return 2; }, clearInterval() {},
         console,
         fetch: async (url, options) => {
@@ -106,6 +111,7 @@ test('valid preview enables submit and changed input invalidates it', async () =
     const h = harness();
     h.mock.authenticated = true;
     await h.run('initAuth()'); await flush();
+    h.run('state.builderActive = false');
     h.node('showdown-set').value = 'Pikachu';
     assert.equal(h.node('submit-button').disabled, true);
     await h.run('previewTrade()');
@@ -154,4 +160,59 @@ test('Spanish builder labels generate canonical English Showdown syntax', async 
     h.node('builder-shiny').checked = true;
     const set = h.run('buildShowdownSet()');
     assert.equal(set, ['Pikachu @ Light Ball', 'Ability: Static', 'Level: 50', 'Shiny: Yes', 'Timid Nature', '- Thunderbolt'].join('\n'));
+});
+
+test('builder includes gender, IVs, EVs and Tera type with canonical Showdown syntax', () => {
+    const h = harness();
+    h.run(`state.language = 'Spanish'; state.builderCatalog = {
+        pokemon: [{ value: 'Pikachu', label: 'Pikachu', genders: [0,1], abilities: ['Static'] }],
+        natures: [], abilities: [{value:'Static',label:'Electricidad Estática'}], items: [],
+        moves: [{value:'Thunderbolt',label:'Rayo',type:12}], types: [{value:'Electric',label:'Eléctrico',type:12}]
+    }; state.mode = 'SV';`);
+    h.node('builder-pokemon').value = 'Pikachu';
+    h.node('builder-gender').value = '1';
+    h.node('builder-ability').value = 'Electricidad Estática';
+    h.node('builder-tera').value = 'Eléctrico';
+    h.node('builder-iv-atk').value = '0';
+    h.node('builder-iv-spe').value = '31';
+    h.node('builder-ev-hp').value = '4';
+    h.node('builder-ev-spa').value = '252';
+    h.node('builder-ev-spe').value = '252';
+    h.node('builder-move-1').value = 'Rayo';
+    assert.equal(h.run('buildShowdownSet()'), ['Pikachu (F)', 'Ability: Static', 'Tera Type: Electric', 'EVs: 4 HP / 252 SpA / 252 Spe', 'IVs: 0 Atk / 31 Spe', '- Thunderbolt'].join('\n'));
+    h.node('builder-ev-atk').value = '3';
+    assert.equal(h.run('buildShowdownSet()'), null);
+    h.node('builder-ev-atk').value = '2';
+    assert.ok(h.run('buildShowdownSet()'));
+    h.node('builder-iv-atk').value = '32';
+    assert.equal(h.run('buildShowdownSet()'), null);
+    h.node('builder-iv-atk').value = '0';
+    h.node('builder-gender').value = '2';
+    assert.equal(h.run('buildShowdownSet()'), null);
+});
+test('LA and LGPE ignore stale EV and Tera values and preserve zero IVs', () => {
+    const h = harness();
+    h.run(`state.builderCatalog = {pokemon: [{value:'Pikachu',label:'Pikachu',genders:[0,1]}],natures:[],abilities:[],items:[],moves:[],types:[]}; state.mode = 'LA';`);
+    h.node('builder-pokemon').value = 'Pikachu';
+    h.node('builder-ev-atk').value = '252';
+    h.node('builder-tera').value = 'Electric';
+    h.node('builder-iv-atk').value = '0';
+    assert.equal(h.run('buildShowdownSet()'), 'Pikachu\nIVs: 0 Atk');
+    h.run("state.mode = 'LGPE'");
+    assert.equal(h.run('buildShowdownSet()'), 'Pikachu\nIVs: 0 Atk');
+});
+test('typed move badges and gender restrictions use catalog metadata', () => {
+    const h = harness();
+    h.run(`state.builderCatalog = {
+      pokemon:[{value:'Magnemite',label:'Magnemite',species:81,types:[12,8],genders:[2],baseStats:[25,35,70,95,55,45],abilities:[]}],
+      moves:[{value:'Thunderbolt',label:'Thunderbolt',type:12}], abilities:[],items:[],types:[{type:12,value:'Electric',label:'Electric'}]
+    };`);
+    h.node('builder-pokemon').value='Magnemite';
+    h.node('builder-move-1').value='Thunderbolt';
+    h.run('updateBuilderVisuals(true)');
+    assert.equal(h.node('builder-gender').value,'2');
+    assert.equal(h.node('builder-gender').disabled,true);
+    assert.equal(h.node('builder-types').children.length,2);
+    assert.equal(h.node('builder-move-icon-1').children[0].className,'type-badge type-12 type-icon-only');
+    assert.equal(h.node('builder-base-spa').textContent,95);
 });

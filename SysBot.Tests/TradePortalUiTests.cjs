@@ -302,3 +302,55 @@ test('PKHeX gender artwork is available for male, female and genderless, and rej
     assert.equal(h.run("safeIconUrl('/trade-icons/pkhex-25.12.21/../gender-0.png')"),'');
     assert.equal(h.run("safeIconUrl('/trade-icons/pkhex-25.12.21/gender-3.png')"),'');
 });
+
+test('capture Ball displays the correct PKHeX sprite in builder and draft, without claiming a Ball for Auto', () => {
+    const h = harness();
+    h.run(`state.builderCatalog = {pokemon:[{value:'Pikachu',label:'Pikachu',genders:[0,1]}],abilities:[],items:[],moves:[],types:[],
+      balls:[{value:'Poke',label:'Poké Ball',type:4},{value:'LAPoke',label:'Hisui Poké Ball',type:28}]};
+      state.icons={types:[],tera:[],balls:[]};
+      for (const id of [4,28]) state.icons.balls[id]={url:'/trade-icons/pkhex-25.12.21/ball-'+id+'.png'};`);
+    h.node('builder-pokemon').value='Pikachu';
+    h.run('updateBuilderVisuals(true)');
+    assert.equal(h.node('builder-ball-label-icon').children[0].children[0].src,'/trade-icons/pkhex-25.12.21/ball-4.png');
+    assert.equal(h.node('draft-ball-row').hidden,false);
+    assert.equal(h.node('builder-ball-icon').children.length,0);
+    assert.equal(h.node('draft-ball').children.length,1);
+    h.node('builder-ball').value='LAPoke';
+    h.run('updateBuilderVisuals()');
+    for (const id of ['builder-ball-icon','draft-ball']) {
+        assert.equal(h.node(id).children[0].children[0].src,'/trade-icons/pkhex-25.12.21/ball-28.png');
+    }
+    assert.equal(h.node('draft-ball').children[1].textContent,'Hisui Poké Ball');
+});
+
+test('verified capture Ball is visible using the server Ball ID, even when its label is absent', () => {
+    const h = harness();
+    h.run(`state.icons={types:[],tera:[],balls:[]};
+      state.icons.balls[4]={url:'/trade-icons/pkhex-25.12.21/ball-4.png'};
+      state.icons.balls[28]={url:'/trade-icons/pkhex-25.12.21/ball-28.png'};
+      state.builderCatalog={balls:[{type:28,label:'Hisui Poké Ball'}]};
+      renderPreview({pokemon:'Pikachu',ballId:28});`);
+    assert.equal(h.node('preview-ball-row').hidden,false);
+    assert.equal(h.node('preview-ball').children[0].children[0].src,'/trade-icons/pkhex-25.12.21/ball-28.png');
+    assert.equal(h.node('preview-ball').children[1].textContent,'Hisui Poké Ball');
+    assert.equal(h.node('preview-game-row').hidden,true);
+    h.run("renderPreview({pokemon:'Pikachu',ballId:4,ball:'Poké Ball'})");
+    assert.equal(h.node('preview-ball').children[0].children[0].src,'/trade-icons/pkhex-25.12.21/ball-4.png');
+    assert.equal(h.node('preview-ball').children[1].textContent,'Poké Ball');
+    h.run("renderPreview({tradeType:'clone',pokemon:'Clone'})");
+    assert.equal(h.node('preview-ball-row').hidden,true);
+    assert.equal(h.node('preview-ball').children.length,0);
+});
+
+test('batch preview shows each Pokémon’s own capture Ball', () => {
+    const h = harness();
+    h.run(`state.icons={types:[],tera:[],balls:[]};
+      for (const id of [4,28]) state.icons.balls[id]={url:'/trade-icons/pkhex-25.12.21/ball-'+id+'.png'};
+      renderPreview({tradeType:'batch',requested:[
+        {pokemon:'Pikachu',level:50,ballId:4,ball:'Poké Ball'},
+        {pokemon:'Eevee',level:50,ballId:28,ball:'Hisui Poké Ball'}]});`);
+    const rows=h.node('preview-batch-list').children;
+    assert.equal(rows.length,2);
+    assert.equal(rows[0].children[0].children[2].children[0].children[0].src,'/trade-icons/pkhex-25.12.21/ball-4.png');
+    assert.equal(rows[1].children[0].children[2].children[0].children[0].src,'/trade-icons/pkhex-25.12.21/ball-28.png');
+});

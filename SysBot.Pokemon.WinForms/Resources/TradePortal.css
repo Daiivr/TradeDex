@@ -4380,3 +4380,19 @@ body { background:var(--region-pattern), var(--region-paper); background-size: a
 .type-input:has(#builder-gender) select { padding-right:68px!important; }
 #draft-gender { gap:7px; font-size:12px; }
 #preview-gender { gap:7px; }
+
+/* Capture Ball is a first-class identity trait, with the original PKHeX sprite. */
+#builder-ball-label-icon { width:20px; height:20px; }
+#builder-ball-label-icon .portal-asset-icon { width:20px; height:20px; }
+#builder-ball-icon .portal-asset-icon, #draft-ball .portal-asset-icon,
+#preview-ball .portal-asset-icon { width:30px; height:30px; }
+#builder-ball-icon .portal-icon-image, #draft-ball .portal-icon-image,
+#preview-ball .portal-icon-image, .preview-batch-ball .portal-icon-image { image-rendering:pixelated; }
+#builder-ball-icon .portal-icon-fallback, #draft-ball .portal-icon-fallback,
+#preview-ball .portal-icon-fallback { font-size:22px; }
+.type-input:has(#builder-ball) select { padding-right:66px!important; }
+#preview-ball, .preview-batch-ball { display:flex; align-items:center; gap:7px; min-width:0; }
+#draft-ball { justify-content:flex-end; gap:7px; }
+/* The batch sprite rule is for the Pokémon portrait, not its Ball. */
+.preview-batch-ball .portal-asset-icon { width:24px; height:24px; }
+.preview-batch-item .preview-batch-ball .portal-icon-image { width:100%; height:100%; object-fit:contain; }

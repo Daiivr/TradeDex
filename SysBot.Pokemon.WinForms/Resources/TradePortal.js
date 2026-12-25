@@ -127,6 +127,16 @@ function safeIconUrl(value) {
 function applyIconManifest(icons) {
     if (icons && Array.isArray(icons.types) && Array.isArray(icons.tera)) state.icons = icons;
 }
+function ballAsset(id) {
+    return Number.isInteger(id) && id > 0 && id <= 37 ? state.icons?.balls?.[id] : null;
+}
+// The preview's actual Ball ID is authoritative, even if its display name is absent.
+function previewBall(pokemon) {
+    if (!pokemon) return null;
+    const asset = ballAsset(pokemon.ballId);
+    const label = pokemon.ball || state.builderCatalog?.balls?.find(choice => choice.type === pokemon.ballId)?.label;
+    return asset || label ? { asset, label: label || t('builderBall') } : null;
+}
 function appendAssetIcon(container, asset, fallbackText = '', title = '') {
     const url = safeIconUrl(asset?.url);
     const fallback = safeIconUrl(asset?.fallback);
@@ -965,10 +975,13 @@ function updateBuilderVisuals(refreshChoices = false) {
     if (state.mode === 'SWSH' && $('builder-gmax').value === 'yes')
         appendIconLabel(draftSpecial,state.icons?.gigantamax,t('builderGmax'));
     const ball = selectedChoice(catalog?.balls,$('builder-ball').value);
+    // A generic Poké Ball identifies the field, but Auto does not promise a particular capture Ball.
+    $('builder-ball-label-icon').replaceChildren();
+    appendAssetIcon($('builder-ball-label-icon'),ballAsset(4),'◉',t('builderBall'));
     $('builder-ball-icon').replaceChildren();
-    if (ball) appendAssetIcon($('builder-ball-icon'),state.icons?.balls?.[ball.type],'',ball.label);
-    $('draft-ball-row').hidden = !ball;
-    replaceIconLabel($('draft-ball'),state.icons?.balls?.[ball?.type],ball?.label || '');
+    if (ball) appendAssetIcon($('builder-ball-icon'),ballAsset(ball.type),'◉',ball.label);
+    $('draft-ball-row').hidden = !species || !catalog?.balls?.length;
+    replaceIconLabel($('draft-ball'),ballAsset(ball?.type),ball?.label || t('builderOptional'),ball ? '◉' : '');
     $('draft-nature').textContent = $('builder-nature').value || '—';
     $('draft-ability-row').hidden = !allowed.length;
     $('draft-ability').textContent = $('builder-ability').value || '—';
@@ -1166,6 +1179,9 @@ function renderPreview(result) {
     replaceIconLabel($('preview-gender'),state.icons?.gender?.[first?.gender],first?.gender === undefined ? '—' : genderLabel(first.gender),first?.gender === undefined ? '' : genderIcon(first.gender));
     $('preview-tera-row').hidden = !Number.isInteger(first?.teraType);
     renderTypeList($('preview-tera'), Number.isInteger(first?.teraType) ? [first.teraType] : [], 'tera');
+    const captureBall = previewBall(first);
+    $('preview-ball-row').hidden = !captureBall;
+    replaceIconLabel($('preview-ball'),captureBall?.asset,captureBall?.label || '',captureBall ? '◉' : '');
     const moves = $('preview-moves');
     moves.replaceChildren();
     for (const [index, move] of (first?.moves || []).entries()) {
@@ -1208,7 +1224,14 @@ function renderPreview(result) {
             const name = document.createElement('strong'); name.textContent = `${index + 1}. ${item.pokemon}`;
             const details = document.createElement('p'); details.className = 'help-text';
             details.textContent = [`${t('previewLevel')} ${item.level}`, item.nature, item.ability, item.shiny ? t('previewShiny') : ''].filter(Boolean).join(' · ');
-            text.append(name,details); row.append(text); list.append(row);
+            text.append(name,details);
+            const captureBall = previewBall(item);
+            if (captureBall) {
+                const ballBadge = document.createElement('span'); ballBadge.className = 'preview-batch-ball';
+                appendIconLabel(ballBadge,captureBall.asset,captureBall.label,'◉');
+                text.append(ballBadge);
+            }
+            row.append(text); list.append(row);
         }
     }
     const game = $('preview-game-details');
@@ -1224,10 +1247,9 @@ function renderPreview(result) {
     addTrait('builderGmax',typeof first?.gigantamax === 'boolean' ? t(first.gigantamax ? 'featureYes' : 'featureNo') : null,first?.gigantamax ? state.icons?.gigantamax : null);
     addTrait('builderDynamax',first?.dynamaxLevel);
     addTrait('builderScale',first?.scale);
-    addTrait('builderBall',first?.ball,state.icons?.balls?.[first?.ballId]);
     addTrait('builderFriendship',first?.friendship);
     if (Array.isArray(first?.contest)) CONTEST_KEYS.forEach((key,i) => addTrait('contest'+key[0].toUpperCase()+key.slice(1),first.contest[i]));
-    $('preview-game-row').hidden = !first || ![first.alpha,first.gigantamax,first.dynamaxLevel,first.scale,first.ball,first.friendship,first.contest].some(value=>value!==null && value!==undefined && value!=='');
+    $('preview-game-row').hidden = !first || ![first.alpha,first.gigantamax,first.dynamaxLevel,first.scale,first.friendship,first.contest].some(value=>value!==null && value!==undefined && value!=='');
     $('draft-card').hidden = true;
     $('draft-placeholder').hidden = true;
     $('preview-card').hidden = false;

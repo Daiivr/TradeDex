@@ -209,6 +209,22 @@ public sealed record TradeQueueInfo<T>(PokeTradeHub<T> Hub)
         return ClearTrade(details);
     }
 
+    public QueueResultRemove ClearTrade(ulong userID, int uniqueTradeId)
+    {
+        lock (_sync)
+        {
+            // Web cancellation is deliberately pending-only. Most game routines cannot safely
+            // stop once they've dequeued a request. Do not remove the tracking entry in that case.
+            var detail = UsersInQueue.FirstOrDefault(z => z.UserID == userID && z.UniqueTradeID == uniqueTradeId);
+            if (detail is null) return QueueResultRemove.NotInQueue;
+            if (detail.Trade.IsProcessing) return QueueResultRemove.CurrentlyProcessing;
+            if (Hub.Queues.GetQueue(detail.Type).Remove(detail.Trade) <= 0)
+                return QueueResultRemove.CurrentlyProcessing;
+            UsersInQueue.Remove(detail);
+            return QueueResultRemove.Removed;
+        }
+    }
+
     private QueueResultRemove ClearTrade(ICollection<TradeEntry<T>> details)
     {
         if (details.Count == 0)

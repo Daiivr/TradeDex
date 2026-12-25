@@ -4968,4 +4968,124 @@ Be sure after you install the fonts that you reload the program.</value>
   <data name="User.PortalTradeSearching" xml:space="preserve">
     <value>Searching with link code {0:0000 0000}. Bot trainer: {1}.</value>
   </data>
+  <data name="User.PortalAdminRequired" xml:space="preserve">
+    <value>Administrator login required.</value>
+  </data>
+  <data name="User.PortalMethodNotAllowed" xml:space="preserve">
+    <value>This request method is not allowed.</value>
+  </data>
+  <data name="User.PortalInvalidOrigin" xml:space="preserve">
+    <value>This request must come from the TradeDex website.</value>
+  </data>
+  <data name="User.PortalLoginRequired" xml:space="preserve">
+    <value>Please log in with Discord first.</value>
+  </data>
+  <data name="User.PortalOAuthNotConfigured" xml:space="preserve">
+    <value>Discord login is not configured on this server.</value>
+  </data>
+  <data name="User.PortalLoginBusy" xml:space="preserve">
+    <value>Too many login attempts. Please try again shortly.</value>
+  </data>
+  <data name="User.PortalPermissionDenied" xml:space="preserve">
+    <value>You do not have permission to request trades on this bot.</value>
+  </data>
+  <data name="User.PortalRoleUnavailable" xml:space="preserve">
+    <value>Your configured Discord trade role could not be verified. Try again later or contact an administrator.</value>
+  </data>
+  <data name="User.PortalRunnerNotReady" xml:space="preserve">
+    <value>The trade runner is not ready yet.</value>
+  </data>
+  <data name="User.PortalUnsupportedMode" xml:space="preserve">
+    <value>This game mode is not supported by the web portal.</value>
+  </data>
+  <data name="User.PortalQueueUnavailable" xml:space="preserve">
+    <value>The trade queue is closed, full, or no bots are ready.</value>
+  </data>
+  <data name="User.PortalAlreadyQueued" xml:space="preserve">
+    <value>You already have a trade in the queue.</value>
+  </data>
+  <data name="User.PortalTradeBusy" xml:space="preserve">
+    <value>A trade request is already being processed. Please wait.</value>
+  </data>
+  <data name="User.PortalGenerationBusy" xml:space="preserve">
+    <value>The Pokémon generator is busy. Please try again shortly.</value>
+  </data>
+  <data name="User.PortalInvalidRequest" xml:space="preserve">
+    <value>Invalid or oversized trade request.</value>
+  </data>
+  <data name="User.PortalInvalidSet" xml:space="preserve">
+    <value>Provide a valid Pokémon Showdown set or upload a PKHeX file.</value>
+  </data>
+  <data name="User.PortalInvalidSpecies" xml:space="preserve">
+    <value>Unable to read the Pokémon species from the Showdown set.</value>
+  </data>
+  <data name="User.PortalGeneratedMismatch" xml:space="preserve">
+    <value>The generated Pokémon does not match the current game mode.</value>
+  </data>
+  <data name="User.PortalGenerationFailed" xml:space="preserve">
+    <value>The Pokémon could not be prepared. Check the set or file and try again.</value>
+  </data>
+  <data name="User.PortalTradeBlocked" xml:space="preserve">
+    <value>This Pokémon is blocked from trading.</value>
+  </data>
+  <data name="User.PortalIllegalPokemon" xml:space="preserve">
+    <value>PKHeX reports that this Pokémon is not legal.</value>
+  </data>
+  <data name="User.PortalInvalidFileName" xml:space="preserve">
+    <value>The uploaded PKHeX file is missing its name.</value>
+  </data>
+  <data name="User.PortalInvalidFileType" xml:space="preserve">
+    <value>Unsupported file type. Upload a PKHeX .pk, .pb, or .pa file.</value>
+  </data>
+  <data name="User.PortalInvalidFileData" xml:space="preserve">
+    <value>Uploaded file data is invalid.</value>
+  </data>
+  <data name="User.PortalInvalidFileSize" xml:space="preserve">
+    <value>The uploaded PKHeX file size is invalid.</value>
+  </data>
+  <data name="User.PortalUnreadablePokemon" xml:space="preserve">
+    <value>Invalid or unreadable PKHeX file.</value>
+  </data>
+  <data name="User.PortalFileConversionFailed" xml:space="preserve">
+    <value>This PKHeX file cannot be converted to the current game mode.</value>
+  </data>
+  <data name="User.PortalFileModeMismatch" xml:space="preserve">
+    <value>This PKHeX file does not match the current game mode.</value>
+  </data>
+  <data name="User.PortalQueueFull" xml:space="preserve">
+    <value>The trade queue is full.</value>
+  </data>
+  <data name="User.PortalItemBlocked" xml:space="preserve">
+    <value>The Pokémon is holding an item that cannot be traded.</value>
+  </data>
+  <data name="User.PortalQueueFailed" xml:space="preserve">
+    <value>The trade could not be queued.</value>
+  </data>
+  <data name="User.PortalTradeRemoved" xml:space="preserve">
+    <value>Trade cancelled.</value>
+  </data>
+  <data name="User.PortalCancelRequested" xml:space="preserve">
+    <value>This trade is already processing and cannot be safely cancelled right now.</value>
+  </data>
+  <data name="User.PortalTradeNotPending" xml:space="preserve">
+    <value>You do not have a pending web trade.</value>
+  </data>
+  <data name="User.PortalTradeNoLongerAvailable" xml:space="preserve">
+    <value>The trade is no longer in the queue. Please request another trade.</value>
+  </data>
+  <data name="User.PortalCodeInvalid" xml:space="preserve">
+    <value>The trade code must contain exactly eight digits.</value>
+  </data>
+  <data name="User.PortalCodeWeak" xml:space="preserve">
+    <value>Choose a less predictable trade code.</value>
+  </data>
+  <data name="User.PortalCodeSaveFailed" xml:space="preserve">
+    <value>The trade code could not be saved.</value>
+  </data>
+  <data name="User.PortalFileMissing" xml:space="preserve">
+    <value>Trade file not found.</value>
+  </data>
+  <data name="User.PortalTradeDataSaveFailed" xml:space="preserve">
+    <value>The trade finished, but saving its history failed: {0}</value>
+  </data>
 </root>

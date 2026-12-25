@@ -4,6 +4,10 @@ using System.Collections.Generic;
 using System.Text.Json;
 using System.IO;
 using System.Text.Json.Serialization;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading;
+using System.Globalization;
 
 namespace SysBot.Pokemon;
 
@@ -11,14 +15,13 @@ public class TradeCodeStorage
 {
     private const string FileName = "tradecodes.json";
     private const int MaxRecentTradeFiles = 5;
-    private Dictionary<ulong, TradeCodeDetails> _tradeCodeDetails;
+    private readonly string _filePath;
+    private readonly string _mutexName;
 
     public class TradeCodeDetails
     {
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         [JsonConverter(typeof(TradeCodeStringConverter))]
-        public string Code { get; set; }
-#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
+        public string Code { get; set; } = string.Empty;
         public string? OT { get; set; }
         public int TID { get; set; }
         public int SID { get; set; }
@@ -65,226 +68,151 @@ public class TradeCodeStorage
         WriteIndented = true
     };
 
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
-    public TradeCodeStorage()
-#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
+    public TradeCodeStorage(string? filePath = null)
     {
-        LoadFromFile();
+        _filePath = Path.GetFullPath(filePath ?? FileName);
+        var mutexPath = OperatingSystem.IsWindows() ? _filePath.ToUpperInvariant() : _filePath;
+        _mutexName = "TradeDex.TradeCodes." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(mutexPath)));
     }
 
-    public int GetTradeCode(ulong trainerID)
+    // All read-modify-write operations share this lock, including separate processes using the same file.
+    // Never overwrite unreadable data: callers can report an error instead of silently losing history.
+    private TResult WithData<TResult>(Func<Dictionary<ulong, TradeCodeDetails>, TResult> action, bool write = false)
     {
-        LoadFromFile();
-
-        if (_tradeCodeDetails.TryGetValue(trainerID, out var details))
+        using var mutex = new Mutex(false, _mutexName);
+        bool acquired = false;
+        try
         {
-            if (!int.TryParse(NormalizeCode(details.Code), out var code))
-                code = GenerateRandomTradeCode();
+            try { acquired = mutex.WaitOne(TimeSpan.FromSeconds(10)); }
+            catch (AbandonedMutexException) { acquired = true; }
+            if (!acquired) throw new IOException("Trade profile store is busy.");
+            var data = File.Exists(_filePath)
+                ? JsonSerializer.Deserialize<Dictionary<ulong, TradeCodeDetails>>(File.ReadAllText(_filePath), SerializerOptions)
+                    ?? throw new JsonException("Trade profile store is empty or invalid.")
+                : new Dictionary<ulong, TradeCodeDetails>();
 
-            details.Code = code.ToString("D8");
-            details.TradeCount++;
-            SaveToFile();
-            return code;
+            var result = action(data);
+            if (write) SaveAtomically(data);
+            return result;
         }
-        else
+        finally
         {
-            var code = GenerateRandomTradeCode();
-            _tradeCodeDetails[trainerID] = new TradeCodeDetails { Code = code.ToString("D8"), TradeCount = 1 };
-            SaveToFile();
-            return code;
+            if (acquired) mutex.ReleaseMutex();
         }
     }
 
-    public bool SetTradeCode(ulong trainerID, int tradeCode)
+    private void SaveAtomically(Dictionary<ulong, TradeCodeDetails> data)
     {
-        // Convierte el entero a string aquí
-        string tradeCodeStr = tradeCode.ToString("D8"); // Formatea como un número de 8 dígitos
-
-        if (_tradeCodeDetails.ContainsKey(trainerID))
+        var temporary = _filePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
         {
-            return false;
+            using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                JsonSerializer.Serialize(stream, data, SerializerOptions);
+                stream.Flush(flushToDisk: true);
+            }
+            File.Move(temporary, _filePath, overwrite: true);
         }
+        finally
+        {
+            if (File.Exists(temporary)) File.Delete(temporary);
+        }
+    }
 
-        _tradeCodeDetails[trainerID] = new TradeCodeDetails { Code = tradeCodeStr, TradeCount = 1 };
-        SaveToFile();
+    private static TradeCodeDetails GetOrCreate(Dictionary<ulong, TradeCodeDetails> data, ulong id)
+    {
+        if (!data.TryGetValue(id, out var details))
+            data[id] = details = new TradeCodeDetails();
+        return details;
+    }
+
+    private static int EnsureCode(TradeCodeDetails details)
+    {
+        if (!int.TryParse(NormalizeCode(details.Code), out var code))
+            code = GenerateRandomTradeCode();
+        details.Code = code.ToString("D8", CultureInfo.InvariantCulture);
+        return code;
+    }
+
+    // Preserve the historical Discord/Twitch behavior. The web portal uses the non-counting method
+    // and records a completed trade exactly when the notifier reports success.
+    public int GetTradeCode(ulong trainerID) => WithData(data =>
+    {
+        var details = GetOrCreate(data, trainerID);
+        var code = EnsureCode(details);
+        details.TradeCount++;
+        return code;
+    }, write: true);
+
+    public int GetOrCreateTradeCode(ulong trainerID) => WithData(data => EnsureCode(GetOrCreate(data, trainerID)), write: true);
+
+    public bool SetTradeCode(ulong trainerID, int tradeCode) => WithData(data =>
+    {
+        var details = GetOrCreate(data, trainerID);
+        if (!string.IsNullOrWhiteSpace(details.Code)) return false;
+        details.Code = tradeCode.ToString("D8", CultureInfo.InvariantCulture);
         return true;
-    }
+    }, write: true);
 
-    public bool UpdateTradeCode(ulong trainerID, int newTradeCode)
+    public bool UpdateTradeCode(ulong trainerID, int newTradeCode) => WithData(data =>
     {
-        if (!_tradeCodeDetails.ContainsKey(trainerID))
-        {
-            return false;
-        }
-
-        // Convierte el entero a string aquí también
-        string newTradeCodeStr = newTradeCode.ToString("D8"); // Asegura que tenga 8 dígitos
-
-        _tradeCodeDetails[trainerID].Code = newTradeCodeStr;
-        SaveToFile();
+        if (!data.TryGetValue(trainerID, out var details)) return false;
+        details.Code = newTradeCode.ToString("D8", CultureInfo.InvariantCulture);
         return true;
-    }
+    }, write: true);
 
-    private static int GenerateRandomTradeCode()
-    {
-        var settings = new TradeSettings();
-        return settings.GetRandomTradeCode();
-    }
+    private static int GenerateRandomTradeCode() => new TradeSettings().GetRandomTradeCode();
 
     private static string NormalizeCode(string? code)
     {
-        if (string.IsNullOrWhiteSpace(code))
-            return string.Empty;
-
+        if (string.IsNullOrWhiteSpace(code)) return string.Empty;
         var digits = code.Trim();
-        return int.TryParse(digits, out var value) ? value.ToString("D8") : digits;
+        return int.TryParse(digits, out var value) ? value.ToString("D8", CultureInfo.InvariantCulture) : digits;
     }
 
-    private void LoadFromFile()
+    public bool DeleteTradeCode(ulong trainerID) => WithData(data =>
     {
-        if (File.Exists(FileName))
-        {
-            try
-            {
-                string json = File.ReadAllText(FileName);
-                _tradeCodeDetails = JsonSerializer.Deserialize<Dictionary<ulong, TradeCodeDetails>>(json, SerializerOptions)
-                    ?? new Dictionary<ulong, TradeCodeDetails>();
-            }
-            catch (JsonException ex)
-            {
-                LogUtil.LogErrorLocalized(global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.FailedToLoad_E3C336AC67, new object?[] { FileName, ex.Message }), "TradeCodeStorage");
-                _tradeCodeDetails = new Dictionary<ulong, TradeCodeDetails>();
-            }
-        }
-        else
-        {
-            _tradeCodeDetails = new Dictionary<ulong, TradeCodeDetails>();
-        }
-    }
+        if (!data.TryGetValue(trainerID, out var details) || string.IsNullOrWhiteSpace(details.Code)) return false;
+        details.Code = string.Empty;
+        return true;
+    }, write: true);
 
-    public bool DeleteTradeCode(ulong trainerID)
+    public int GetTradeCount(ulong trainerID) => WithData(data => data.TryGetValue(trainerID, out var details) ? details.TradeCount : 0);
+
+    public TradeCodeDetails? GetTradeDetails(ulong trainerID) => WithData(data => data.GetValueOrDefault(trainerID));
+
+    public IReadOnlyDictionary<ulong, TradeCodeDetails> GetAllTradeDetails() => WithData(data => data);
+
+    public void UpdateQuote(ulong trainerID, string? quote) => WithData(data =>
     {
-        LoadFromFile();
+        GetOrCreate(data, trainerID).Quote = string.IsNullOrWhiteSpace(quote) ? null : quote.Trim();
+        return true;
+    }, write: true);
 
-        if (_tradeCodeDetails.Remove(trainerID))
-        {
-            SaveToFile();
-            return true;
-        }
-        return false;
-    }
-
-    private void SaveToFile()
+    public void UpdateTradeDetails(ulong trainerID, string ot, int tid, int sid, string? quote = null, int? language = null, byte? gender = null) => WithData(data =>
     {
-        try
-        {
-            string json = JsonSerializer.Serialize(_tradeCodeDetails, SerializerOptions);
-            File.WriteAllText(FileName, json);
-        }
-        catch (IOException ex)
-        {
-            LogUtil.LogInfoLocalized("TradeCodeStorage", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.ErrorAlGuardarDigosComerciales_FAFC6B5121, new object?[] { ex.Message }));
-        }
-        catch (UnauthorizedAccessException ex)
-        {
-            LogUtil.LogInfoLocalized("TradeCodeStorage", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.AccesoDenegadoAlGuardarDigos_3EE332D702, new object?[] { ex.Message }));
-        }
-        catch (Exception ex)
-        {
-            LogUtil.LogInfoLocalized("TradeCodeStorage", global::SysBot.Pokemon.Localization.AppLocalization.Format(global::SysBot.Pokemon.Localization.UserMessageKeys.SeProdujoUnErrorAl_C825B48E62, new object?[] { ex.Message }));
-        }
-    }
+        var details = GetOrCreate(data, trainerID);
+        details.OT = ot;
+        details.TID = tid;
+        details.SID = sid;
+        if (quote is not null) details.Quote = quote;
+        if (language.HasValue) details.Language = language;
+        if (gender.HasValue) details.Gender = gender;
+        return true;
+    }, write: true);
 
-    public int GetTradeCount(ulong trainerID)
+    public void RecordLastTrade(ulong trainerID, string lastTrade) => WithData(data =>
     {
-        LoadFromFile();
-
-        if (_tradeCodeDetails.TryGetValue(trainerID, out var details))
-        {
-            return details.TradeCount;
-        }
-        return 0;
-    }
-
-    public TradeCodeDetails? GetTradeDetails(ulong trainerID)
-    {
-        LoadFromFile();
-
-        if (_tradeCodeDetails.TryGetValue(trainerID, out var details))
-        {
-            return details;
-        }
-        return null;
-    }
-
-    public IReadOnlyDictionary<ulong, TradeCodeDetails> GetAllTradeDetails()
-    {
-        LoadFromFile();
-        return new Dictionary<ulong, TradeCodeDetails>(_tradeCodeDetails);
-    }
-
-    public void UpdateQuote(ulong trainerID, string? quote)
-    {
-        LoadFromFile();
-
-        if (!_tradeCodeDetails.TryGetValue(trainerID, out var details))
-        {
-            details = new TradeCodeDetails { Code = GenerateRandomTradeCode().ToString("D8") };
-            _tradeCodeDetails[trainerID] = details;
-        }
-
-        details.Quote = string.IsNullOrWhiteSpace(quote) ? null : quote.Trim();
-        SaveToFile();
-    }
-
-    public void UpdateTradeDetails(ulong trainerID, string ot, int tid, int sid, string? quote = null, int? language = null, byte? gender = null)
-    {
-        LoadFromFile();
-
-        if (_tradeCodeDetails.TryGetValue(trainerID, out var details))
-        {
-            details.OT = ot;
-            details.TID = tid;
-            details.SID = sid;
-            if (quote is not null)
-                details.Quote = quote;
-            if (language.HasValue)
-                details.Language = language;
-            if (gender.HasValue)
-                details.Gender = gender;
-            SaveToFile();
-        }
-    }
-
-    public void RecordLastTrade(ulong trainerID, string lastTrade)
-    {
-        LoadFromFile();
-
-        if (!_tradeCodeDetails.TryGetValue(trainerID, out var details))
-        {
-            details = new TradeCodeDetails { Code = GenerateRandomTradeCode().ToString("D8") };
-            _tradeCodeDetails[trainerID] = details;
-        }
-
+        var details = GetOrCreate(data, trainerID);
         details.LastTrade = lastTrade;
         details.LastTradeAt = DateTimeOffset.UtcNow;
-        SaveToFile();
-    }
+        return true;
+    }, write: true);
 
-    public void RecordReceivedTradeFile(ulong trainerID, string fileName, string pokemon, byte[] data)
+    private static void AddReceivedFile(TradeCodeDetails details, string fileName, string pokemon, byte[] data)
     {
-        if (data.Length == 0)
-            return;
-
-        LoadFromFile();
-
-        if (!_tradeCodeDetails.TryGetValue(trainerID, out var details))
-        {
-            details = new TradeCodeDetails { Code = GenerateRandomTradeCode().ToString("D8") };
-            _tradeCodeDetails[trainerID] = details;
-        }
-
-        details.RecentTradeFiles ??= new List<ReceivedTradeFile>();
+        if (data.Length == 0) return;
+        details.RecentTradeFiles ??= new();
         details.RecentTradeFiles.Insert(0, new ReceivedTradeFile
         {
             Id = Guid.NewGuid().ToString("N"),
@@ -293,30 +221,35 @@ public class TradeCodeStorage
             DataBase64 = Convert.ToBase64String(data),
             ReceivedAt = DateTimeOffset.UtcNow
         });
-
         if (details.RecentTradeFiles.Count > MaxRecentTradeFiles)
             details.RecentTradeFiles.RemoveRange(MaxRecentTradeFiles, details.RecentTradeFiles.Count - MaxRecentTradeFiles);
-
-        SaveToFile();
     }
 
-    public IReadOnlyList<ReceivedTradeFile> GetRecentTradeFiles(ulong trainerID)
+    public void RecordReceivedTradeFile(ulong trainerID, string fileName, string pokemon, byte[] data)
     {
-        LoadFromFile();
-
-        if (!_tradeCodeDetails.TryGetValue(trainerID, out var details) || details.RecentTradeFiles == null)
-            return Array.Empty<ReceivedTradeFile>();
-
-        return details.RecentTradeFiles.GetRange(0, Math.Min(MaxRecentTradeFiles, details.RecentTradeFiles.Count));
+        if (data.Length == 0) return;
+        WithData(profiles =>
+        {
+            AddReceivedFile(GetOrCreate(profiles, trainerID), fileName, pokemon, data);
+            return true;
+        }, write: true);
     }
 
-    public ReceivedTradeFile? GetRecentTradeFile(ulong trainerID, string id)
+    public void RecordCompletedWebTrade(ulong trainerID, string sentPokemon, string receivedFileName, string receivedPokemon, byte[] receivedData) => WithData(data =>
     {
-        LoadFromFile();
+        var details = GetOrCreate(data, trainerID);
+        details.TradeCount++;
+        details.LastTrade = sentPokemon;
+        details.LastTradeAt = DateTimeOffset.UtcNow;
+        AddReceivedFile(details, receivedFileName, receivedPokemon, receivedData);
+        return true;
+    }, write: true);
 
-        if (!_tradeCodeDetails.TryGetValue(trainerID, out var details) || details.RecentTradeFiles == null)
-            return null;
+    public IReadOnlyList<ReceivedTradeFile> GetRecentTradeFiles(ulong trainerID) => WithData<IReadOnlyList<ReceivedTradeFile>>(data =>
+        data.TryGetValue(trainerID, out var details) && details.RecentTradeFiles is not null
+            ? details.RecentTradeFiles.GetRange(0, Math.Min(MaxRecentTradeFiles, details.RecentTradeFiles.Count))
+            : Array.Empty<ReceivedTradeFile>());
 
-        return details.RecentTradeFiles.Find(file => string.Equals(file.Id, id, StringComparison.Ordinal));
-    }
+    public ReceivedTradeFile? GetRecentTradeFile(ulong trainerID, string id) => WithData(data =>
+        data.TryGetValue(trainerID, out var details) ? details.RecentTradeFiles?.Find(file => string.Equals(file.Id, id, StringComparison.Ordinal)) : null);
 }

@@ -210,6 +210,9 @@ Usa la siguiente expresión, reemplazando `trade.ejemplo.com` por tu hostname:
     or http.request.uri.path eq "/sv_mode_image.png"
     or http.request.uri.path eq "/plza_mode_image.png"
     or http.request.uri.path eq "/swsh_mode_image.png"
+    or http.request.uri.path eq "/bdsp_mode_image.png"
+    or http.request.uri.path eq "/pla_mode_image.png"
+    or http.request.uri.path eq "/lgpe_mode_image.png"
     or http.request.uri.path eq "/NormalPokeball.svg"
     or http.request.uri.path eq "/Pokeball1SVG.svg"
     or http.request.uri.path eq "/Pokeball2SVG.svg"
@@ -222,7 +225,7 @@ Usa la siguiente expresión, reemplazando `trade.ejemplo.com` por tu hostname:
     or http.request.uri.path eq "/Pokeball9SVG.svg"
     or starts_with(http.request.uri.path, "/api/trade/")
     or http.request.uri.path eq "/api/bot/localization"
-    or http.request.uri.path eq "/api/bot/instances"
+    or http.request.uri.path eq "/api/trade/status"
 ))
 ```
 
@@ -232,7 +235,7 @@ Establece la acción en:
 Block
 ```
 
-Actualmente, el Portal de Intercambios llama a `/api/bot/instances` para mostrar el modo de juego activo. Esa ruta debe estar permitida para que el portal renderice correctamente el modo actual. La ruta puede exponer información básica de las instancias del bot. Para una instalación más estricta, la aplicación debería exponer un endpoint público específico de modo/estado, y el portal debería dejar de consultar `/api/bot/instances`.
+El portal usa `/api/trade/status` para consultar únicamente el modo de juego y la disponibilidad de la cola. Bloquea el endpoint administrativo de instancias en el hostname público.
 
 El hostname público ya no podrá usarse para administrar el bot. Usa el panel de control local:
 
@@ -356,3 +359,10 @@ El dominio debe estar agregado a la misma cuenta de Cloudflare y mostrar estado 
 - [Cloudflare Redirect Rules](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/)
 - [Reglas personalizadas de Cloudflare WAF](https://developers.cloudflare.com/waf/custom-rules/)
 - [Documentación de Discord OAuth2](https://discord.com/developers/docs/topics/oauth2)
+
+
+## Seguridad y fiabilidad del portal
+
+El servidor exige una sesión de Discord válida que coincida con AdminID para peticiones administrativas de red o reenviadas. Las peticiones locales directas sin cabeceras de proxy pueden acceder al panel local. Conserva las cabeceras de Cloudflare y las reglas WAF como protección adicional; no publiques rutas administrativas en el hostname de usuarios.
+
+El portal verifica las listas de bloqueo, los roles y las restricciones configuradas del bot. El estado de intercambios web se conserva durante la ejecución del bot al volver a iniciar sesión. Eliminar el código no elimina los datos del entrenador, el historial ni los archivos. Haz una copia de seguridad de tradecodes.json antes de actualizar.

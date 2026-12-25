@@ -210,6 +210,9 @@ Use the following expression, replacing `trade.example.com` with your hostname:
     or http.request.uri.path eq "/sv_mode_image.png"
     or http.request.uri.path eq "/plza_mode_image.png"
     or http.request.uri.path eq "/swsh_mode_image.png"
+    or http.request.uri.path eq "/bdsp_mode_image.png"
+    or http.request.uri.path eq "/pla_mode_image.png"
+    or http.request.uri.path eq "/lgpe_mode_image.png"
     or http.request.uri.path eq "/NormalPokeball.svg"
     or http.request.uri.path eq "/Pokeball1SVG.svg"
     or http.request.uri.path eq "/Pokeball2SVG.svg"
@@ -222,7 +225,7 @@ Use the following expression, replacing `trade.example.com` with your hostname:
     or http.request.uri.path eq "/Pokeball9SVG.svg"
     or starts_with(http.request.uri.path, "/api/trade/")
     or http.request.uri.path eq "/api/bot/localization"
-    or http.request.uri.path eq "/api/bot/instances"
+    or http.request.uri.path eq "/api/trade/status"
 ))
 ```
 
@@ -232,7 +235,7 @@ Set the action to:
 Block
 ```
 
-The Trade Portal currently calls `/api/bot/instances` to display the active game mode. It must be allowed for the portal to render its current mode reliably. This route may reveal basic bot instance information. For a hardened deployment, the application should expose a dedicated public mode/status endpoint and the portal should stop requesting `/api/bot/instances`.
+The portal now uses `/api/trade/status`, which returns only the game mode and queue availability. Block the administrative instance endpoint on the public hostname.
 
 The public hostname will no longer be usable for admin work. Use the local control panel instead:
 
@@ -356,3 +359,12 @@ The domain must be added to the same Cloudflare account and show an active statu
 - [Cloudflare Redirect Rules](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/)
 - [Cloudflare WAF custom rules](https://developers.cloudflare.com/waf/custom-rules/)
 - [Discord OAuth2 documentation](https://discord.com/developers/docs/topics/oauth2)
+
+
+## Portal security and reliability
+
+The server also checks admin authorization: a direct loopback request with no proxy headers can access the local control panel; network or forwarded requests must have a valid Discord session matching AdminID. Preserve Cloudflare forwarding headers and keep the WAF allowlist as defense in depth. Remote admin access should still have a separate protected hostname. Public OAuth requires the exact configured HTTPS callback; do not remove forwarding headers or forward the admin routes unconditionally.
+
+The public status endpoint does not disclose process paths, bot instance IDs, or connection details. Trade submission checks the bot's banned IDs, Discord user blacklist, configured trade roles and channel-guild membership where these are restricted. When no trade roles or channels are configured to restrict access, verified Discord users can use the portal. Role checks fail closed if the Discord bot cannot verify membership.
+
+The portal now uses account-scoped live trade status so re-login recovers a pending web request on the running bot. It does not persist a live console trade through a bot process restart. Pending web trades can be cancelled; a trade already dequeued for processing cannot safely be cancelled from the portal. Code deletion clears only the code. Profile writes use a per-file lock and atomic replacement. Existing JSON remains supported; back up your tradecodes.json before upgrading any build.

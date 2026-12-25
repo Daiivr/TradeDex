@@ -4968,4 +4968,124 @@ Después de instalar las fuentes, reinicia el programa.</value>
   <data name="User.PortalTradeSearching" xml:space="preserve">
     <value>Buscando con el código de enlace {0:0000 0000}. Entrenador del bot: {1}.</value>
   </data>
+  <data name="User.PortalAdminRequired" xml:space="preserve">
+    <value>Se requiere iniciar sesión como administrador.</value>
+  </data>
+  <data name="User.PortalMethodNotAllowed" xml:space="preserve">
+    <value>Este método de solicitud no está permitido.</value>
+  </data>
+  <data name="User.PortalInvalidOrigin" xml:space="preserve">
+    <value>La solicitud debe proceder del sitio web de TradeDex.</value>
+  </data>
+  <data name="User.PortalLoginRequired" xml:space="preserve">
+    <value>Primero inicia sesión con Discord.</value>
+  </data>
+  <data name="User.PortalOAuthNotConfigured" xml:space="preserve">
+    <value>El inicio de sesión con Discord no está configurado en este servidor.</value>
+  </data>
+  <data name="User.PortalLoginBusy" xml:space="preserve">
+    <value>Demasiados intentos de inicio de sesión. Vuelve a intentarlo en breve.</value>
+  </data>
+  <data name="User.PortalPermissionDenied" xml:space="preserve">
+    <value>No tienes permiso para solicitar intercambios en este bot.</value>
+  </data>
+  <data name="User.PortalRoleUnavailable" xml:space="preserve">
+    <value>No se pudo verificar tu rol de intercambio de Discord. Inténtalo más tarde o contacta con un administrador.</value>
+  </data>
+  <data name="User.PortalRunnerNotReady" xml:space="preserve">
+    <value>El bot de intercambios aún no está listo.</value>
+  </data>
+  <data name="User.PortalUnsupportedMode" xml:space="preserve">
+    <value>El portal web no admite este modo de juego.</value>
+  </data>
+  <data name="User.PortalQueueUnavailable" xml:space="preserve">
+    <value>La cola de intercambios está cerrada, llena o no hay bots disponibles.</value>
+  </data>
+  <data name="User.PortalAlreadyQueued" xml:space="preserve">
+    <value>Ya tienes un intercambio en cola.</value>
+  </data>
+  <data name="User.PortalTradeBusy" xml:space="preserve">
+    <value>Ya se está procesando una solicitud de intercambio. Espera un momento.</value>
+  </data>
+  <data name="User.PortalGenerationBusy" xml:space="preserve">
+    <value>El generador de Pokémon está ocupado. Inténtalo de nuevo en breve.</value>
+  </data>
+  <data name="User.PortalInvalidRequest" xml:space="preserve">
+    <value>Solicitud de intercambio no válida o demasiado grande.</value>
+  </data>
+  <data name="User.PortalInvalidSet" xml:space="preserve">
+    <value>Introduce un set válido de Pokémon Showdown o sube un archivo de PKHeX.</value>
+  </data>
+  <data name="User.PortalInvalidSpecies" xml:space="preserve">
+    <value>No se pudo leer la especie de Pokémon del set de Showdown.</value>
+  </data>
+  <data name="User.PortalGeneratedMismatch" xml:space="preserve">
+    <value>El Pokémon generado no coincide con el modo de juego actual.</value>
+  </data>
+  <data name="User.PortalGenerationFailed" xml:space="preserve">
+    <value>No se pudo preparar el Pokémon. Revisa el set o archivo e inténtalo de nuevo.</value>
+  </data>
+  <data name="User.PortalTradeBlocked" xml:space="preserve">
+    <value>Este Pokémon no se puede intercambiar.</value>
+  </data>
+  <data name="User.PortalIllegalPokemon" xml:space="preserve">
+    <value>PKHeX indica que este Pokémon no es legal.</value>
+  </data>
+  <data name="User.PortalInvalidFileName" xml:space="preserve">
+    <value>El archivo PKHeX subido no tiene nombre.</value>
+  </data>
+  <data name="User.PortalInvalidFileType" xml:space="preserve">
+    <value>Tipo de archivo no admitido. Sube un archivo .pk, .pb o .pa de PKHeX.</value>
+  </data>
+  <data name="User.PortalInvalidFileData" xml:space="preserve">
+    <value>Los datos del archivo subido no son válidos.</value>
+  </data>
+  <data name="User.PortalInvalidFileSize" xml:space="preserve">
+    <value>El tamaño del archivo PKHeX subido no es válido.</value>
+  </data>
+  <data name="User.PortalUnreadablePokemon" xml:space="preserve">
+    <value>Archivo PKHeX no válido o ilegible.</value>
+  </data>
+  <data name="User.PortalFileConversionFailed" xml:space="preserve">
+    <value>No se puede convertir este archivo PKHeX al modo de juego actual.</value>
+  </data>
+  <data name="User.PortalFileModeMismatch" xml:space="preserve">
+    <value>Este archivo PKHeX no coincide con el modo de juego actual.</value>
+  </data>
+  <data name="User.PortalQueueFull" xml:space="preserve">
+    <value>La cola de intercambios está llena.</value>
+  </data>
+  <data name="User.PortalItemBlocked" xml:space="preserve">
+    <value>El Pokémon lleva un objeto que no se puede intercambiar.</value>
+  </data>
+  <data name="User.PortalQueueFailed" xml:space="preserve">
+    <value>No se pudo añadir el intercambio a la cola.</value>
+  </data>
+  <data name="User.PortalTradeRemoved" xml:space="preserve">
+    <value>Intercambio cancelado.</value>
+  </data>
+  <data name="User.PortalCancelRequested" xml:space="preserve">
+    <value>Este intercambio ya se está procesando y no se puede cancelar de forma segura en este momento.</value>
+  </data>
+  <data name="User.PortalTradeNotPending" xml:space="preserve">
+    <value>No tienes un intercambio web pendiente.</value>
+  </data>
+  <data name="User.PortalTradeNoLongerAvailable" xml:space="preserve">
+    <value>El intercambio ya no está en la cola. Solicita otro intercambio.</value>
+  </data>
+  <data name="User.PortalCodeInvalid" xml:space="preserve">
+    <value>El código de intercambio debe contener exactamente ocho dígitos.</value>
+  </data>
+  <data name="User.PortalCodeWeak" xml:space="preserve">
+    <value>Elige un código de intercambio menos predecible.</value>
+  </data>
+  <data name="User.PortalCodeSaveFailed" xml:space="preserve">
+    <value>No se pudo guardar el código de intercambio.</value>
+  </data>
+  <data name="User.PortalFileMissing" xml:space="preserve">
+    <value>No se encontró el archivo de intercambio.</value>
+  </data>
+  <data name="User.PortalTradeDataSaveFailed" xml:space="preserve">
+    <value>El intercambio finalizó, pero no se pudo guardar su historial: {0}</value>
+  </data>
 </root>

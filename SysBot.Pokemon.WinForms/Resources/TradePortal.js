@@ -1,6 +1,13 @@
 const state = {
     authenticated: false,
     polling: null,
+    pollGeneration: 0,
+    authEpoch: 0,
+    queueVersion: 0,
+    queueOpen: false,
+    queueInFlight: false,
+    submitBusy: false,
+    loginPopup: null,
     language: 'English',
     mode: 'SV',
     lastTradeState: null,
@@ -38,18 +45,24 @@ const t = (key, values = {}) => {
 const isSpanish = () => ['Spanish', 'SpanishLatinAmerica', 'es'].includes(state.language);
 
 async function api(path, options = {}) {
-    const response = await fetch(path, {
-        cache: 'no-cache',
-        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-        ...options,
-    });
-
-    const contentType = response.headers.get('content-type') || '';
-    if (!contentType.includes('application/json')) {
-        return { success: false, error: await response.text() };
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), options.timeout || 45000);
+    try {
+        const response = await fetch(path, {
+            cache: 'no-store',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+            ...options,
+            signal: controller.signal,
+        });
+        const contentType = response.headers.get('content-type') || '';
+        const result = contentType.includes('application/json') ? await response.json() : { success: false, error: t('requestFailed') };
+        return { ...result, httpStatus: response.status, success: response.ok ? result.success : false };
+    } catch {
+        return { success: false, networkError: true, error: t('connectionLost') };
+    } finally {
+        clearTimeout(timeout);
     }
-
-    return response.json();
 }
 
 async function initLocalization() {
@@ -81,8 +94,8 @@ async function initLocalization() {
 
 async function initMode() {
     try {
-        const info = await api('/api/bot/instances');
-        const mode = info.instances?.[0]?.mode || info.Instances?.[0]?.Mode || 'SV';
+        const info = await api('/api/trade/status');
+        const mode = info.gameMode || 'SV';
         state.mode = String(mode || 'SV').toUpperCase();
     } catch {
         state.mode = 'SV';
@@ -247,20 +260,82 @@ function setBusy(button, busy) {
     button.textContent = busy ? t('working') : button.dataset.originalText;
 }
 
+function updateSubmitAvailability() {
+    $('submit-button').disabled = !state.authenticated || !state.queueOpen || state.submitBusy;
+}
+
+function clearPrivateUi() {
+    state.authenticated = false;
+    state.authEpoch++;
+    state.queueVersion++;
+    state.queueOpen = false;
+    state.composerOpen = false;
+    state.terminalTypingRun++;
+    state.terminalSignature = '';
+    state.terminalTradeKey = '';
+    state.confettiTradeKey = '';
+    state.profileRefreshTradeKey = '';
+    state.recentFiles = [];
+    $('user-name').textContent = '';
+    $('user-avatar').removeAttribute('src');
+    $('user-avatar').hidden = true;
+    $('control-link').hidden = true;
+    $('user-actions').hidden = true;
+    $('download-widget').hidden = true;
+    $('login-panel').hidden = false;
+    $('trade-panel').hidden = true;
+    $('trade-terminal').hidden = true;
+    $('active-trade').hidden = true;
+    $('empty-trade').hidden = false;
+    $('cancel-button').hidden = true;
+    $('request-title').textContent = t('requestTitle');
+    $('terminal-list').replaceChildren();
+    $('terminal-code').textContent = '';
+    $('terminal-pokemon').textContent = '';
+    $('trade-code').textContent = '';
+    $('trade-pokemon').textContent = '';
+    $('trade-pokemon-image').removeAttribute('src');
+    $('trade-pokemon-image').hidden = true;
+    $('trade-message').textContent = '';
+    $('trade-position').textContent = '';
+    $('showdown-set').value = '';
+    $('ignore-autoot').checked = false;
+    clearPkmFile();
+    $('profile-code').textContent = '-';
+    $('profile-code').disabled = true;
+    $('trade-code-input').value = '';
+    $('profile-count').textContent = '-';
+    $('profile-last').textContent = '-';
+    setTrainerProfile({});
+    renderRecentFiles([]);
+    toggleDownloads(false);
+    toggleCodePopover(false);
+    toggleTrainerPopover(false);
+    $('session-state').textContent = t('guest');
+    updateSubmitAvailability();
+}
+
+function expireSession() {
+    stopPolling();
+    clearPrivateUi();
+    showToast(t('sessionExpired'), { type: 'error' });
+    startPolling();
+}
+
 async function initAuth() {
+    stopPolling();
+    clearPrivateUi();
+    const epoch = state.authEpoch;
     const me = await api('/api/trade/auth/me');
+    if (epoch !== state.authEpoch) return;
     state.authenticated = Boolean(me.authenticated);
 
     $('control-link').hidden = !me.isAdmin;
     $('login-panel').hidden = state.authenticated;
     $('trade-panel').hidden = !state.authenticated;
-    $('trade-terminal').hidden = true;
     $('user-actions').hidden = !state.authenticated;
     $('download-widget').hidden = !state.authenticated;
-    toggleDownloads(false);
-    toggleCodePopover(false);
-    $('session-state').textContent = state.authenticated ? t('loggedIn') : t('guest');
-
+    $('session-state').textContent = me.networkError ? t('connectionLost') : state.authenticated ? t('loggedIn') : t('guest');
     if (state.authenticated) {
         $('user-name').textContent = me.user.username;
         if (me.user.avatar) {
@@ -268,55 +343,57 @@ async function initAuth() {
             $('user-avatar').hidden = false;
         }
         await Promise.all([refreshProfile(), refreshRecentFiles()]);
-        startPolling();
     } else {
-        state.recentFiles = [];
-        renderRecentFiles([]);
         const config = await api('/api/trade/auth/config');
-        if (!config.discordConfigured) {
-            $('login-help').textContent = t('loginUnconfigured');
-            $('login-button').disabled = true;
-        }
+        if (epoch !== state.authEpoch) return;
+        $('login-button').disabled = !config.networkError && config.discordConfigured === false;
+        $('login-help').textContent = config.discordConfigured === false ? t('loginUnconfigured') : '';
     }
+    if (epoch === state.authEpoch) startPolling();
 }
 
 async function login() {
     const button = $('login-button');
     setBusy(button, true);
     try {
-        const result = await api('/api/trade/auth/login');
+        const result = await api('/api/trade/auth/login', { method: 'POST', body: '{}' });
         if (!result.success) {
             showToast(result.error || t('loginCouldNotStart'));
             return;
         }
 
         const popup = window.open(result.url, 'tradedex-discord-login', 'width=520,height=760');
-        if (!popup) {
-            window.location.href = result.url;
-        }
+        state.loginPopup = popup;
+        if (!popup) window.location.href = result.url;
     } finally {
         setBusy(button, false);
     }
 }
 
 async function logout() {
-    await api('/api/trade/auth/logout');
+    const result = await api('/api/trade/auth/logout', { method: 'POST', body: '{}' });
+    if (!result.success) {
+        showToast(result.error || t('requestFailed'), { type: 'error' });
+        return; // Don't imply the server invalidated a session when it did not.
+    }
     stopPolling();
-    state.authenticated = false;
-    await initAuth();
-    renderQueue({ success: true, queueOpen: false, activeTrade: null });
+    clearPrivateUi();
+    startPolling();
 }
 
 async function refreshProfile() {
+    if (!state.authenticated) return;
+    const epoch = state.authEpoch;
     const profile = await api('/api/trade/profile');
+    if (epoch !== state.authEpoch || !state.authenticated) return;
+    if (profile.httpStatus === 401) return expireSession();
     if (!profile.success) {
         showToast(profile.error || t('profileLoadFailed'));
         return;
     }
-
     const code = formatCode(profile.tradeCode);
     $('profile-code').textContent = code || '-';
-    $('profile-code').disabled = !state.authenticated;
+    $('profile-code').disabled = false;
     $('profile-code').classList.toggle('is-empty', !code);
     $('trade-code-input').value = code;
     $('profile-count').textContent = profile.tradeCount ?? 0;
@@ -325,16 +402,13 @@ async function refreshProfile() {
 }
 
 async function refreshRecentFiles() {
-    if (!state.authenticated) {
-        state.recentFiles = [];
-        renderRecentFiles([]);
-        return;
-    }
-
+    if (!state.authenticated) return;
+    const epoch = state.authEpoch;
     const result = await api('/api/trade/files');
-    state.recentFiles = result.success && Array.isArray(result.files)
-        ? result.files.slice(0, 5)
-        : [];
+    if (epoch !== state.authEpoch || !state.authenticated) return;
+    if (result.httpStatus === 401) return expireSession();
+    if (!result.success) return;
+    state.recentFiles = Array.isArray(result.files) ? result.files.slice(0, 5) : [];
     renderRecentFiles(state.recentFiles);
 }
 
@@ -418,6 +492,7 @@ async function saveTradeCode() {
     }
 
     const button = $('save-code-button');
+    const epoch = state.authEpoch;
     setBusy(button, true);
     try {
         const result = await api('/api/trade/code', {
@@ -425,6 +500,8 @@ async function saveTradeCode() {
             body: JSON.stringify({ tradeCode: digits }),
         });
 
+        if (epoch !== state.authEpoch) return;
+        if (result.httpStatus === 401) return expireSession();
         if (!result.success) {
             showToast(result.error || t('tradeCodeSaveFailed'));
             return;
@@ -439,9 +516,12 @@ async function saveTradeCode() {
 
 async function deleteTradeCode() {
     const button = $('delete-code-button');
+    const epoch = state.authEpoch;
     setBusy(button, true);
     try {
         const result = await api('/api/trade/code/delete', { method: 'POST', body: '{}' });
+        if (epoch !== state.authEpoch) return;
+        if (result.httpStatus === 401) return expireSession();
         if (!result.success) {
             showToast(result.error || t('tradeCodeDeleteFailed'));
             return;
@@ -457,6 +537,7 @@ async function deleteTradeCode() {
 
 async function submitTrade(event) {
     event.preventDefault();
+    if (!state.authenticated || !state.queueOpen || state.submitBusy) return;
 
     const showdownSet = $('showdown-set').value.trim();
     if (!showdownSet && !state.pkmFile) {
@@ -466,6 +547,9 @@ async function submitTrade(event) {
     }
 
     const button = $('submit-button');
+    const epoch = state.authEpoch;
+    state.queueVersion++;
+    state.submitBusy = true;
     setBusy(button, true);
     try {
         const result = await api('/api/trade/submit', {
@@ -479,6 +563,9 @@ async function submitTrade(event) {
             }),
         });
 
+        if (epoch !== state.authEpoch) return;
+        state.queueVersion++;
+        if (result.httpStatus === 401) return expireSession();
         if (!result.success) {
             showApiError(result, 'tradeQueueFailed');
             return;
@@ -489,7 +576,10 @@ async function submitTrade(event) {
         renderQueue(result);
         await refreshProfile();
     } finally {
+        state.submitBusy = false;
         setBusy(button, false);
+        updateSubmitAvailability();
+        void pollQueue();
     }
 }
 
@@ -534,29 +624,61 @@ function clearPkmFile() {
 }
 
 async function cancelTrade() {
-    const result = await api('/api/trade/cancel', { method: 'POST', body: '{}' });
-    if (!result.success) {
-        showToast(result.error || t('cancelFailed'));
-        return;
+    const epoch = state.authEpoch;
+    state.queueVersion++;
+    const button = $('cancel-button');
+    button.disabled = true;
+    try {
+        const result = await api('/api/trade/cancel', { method: 'POST', body: '{}' });
+        if (epoch !== state.authEpoch) return;
+        state.queueVersion++;
+        if (result.httpStatus === 401) return expireSession();
+        if (!result.success) {
+            showToast(result.error || t('cancelFailed'));
+            return;
+        }
+        showToast(result.pending ? t('cancelRequested') : result.message || t('tradeCancelled'));
+    } finally {
+        button.disabled = false;
+        void pollQueue();
     }
-
-    showToast(result.message || t('tradeCancelled'));
-    await pollQueue();
 }
 
 async function pollQueue() {
-    if (!state.authenticated) return;
-    const result = await api('/api/trade/queue');
-    renderQueue(result);
-    await maybeRefreshProfileAfterCompletedTrade(result.activeTrade);
+    if (state.queueInFlight) return;
+    state.queueInFlight = true;
+    const epoch = state.authEpoch;
+    const version = state.queueVersion;
+    try {
+        const result = await api(state.authenticated ? '/api/trade/queue' : '/api/trade/status', { timeout: 12000 });
+        if (epoch !== state.authEpoch || version !== state.queueVersion) return;
+        if (result.httpStatus === 401 && state.authenticated) return expireSession();
+        if (state.authenticated) {
+            renderQueue(result);
+            if (result.success) await maybeRefreshProfileAfterCompletedTrade(result.activeTrade);
+        } else {
+            state.queueOpen = Boolean(result.success && result.queueOpen);
+            $('queue-state').textContent = result.networkError ? t('connectionLost') :
+                !result.success || result.ready === false ? t('unavailable') : result.queueOpen ? t('open') : t('closed');
+            updateSubmitAvailability();
+        }
+    } finally {
+        state.queueInFlight = false;
+    }
 }
 
 function renderQueue(result) {
     if (!result.success) {
-        $('queue-state').textContent = t('unavailable');
+        state.queueOpen = false;
+        $('queue-state').textContent = result.networkError ? t('connectionLost') : t('unavailable');
+        $('trade-message').textContent = result.networkError ? t('connectionLost') : t('unavailable');
+        $('trade-message').hidden = false;
+        updateSubmitAvailability();
         return;
     }
 
+    state.queueOpen = Boolean(result.queueOpen);
+    updateSubmitAvailability();
     $('queue-state').textContent = result.queueOpen ? t('open') : t('closed');
     const trade = result.activeTrade;
     renderPrimaryTradePanel(trade);
@@ -1191,20 +1313,28 @@ function delay(ms) {
 
 function startPolling() {
     stopPolling();
-    pollQueue();
-    state.polling = setInterval(pollQueue, 5000);
+    const generation = state.pollGeneration;
+    const tick = async () => {
+        if (generation !== state.pollGeneration) return;
+        await pollQueue();
+        if (generation === state.pollGeneration) state.polling = setTimeout(tick, document.hidden ? 12000 : 5000);
+    };
+    void tick();
 }
 
 function stopPolling() {
-    if (state.polling) {
-        clearInterval(state.polling);
-        state.polling = null;
-    }
+    state.pollGeneration++;
+    if (state.polling) clearTimeout(state.polling);
+    state.polling = null;
 }
 
 function startActivityPolling() {
-    pollActivity();
-    state.activityPolling = setInterval(pollActivity, 4000);
+    if (state.activityPolling) clearTimeout(state.activityPolling);
+    const tick = async () => {
+        await pollActivity();
+        state.activityPolling = setTimeout(tick, document.hidden ? 15000 : 4000);
+    };
+    void tick();
 }
 
 async function pollActivity() {
@@ -1360,10 +1490,11 @@ function placePopover(popover, row) {
 }
 
 window.addEventListener('message', async (event) => {
-    if (event.origin !== window.location.origin || event.data?.type !== 'tradedex-auth') {
+    if (event.origin !== window.location.origin || event.source !== state.loginPopup || event.data?.type !== 'tradedex-auth') {
         return;
     }
 
+    state.loginPopup = null;
     if (event.data.success) {
         showToast(t('discordLoginComplete'));
         await initAuth();
@@ -1376,7 +1507,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Localization, mode, and auth are independent -- run them concurrently
     // instead of chaining awaits, so a logged-in user's session resolves
     // (and the login panel never flashes) as soon as possible.
-    const localizationPromise = initLocalization();
+    await initLocalization();
     const modePromise = initMode();
     const authPromise = initAuth();
     startActivityPolling();
@@ -1448,9 +1579,5 @@ document.addEventListener('DOMContentLoaded', async () => {
         event.stopPropagation();
         clearPkmFile();
     });
-    await Promise.all([localizationPromise, modePromise, authPromise]);
-    // initLocalization()'s i18n sweep and initAuth()'s session-state update
-    // race each other; re-apply the session label last so it can't get
-    // stuck on the static "Checking" fallback either way.
-    $('session-state').textContent = state.authenticated ? t('loggedIn') : t('guest');
+    await Promise.all([modePromise, authPromise]);
 });

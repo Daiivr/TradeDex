@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -412,5 +412,20 @@ Timid Nature
   </data>
   <data name="working" xml:space="preserve">
     <value>Working...</value>
+  </data>
+  <data name="connectionLost" xml:space="preserve">
+    <value>Connection lost — trying to reconnect…</value>
+  </data>
+  <data name="sessionExpired" xml:space="preserve">
+    <value>Your session expired. Log in again to resume your trade.</value>
+  </data>
+  <data name="requestFailed" xml:space="preserve">
+    <value>The request could not be completed. Try again.</value>
+  </data>
+  <data name="cancelRequested" xml:space="preserve">
+    <value>This trade is already processing and cannot be safely cancelled right now.</value>
+  </data>
+  <data name="checkingConnection" xml:space="preserve">
+    <value>Checking connection…</value>
   </data>
 </root>

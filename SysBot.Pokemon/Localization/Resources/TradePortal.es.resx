@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -412,5 +412,20 @@ Timid Nature
   </data>
   <data name="working" xml:space="preserve">
     <value>Procesando...</value>
+  </data>
+  <data name="connectionLost" xml:space="preserve">
+    <value>Conexión perdida. Intentando reconectar…</value>
+  </data>
+  <data name="sessionExpired" xml:space="preserve">
+    <value>Tu sesión caducó. Vuelve a iniciar sesión para continuar con tu intercambio.</value>
+  </data>
+  <data name="requestFailed" xml:space="preserve">
+    <value>No se pudo completar la solicitud. Inténtalo de nuevo.</value>
+  </data>
+  <data name="cancelRequested" xml:space="preserve">
+    <value>Este intercambio ya se está procesando y no se puede cancelar de forma segura en este momento.</value>
+  </data>
+  <data name="checkingConnection" xml:space="preserve">
+    <value>Comprobando la conexión…</value>
   </data>
 </root>

@@ -32,6 +32,42 @@ public static class SysCordSettings
     public static DiscordManager Manager { get; internal set; } = default!;
 
     public static DiscordSettings Settings => Manager.Config;
+
+    private static DiscordSocketClient? _portalClient;
+    internal static void RegisterPortalClient(DiscordSocketClient client) => Volatile.Write(ref _portalClient, client);
+    internal static void UnregisterPortalClient(DiscordSocketClient client) => Interlocked.CompareExchange(ref _portalClient, null, client);
+
+    /// <summary>Resolve trade-role membership using the bot's own guilds, not browser-supplied roles.</summary>
+    public static async Task<bool> HasPortalTradeRoleAsync(ulong userId, DiscordSettings config)
+    {
+        if (config.UserBlacklist.Contains(userId)) return false;
+        if (config.AllowGlobalSudo && config.GlobalSudoList.Contains(userId)) return true;
+        var unrestrictedRole = config.RoleCanTrade.List.Count == 0 && config.RoleCanTrade.AllowIfEmpty;
+        if (unrestrictedRole && config.ChannelWhitelist.List.Count == 0 && config.ChannelWhitelist.AllowIfEmpty) return true;
+
+        var client = Volatile.Read(ref _portalClient);
+        if (client is null || client.ConnectionState != ConnectionState.Connected) return false;
+        // When roles are configured, membership must be verified against the configured bot.
+        foreach (var guild in client.Guilds)
+        {
+            if (config.ServerBlacklist.Contains(guild.Id)) continue;
+            if (config.ChannelWhitelist.List.Count > 0 && !guild.TextChannels.Any(channel => config.ChannelWhitelist.Contains(channel.Id)))
+                continue;
+            if (config.ChannelWhitelist.List.Count == 0 && !config.ChannelWhitelist.AllowIfEmpty)
+                continue;
+            try
+            {
+                var user = await client.Rest.GetGuildUserAsync(guild.Id, userId).ConfigureAwait(false);
+                if (user is null) continue;
+                var roles = user.RoleIds.Select(id => guild.GetRole(id)).Where(role => role is not null);
+                if (unrestrictedRole || roles.Any(role => config.RoleSudo.Contains(role!.Name) || config.RoleCanTrade.Contains(role.Name)))
+                    return true;
+            }
+            catch (HttpException ex) when (ex.HttpCode == System.Net.HttpStatusCode.NotFound || ex.HttpCode == System.Net.HttpStatusCode.Forbidden) { }
+            catch (Exception) { return false; }
+        }
+        return false;
+    }
 }
 
 public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
@@ -161,6 +197,8 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
             UseInteractionSnowflakeDate = false,
             //MessageCacheSize = 50,
         });
+
+        SysCordSettings.RegisterPortalClient(_client);
 
         // ===== DM Relay Setup =====
         ulong forwardTargetId = 0;
@@ -566,6 +604,7 @@ public sealed partial class SysCord<T> : IDisposable where T : PKM, new()
         // Unsubscribe Discord client events to break references back to this SysCord
         if (_client != null)
         {
+            SysCordSettings.UnregisterPortalClient(_client);
             _client.Log -= Log;
             _client.PresenceUpdated -= Client_PresenceUpdated;
             _client.Disconnected -= Client_Disconnected;

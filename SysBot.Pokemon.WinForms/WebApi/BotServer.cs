@@ -14,6 +14,7 @@ using System.Windows.Forms;
 using System.Drawing;
 using SysBot.Base;
 using SysBot.Pokemon.Localization;
+using SysBot.Pokemon.Helpers;
 using SysBot.Pokemon.WinForms.WebApi.Models;
 using static SysBot.Pokemon.WinForms.WebApi.RestartManager;
 
@@ -261,11 +262,16 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         try
         {
             var request = context.Request;
-            SetCorsHeaders(request, response);
+            // Same-origin API calls require no permissive CORS headers.
+            response.Headers["X-Content-Type-Options"] = "nosniff";
+            response.Headers["X-Frame-Options"] = "DENY";
+            response.Headers["Referrer-Policy"] = "no-referrer";
+            if (request.Url?.LocalPath.StartsWith("/api/", StringComparison.OrdinalIgnoreCase) == true)
+                response.Headers["Cache-Control"] = "no-store";
 
             if (request.HttpMethod == "OPTIONS")
             {
-                await SendResponseAsync(response, 200, "");
+                await SendResponseAsync(response, 403, "");
                 return;
             }
 
@@ -293,19 +299,35 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         }
     }
 
-    private static void SetCorsHeaders(HttpListenerRequest request, HttpListenerResponse response)
-    {
-        var origin = request.Headers["Origin"] ?? "http://localhost";
-        if (IsAllowedOrigin(origin))
-        {
-            response.Headers.Add("Access-Control-Allow-Origin", origin);
-            response.Headers.Add("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-            response.Headers.Add("Access-Control-Allow-Headers", "Content-Type");
-        }
-    }
+    private static bool IsDirectLocalAdminRequest(HttpListenerRequest request) =>
+        WebPortalPolicy.IsDirectLocalRequest(request.RemoteEndPoint?.Address, request.Url,
+            [request.Headers["Forwarded"], request.Headers["X-Forwarded-For"], request.Headers["X-Forwarded-Host"],
+             request.Headers["X-Forwarded-Proto"], request.Headers["X-Real-IP"], request.Headers["CF-Connecting-IP"],
+             request.Headers["CF-Ray"], request.Headers["CF-Visitor"], request.Headers["Via"]]);
+
     private async Task<(int statusCode, object? content, string contentType)> ProcessRequestAsync(HttpListenerRequest request, HttpListenerResponse response)
     {
         var path = request.Url?.LocalPath ?? "";
+
+        var directLocal = IsDirectLocalAdminRequest(request);
+        if (WebPortalPolicy.IsAdminRoute(path))
+        {
+            // Preserve direct local control, but a tunnel or LAN client must authenticate as AdminID.
+            if (!directLocal && (!TryGetTradeSession(request, out var admin) || !IsTradeWebAdmin(admin.DiscordId)))
+                return (403, PortalError("admin_required", UserMessageKeys.PortalAdminRequired), "application/json");
+            if (request.HttpMethod != "POST" && !(request.HttpMethod == "GET" && WebPortalPolicy.IsReadOnlyAdminRoute(path)))
+                return (405, PortalError("method_not_allowed", UserMessageKeys.PortalMethodNotAllowed), "application/json");
+        }
+
+        if (request.HttpMethod == "POST" && !WebPortalPolicy.IsSameOrigin(request.Headers["Origin"], request.Url,
+                Main.Config?.Hub.WebServer.DiscordOAuthRedirectUri, directLocal))
+            return (403, PortalError("invalid_origin", UserMessageKeys.PortalInvalidOrigin), "application/json");
+
+        if (path.StartsWith("/api/trade/", StringComparison.Ordinal) &&
+            (path is "/api/trade/profile" or "/api/trade/files" or "/api/trade/queue" or "/api/trade/code" or "/api/trade/code/delete" or "/api/trade/submit" or "/api/trade/cancel"
+             || path.StartsWith("/api/trade/files/", StringComparison.Ordinal)) &&
+            !TryGetTradeSession(request, out _))
+            return (401, PortalError("login_required", UserMessageKeys.PortalLoginRequired), "application/json");
 
         return path switch
         {
@@ -316,11 +338,12 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             "/TradePortal.css" => (200, LoadEmbeddedResource("TradePortal.css"), "text/css"),
             "/TradePortal.js" => (200, LocalizedTradePortalScript.Value, "text/javascript"),
             "/api/bot/localization" => (200, GetLocalizationInfo(), "application/json"),
+            "/api/trade/status" => (200, GetPublicTradeStatus(), "application/json"),
             "/api/trade/auth/config" => (200, GetTradeAuthConfig(request), "application/json"),
-            "/api/trade/auth/login" => (200, StartDiscordLogin(request, response), "application/json"),
+            var p when p == "/api/trade/auth/login" && request.HttpMethod == "POST" => (200, StartDiscordLogin(request, response), "application/json"),
             "/api/trade/auth/callback" => (200, await CompleteDiscordLogin(request, response), "text/html"),
             "/api/trade/auth/me" => (200, GetCurrentTradeUser(request), "application/json"),
-            "/api/trade/auth/logout" => (200, LogoutTradeUser(response), "application/json"),
+            var p when p == "/api/trade/auth/logout" && request.HttpMethod == "POST" => (200, LogoutTradeUser(request, response), "application/json"),
             "/api/trade/profile" => (200, GetTradeProfile(request), "application/json"),
             "/api/trade/activity" => (200, GetRecentTradeActivity(), "application/json"),
             "/api/trade/files" => (200, GetRecentTradeFiles(request), "application/json"),
@@ -385,7 +408,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         {
             response.StatusCode = statusCode;
             response.ContentType = contentType;
-            response.Headers.Add("Cache-Control", "no-cache");
+            if (string.IsNullOrEmpty(response.Headers["Cache-Control"])) response.Headers["Cache-Control"] = "no-cache";
 
             var buffer = Encoding.UTF8.GetBytes(content ?? "");
             response.ContentLength64 = buffer.Length;
@@ -1801,30 +1824,6 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
         // Master is the instance hosting the web server on the configured control panel port
         var configuredPort = Main.Config?.Hub?.WebServer?.ControlPanelPort ?? 8080;
         return _port == configuredPort;
-    }
-
-
-    private static bool IsAllowedOrigin(string origin)
-    {
-        // Define allowed origins - adjust based on your security requirements
-        var allowedOrigins = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            "http://localhost",
-            "https://localhost",
-            "http://127.0.0.1",
-            "https://127.0.0.1"
-        };
-
-        // Allow localhost with any port
-        if (Uri.TryCreate(origin, UriKind.Absolute, out var uri))
-        {
-            if (uri.Host == "localhost" || uri.Host == "127.0.0.1")
-            {
-                return true;
-            }
-        }
-
-        return allowedOrigins.Contains(origin);
     }
 
 

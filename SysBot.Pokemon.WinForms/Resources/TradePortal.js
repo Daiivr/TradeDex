@@ -14,6 +14,12 @@ const state = {
     previewTimer: null,
     history: [],
     historyView: false,
+    tradeType: 'specific',
+    tradeTypes: null,
+    tradeTypesSignature: '',
+    builderActive: false,
+    builderCatalog: null,
+    builderCatalogPromise: null,
     loginPopup: null,
     language: 'English',
     mode: 'SV',
@@ -95,6 +101,7 @@ async function initLocalization() {
         node.setAttribute('aria-label', label);
         node.setAttribute('data-tooltip', label);
     });
+    document.querySelectorAll('[data-builder-move-label]').forEach(node => { node.textContent = t('builderMove', { number: node.dataset.builderMoveLabel }); });
     document.title = t('pageTitle');
     renderSiteGuide();
 }
@@ -104,6 +111,7 @@ async function initMode() {
         const info = await api('/api/trade/status');
         const mode = info.gameMode || 'SV';
         state.mode = String(mode || 'SV').toUpperCase();
+        applyTradeCapabilities(info.tradeTypes);
     } catch {
         state.mode = 'SV';
     }
@@ -125,15 +133,9 @@ async function initMode() {
 }
 
 function modeLabel(mode) {
-    return {
-        SV: 'Scarlet / Violet',
-        PLZA: 'Legends Z-A',
-        SWSH: 'Sword / Shield',
-        BDSP: 'Brilliant Diamond / Shining Pearl',
-        LA: 'Legends Arceus',
-        PLA: 'Legends Arceus',
-        LGPE: "Let's Go",
-    }[mode] || mode || 'Trade';
+    const labels = { SV: 'modeSV', PLZA: 'modePLZA', SWSH: 'modeSWSH', BDSP: 'modeBDSP',
+        LA: 'modeLA', PLA: 'modeLA', LGPE: 'modeLGPE' };
+    return labels[mode] ? t(labels[mode]) : mode || t('modeUnknown');
 }
 
 function showToast(message, options = {}) {
@@ -270,7 +272,8 @@ function setBusy(button, busy) {
 
 function updateSubmitAvailability() {
     const validPreview = Boolean(state.previewToken && Date.now() < state.previewExpires);
-    $('submit-button').disabled = !state.authenticated || !state.queueOpen || state.submitBusy || state.previewBusy || !validPreview;
+    const eligible = !state.tradeTypes || state.tradeTypes.some(option => option.id === state.tradeType && option.available);
+    $('submit-button').disabled = !state.authenticated || !state.queueOpen || !eligible || state.submitBusy || state.previewBusy || !validPreview;
     $('preview-button').disabled = !state.authenticated || state.submitBusy || state.previewBusy;
 }
 
@@ -280,6 +283,9 @@ function clearPrivateUi() {
     state.queueVersion++;
     state.queueOpen = false;
     state.composerOpen = false;
+    state.tradeType = 'specific';
+    state.builderActive = false;
+    clearBuilderInputs();
     state.terminalTypingRun++;
     state.terminalSignature = '';
     state.terminalTradeKey = '';
@@ -317,6 +323,8 @@ function clearPrivateUi() {
     $('trade-position').textContent = '';
     $('showdown-set').value = '';
     $('ignore-autoot').checked = false;
+    $('trade-type').value = state.tradeType;
+    renderTradeTypeLayout();
     clearPkmFile();
     $('profile-code').textContent = '-';
     $('profile-code').disabled = true;
@@ -449,7 +457,7 @@ function renderRecentFiles(files) {
         copy.className = 'download-copy';
 
         const name = document.createElement('strong');
-        name.textContent = cleanPokemonName(file.pokemon) || cleanPokemonName(file.fileName) || 'Pokemon';
+        name.textContent = cleanPokemonName(file.pokemon) || cleanPokemonName(file.fileName) || t('pokemonLabel');
 
         const details = document.createElement('span');
         const when = file.receivedAt ? new Date(file.receivedAt) : null;
@@ -573,6 +581,175 @@ async function deleteTradeCode() {
     }
 }
 
+const tradeTypeLabel = id => ({
+    specific: 'tradeTypeSpecific', mystery: 'tradeTypeMystery', mysteryEgg: 'tradeTypeMysteryEgg',
+    clone: 'tradeTypeClone', fixOt: 'tradeTypeFixOt', batch: 'tradeTypeBatch'
+}[id] || 'tradeTypeSpecific');
+
+function applyTradeCapabilities(options) {
+    if (!Array.isArray(options)) return;
+    const signature = JSON.stringify(options);
+    if (signature === state.tradeTypesSignature) return;
+    state.tradeTypesSignature = signature;
+    state.tradeTypes = options;
+    const select = $('trade-type');
+    const before = state.tradeType;
+    if (!options.some(option => option.id === before))
+        state.tradeType = options.find(option => option.available)?.id || options[0]?.id || 'specific';
+    select.replaceChildren(...options.map(option => {
+        const node = document.createElement('option');
+        node.value = option.id;
+        node.textContent = t(tradeTypeLabel(option.id)) + (option.available ? '' : ' · ' + t('tradeTypeUnavailable'));
+        return node;
+    }));
+    select.value = state.tradeType;
+    if (state.tradeType !== before) invalidatePreview();
+    renderTradeTypeLayout();
+    updateSubmitAvailability();
+}
+
+function renderTradeTypeLayout() {
+    const kind = state.tradeType;
+    const specific = kind === 'specific', batch = kind === 'batch';
+    const needsSet = specific || batch;
+    $('builder-tabs').hidden = !specific;
+    $('builder-panel').hidden = !specific || !state.builderActive;
+    $('builder-level').disabled = !specific || !state.builderActive;
+    $('showdown-field').hidden = !needsSet || (specific && state.builderActive);
+    $('pkm-upload-field').hidden = !specific || state.builderActive;
+    $('ignore-autoot-field').hidden = !needsSet;
+    $('builder-tab').setAttribute('aria-pressed', String(state.builderActive && specific));
+    $('advanced-tab').setAttribute('aria-pressed', String(!state.builderActive || !specific));
+    const max = state.tradeTypes?.find(option => option.id === 'batch')?.maxBatch || 4;
+    const help = { specific:'specificHelp', mystery:'mysteryHelp', mysteryEgg:'mysteryEggHelp',
+        clone:'cloneHelp', fixOt:'fixOtHelp', batch:'batchHelp' }[kind] || 'specificHelp';
+    $('trade-type-help').textContent = t(help, { max });
+    $('showdown-set').placeholder = t(batch ? 'batchPlaceholder' : 'showdownPlaceholder');
+}
+
+function changeTradeType() {
+    const selected = $('trade-type').value;
+    state.tradeType = selected || 'specific';
+    if (state.tradeType !== 'specific') {
+        state.builderActive = false;
+        clearPkmFile();
+    }
+    invalidatePreview();
+    renderTradeTypeLayout();
+}
+
+function setBuilderActive(active) {
+    if (state.tradeType !== 'specific') return;
+    state.builderActive = active;
+    if (active) {
+        clearPkmFile();
+        void loadBuilderCatalog();
+    }
+    invalidatePreview();
+    renderTradeTypeLayout();
+}
+
+function clearBuilderInputs() {
+    for (const id of ['pokemon', 'level', 'nature', 'ability', 'item', 'move-1', 'move-2', 'move-3', 'move-4'])
+        $('builder-' + id).value = '';
+    $('builder-shiny').checked = false;
+    $('builder-alpha').checked = false;
+}
+
+function populateDatalist(id, choices) {
+    const list = $(id);
+    const fragment = document.createDocumentFragment();
+    for (const choice of choices || []) {
+        const option = document.createElement('option');
+        option.value = choice.label;
+        if (choice.label !== choice.value) option.label = choice.value;
+        fragment.append(option);
+    }
+    list.replaceChildren(fragment);
+}
+
+async function loadBuilderCatalog() {
+    if (state.builderCatalog?.gameMode === state.mode) return state.builderCatalog;
+    if (state.builderCatalogPromise) return state.builderCatalogPromise;
+    $('builder-status').textContent = t('builderLoading');
+    state.builderCatalogPromise = (async () => {
+        const result = await api('/api/trade/catalog', { timeout: 20000 });
+        if (!result.success || !result.catalog) {
+            $('builder-status').textContent = result.error || t('builderLoadFailed');
+            return null;
+        }
+        const catalog = result.catalog;
+        if (result.gameMode && result.gameMode !== state.mode) {
+            $('builder-status').textContent = t('builderLoadFailed');
+            return null;
+        }
+        catalog.gameMode = result.gameMode || state.mode;
+        state.builderCatalog = catalog;
+        populateDatalist('builder-pokemon-list', catalog.pokemon);
+        populateDatalist('builder-nature-list', catalog.natures);
+        populateDatalist('builder-ability-list', catalog.abilities);
+        populateDatalist('builder-item-list', catalog.items);
+        populateDatalist('builder-move-list', catalog.moves);
+        $('builder-ability-field').hidden = !catalog.abilities?.length;
+        $('builder-item-field').hidden = !catalog.items?.length;
+        $('builder-alpha-field').hidden = !['LA', 'PLZA'].includes(state.mode);
+        $('builder-status').textContent = t('builderIntro');
+        return catalog;
+    })();
+    try { return await state.builderCatalogPromise; }
+    finally { state.builderCatalogPromise = null; }
+}
+
+function findBuilderChoice(choices, value) {
+    const normalized = String(value || '').trim().toLocaleLowerCase(isSpanish() ? 'es' : 'en');
+    if (!normalized) return '';
+    return choices?.find(choice => [choice.label, choice.value].some(text => String(text).toLocaleLowerCase(isSpanish() ? 'es' : 'en') === normalized))?.value ?? null;
+}
+
+function buildShowdownSet() {
+    const catalog = state.builderCatalog;
+    const species = findBuilderChoice(catalog?.pokemon, $('builder-pokemon').value);
+    if (!species) {
+        showInlineTradeError(null, 'builderChoosePokemon');
+        return null;
+    }
+    const levelText = $('builder-level').value.trim();
+    const level = Number(levelText);
+    if (levelText && (!Number.isInteger(level) || level < 1 || level > 100)) {
+        showInlineTradeError(null, 'builderLevelInvalid');
+        return null;
+    }
+    const nature = findBuilderChoice(catalog.natures, $('builder-nature').value);
+    const ability = findBuilderChoice(catalog.abilities, catalog.abilities?.length ? $('builder-ability').value : '');
+    const item = findBuilderChoice(catalog.items, catalog.items?.length ? $('builder-item').value : '');
+    const moves = [1,2,3,4].map(i => findBuilderChoice(catalog.moves, $('builder-move-' + i).value));
+    if ([nature, ability, item, ...moves].some(value => value === null)) {
+        showInlineTradeError(null, 'builderChooseOption');
+        return null;
+    }
+    const selectedMoves = moves.filter(Boolean);
+    if (new Set(selectedMoves).size !== selectedMoves.length) {
+        showInlineTradeError(null, 'builderDuplicateMoves');
+        return null;
+    }
+    const lines = [species + (item ? ' @ ' + item : '')];
+    if (ability) lines.push('Ability: ' + ability);
+    if (levelText) lines.push('Level: ' + level);
+    if ($('builder-shiny').checked) lines.push('Shiny: Yes');
+    if (['LA', 'PLZA'].includes(state.mode) && $('builder-alpha').checked) lines.push('Alpha: Yes');
+    if (nature) lines.push(nature + ' Nature');
+    for (const move of selectedMoves) lines.push('- ' + move);
+    return lines.join('\n');
+}
+
+function exportBuilderSet() {
+    const showdown = buildShowdownSet();
+    if (!showdown) return;
+    $('showdown-set').value = showdown;
+    setBuilderActive(false);
+    $('showdown-set').focus();
+}
+
 function invalidatePreview() {
     state.previewGeneration++;
     state.previewToken = '';
@@ -586,12 +763,17 @@ function invalidatePreview() {
 }
 
 function tradePayload() {
+    const specific = state.tradeType === 'specific', batch = state.tradeType === 'batch';
+    const set = specific && state.builderActive ? buildShowdownSet() :
+        (specific || batch) ? $('showdown-set').value.trim() : '';
+    if (set === null) return null;
     return {
-        showdownSet: $('showdown-set').value.trim(),
+        tradeType: state.tradeType,
+        showdownSet: set,
         trainerName: '',
-        ignoreAutoOT: $('ignore-autoot').checked,
-        pkmFileName: state.pkmFile?.name || '',
-        pkmFileBase64: state.pkmFile?.base64 || '',
+        ignoreAutoOT: (specific || batch) && $('ignore-autoot').checked,
+        pkmFileName: specific && !state.builderActive ? state.pkmFile?.name || '' : '',
+        pkmFileBase64: specific && !state.builderActive ? state.pkmFile?.base64 || '' : '',
         previewToken: state.previewToken,
     };
 }
@@ -600,7 +782,7 @@ function showInlineTradeError(result, fallbackKey) {
     const error = $('trade-form-error');
     error.replaceChildren();
     const message = document.createElement('p');
-    message.textContent = translateApiError(result?.error) || t(fallbackKey);
+    message.textContent = (result?.batchIndex ? t('batchEntryFailed', { index: result.batchIndex }) + ' ' : '') + (translateApiError(result?.error) || t(fallbackKey));
     error.append(message);
     if (Array.isArray(result?.issues) && result.issues.length) {
         const list = document.createElement('ul');
@@ -615,25 +797,49 @@ function showInlineTradeError(result, fallbackKey) {
 }
 
 function renderPreview(result) {
-    $('preview-name').textContent = result.pokemon;
-    $('preview-flags').textContent = [result.shiny ? t('previewShiny') : '', result.egg ? t('previewEgg') : ''].filter(Boolean).join(' · ');
+    const items = Array.isArray(result.requested) ? result.requested : [result];
+    const first = items[0];
+    const kind = result.tradeType || state.tradeType;
+    $('preview-verification').textContent = t(kind === 'batch' ? 'previewBatchReady' :
+        result.mystery ? 'mysteryReady' : items.length ? 'previewReady' : 'requestReady');
+    $('preview-name').textContent = result.pokemon || first?.pokemon || t(tradeTypeLabel(kind));
+    $('preview-flags').textContent = first ? [first.shiny ? t('previewShiny') : '', first.egg ? t('previewEgg') : ''].filter(Boolean).join(' · ') : '';
     const image = $('preview-image');
-    if (result.spriteUrl) image.src = result.spriteUrl;
-    image.hidden = !result.spriteUrl;
-    $('preview-level').textContent = String(result.level ?? '-');
-    $('preview-nature').textContent = result.nature || '-';
-    $('preview-ability').textContent = result.ability || '-';
-    $('preview-item').textContent = result.item || '-';
-    $('preview-moves').textContent = (result.moves || []).join(' · ') || '-';
+    if (first?.spriteUrl) image.src = first.spriteUrl;
+    else image.removeAttribute('src');
+    image.hidden = !first?.spriteUrl;
+    $('preview-details').hidden = !first;
+    $('preview-level').textContent = String(first?.level ?? '-');
+    $('preview-nature').textContent = first?.nature || '-';
+    $('preview-ability').textContent = first?.ability || '-';
+    $('preview-item').textContent = first?.item || '-';
+    $('preview-moves').textContent = (first?.moves || []).join(' · ') || '-';
+    const list = $('preview-batch-list');
+    list.replaceChildren();
+    list.hidden = items.length <= 1;
+    if (items.length > 1) {
+        for (const [index, item] of items.entries()) {
+            const row = document.createElement('li'); row.className = 'preview-batch-item';
+            if (item.spriteUrl) {
+                const sprite = document.createElement('img'); sprite.src = item.spriteUrl; sprite.alt = ''; row.append(sprite);
+            }
+            const text = document.createElement('div');
+            const name = document.createElement('strong'); name.textContent = `${index + 1}. ${item.pokemon}`;
+            const details = document.createElement('p'); details.className = 'help-text';
+            details.textContent = [`${t('previewLevel')} ${item.level}`, item.nature, item.ability, item.shiny ? t('previewShiny') : ''].filter(Boolean).join(' · ');
+            text.append(name,details); row.append(text); list.append(row);
+        }
+    }
     $('preview-card').hidden = false;
 }
 
 async function previewTrade() {
     if (!state.authenticated || state.previewBusy || state.submitBusy) return;
     const payload = tradePayload();
-    if (!payload.showdownSet && !payload.pkmFileBase64) {
+    if (!payload) return;
+    if (['specific', 'batch'].includes(state.tradeType) && !payload.showdownSet && !payload.pkmFileBase64) {
         showInlineTradeError(null, 'pasteShowdownOrFileFirst');
-        $('showdown-set').focus();
+        if (!state.builderActive) $('showdown-set').focus();
         return;
     }
     invalidatePreview();
@@ -644,7 +850,7 @@ async function previewTrade() {
     setBusy(button, true);
     updateSubmitAvailability();
     try {
-        const result = await api('/api/trade/preview', { method: 'POST', body: JSON.stringify({ ...payload, previewToken: '' }) });
+        const result = await api('/api/trade/preview', { method: 'POST', body: JSON.stringify({ ...payload, previewToken: '' }), timeout: payload.tradeType === 'batch' ? 420000 : 60000 });
         if (epoch !== state.authEpoch || generation !== state.previewGeneration) return;
         if (result.httpStatus === 401) return expireSession();
         if (!result.success) {
@@ -668,11 +874,13 @@ async function previewTrade() {
 
 async function submitTrade(event) {
     event.preventDefault();
-    if (!state.authenticated || !state.queueOpen || state.submitBusy) return;
+    if (!state.authenticated || !state.queueOpen || state.submitBusy || (state.tradeTypes && !state.tradeTypes.some(option => option.id === state.tradeType && option.available))) return;
     if (!state.previewToken || Date.now() >= state.previewExpires) {
         showInlineTradeError(null, 'previewFirst');
         return;
     }
+    const payload = tradePayload();
+    if (!payload) return;
     const button = $('submit-button');
     const epoch = state.authEpoch;
     state.queueVersion++;
@@ -680,7 +888,7 @@ async function submitTrade(event) {
     setBusy(button, true);
     updateSubmitAvailability();
     try {
-        const result = await api('/api/trade/submit', { method: 'POST', body: JSON.stringify(tradePayload()) });
+        const result = await api('/api/trade/submit', { method: 'POST', body: JSON.stringify(payload), timeout: payload.tradeType === 'batch' ? 420000 : 60000 });
         if (epoch !== state.authEpoch) return;
         state.queueVersion++;
         if (result.httpStatus === 401) return expireSession();
@@ -776,6 +984,13 @@ async function pollQueue() {
         const result = await api(state.authenticated ? '/api/trade/queue' : '/api/trade/status', { timeout: 12000 });
         if (epoch !== state.authEpoch || version !== state.queueVersion) return;
         if (result.httpStatus === 401 && state.authenticated) return expireSession();
+        if (result.success) applyTradeCapabilities(result.tradeTypes);
+        if (result.success && result.gameMode && String(result.gameMode).toUpperCase() !== state.mode) {
+            state.mode = String(result.gameMode).toUpperCase();
+            state.builderCatalog = null;
+            invalidatePreview();
+            if (state.builderActive) void loadBuilderCatalog();
+        }
         if (state.authenticated) {
             renderQueue(result);
             if (result.success) await maybeRefreshProfileAfterCompletedTrade(result.activeTrade);
@@ -817,7 +1032,7 @@ function renderQueue(result) {
     }
 
     applyStateBadge($('trade-state'), stateKey);
-    $('trade-pokemon').textContent = cleanPokemonName(trade.pokemon) || 'Pokemon';
+    $('trade-pokemon').textContent = cleanPokemonName(trade.pokemon) || t('pokemonLabel');
     const image = $('trade-pokemon-image');
     if (trade.spriteUrl) {
         image.src = trade.spriteUrl;
@@ -842,7 +1057,7 @@ function renderPrimaryTradePanel(trade) {
     const stateKey = trade ? getEffectiveTradeState(trade) : null;
     const done = ['finished', 'cancelled'].includes(stateKey);
     const showTerminal = state.authenticated && trade && (!done || !state.composerOpen);
-    const showComposer = state.authenticated && (!trade || state.composerOpen);
+    const showComposer = state.authenticated && (!trade || (done && state.composerOpen));
 
     $('login-panel').hidden = state.authenticated;
     $('trade-panel').hidden = !showComposer;
@@ -852,7 +1067,7 @@ function renderPrimaryTradePanel(trade) {
     if (!showTerminal) return;
 
     applyStateBadge($('terminal-state'), stateKey);
-    $('terminal-pokemon').textContent = cleanPokemonName(trade.pokemon) || 'Pokemon';
+    $('terminal-pokemon').textContent = cleanPokemonName(trade.pokemon) || t('pokemonLabel');
     $('terminal-code').textContent = tradeCodeText(trade);
     $('terminal-code-label').textContent = t(trade.pictocodes?.length ? 'pictocodeLabel' : 'linkCode');
     $('new-trade-button').hidden = !done;
@@ -965,27 +1180,11 @@ function cleanStatusMessage(message) {
 
 function humanizeRawReason(reason) {
     const text = String(reason || '').trim();
-    const known = {
-        TrainerTooSlow: isSpanish() ? 'El compañero de intercambio fue demasiado lento.' : 'The trade partner was too slow.',
-        NoTrainerFound: isSpanish() ? 'No se encontro ningun entrenador.' : 'No trainer was found.',
-        TrainerLeft: isSpanish() ? 'El entrenador salio del intercambio.' : 'The trainer left the trade.',
-        TrainerOfferCanceledQuick: isSpanish() ? 'El entrenador cancelo la oferta demasiado rapido.' : 'The trainer cancelled the offer too quickly.',
-        TrainerRequestBad: isSpanish() ? 'La solicitud del entrenador no fue valida.' : 'The trainer request was not valid.',
-        IllegalTrade: isSpanish() ? 'El intercambio no fue permitido por el juego.' : 'The trade was not allowed by the game.',
-        SuspiciousActivity: isSpanish() ? 'Se detecto actividad sospechosa.' : 'Suspicious activity was detected.',
-        UserCanceled: isSpanish() ? 'El usuario cancelo el trade.' : 'The user cancelled the trade.',
-        RoutineCancel: isSpanish() ? 'La rutina fue cancelada.' : 'The routine was cancelled.',
-        ExceptionConnection: isSpanish() ? 'Hubo un problema de conexion.' : 'There was a connection problem.',
-        ExceptionInternal: isSpanish() ? 'Hubo un error interno.' : 'There was an internal error.',
-        RecoverStart: isSpanish() ? 'El bot tuvo que recuperarse al iniciar.' : 'The bot had to recover while starting.',
-        RecoverPostLinkCode: isSpanish() ? 'El bot tuvo que recuperarse despues del codigo.' : 'The bot had to recover after entering the link code.',
-        RecoverOpenBox: isSpanish() ? 'El bot tuvo que recuperarse al abrir la caja.' : 'The bot had to recover while opening the box.',
-        RecoverReturnOverworld: isSpanish() ? 'El bot tuvo que volver al mapa para recuperarse.' : 'The bot had to return to the overworld to recover.',
-        RecoverEnterUnionRoom: isSpanish() ? 'El bot tuvo que recuperarse al entrar al Union Room.' : 'The bot had to recover while entering the Union Room.',
-        TradeEvolveNotAllowed: isSpanish() ? 'No puedes intercambiar un Pokemon que va a evolucionar.' : 'Pokemon that will evolve cannot be traded.',
-    };
-
-    if (known[text]) return known[text];
+    const known = new Set(['TrainerTooSlow', 'NoTrainerFound', 'TrainerLeft',
+        'TrainerOfferCanceledQuick', 'TrainerRequestBad', 'IllegalTrade', 'SuspiciousActivity', 'UserCanceled',
+        'RoutineCancel', 'ExceptionConnection', 'ExceptionInternal', 'RecoverStart', 'RecoverPostLinkCode',
+        'RecoverOpenBox', 'RecoverReturnOverworld', 'RecoverEnterUnionRoom', 'TradeEvolveNotAllowed']);
+    if (known.has(text)) return t('reason' + text);
     return text.replace(/([a-z])([A-Z])/g, '$1 $2');
 }
 
@@ -1192,12 +1391,12 @@ function playCelebrationChime() {
 
 function getTerminalLines(trade) {
     const stateKey = getEffectiveTradeState(trade);
-    const pokemon = cleanPokemonName(trade?.pokemon) || 'Pokemon';
+    const pokemon = cleanPokemonName(trade?.pokemon) || t('pokemonLabel');
     const code = tradeCodeText(trade) || '-';
     const inQueue = Boolean(trade?.inQueue);
     const position = trade?.position > 0 ? trade.position : 1;
     const total = trade?.total > 0 ? trade.total : position;
-    const trainer = cleanTerminalValue(trade?.partnerTrainerName || trade?.trainerName || extractTrainerFound(trade?.message).name || '-');
+    const trainer = String(trade?.partnerTrainerName || trade?.trainerName || extractTrainerFound(trade?.message).name || '-').trim();
     const tid = cleanTerminalValue(trade?.partnerTid || extractTrainerFound(trade?.message).tid || '-');
     const sid = cleanTerminalValue(trade?.partnerSid || extractTrainerFound(trade?.message).sid || '-');
     const lines = [
@@ -1205,6 +1404,9 @@ function getTerminalLines(trade) {
         { id: 'queue', text: t('terminalQueue', { pokemon, code }), kind: 'ok' },
     ];
 
+    if (trade?.batchTotal > 1 && stateKey !== 'cancelled') {
+        lines.push({ id: 'batch-progress', text: t('batchProgress', { current: trade.batchPosition || 1, total: trade.batchTotal }), kind: 'system' });
+    }
     if (stateKey === 'queued') {
         lines.push({
             id: 'position',
@@ -1228,7 +1430,8 @@ function getTerminalLines(trade) {
     }
 
     if (stateKey === 'processing') {
-        lines.push({ id: 'offer', text: localizeRuntimeInstruction(trade?.message) || t('terminalOffer'), kind: 'active' });
+        const instruction = { clone: 'cloneOffer', fixOt: 'fixOtOffer', mystery: 'mysteryOffer', mysteryEgg: 'mysteryOffer' }[trade.tradeKind];
+        lines.push({ id: 'offer', text: localizeRuntimeInstruction(trade?.message) || t(instruction || 'terminalOffer'), kind: 'active' });
     }
 
     if (stateKey === 'finished') {
@@ -1595,6 +1798,7 @@ function renderHistory() {
         const when = new Date(entry.completedAt);
         const date = Number.isNaN(when.getTime()) ? '-' : when.toLocaleString(isSpanish() ? 'es' : 'en', { dateStyle: 'medium', timeStyle: 'short' });
         details.append(historyLine(t('mode'), entry.gameMode ? modeLabel(entry.gameMode) : '-'),
+            historyLine(t('tradeType'), entry.tradeType ? t(tradeTypeLabel(entry.tradeType)) : '-'),
             historyLine(t('historySent'), entry.sentPokemon), historyLine(t('historyReceived'), entry.receivedPokemon), historyLine(t('historyDate'), date));
         item.append(heading, details);
         if (entry.fileId) {
@@ -1696,6 +1900,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('logout-button').addEventListener('click', logout);
     $('trade-form').addEventListener('submit', submitTrade);
     $('preview-button').addEventListener('click', previewTrade);
+    $('trade-type').addEventListener('change', changeTradeType);
+    $('builder-tab').addEventListener('click', () => setBuilderActive(true));
+    $('advanced-tab').addEventListener('click', () => setBuilderActive(false));
+    $('builder-export').addEventListener('click', exportBuilderSet);
+    $('builder-panel').addEventListener('input', invalidatePreview);
+    $('builder-panel').addEventListener('change', invalidatePreview);
     $('showdown-set').addEventListener('input', invalidatePreview);
     $('ignore-autoot').addEventListener('change', invalidatePreview);
     $('terminal-copy-code').addEventListener('click', () => copyTradeCode('terminal-code'));

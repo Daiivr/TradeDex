@@ -1682,4 +1682,15 @@ public static class UserMessageKeys
     public const string PortalTradeQueuedPictocodes = "User.PortalTradeQueuedPictocodes";
     public const string PortalTradeInitializingPictocodes = "User.PortalTradeInitializingPictocodes";
     public const string PortalTradeSearchingPictocodes = "User.PortalTradeSearchingPictocodes";
+    public const string PortalTradeTypeUnavailable = "User.PortalTradeTypeUnavailable";
+    public const string PortalSpecificTrade = "User.PortalSpecificTrade";
+    public const string PortalMysteryTrade = "User.PortalMysteryTrade";
+    public const string PortalMysteryEgg = "User.PortalMysteryEgg";
+    public const string PortalCloneTrade = "User.PortalCloneTrade";
+    public const string PortalFixOtTrade = "User.PortalFixOtTrade";
+    public const string PortalBatchTrade = "User.PortalBatchTrade";
+    public const string PortalMysteryFailed = "User.PortalMysteryFailed";
+    public const string PortalMysteryProcessing = "User.PortalMysteryProcessing";
+    public const string PortalBatchTextOnly = "User.PortalBatchTextOnly";
+    public const string PortalBatchLimit = "User.PortalBatchLimit";
 }

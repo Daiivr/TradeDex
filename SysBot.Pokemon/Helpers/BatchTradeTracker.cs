@@ -87,6 +87,16 @@ namespace SysBot.Pokemon.Helpers
             _lastTradeTime.TryRemove(key, out _);
         }
 
+        public bool HasActiveBatch(ulong trainerId, int? uniqueTradeId = null) =>
+            uniqueTradeId.HasValue ? _activeBatches.ContainsKey((trainerId, uniqueTradeId.Value))
+                : _activeBatches.Keys.Any(key => key.TrainerId == trainerId);
+
+        public void TouchBatch(ulong trainerId, int uniqueTradeId)
+        {
+            var key = (trainerId, uniqueTradeId);
+            if (_activeBatches.ContainsKey(key)) _lastTradeTime[key] = DateTime.Now;
+        }
+
         public void ReleaseBatch(ulong trainerId, int uniqueTradeId)
         {
             var key = (trainerId, uniqueTradeId);

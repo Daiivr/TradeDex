@@ -99,6 +99,22 @@ public sealed class TradePortalReliabilityTests : IDisposable
         Assert.Equal(100, store.GetTradeDetails(1)!.TradeHistory.Count);
     }
 
+    [Fact]
+    public void CompletedBatchRecordsEveryReceivedFileInOneTransaction()
+    {
+        var store = new TradeCodeStorage(StorePath);
+        store.RecordCompletedWebBatch(82, [
+            new("Pikachu", "first.pk9", "Eevee", [1]),
+            new("Charmander", "second.pk9", "Bulbasaur", [2])
+        ], "SV", "batch");
+        var profile = store.GetTradeDetails(82)!;
+        Assert.Equal(2, profile.TradeCount);
+        Assert.Equal(2, profile.TradeHistory.Count);
+        Assert.Equal(2, profile.RecentTradeFiles.Count);
+        Assert.All(profile.TradeHistory, entry => Assert.Equal("batch", entry.TradeType));
+        Assert.Equal("Charmander", profile.LastTrade);
+    }
+
     [Theory]
     [InlineData("/", true)]
     [InlineData("/api/bot/instances", true)]

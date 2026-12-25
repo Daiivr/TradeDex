@@ -372,3 +372,18 @@ El portal verifica las listas de bloqueo, los roles y las restricciones configur
 ## Vista previa e historial
 
 El portal valida un set de Showdown o archivo de PKHeX antes de ponerlo en cola. La vista previa está asociada a la cuenta, caduca en cinco minutos y se vuelve a validar al enviar. El historial está en /trade/history; conserva 100 intercambios web completados y hasta 25 archivos recibidos. En Let's Go se muestran los pictogramas reales. Los tiempos de espera son estimados según los bots compatibles y la posición en la cola.
+
+## Creador de Pokémon y tipos de intercambio adicionales
+
+El creador guiado utiliza los catálogos de PKHeX del juego activo, con etiquetas en español o inglés y valores canónicos de Showdown. Puedes elegir especie, forma, naturaleza, objeto y habilidad cuando sean compatibles, nivel, variocolor, alfa en juegos compatibles y hasta cuatro movimientos. Se conserva el editor de Showdown y la carga de archivos PKHeX. El servidor valida cada solicitud.
+
+| Solicitud | Juegos admitidos en el portal web |
+| --- | --- |
+| Pokémon específico / creador visual | SWSH, BDSP, LA, SV, LGPE, PLZA |
+| Pokémon misterioso | SWSH, BDSP, LA, SV, PLZA |
+| Huevo misterioso | SWSH, BDSP, SV |
+| Clonación | SWSH, BDSP, LA, SV, LGPE, PLZA |
+| FixOT | SWSH, BDSP, LA, SV |
+| Lotes (sets Showdown separados por `---`) | SWSH, BDSP, LA, SV, PLZA |
+
+El portal no ofrece tipos incompatibles. Clonación, FixOT y lotes requieren los roles correspondientes de Discord; los intercambios normales y misteriosos requieren el rol de intercambio. Los lotes requieren la opción habilitada y admiten hasta 12 Pokémon o el máximo configurado, el menor de los dos. La identidad de Pokémon misteriosos se mantiene oculta. Se valida todo el lote antes de entrar en cola y se registran los resultados realmente completados. Prueba las funciones con una consola real antes de publicar una versión estable.

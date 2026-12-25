@@ -5100,4 +5100,37 @@ Después de instalar las fuentes, reinicia el programa.</value>
   <data name="User.PortalTradeSearchingPictocodes" xml:space="preserve">
     <value>Buscando con los pictogramas {0}. Entrenador del bot: {1}.</value>
   </data>
+  <data name="User.PortalTradeTypeUnavailable" xml:space="preserve">
+    <value>Este tipo de intercambio no está habilitado o no es compatible con el modo de juego actual.</value>
+  </data>
+  <data name="User.PortalSpecificTrade" xml:space="preserve">
+    <value>Intercambio de Pokémon</value>
+  </data>
+  <data name="User.PortalMysteryTrade" xml:space="preserve">
+    <value>Pokémon misterioso</value>
+  </data>
+  <data name="User.PortalMysteryEgg" xml:space="preserve">
+    <value>Huevo misterioso</value>
+  </data>
+  <data name="User.PortalCloneTrade" xml:space="preserve">
+    <value>Intercambio de clonación</value>
+  </data>
+  <data name="User.PortalFixOtTrade" xml:space="preserve">
+    <value>Intercambio FixOT</value>
+  </data>
+  <data name="User.PortalBatchTrade" xml:space="preserve">
+    <value>Intercambio por lotes ({0} Pokémon)</value>
+  </data>
+  <data name="User.PortalMysteryFailed" xml:space="preserve">
+    <value>No se pudo generar un Pokémon o huevo misterioso legal. Inténtalo de nuevo.</value>
+  </data>
+  <data name="User.PortalMysteryProcessing" xml:space="preserve">
+    <value>Tu intercambio misterioso está en curso. Sigue las instrucciones del bot.</value>
+  </data>
+  <data name="User.PortalBatchTextOnly" xml:space="preserve">
+    <value>Para intercambios por lotes en la web, pega sets de Showdown separados por --- en una línea independiente.</value>
+  </data>
+  <data name="User.PortalBatchLimit" xml:space="preserve">
+    <value>Introduce entre 2 y {0} sets completos de Showdown, separados por --- en una línea independiente.</value>
+  </data>
 </root>

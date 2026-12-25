@@ -23,7 +23,7 @@ public sealed record TradeQueueInfo<T>(PokeTradeHub<T> Hub)
     {
         lock (_sync)
         {
-            return UsersInQueue.Any(entry => entry.UserID == userId);
+            return UsersInQueue.Any(entry => entry.UserID == userId) || Hub.Queues.BatchTracker.HasActiveBatch(userId);
         }
     }
 
@@ -319,6 +319,10 @@ public sealed record TradeQueueInfo<T>(PokeTradeHub<T> Hub)
             // Check if user is already in queue (sudo users bypass this check entirely)
             if (!sudo)
             {
+                // A batch container may be removed from the user list during an active trade,
+                // but its claim is still authoritative for duplicate prevention.
+                if (Hub.Queues.BatchTracker.HasActiveBatch(userID))
+                    return QueueResultAdd.AlreadyInQueue;
                 // Get ALL existing entries for this user (not just the first one)
                 var existingEntries = UsersInQueue.Where(z => z.UserID == userID).ToList();
 

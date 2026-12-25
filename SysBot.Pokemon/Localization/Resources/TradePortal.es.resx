@@ -539,4 +539,227 @@ Timid Nature
   <data name="historyLogin" xml:space="preserve">
     <value>Inicia sesión para ver tu historial de intercambios.</value>
   </data>
+  <data name="tradeType" xml:space="preserve">
+    <value>Tipo de intercambio</value>
+  </data>
+  <data name="tradeTypeSpecific" xml:space="preserve">
+    <value>Intercambio de Pokémon</value>
+  </data>
+  <data name="tradeTypeMystery" xml:space="preserve">
+    <value>Pokémon misterioso</value>
+  </data>
+  <data name="tradeTypeMysteryEgg" xml:space="preserve">
+    <value>Huevo misterioso</value>
+  </data>
+  <data name="tradeTypeClone" xml:space="preserve">
+    <value>Clonar Pokémon</value>
+  </data>
+  <data name="tradeTypeFixOt" xml:space="preserve">
+    <value>FixOT</value>
+  </data>
+  <data name="tradeTypeBatch" xml:space="preserve">
+    <value>Intercambio por lotes</value>
+  </data>
+  <data name="tradeTypeUnavailable" xml:space="preserve">
+    <value>No disponible</value>
+  </data>
+  <data name="specificHelp" xml:space="preserve">
+    <value>Elige un Pokémon, pega un set de Showdown o sube un archivo PKHeX.</value>
+  </data>
+  <data name="mysteryHelp" xml:space="preserve">
+    <value>El bot prepara un Pokémon legal al azar. Su identidad será una sorpresa hasta el intercambio.</value>
+  </data>
+  <data name="mysteryEggHelp" xml:space="preserve">
+    <value>El bot prepara un huevo legal al azar. Su identidad será una sorpresa.</value>
+  </data>
+  <data name="cloneHelp" xml:space="preserve">
+    <value>Ofrece el Pokémon que quieres clonar cuando el bot te lo pida. Sigue sus instrucciones durante el intercambio.</value>
+  </data>
+  <data name="fixOtHelp" xml:space="preserve">
+    <value>Ofrece el Pokémon cuyo EO o mote publicitario necesita corregirse. Sigue las instrucciones del bot.</value>
+  </data>
+  <data name="batchHelp" xml:space="preserve">
+    <value>Pega entre 2 y {max} sets completos de Showdown. Coloca --- en una línea independiente entre sets. Se usa un solo código para el lote.</value>
+  </data>
+  <data name="batchPlaceholder" xml:space="preserve">
+    <value>Pikachu
+Level: 50
+---
+Eevee
+Level: 50</value>
+  </data>
+  <data name="batchEntryFailed" xml:space="preserve">
+    <value>Pokémon n.º {index}:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Pokémon del lote {current} de {total}</value>
+  </data>
+  <data name="builder" xml:space="preserve">
+    <value>Creador de Pokémon</value>
+  </data>
+  <data name="advancedInput" xml:space="preserve">
+    <value>Showdown / PKHeX</value>
+  </data>
+  <data name="builderIntro" xml:space="preserve">
+    <value>Elige un Pokémon y los detalles opcionales. TradeDex valida tus elecciones antes de añadirlo a la cola.</value>
+  </data>
+  <data name="builderPokemon" xml:space="preserve">
+    <value>Especie o forma de Pokémon</value>
+  </data>
+  <data name="builderPokemonPlaceholder" xml:space="preserve">
+    <value>Buscar Pokémon…</value>
+  </data>
+  <data name="builderOptional" xml:space="preserve">
+    <value>Automático / no especificado</value>
+  </data>
+  <data name="builderLevel" xml:space="preserve">
+    <value>Nivel (opcional, 1–100)</value>
+  </data>
+  <data name="builderShiny" xml:space="preserve">
+    <value>Pokémon variocolor</value>
+  </data>
+  <data name="builderNature" xml:space="preserve">
+    <value>Naturaleza (opcional)</value>
+  </data>
+  <data name="builderAbility" xml:space="preserve">
+    <value>Habilidad (opcional)</value>
+  </data>
+  <data name="builderHeldItem" xml:space="preserve">
+    <value>Objeto equipado (opcional)</value>
+  </data>
+  <data name="builderMove" xml:space="preserve">
+    <value>Movimiento {number} (opcional)</value>
+  </data>
+  <data name="builderSearchOption" xml:space="preserve">
+    <value>Busca o deja vacío</value>
+  </data>
+  <data name="builderOpenAdvanced" xml:space="preserve">
+    <value>Usar en el editor de Showdown</value>
+  </data>
+  <data name="builderLoading" xml:space="preserve">
+    <value>Cargando la lista de Pokémon del juego…</value>
+  </data>
+  <data name="builderLoadFailed" xml:space="preserve">
+    <value>No se pudo cargar el catálogo de Pokémon. Aún puedes usar Showdown.</value>
+  </data>
+  <data name="builderChoosePokemon" xml:space="preserve">
+    <value>Elige un Pokémon de la lista de especies del juego.</value>
+  </data>
+  <data name="builderChooseOption" xml:space="preserve">
+    <value>Elige opciones válidas de las sugerencias o deja vacíos los campos opcionales.</value>
+  </data>
+  <data name="builderLevelInvalid" xml:space="preserve">
+    <value>Introduce un nivel entero entre 1 y 100.</value>
+  </data>
+  <data name="builderDuplicateMoves" xml:space="preserve">
+    <value>Elige movimientos distintos o deja vacíos los espacios que no uses.</value>
+  </data>
+  <data name="builderHint" xml:space="preserve">
+    <value>La lista muestra datos del juego; la vista previa comprueba la legalidad de la combinación específica.</value>
+  </data>
+  <data name="requestReady" xml:space="preserve">
+    <value>Solicitud lista</value>
+  </data>
+  <data name="mysteryReady" xml:space="preserve">
+    <value>Se ha preparado un Pokémon misterioso legal.</value>
+  </data>
+  <data name="cloneOffer" xml:space="preserve">
+    <value>Ofrece el Pokémon que quieres clonar y sigue las instrucciones del bot.</value>
+  </data>
+  <data name="fixOtOffer" xml:space="preserve">
+    <value>Ofrece el Pokémon que quieres corregir y sigue las instrucciones del bot.</value>
+  </data>
+  <data name="mysteryOffer" xml:space="preserve">
+    <value>Sigue las instrucciones del bot para recibir tu Pokémon misterioso.</value>
+  </data>
+  <data name="previewBatchReady" xml:space="preserve">
+    <value>Todos los Pokémon del lote superaron las comprobaciones de legalidad.</value>
+  </data>
+  <data name="builderAlpha" xml:space="preserve">
+    <value>Pokémon alfa</value>
+  </data>
+  <data name="skipToContent" xml:space="preserve">
+    <value>Saltar al contenido</value>
+  </data>
+  <data name="tradeStation" xml:space="preserve">
+    <value>Estación de intercambio</value>
+  </data>
+  <data name="onlineLabel" xml:space="preserve">
+    <value>En línea</value>
+  </data>
+  <data name="pokemonLabel" xml:space="preserve">
+    <value>Pokémon</value>
+  </data>
+  <data name="modeSV" xml:space="preserve">
+    <value>Escarlata / Púrpura</value>
+  </data>
+  <data name="modePLZA" xml:space="preserve">
+    <value>Leyendas Pokémon: Z-A</value>
+  </data>
+  <data name="modeSWSH" xml:space="preserve">
+    <value>Espada / Escudo</value>
+  </data>
+  <data name="modeBDSP" xml:space="preserve">
+    <value>Diamante Brillante / Perla Reluciente</value>
+  </data>
+  <data name="modeLA" xml:space="preserve">
+    <value>Leyendas Pokémon: Arceus</value>
+  </data>
+  <data name="modeLGPE" xml:space="preserve">
+    <value>Let's Go</value>
+  </data>
+  <data name="modeUnknown" xml:space="preserve">
+    <value>Intercambio</value>
+  </data>
+  <data name="reasonTrainerTooSlow" xml:space="preserve">
+    <value>El compañero de intercambio tardó demasiado.</value>
+  </data>
+  <data name="reasonNoTrainerFound" xml:space="preserve">
+    <value>No se encontró ningún entrenador.</value>
+  </data>
+  <data name="reasonTrainerLeft" xml:space="preserve">
+    <value>El entrenador salió del intercambio.</value>
+  </data>
+  <data name="reasonTrainerOfferCanceledQuick" xml:space="preserve">
+    <value>El entrenador canceló la oferta demasiado rápido.</value>
+  </data>
+  <data name="reasonTrainerRequestBad" xml:space="preserve">
+    <value>La solicitud del entrenador no fue válida.</value>
+  </data>
+  <data name="reasonIllegalTrade" xml:space="preserve">
+    <value>El juego no permitió el intercambio.</value>
+  </data>
+  <data name="reasonSuspiciousActivity" xml:space="preserve">
+    <value>Se detectó actividad sospechosa.</value>
+  </data>
+  <data name="reasonUserCanceled" xml:space="preserve">
+    <value>El usuario canceló el intercambio.</value>
+  </data>
+  <data name="reasonRoutineCancel" xml:space="preserve">
+    <value>La rutina fue cancelada.</value>
+  </data>
+  <data name="reasonExceptionConnection" xml:space="preserve">
+    <value>Hubo un problema de conexión.</value>
+  </data>
+  <data name="reasonExceptionInternal" xml:space="preserve">
+    <value>Hubo un error interno.</value>
+  </data>
+  <data name="reasonRecoverStart" xml:space="preserve">
+    <value>El bot tuvo que recuperarse al iniciar.</value>
+  </data>
+  <data name="reasonRecoverPostLinkCode" xml:space="preserve">
+    <value>El bot tuvo que recuperarse después de introducir el código.</value>
+  </data>
+  <data name="reasonRecoverOpenBox" xml:space="preserve">
+    <value>El bot tuvo que recuperarse al abrir la caja.</value>
+  </data>
+  <data name="reasonRecoverReturnOverworld" xml:space="preserve">
+    <value>El bot tuvo que volver al mapa para recuperarse.</value>
+  </data>
+  <data name="reasonRecoverEnterUnionRoom" xml:space="preserve">
+    <value>El bot tuvo que recuperarse al entrar en la Sala Unión.</value>
+  </data>
+  <data name="reasonTradeEvolveNotAllowed" xml:space="preserve">
+    <value>No se pueden intercambiar Pokémon que van a evolucionar.</value>
+  </data>
 </root>

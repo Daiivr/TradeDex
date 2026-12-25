@@ -374,3 +374,20 @@ The portal now uses account-scoped live trade status so re-login recovers a pend
 ## Trade preview and history
 
 The web portal validates a Showdown set or PKHeX file before queueing. The preview is account-scoped, expires after five minutes, and is checked again at submission. The new history view is at /trade/history. It retains 100 completed web-trade records and up to 25 received files per user, with prior received files still available. The Let's Go mode uses real game pictocodes instead of showing an unrelated numerical code. Wait times are estimates based on eligible bots and queue position, not guarantees.
+
+## Guided Pokémon builder and extra trade types
+
+The portal includes a guided builder using game-specific PKHeX species and form catalogs, with English or Spanish labels and canonical Showdown values. Choose a Pokémon, optional nature, item, ability where supported, level, shiny, Alpha where supported, and up to four moves. The original Showdown editor and PKHeX upload remain available. Every generated or uploaded Pokémon still undergoes server-side legality and trade restrictions.
+
+| Request | Supported games in the web portal |
+| --- | --- |
+| Specific Pokémon / visual builder | SWSH, BDSP, LA, SV, LGPE, PLZA |
+| Mystery Pokémon | SWSH, BDSP, LA, SV, PLZA |
+| Mystery Egg | SWSH, BDSP, SV |
+| Clone | SWSH, BDSP, LA, SV, LGPE, PLZA |
+| FixOT | SWSH, BDSP, LA, SV |
+| Batch (Showdown sets separated by `---`) | SWSH, BDSP, LA, SV, PLZA |
+
+Unsupported requests are excluded for the current game and rejected by the API. Clone, FixOT and batch require the corresponding configured Discord roles; regular and mystery requests use the trade role. Batch must be enabled in settings, with a web limit of 12 Pokémon or the configured maximum, whichever is lower. Mystery Pokémon are generated and checked by the existing mystery pipeline but hidden in preview and queue details. Batch previews are all-or-nothing; a request doesn't join the queue if any set fails. Actual completed batch results are saved from the bot's received-Pokémon tracker, including partial results when available.
+
+The web catalog endpoint is `GET /api/trade/catalog`; it contains Pokémon game data only. The public status response lists supported trade types and their availability based on eligible routines. The preview and submission endpoints independently enforce the game's capabilities, configured roles, queue rules, and validation. These changes require real-console release testing for each supported mode, especially special, mystery and multi-Pokémon trades.

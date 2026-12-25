@@ -62,13 +62,15 @@ public partial class BotServer
         public PreparedPreview? Preview { get; set; }
     }
 
-    private sealed record PreparedPreview(string Token, string Digest, DateTimeOffset Expires, PKM Pokemon, string DisplayName);
+    private sealed record PreparedPreview(string Token, string Digest, DateTimeOffset Expires, PKM[] Pokemon, string[] Names);
     private sealed record PreparedPokemon<T>(T Pokemon, string DisplayName) where T : PKM, new();
+    private sealed record PreparedPortalTrade<T>(T[] Pokemon, string[] Names, PortalTradeOption Option) where T : PKM, new();
+    private sealed record PortalCapability(string Id, bool Available, int MaxBatch);
 
     private static string RequestDigest(WebTradeSubmitRequest request) =>
         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new
         {
-            request.ShowdownSet, request.PkmFileName, request.PkmFileBase64, request.IgnoreAutoOT
+            request.ShowdownSet, request.PkmFileName, request.PkmFileBase64, request.IgnoreAutoOT, request.TradeType
         }))));
 
     private sealed class WebTradeStatus
@@ -78,7 +80,13 @@ public partial class BotServer
         public string GameMode { get; init; } = string.Empty;
         public IReadOnlyList<Pictocodes>? Pictocodes { get; init; }
         public string DisplayCode => Pictocodes is { Count: > 0 } ? string.Join(" · ", Pictocodes) : Code.ToString("0000 0000", CultureInfo.InvariantCulture);
-        public string Pokemon { get; init; } = string.Empty;
+        public string Pokemon { get; set; } = string.Empty;
+        public string TradeKind { get; init; } = "specific";
+        public PokeRoutineType Routine { get; init; } = PokeRoutineType.LinkTrade;
+        public int BatchTotal { get; init; } = 1;
+        public int BatchPosition { get; set; } = 1;
+        public string[] RequestedNames { get; init; } = [];
+        public Func<bool>? IsProcessing { get; set; }
         public string SpriteUrl { get; init; } = string.Empty;
         public string Message { get; set; } = "Queued";
         public string State { get; set; } = "queued";
@@ -112,6 +120,7 @@ public partial class BotServer
         public string PkmFileName { get; set; } = string.Empty;
         public string PkmFileBase64 { get; set; } = string.Empty;
         public string PreviewToken { get; set; } = string.Empty;
+        public string TradeType { get; set; } = "specific";
     }
 
     private sealed class WebTradeCodeRequest
@@ -129,19 +138,38 @@ public partial class BotServer
     private static string PortalError(string code, string key) =>
         JsonSerializer.Serialize(new { success = false, errorCode = code, error = AppLocalization.Get(key) }, JsonOptions);
 
+    private static PortalCapability[] GetCapabilities<T>(PokeTradeHub<T> hub, ProgramMode mode) where T : PKM, new() =>
+        PortalTradeOptions.ForMode(mode, hub.Config.Trade.TradeConfiguration)
+            .Select(option => new PortalCapability(option.Id, hub.Queues.Info.GetCanQueue() && CountEligibleBots(hub, option.Routine) > 0,
+                option.Batch ? PortalTradeOptions.MaxWebBatch(hub.Config.Trade.TradeConfiguration) : 1)).ToArray();
+
+    private PortalCapability[]? GetCapabilitiesFor<T>(ProgramMode mode) where T : PKM, new() =>
+        TryGetHub<T>(out var hub) ? GetCapabilities(hub, mode) : null;
+
     private string GetPublicTradeStatus()
     {
-        bool? queueOpen = Main.Config?.Mode switch
+        var mode = Main.Config?.Mode ?? ProgramMode.None;
+        var options = mode switch
         {
-            ProgramMode.SWSH => TryGetHub<PK8>(out var swsh) ? swsh.Queues.Info.GetCanQueue() && CountLinkTradeBots(swsh) > 0 : null,
-            ProgramMode.BDSP => TryGetHub<PB8>(out var bdsp) ? bdsp.Queues.Info.GetCanQueue() && CountLinkTradeBots(bdsp) > 0 : null,
-            ProgramMode.LA => TryGetHub<PA8>(out var la) ? la.Queues.Info.GetCanQueue() && CountLinkTradeBots(la) > 0 : null,
-            ProgramMode.SV => TryGetHub<PK9>(out var sv) ? sv.Queues.Info.GetCanQueue() && CountLinkTradeBots(sv) > 0 : null,
-            ProgramMode.LGPE => TryGetHub<PB7>(out var lgpe) ? lgpe.Queues.Info.GetCanQueue() && CountLinkTradeBots(lgpe) > 0 : null,
-            ProgramMode.PLZA => TryGetHub<PA9>(out var plza) ? plza.Queues.Info.GetCanQueue() && CountLinkTradeBots(plza) > 0 : null,
+            ProgramMode.SWSH => GetCapabilitiesFor<PK8>(mode),
+            ProgramMode.BDSP => GetCapabilitiesFor<PB8>(mode),
+            ProgramMode.LA => GetCapabilitiesFor<PA8>(mode),
+            ProgramMode.SV => GetCapabilitiesFor<PK9>(mode),
+            ProgramMode.LGPE => GetCapabilitiesFor<PB7>(mode),
+            ProgramMode.PLZA => GetCapabilitiesFor<PA9>(mode),
             _ => null
         };
-        return JsonSerializer.Serialize(new { success = true, gameMode = Main.Config?.Mode.ToString(), queueOpen, ready = queueOpen.HasValue }, JsonOptions);
+        return JsonSerializer.Serialize(new { success = true, gameMode = mode.ToString(), queueOpen = options?.Any(x => x.Available),
+            ready = options is not null, tradeTypes = options ?? [] }, JsonOptions);
+    }
+
+    private string GetPortalBuilderCatalog()
+    {
+        var mode = Main.Config?.Mode ?? ProgramMode.None;
+        if (mode == ProgramMode.None)
+            return PortalError("unsupported_mode", UserMessageKeys.PortalUnsupportedMode);
+        var catalog = WebPokemonBuilderCatalog.Get(mode, AppLocalization.Language == AppLanguage.Spanish);
+        return JsonSerializer.Serialize(new { success = true, gameMode = mode.ToString(), catalog }, JsonOptions);
     }
 
     private string GetTradeAuthConfig(HttpListenerRequest request)
@@ -516,21 +544,32 @@ public partial class BotServer
                 return PortalError("trade_busy", UserMessageKeys.PortalTradeBusy);
             if (preview) session.Trades.LastPreview = DateTimeOffset.UtcNow;
             else session.Trades.LastSubmission = DateTimeOffset.UtcNow;
-            if (!await SysCordSettings.HasPortalTradeRoleAsync(session.DiscordId, config.Discord).ConfigureAwait(false))
-                return PortalError("role_required", UserMessageKeys.PortalRoleUnavailable);
-
             var payload = await DeserializeWebTradeRequest(request).ConfigureAwait(false);
             if (payload == null)
                 return PortalError("invalid_request", UserMessageKeys.PortalInvalidRequest);
-
-            return Main.Config?.Mode switch
+            var option = PortalTradeOptions.Find(payload.TradeType);
+            var mode = Main.Config?.Mode ?? ProgramMode.None;
+            if (option is null || !PortalTradeOptions.IsEnabled(option, mode, config.Trade.TradeConfiguration))
+                return PortalError("trade_type_unavailable", UserMessageKeys.PortalTradeTypeUnavailable);
+            if (!await SysCordSettings.HasPortalTradeRoleAsync(session.DiscordId, config.Discord, option.Permission).ConfigureAwait(false))
+                return PortalError("role_required", UserMessageKeys.PortalRoleUnavailable);
+            lock (session.Trades.Sync)
             {
-                ProgramMode.SWSH => await (preview ? PreviewWebTradeFor<PK8>(session, payload) : SubmitWebTradeFor<PK8>(session, payload)).ConfigureAwait(false),
-                ProgramMode.BDSP => await (preview ? PreviewWebTradeFor<PB8>(session, payload) : SubmitWebTradeFor<PB8>(session, payload)).ConfigureAwait(false),
-                ProgramMode.LA => await (preview ? PreviewWebTradeFor<PA8>(session, payload) : SubmitWebTradeFor<PA8>(session, payload)).ConfigureAwait(false),
-                ProgramMode.SV => await (preview ? PreviewWebTradeFor<PK9>(session, payload) : SubmitWebTradeFor<PK9>(session, payload)).ConfigureAwait(false),
-                ProgramMode.LGPE => await (preview ? PreviewWebTradeFor<PB7>(session, payload) : SubmitWebTradeFor<PB7>(session, payload)).ConfigureAwait(false),
-                ProgramMode.PLZA => await (preview ? PreviewWebTradeFor<PA9>(session, payload) : SubmitWebTradeFor<PA9>(session, payload)).ConfigureAwait(false),
+                // Some batch routines remove their queue entry while still actively trading.
+                if (session.Trades.ActiveTrade is { State: not ("finished" or "cancelled") } active &&
+                    (active.IsProcessing?.Invoke() == true || active.State is "initializing" or "searching" or "partner" or "processing") &&
+                    DateTimeOffset.UtcNow - active.UpdatedAt < TimeSpan.FromMinutes(10))
+                    return PortalError("already_queued", UserMessageKeys.PortalAlreadyQueued);
+            }
+
+            return mode switch
+            {
+                ProgramMode.SWSH => await (preview ? PreviewWebTradeFor<PK8>(session, payload, option) : SubmitWebTradeFor<PK8>(session, payload, option)).ConfigureAwait(false),
+                ProgramMode.BDSP => await (preview ? PreviewWebTradeFor<PB8>(session, payload, option) : SubmitWebTradeFor<PB8>(session, payload, option)).ConfigureAwait(false),
+                ProgramMode.LA => await (preview ? PreviewWebTradeFor<PA8>(session, payload, option) : SubmitWebTradeFor<PA8>(session, payload, option)).ConfigureAwait(false),
+                ProgramMode.SV => await (preview ? PreviewWebTradeFor<PK9>(session, payload, option) : SubmitWebTradeFor<PK9>(session, payload, option)).ConfigureAwait(false),
+                ProgramMode.LGPE => await (preview ? PreviewWebTradeFor<PB7>(session, payload, option) : SubmitWebTradeFor<PB7>(session, payload, option)).ConfigureAwait(false),
+                ProgramMode.PLZA => await (preview ? PreviewWebTradeFor<PA9>(session, payload, option) : SubmitWebTradeFor<PA9>(session, payload, option)).ConfigureAwait(false),
                 _ => PortalError("unsupported_mode", UserMessageKeys.PortalUnsupportedMode)
             };
         }
@@ -619,24 +658,102 @@ public partial class BotServer
         return (new PreparedPokemon<T>(pk, CleanPokemonDisplayName(string.IsNullOrWhiteSpace(sourceName) ? GameInfo.Strings.Species[pk.Species] : sourceName)), null);
     }
 
-    private async Task<string> PreviewWebTradeFor<T>(WebTradeSession session, WebTradeSubmitRequest payload) where T : PKM, new()
+    private static string TradeOptionLabel(PortalTradeOption option, int count = 1) => option.Id switch
     {
-        if (!TryGetHub<T>(out var hub))
-            return PortalError("runner_not_ready", UserMessageKeys.PortalRunnerNotReady);
-        if (hub.Queues.Info.IsUserInQueue(session.DiscordId))
-            return PortalError("already_queued", UserMessageKeys.PortalAlreadyQueued);
-        var (prepared, error) = await PrepareWebPokemon<T>(payload).ConfigureAwait(false);
-        if (prepared is null) return error!;
-        var token = CreateToken(24);
-        session.Trades.Preview = new PreparedPreview(token, RequestDigest(payload), DateTimeOffset.UtcNow.AddMinutes(5), prepared.Pokemon, prepared.DisplayName);
-        var pk = prepared.Pokemon;
-        var strings = GameInfo.GetStrings(AppLocalization.Language == AppLanguage.Spanish ? "es" : "en");
-        return JsonSerializer.Serialize(new
+        "mystery" => AppLocalization.Get(UserMessageKeys.PortalMysteryTrade),
+        "mysteryEgg" => AppLocalization.Get(UserMessageKeys.PortalMysteryEgg),
+        "clone" => AppLocalization.Get(UserMessageKeys.PortalCloneTrade),
+        "fixOt" => AppLocalization.Get(UserMessageKeys.PortalFixOtTrade),
+        "batch" => AppLocalization.Format(UserMessageKeys.PortalBatchTrade, count),
+        _ => AppLocalization.Get(UserMessageKeys.PortalSpecificTrade)
+    };
+
+    private static bool RequiresActualPokemon(PortalTradeOption option) => option.RequiresSet || option.Mystery;
+
+    private static string? ValidatePreparedPokemon<T>(T pk, PortalTradeOption option) where T : PKM, new()
+    {
+        if (!RequiresActualPokemon(option)) return null; // clone/FixOT receive their target in-game
+        if (pk.Species == 0 || (option.Egg && !pk.IsEgg) || !pk.CanBeTraded())
+            return PortalError("trade_blocked", UserMessageKeys.PortalTradeBlocked);
+        if (TradeExtensions<T>.IsItemBlocked(pk))
+            return PortalError("item_blocked", UserMessageKeys.PortalItemBlocked);
+        var legality = new LegalityAnalysis(pk);
+        return legality.Valid ? null : CreateLegalityErrorResponse(GetLegalityIssues(legality.Report()));
+    }
+
+    private static async Task<(PreparedPortalTrade<T>? Prepared, string? Error)> PreparePortalTrade<T>(
+        WebTradeSubmitRequest payload, PortalTradeOption option, TradeSettings.TradeSettingsCategory settings) where T : PKM, new()
+    {
+        if (!RequiresActualPokemon(option))
+            return (new PreparedPortalTrade<T>([new T()], [TradeOptionLabel(option)], option), null);
+        if (option.Mystery)
         {
-            success = true,
-            previewToken = token,
-            expiresInSeconds = 300,
-            pokemon = prepared.DisplayName,
+            if (!await GenerationSlots.WaitAsync(0).ConfigureAwait(false))
+                return (null, PortalError("generator_busy", UserMessageKeys.PortalGenerationBusy));
+            try
+            {
+                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(12));
+                // Reuse Discord's established random Pokémon/egg pipeline. The egg generator
+                // uses the configured game priority here, without changing global settings.
+                var pk = option.Egg
+                    ? MysteryEggModule<T>.GenerateLegalMysteryEgg(maxAttempts: 8, overrideGamePriority: false)
+                    : MysteryMonModule<T>.GenerateMysteryMon(timeout.Token);
+                if (pk is null)
+                    return (null, PortalError("mystery_failed", UserMessageKeys.PortalMysteryFailed));
+                pk.RefreshChecksum();
+                var error = ValidatePreparedPokemon(pk, option);
+                if (error is not null)
+                    return (null, PortalError("mystery_failed", UserMessageKeys.PortalMysteryFailed)); // never reveal its species
+                return (new PreparedPortalTrade<T>([pk], [TradeOptionLabel(option)], option), null);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.LogSafe(ex, "WebTrade");
+                return (null, PortalError("mystery_failed", UserMessageKeys.PortalMysteryFailed));
+            }
+            finally { GenerationSlots.Release(); }
+        }
+
+        if (!option.Batch)
+        {
+            var (prepared, error) = await PrepareWebPokemon<T>(payload).ConfigureAwait(false);
+            return prepared is null ? (null, error) : (new PreparedPortalTrade<T>([prepared.Pokemon], [prepared.DisplayName], option), null);
+        }
+
+        if (!string.IsNullOrWhiteSpace(payload.PkmFileBase64))
+            return (null, PortalError("batch_file_not_supported", UserMessageKeys.PortalBatchTextOnly));
+        var sets = System.Text.RegularExpressions.Regex.Split(payload.ShowdownSet ?? string.Empty, @"(?m)^[ 	]*---[ 	]*
+?$")
+            .Select(set => set.Trim()).ToArray();
+        var max = PortalTradeOptions.MaxWebBatch(settings);
+        if (sets.Length < 2 || sets.Length > max || sets.Any(string.IsNullOrWhiteSpace))
+            return (null, JsonSerializer.Serialize(new { success = false, errorCode = "batch_limit",
+                error = AppLocalization.Format(UserMessageKeys.PortalBatchLimit, max) }, JsonOptions));
+        var pokemon = new List<T>(sets.Length);
+        var names = new List<string>(sets.Length);
+        for (int i = 0; i < sets.Length; i++)
+        {
+            var (prepared, error) = await PrepareWebPokemon<T>(new WebTradeSubmitRequest { ShowdownSet = sets[i] }).ConfigureAwait(false);
+            if (prepared is null)
+            {
+                using var parsed = JsonDocument.Parse(error!);
+                var response = parsed.RootElement;
+                return (null, JsonSerializer.Serialize(new { success = false, batchIndex = i + 1,
+                    errorCode = response.GetProperty("errorCode").GetString(), error = response.GetProperty("error").GetString(),
+                    issues = response.TryGetProperty("issues", out var issues) ? issues.Deserialize<string[]>() : null }, JsonOptions));
+            }
+            pokemon.Add(prepared.Pokemon);
+            names.Add(prepared.DisplayName);
+        }
+        return (new PreparedPortalTrade<T>(pokemon.ToArray(), names.ToArray(), option), null);
+    }
+
+    private static object DescribePokemon<T>(T pk, string name) where T : PKM, new()
+    {
+        var strings = GameInfo.GetStrings(AppLocalization.Language == AppLanguage.Spanish ? "es" : "en");
+        return new
+        {
+            pokemon = name,
             spriteUrl = TradeExtensions<T>.PokeImg(pk.Clone(), false, false, TradeSettings.ImageSize.Size128x128),
             level = pk.CurrentLevel,
             shiny = pk.IsShiny,
@@ -645,47 +762,79 @@ public partial class BotServer
             nature = (int)pk.Nature < strings.natures.Length ? strings.natures[(int)pk.Nature] : string.Empty,
             item = pk.HeldItem > 0 && pk.HeldItem < strings.itemlist.Length ? strings.itemlist[pk.HeldItem] : string.Empty,
             moves = new[] { pk.Move1, pk.Move2, pk.Move3, pk.Move4 }
-                .Where(move => move > 0 && move < strings.movelist.Length).Select(move => strings.movelist[move]),
+                .Where(move => move > 0 && move < strings.movelist.Length).Select(move => strings.movelist[move]).ToArray()
+        };
+    }
+
+    private async Task<string> PreviewWebTradeFor<T>(WebTradeSession session, WebTradeSubmitRequest payload, PortalTradeOption option) where T : PKM, new()
+    {
+        if (!TryGetHub<T>(out var hub))
+            return PortalError("runner_not_ready", UserMessageKeys.PortalRunnerNotReady);
+        if (hub.Queues.Info.IsUserInQueue(session.DiscordId))
+            return PortalError("already_queued", UserMessageKeys.PortalAlreadyQueued);
+        var (prepared, error) = await PreparePortalTrade<T>(payload, option, hub.Config.Trade.TradeConfiguration).ConfigureAwait(false);
+        if (prepared is null) return error!;
+        var token = CreateToken(24);
+        session.Trades.Preview = new PreparedPreview(token, RequestDigest(payload), DateTimeOffset.UtcNow.AddMinutes(5), prepared.Pokemon, prepared.Names);
+        // Mystery requests never expose their actual species in any preview or queue response.
+        var previews = option.RequiresSet
+            ? prepared.Pokemon.Select((pk, i) => DescribePokemon(pk, prepared.Names[i])).ToArray()
+            : [];
+        return JsonSerializer.Serialize(new
+        {
+            success = true,
+            previewToken = token,
+            expiresInSeconds = 300,
+            pokemon = option.Batch ? TradeOptionLabel(option, prepared.Pokemon.Length) : prepared.Names[0],
+            requested = previews,
+            tradeType = option.Id,
+            total = prepared.Pokemon.Length,
+            mystery = option.Mystery,
             gameMode = Main.Config?.Mode.ToString()
         }, JsonOptions);
     }
 
-    private async Task<string> SubmitWebTradeFor<T>(WebTradeSession session, WebTradeSubmitRequest payload) where T : PKM, new()
+    private async Task<string> SubmitWebTradeFor<T>(WebTradeSession session, WebTradeSubmitRequest payload, PortalTradeOption option) where T : PKM, new()
     {
         if (!TryGetHub<T>(out var hub))
             return PortalError("runner_not_ready", UserMessageKeys.PortalRunnerNotReady);
 
         if (hub.Queues.Info.IsUserInQueue(session.DiscordId))
             return PortalError("already_queued", UserMessageKeys.PortalAlreadyQueued);
-        if (!hub.Queues.Info.GetCanQueue() || CountLinkTradeBots(hub) == 0)
+        if (!hub.Queues.Info.GetCanQueue() || CountEligibleBots(hub, option.Routine) == 0)
             return PortalError("queue_unavailable", UserMessageKeys.PortalQueueUnavailable);
         var preview = session.Trades.Preview;
-        PreparedPokemon<T>? prepared = null;
+        PreparedPortalTrade<T>? prepared;
         if (preview is not null && preview.Expires > DateTimeOffset.UtcNow && preview.Token == payload.PreviewToken &&
-            preview.Digest == RequestDigest(payload) && preview.Pokemon is T cached)
+            preview.Digest == RequestDigest(payload) && preview.Pokemon.All(pk => pk is T))
         {
-            var clone = (T)cached.Clone();
-            // Recheck policy and legality at submit, even for an authenticated cached preview.
-            if (!clone.CanBeTraded() || TradeExtensions<T>.IsItemBlocked(clone))
-                return PortalError("trade_blocked", UserMessageKeys.PortalTradeBlocked);
-            var legality = new LegalityAnalysis(clone);
-            if (!legality.Valid) return CreateLegalityErrorResponse(GetLegalityIssues(legality.Report()));
-            prepared = new PreparedPokemon<T>(clone, preview.DisplayName);
+            var clones = preview.Pokemon.Select(pk => (T)pk.Clone()).ToArray();
+            foreach (var clone in clones)
+            {
+                var error = ValidatePreparedPokemon(clone, option);
+                if (error is not null)
+                    return option.Mystery ? PortalError("mystery_failed", UserMessageKeys.PortalMysteryFailed) : error;
+            }
+            prepared = new PreparedPortalTrade<T>(clones, preview.Names, option);
         }
-        else if (!string.IsNullOrEmpty(payload.PreviewToken))
+        else if (!string.IsNullOrEmpty(payload.PreviewToken) || option.Id != "specific")
         {
             return PortalError("preview_expired", UserMessageKeys.PortalPreviewExpired);
         }
         else
         {
-            var result = await PrepareWebPokemon<T>(payload).ConfigureAwait(false);
+            // Keep older single-trade portal clients compatible. New UI always previews first.
+            var result = await PreparePortalTrade<T>(payload, option, hub.Config.Trade.TradeConfiguration).ConfigureAwait(false);
             if (result.Prepared is null) return result.Error!;
             prepared = result.Prepared;
         }
-        var pk = prepared.Pokemon;
+        if (option.Batch && (!hub.Config.Trade.TradeConfiguration.AllowBatchTrades ||
+            prepared.Pokemon.Length > PortalTradeOptions.MaxWebBatch(hub.Config.Trade.TradeConfiguration)))
+            return PortalError("trade_type_unavailable", UserMessageKeys.PortalTradeTypeUnavailable);
+        var pk = prepared.Pokemon[0];
 
         // The bot or settings may have changed while legality generation was running.
-        if (!TryGetHub<T>(out var currentHub) || !ReferenceEquals(currentHub, hub) || !hub.Queues.Info.GetCanQueue() || CountLinkTradeBots(hub) == 0)
+        if (!TryGetHub<T>(out var currentHub) || !ReferenceEquals(currentHub, hub) || !hub.Queues.Info.GetCanQueue() || CountEligibleBots(hub, option.Routine) == 0)
             return PortalError("queue_unavailable", UserMessageKeys.PortalQueueUnavailable);
         if (hub.Config.TradeAbuse.BannedIDs.Contains(session.DiscordId) || hub.Config.Discord.UserBlacklist.Contains(session.DiscordId))
             return PortalError("permission_denied", UserMessageKeys.PortalPermissionDenied);
@@ -704,13 +853,18 @@ public partial class BotServer
 
         var trainer = new PokeTradeTrainerInfo(trainerName, session.DiscordId);
         var uniqueTradeId = Interlocked.Increment(ref _webTradeId);
-        var pokemonName = prepared.DisplayName;
-        var spriteUrl = TradeExtensions<T>.PokeImg(pk.Clone(), false, false, TradeSettings.ImageSize.Size128x128);
+        var pokemonName = option.Batch ? TradeOptionLabel(option, prepared.Pokemon.Length) : prepared.Names[0];
+        // Never leak surprise species via URL or image metadata.
+        var spriteUrl = option.RequiresSet ? TradeExtensions<T>.PokeImg(pk.Clone(), false, false, TradeSettings.ImageSize.Size128x128) : string.Empty;
         var status = new WebTradeStatus
         {
             UniqueTradeId = uniqueTradeId,
             Code = code,
             GameMode = Main.Config?.Mode.ToString() ?? string.Empty,
+            TradeKind = option.Id,
+            Routine = option.Routine,
+            BatchTotal = prepared.Pokemon.Length,
+            RequestedNames = prepared.Names,
             Pictocodes = pictocodes,
             Pokemon = pokemonName,
             SpriteUrl = spriteUrl,
@@ -723,18 +877,21 @@ public partial class BotServer
             pk,
             trainer,
             notifier,
-            PokeTradeType.Specific,
+            option.TradeType,
             code,
             false,
             pictocodes,
             1,
-            1,
-            false,
+            prepared.Pokemon.Length,
+            option.Egg,
             false,
             uniqueTradeId,
-            payload.IgnoreAutoOT);
+            payload.IgnoreAutoOT,
+            isMysteryTrade: option.Mystery && !option.Egg);
 
-        var trade = new TradeEntry<T>(detail, session.DiscordId, PokeRoutineType.LinkTrade, session.Username, uniqueTradeId);
+        if (option.Batch) detail.BatchTrades = prepared.Pokemon.ToList();
+        status.IsProcessing = () => detail.IsProcessing;
+        var trade = new TradeEntry<T>(detail, session.DiscordId, option.Routine, session.Username, uniqueTradeId);
         QueueResultAdd added;
         lock (session.Trades.Sync)
         {
@@ -866,6 +1023,7 @@ public partial class BotServer
         if (!TryGetHub<T>(out var hub))
             return PortalError("runner_not_ready", UserMessageKeys.PortalRunnerNotReady);
 
+        var capabilities = GetCapabilities(hub, Main.Config?.Mode ?? ProgramMode.None);
         lock (session.Trades.Sync)
         {
             var active = session.Trades.ActiveTrade;
@@ -874,23 +1032,28 @@ public partial class BotServer
                 return JsonSerializer.Serialize(new
                 {
                     success = true,
-                    queueOpen = hub.Queues.Info.GetCanQueue() && CountLinkTradeBots(hub) > 0,
+                    queueOpen = capabilities.Any(option => option.Available),
+                    gameMode = Main.Config?.Mode.ToString(),
+                    tradeTypes = capabilities,
                     queueCount = hub.Queues.Info.Count,
                     activeTrade = (object?)null
                 }, JsonOptions);
             }
 
-            var position = hub.Queues.Info.CheckPosition(session.DiscordId, active.UniqueTradeId, PokeRoutineType.LinkTrade);
+            var position = hub.Queues.Info.CheckPosition(session.DiscordId, active.UniqueTradeId, active.Routine);
             // A removed or cleared trade must not leave a user indefinitely stuck on "queued".
             if (active.State is not ("finished" or "cancelled") &&
-                DateTimeOffset.UtcNow - active.UpdatedAt > TimeSpan.FromSeconds(15) &&
+                active.IsProcessing?.Invoke() != true &&
+                !hub.Queues.BatchTracker.HasActiveBatch(session.DiscordId, active.UniqueTradeId) &&
+                DateTimeOffset.UtcNow - active.UpdatedAt > TimeSpan.FromSeconds(active.State == "queued" ? 15 : 300) &&
                 hub.Queues.Info.GetIsUserQueued(t => t.UserID == session.DiscordId && t.UniqueTradeID == active.UniqueTradeId).Count == 0)
             {
                 active.State = "cancelled";
                 active.Message = AppLocalization.Get(UserMessageKeys.PortalTradeNoLongerAvailable);
+                active.IsProcessing = null;
                 active.UpdatedAt = DateTimeOffset.UtcNow;
             }
-            var botct = CountLinkTradeBots(hub);
+            var botct = CountEligibleBots(hub, active.Routine);
             int? etaSeconds = position.InQueue && botct > 0
                 ? (int)Math.Round(hub.Config.Queues.EstimateDelay(Math.Max(0, position.Position - botct), botct) * 60)
                 : null;
@@ -898,7 +1061,9 @@ public partial class BotServer
             return JsonSerializer.Serialize(new
             {
                 success = true,
-                queueOpen = hub.Queues.Info.GetCanQueue() && CountLinkTradeBots(hub) > 0,
+                queueOpen = capabilities.Any(option => option.Available),
+                gameMode = Main.Config?.Mode.ToString(),
+                tradeTypes = capabilities,
                 queueCount = hub.Queues.Info.Count,
                 activeTrade = new
                 {
@@ -906,6 +1071,9 @@ public partial class BotServer
                     code = active.Pictocodes is null ? active.Code.ToString("D8") : null,
                     pictocodes = active.Pictocodes?.Select(p => p.ToString()),
                     active.GameMode,
+                    active.TradeKind,
+                    active.BatchTotal,
+                    active.BatchPosition,
                     active.Pokemon,
                     active.SpriteUrl,
                     active.Message,
@@ -936,6 +1104,8 @@ public partial class BotServer
                 return PortalError("not_pending", UserMessageKeys.PortalTradeNotPending);
 
             // Only the selected web trade, never unrelated Discord or Twitch queue requests.
+            if (active.IsProcessing?.Invoke() == true)
+                return PortalError("already_processing", UserMessageKeys.PortalCancelRequested);
             var result = hub.Queues.Info.ClearTrade(session.DiscordId, active.UniqueTradeId);
             if (result is QueueResultRemove.Removed)
             {
@@ -952,8 +1122,8 @@ public partial class BotServer
         }
     }
 
-    private static int CountLinkTradeBots<T>(PokeTradeHub<T> hub) where T : PKM, new() =>
-        hub.Bots.ToArray().Count(bot => bot.Config.CurrentRoutineType is PokeRoutineType.LinkTrade or PokeRoutineType.FlexTrade);
+    private static int CountEligibleBots<T>(PokeTradeHub<T> hub, PokeRoutineType requested) where T : PKM, new() =>
+        hub.Bots.ToArray().Count(bot => PortalTradeOptions.CanService(bot.Config.CurrentRoutineType, requested));
 
     private bool TryGetHub<T>(out PokeTradeHub<T> hub) where T : PKM, new()
     {
@@ -1326,6 +1496,7 @@ public partial class BotServer
     {
         private string pokemonName => status.Pokemon;
         private int code => status.Code;
+        private readonly List<T> _batchReceived = new();
         public Action<PokeRoutineExecutor<T>>? OnFinish { private get; set; }
 
         public Task SendInitialQueueUpdate()
@@ -1337,6 +1508,13 @@ public partial class BotServer
 
         public void UpdateBatchProgress(int currentBatchNumber, T currentPokemon, int uniqueTradeID)
         {
+            if (uniqueTradeID != status.UniqueTradeId) return;
+            lock (session.Trades.Sync)
+            {
+                if (!ReferenceEquals(session.Trades.ActiveTrade, status) || status.State is "finished" or "cancelled") return;
+                status.BatchPosition = currentBatchNumber;
+                BatchTradeTracker<T>.Instance.TouchBatch(session.DiscordId, status.UniqueTradeId);
+            }
             Update("processing", AppLocalization.Format(UserMessageKeys.PortalTradeBatch, currentBatchNumber));
         }
 
@@ -1346,13 +1524,77 @@ public partial class BotServer
         public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, PokeTradeSummary message) =>
             Update(GetNotificationState(message.ToString()), message.ToString() ?? AppLocalization.Get(UserMessageKeys.PortalTradeUpdated));
 
-        public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message) =>
+        public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message)
+        {
+            if (status.BatchTotal > 1 && result.Species > 0)
+                lock (_batchReceived) _batchReceived.Add((T)result.Clone());
             Update(GetNotificationState(message), message);
+        }
 
         public void TradeCanceled(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, PokeTradeResult msg)
         {
-            Update("cancelled", AppLocalization.Format(UserMessageKeys.PortalTradeCancelled, AppLocalization.LocalizeRuntimeMessage(msg.GetDescription())));
+            bool owned;
+            lock (session.Trades.Sync)
+            {
+                owned = ReferenceEquals(session.Trades.ActiveTrade, status) && status.State is not ("finished" or "cancelled");
+                if (owned)
+                {
+                    status.State = "cancelled";
+                    status.Message = AppLocalization.Format(UserMessageKeys.PortalTradeCancelled, AppLocalization.LocalizeRuntimeMessage(msg.GetDescription()));
+                    status.UpdatedAt = DateTimeOffset.UtcNow;
+                    status.IsProcessing = null;
+                }
+            }
+            if (owned && status.BatchTotal > 1) SaveBatchResults(routine, complete: false, fallback: null);
             OnFinish?.Invoke(routine);
+        }
+
+        private void SaveBatchResults(PokeRoutineExecutor<T> routine, bool complete, T? fallback)
+        {
+            try
+            {
+                var received = routine.BatchTracker.GetReceivedPokemon(session.DiscordId);
+                if (received.Count == 0)
+                    lock (_batchReceived) received = [.. _batchReceived];
+                var results = new List<TradeCodeStorage.CompletedWebTrade>();
+                if (received.Count == 0 && complete && fallback is not null && fallback.Species > 0)
+                {
+                    // Only the last received Pokémon is known in this fallback.
+                    results.Add(BuildCompletedResult(status.RequestedNames[^1], fallback));
+                }
+                else
+                {
+                    // Store each known received Pokémon exactly once, in an atomic batch transaction.
+                    int count = Math.Min(received.Count, status.RequestedNames.Length);
+                    for (int i = 0; i < count; i++)
+                        results.Add(BuildCompletedResult(status.RequestedNames[i], received[i]));
+                }
+                new TradeCodeStorage().RecordCompletedWebBatch(session.DiscordId, results, status.GameMode, status.TradeKind);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.LogErrorLocalized("WebTrade", AppLocalization.Format(UserMessageKeys.PortalTradeDataSaveFailed, ex.Message));
+            }
+        }
+
+        private static TradeCodeStorage.CompletedWebTrade BuildCompletedResult(string requested, T result)
+        {
+            var partyBytes = result.Species > 0 ? new byte[result.SIZE_PARTY] : [];
+            if (partyBytes.Length > 0) result.WriteDecryptedDataParty(partyBytes);
+            return new(requested, result.FileName,
+                result.Species > 0 ? CleanPokemonDisplayName(GameInfo.Strings.Species[result.Species]) : string.Empty, partyBytes);
+        }
+
+        private void SaveResult(string requested, T result)
+        {
+            try
+            {
+                new TradeCodeStorage().RecordCompletedWebBatch(session.DiscordId, [BuildCompletedResult(requested, result)], status.GameMode, status.TradeKind);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.LogErrorLocalized("WebTrade", AppLocalization.Format(UserMessageKeys.PortalTradeDataSaveFailed, ex.Message));
+            }
         }
 
         public void TradeFinished(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result)
@@ -1364,24 +1606,17 @@ public partial class BotServer
                 if (completed)
                 {
                     status.State = "finished";
+                    status.BatchPosition = status.BatchTotal;
                     status.Message = AppLocalization.Format(UserMessageKeys.PortalTradeFinished, pokemonName);
                     status.UpdatedAt = DateTimeOffset.UtcNow;
+                    status.IsProcessing = null;
                 }
             }
             if (completed)
             {
-                try
-                {
-                    var partyBytes = result.Species > 0 ? new byte[result.SIZE_PARTY] : [];
-                    if (partyBytes.Length > 0) result.WriteDecryptedDataParty(partyBytes);
-                    new TradeCodeStorage().RecordCompletedWebTrade(session.DiscordId, pokemonName,
-                        result.FileName, result.Species > 0 ? CleanPokemonDisplayName(GameInfo.Strings.Species[result.Species]) : string.Empty, partyBytes, status.GameMode);
-                    AddTradeActivity(session.Username, pokemonName);
-                }
-                catch (Exception ex)
-                {
-                    LogUtil.LogErrorLocalized("WebTrade", AppLocalization.Format(UserMessageKeys.PortalTradeDataSaveFailed, ex.Message));
-                }
+                if (status.BatchTotal > 1) SaveBatchResults(routine, complete: true, fallback: result);
+                else SaveResult(pokemonName, result);
+                AddTradeActivity(session.Username, pokemonName);
             }
             OnFinish?.Invoke(routine);
         }
@@ -1404,7 +1639,8 @@ public partial class BotServer
                 if (IsRegressiveState(status.State, state) && !TryParseTrainerFoundMessage(message, out _))
                     state = status.State;
                 status.State = state;
-                status.Message = message;
+                status.Message = (status.TradeKind is "mystery" or "mysteryEgg") && (state is "processing" or "partner")
+                    ? AppLocalization.Get(UserMessageKeys.PortalMysteryProcessing) : message;
                 if (!string.IsNullOrWhiteSpace(botName)) status.BotName = botName;
                 if (TryParseTrainerFoundMessage(message, out var partner))
                 {
@@ -1430,53 +1666,8 @@ public partial class BotServer
             return "processing";
         }
 
-        private static bool TryParseTrainerFoundMessage(string? message, out (string Name, string Tid, string Sid) partner)
-        {
-            partner = default;
-            if (string.IsNullOrWhiteSpace(message))
-                return false;
+        private static bool TryParseTrainerFoundMessage(string? message, out (string Name, string Tid, string Sid) partner) =>
+            PortalTrainerIdentity.TryParse(message, out partner);
 
-            var text = message.Replace("*", string.Empty).Replace("_", string.Empty).Replace("`", string.Empty);
-            var marker = "Entrenador encontrado:";
-            var index = text.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
-            if (index < 0 && text.Contains("Entrenador", StringComparison.OrdinalIgnoreCase))
-            {
-                marker = "encontrado:";
-                index = text.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
-            }
-            if (index < 0)
-            {
-                marker = "Link trade trainer found:";
-                index = text.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
-            }
-            if (index < 0)
-            {
-                marker = "Trainer found:";
-                index = text.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
-            }
-            if (index < 0)
-                return false;
-
-            var after = text[(index + marker.Length)..].Trim();
-            var nameEnd = after.IndexOfAny(['\r', '\n', '.', ',']);
-            var name = (nameEnd >= 0 ? after[..nameEnd] : after).Trim();
-            var tid = ExtractNumberAfter(text, "TID");
-            var sid = ExtractNumberAfter(text, "SID");
-            if (string.IsNullOrWhiteSpace(name))
-                return false;
-
-            partner = (name, tid, sid);
-            return true;
-        }
-
-        private static string ExtractNumberAfter(string text, string key)
-        {
-            var index = text.IndexOf(key, StringComparison.OrdinalIgnoreCase);
-            if (index < 0)
-                return string.Empty;
-
-            var digits = new string(text[(index + key.Length)..].SkipWhile(c => !char.IsDigit(c)).TakeWhile(char.IsDigit).ToArray());
-            return digits;
-        }
     }
 }

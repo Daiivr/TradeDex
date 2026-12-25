@@ -250,28 +250,40 @@ public class TradeCodeStorage
         }, write: true);
     }
 
-    public void RecordCompletedWebTrade(ulong trainerID, string sentPokemon, string receivedFileName, string receivedPokemon, byte[] receivedData, string gameMode = "", string tradeType = "specific") => WithData(data =>
+    public sealed record CompletedWebTrade(string SentPokemon, string ReceivedFileName, string ReceivedPokemon, byte[] ReceivedData);
+
+    public void RecordCompletedWebTrade(ulong trainerID, string sentPokemon, string receivedFileName, string receivedPokemon, byte[] receivedData, string gameMode = "", string tradeType = "specific") =>
+        RecordCompletedWebBatch(trainerID, [new CompletedWebTrade(sentPokemon, receivedFileName, receivedPokemon, receivedData)], gameMode, tradeType);
+
+    public void RecordCompletedWebBatch(ulong trainerID, IReadOnlyList<CompletedWebTrade> completed, string gameMode, string tradeType)
     {
-        var details = GetOrCreate(data, trainerID);
-        details.TradeCount++;
-        details.LastTrade = sentPokemon;
-        details.LastTradeAt = DateTimeOffset.UtcNow;
-        var fileId = AddReceivedFile(details, receivedFileName, receivedPokemon, receivedData);
-        details.TradeHistory ??= new();
-        details.TradeHistory.Insert(0, new TradeHistoryEntry
+        if (completed.Count == 0) return;
+        WithData(data =>
         {
-            Id = Guid.NewGuid().ToString("N"),
-            SentPokemon = sentPokemon,
-            ReceivedPokemon = receivedPokemon,
-            ReceivedFileId = fileId,
-            GameMode = gameMode,
-            TradeType = tradeType,
-            CompletedAt = details.LastTradeAt.Value
-        });
-        if (details.TradeHistory.Count > MaxTradeHistory)
-            details.TradeHistory.RemoveRange(MaxTradeHistory, details.TradeHistory.Count - MaxTradeHistory);
-        return true;
-    }, write: true);
+            var details = GetOrCreate(data, trainerID);
+            foreach (var trade in completed)
+            {
+                details.TradeCount++;
+                details.LastTrade = trade.SentPokemon;
+                details.LastTradeAt = DateTimeOffset.UtcNow;
+                var fileId = AddReceivedFile(details, trade.ReceivedFileName, trade.ReceivedPokemon, trade.ReceivedData);
+                details.TradeHistory ??= new();
+                details.TradeHistory.Insert(0, new TradeHistoryEntry
+                {
+                    Id = Guid.NewGuid().ToString("N"),
+                    SentPokemon = trade.SentPokemon,
+                    ReceivedPokemon = trade.ReceivedPokemon,
+                    ReceivedFileId = fileId,
+                    GameMode = gameMode,
+                    TradeType = tradeType,
+                    CompletedAt = details.LastTradeAt.Value
+                });
+            }
+            if (details.TradeHistory.Count > MaxTradeHistory)
+                details.TradeHistory.RemoveRange(MaxTradeHistory, details.TradeHistory.Count - MaxTradeHistory);
+            return true;
+        }, write: true);
+    }
 
     public IReadOnlyList<ReceivedTradeFile> GetRecentTradeFiles(ulong trainerID) => WithData<IReadOnlyList<ReceivedTradeFile>>(data =>
         data.TryGetValue(trainerID, out var details) && details.RecentTradeFiles is not null

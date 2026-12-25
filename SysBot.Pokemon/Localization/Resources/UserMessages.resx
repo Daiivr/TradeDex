@@ -1445,7 +1445,7 @@ If Fasse, back to the default prefix with a message indicating the right prefix.
     <value>Entering the boxes...</value>
   </data>
   <data name="User.EntrenadorComercialDeEnlaceEncontrado_079EB39715" xml:space="preserve">
-    <value>Trainer commercial link found: {0}, TID7: {1}, ASI7: {2}</value>
+    <value>Link trade trainer found: {0}, TID7: {1}, SID7: {2}</value>
   </data>
   <data name="User.EntrenadorEncontradoAquEstTu_803F022A82" xml:space="preserve">
     <value>Trainer found: **{0}**.
@@ -5099,5 +5099,38 @@ Be sure after you install the fonts that you reload the program.</value>
   </data>
   <data name="User.PortalTradeSearchingPictocodes" xml:space="preserve">
     <value>Searching with pictocodes {0}. Bot trainer: {1}.</value>
+  </data>
+  <data name="User.PortalTradeTypeUnavailable" xml:space="preserve">
+    <value>This trade type is not enabled or supported in the current game mode.</value>
+  </data>
+  <data name="User.PortalSpecificTrade" xml:space="preserve">
+    <value>Pokémon trade</value>
+  </data>
+  <data name="User.PortalMysteryTrade" xml:space="preserve">
+    <value>Mystery Pokémon</value>
+  </data>
+  <data name="User.PortalMysteryEgg" xml:space="preserve">
+    <value>Mystery Egg</value>
+  </data>
+  <data name="User.PortalCloneTrade" xml:space="preserve">
+    <value>Clone trade</value>
+  </data>
+  <data name="User.PortalFixOtTrade" xml:space="preserve">
+    <value>FixOT trade</value>
+  </data>
+  <data name="User.PortalBatchTrade" xml:space="preserve">
+    <value>Batch trade ({0} Pokémon)</value>
+  </data>
+  <data name="User.PortalMysteryFailed" xml:space="preserve">
+    <value>Could not generate a legal mystery Pokémon or egg. Please try again.</value>
+  </data>
+  <data name="User.PortalMysteryProcessing" xml:space="preserve">
+    <value>Your mystery trade is in progress. Follow the bot’s instructions.</value>
+  </data>
+  <data name="User.PortalBatchTextOnly" xml:space="preserve">
+    <value>For web batch trades, paste Showdown sets separated by --- on their own lines.</value>
+  </data>
+  <data name="User.PortalBatchLimit" xml:space="preserve">
+    <value>Enter between 2 and {0} complete Showdown sets, separated by --- on their own lines.</value>
   </data>
 </root>

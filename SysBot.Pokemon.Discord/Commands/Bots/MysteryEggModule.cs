@@ -340,7 +340,7 @@ namespace SysBot.Pokemon.Discord
         /// </summary>
         /// <param name="maxAttempts">Maximum number of species to try before giving up</param>
         /// <returns>A legal egg Pokemon, or null if generation failed</returns>
-        public static T? GenerateLegalMysteryEgg(int maxAttempts = DefaultMaxGenerationAttempts)
+        public static T? GenerateLegalMysteryEgg(int maxAttempts = DefaultMaxGenerationAttempts, bool overrideGamePriority = true)
         {
             // Generate eggs with desired attributes (shiny, 6IV, HA) by requesting them in the ShowdownSet
             // This ensures proper correlation for BDSP and clean generation for all games
@@ -360,7 +360,7 @@ namespace SysBot.Pokemon.Discord
 
             // Temporarily set game priority to ensure eggs generate for the correct game
             var originalPriority = APILegality.PriorityOrder?.ToList() ?? [];
-            APILegality.PriorityOrder = GetPriorityOrder();
+            if (overrideGamePriority) APILegality.PriorityOrder = GetPriorityOrder();
 
             try
             {
@@ -386,7 +386,7 @@ namespace SysBot.Pokemon.Discord
             }
             finally
             {
-                APILegality.PriorityOrder = originalPriority;
+                if (overrideGamePriority) APILegality.PriorityOrder = originalPriority;
             }
 
             return null;

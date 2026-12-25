@@ -14,7 +14,7 @@ namespace SysBot.Pokemon.Discord
     public class MysteryMonModule<T> : ModuleBase<SocketCommandContext> where T : PKM, new()
     {
         private static TradeQueueInfo<T> Info => SysCord<T>.Runner.Hub.Queues.Info;
-        private static readonly Random rng = new();
+        private static readonly Random rng = Random.Shared;
 
         // Banned species entirely
         private static readonly HashSet<ushort> BannedSpecies = new()
@@ -178,7 +178,7 @@ namespace SysBot.Pokemon.Discord
         // --------------------------------------------------------
         // RANDOMIZATION + LEGALITY PIPELINE
         // --------------------------------------------------------
-        internal static T? GenerateMysteryMon(System.Threading.CancellationToken token)
+        public static T? GenerateMysteryMon(System.Threading.CancellationToken token)
         {
             var game = GetGameVersion();
             var speciesList = GetValidSpecies(game);
@@ -356,7 +356,7 @@ namespace SysBot.Pokemon.Discord
         // --------------------------------------------------------
         // SPECIES CACHE (only define once)
         // --------------------------------------------------------
-        private static readonly Dictionary<GameVersion, List<ushort>> _speciesCache = new();
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<GameVersion, List<ushort>> _speciesCache = new();
 
         // -------------------------------
         // SPECIES HELPER

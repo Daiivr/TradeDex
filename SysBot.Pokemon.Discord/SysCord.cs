@@ -10,6 +10,7 @@ using SysBot.Base;
 using SysBot.Pokemon.Discord.Commands.Bots.SlashCommands;
 using SysBot.Pokemon.Discord.Helpers;
 using SysBot.Pokemon.Discord.Models;
+using SysBot.Pokemon.Helpers;
 using SysBot.Pokemon.Localization;
 using System;
 using System.Collections.Generic;
@@ -38,11 +39,12 @@ public static class SysCordSettings
     internal static void UnregisterPortalClient(DiscordSocketClient client) => Interlocked.CompareExchange(ref _portalClient, null, client);
 
     /// <summary>Resolve trade-role membership using the bot's own guilds, not browser-supplied roles.</summary>
-    public static async Task<bool> HasPortalTradeRoleAsync(ulong userId, DiscordSettings config)
+    public static async Task<bool> HasPortalTradeRoleAsync(ulong userId, DiscordSettings config, PortalTradePermission permission = PortalTradePermission.Trade)
     {
         if (config.UserBlacklist.Contains(userId)) return false;
         if (config.AllowGlobalSudo && config.GlobalSudoList.Contains(userId)) return true;
-        var unrestrictedRole = config.RoleCanTrade.List.Count == 0 && config.RoleCanTrade.AllowIfEmpty;
+        var requiredRole = PortalTradeOptions.RoleList(config, permission);
+        var unrestrictedRole = requiredRole.List.Count == 0 && requiredRole.AllowIfEmpty;
         if (unrestrictedRole && config.ChannelWhitelist.List.Count == 0 && config.ChannelWhitelist.AllowIfEmpty) return true;
 
         var client = Volatile.Read(ref _portalClient);
@@ -60,7 +62,7 @@ public static class SysCordSettings
                 var user = await client.Rest.GetGuildUserAsync(guild.Id, userId).ConfigureAwait(false);
                 if (user is null) continue;
                 var roles = user.RoleIds.Select(id => guild.GetRole(id)).Where(role => role is not null);
-                if (unrestrictedRole || roles.Any(role => config.RoleSudo.Contains(role!.Name) || config.RoleCanTrade.Contains(role.Name)))
+                if (unrestrictedRole || roles.Any(role => config.RoleSudo.Contains(role!.Name) || requiredRole.Contains(role.Name)))
                     return true;
             }
             catch (HttpException ex) when (ex.HttpCode == System.Net.HttpStatusCode.NotFound || ex.HttpCode == System.Net.HttpStatusCode.Forbidden) { }

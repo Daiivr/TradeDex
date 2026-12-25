@@ -338,6 +338,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             "/TradePortal.css" => (200, LoadEmbeddedResource("TradePortal.css"), "text/css"),
             "/TradePortal.js" => (200, LocalizedTradePortalScript.Value, "text/javascript"),
             "/api/bot/localization" => (200, GetLocalizationInfo(), "application/json"),
+            "/api/trade/catalog" => (200, GetPortalBuilderCatalog(), "application/json"),
             "/api/trade/status" => (200, GetPublicTradeStatus(), "application/json"),
             "/api/trade/auth/config" => (200, GetTradeAuthConfig(request), "application/json"),
             var p when p == "/api/trade/auth/login" && request.HttpMethod == "POST" => (200, StartDiscordLogin(request, response), "application/json"),

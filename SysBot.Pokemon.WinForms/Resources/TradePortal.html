@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="/TradePortal.css?v=__ASSET_VER__">
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
 
     <div class="bg-aurora" aria-hidden="true">
         <span class="bg-blob bg-blob-1"></span>
@@ -83,9 +83,9 @@
                 </dl>
             </div>
             <figure class="hero-art" aria-hidden="true">
-                <span class="hero-art-chrome top-left">Trade Station</span>
+                <span class="hero-art-chrome top-left" data-i18n="tradeStation">Trade Station</span>
                 <span class="hero-art-chrome top-right">
-                    <span class="hero-art-dot"></span>Online
+                    <span class="hero-art-dot"></span><span data-i18n="onlineLabel">Online</span>
                 </span>
                 <span class="hero-art-scan"></span>
                 <span class="hero-art-emblem" aria-hidden="true">
@@ -135,12 +135,46 @@
                 </div>
 
                 <div id="trade-panel" class="trade-panel" hidden>
-                    <label class="field">
+                    <label class="field portal-type-field">
+                        <span class="field-label" data-i18n="tradeType">Trade type</span>
+                        <select id="trade-type" class="builder-select" aria-describedby="trade-type-help">
+                            <option value="specific" data-i18n="tradeTypeSpecific">Pokémon trade</option>
+                        </select>
+                    </label>
+                    <p id="trade-type-help" class="help-text" data-i18n="specificHelp">Choose a Pokémon, paste a Showdown set, or upload a file.</p>
+                    <div id="builder-tabs" class="builder-tabs">
+                        <button id="builder-tab" type="button" class="ghost-link" aria-pressed="false" data-i18n="builder">Pokémon builder</button>
+                        <button id="advanced-tab" type="button" class="ghost-link" aria-pressed="true" data-i18n="advancedInput">Showdown / PKHeX</button>
+                    </div>
+                    <section id="builder-panel" class="builder-panel" hidden>
+                        <p id="builder-status" class="help-text" role="status" data-i18n="builderIntro">Choose a Pokémon and optional details.</p>
+                        <label class="field builder-full">
+                            <span class="field-label" data-i18n="builderPokemon">Pokémon species or form</span>
+                            <input id="builder-pokemon" list="builder-pokemon-list" autocomplete="off" data-i18n-placeholder="builderPokemonPlaceholder" placeholder="Search Pokémon…">
+                            <datalist id="builder-pokemon-list"></datalist>
+                        </label>
+                        <div class="builder-grid">
+                            <label class="field"><span class="field-label" data-i18n="builderLevel">Level (optional, 1–100)</span><input id="builder-level" type="number" min="1" max="100" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional" placeholder="Auto"></label>
+                            <label class="check-field builder-check"><input id="builder-shiny" type="checkbox"><span data-i18n="builderShiny">Shiny Pokémon</span></label>
+                            <label id="builder-alpha-field" class="check-field builder-check" hidden><input id="builder-alpha" type="checkbox"><span data-i18n="builderAlpha">Alpha Pokémon</span></label>
+                            <label class="field"><span class="field-label" data-i18n="builderNature">Nature (optional)</span><input id="builder-nature" list="builder-nature-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><datalist id="builder-nature-list"></datalist></label>
+                            <label class="field" id="builder-ability-field"><span class="field-label" data-i18n="builderAbility">Ability (optional)</span><input id="builder-ability" list="builder-ability-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><datalist id="builder-ability-list"></datalist></label>
+                            <label class="field" id="builder-item-field"><span class="field-label" data-i18n="builderHeldItem">Held item (optional)</span><input id="builder-item" list="builder-item-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><datalist id="builder-item-list"></datalist></label>
+                            <label class="field"><span class="field-label" data-builder-move-label="1">Move 1</span><input id="builder-move-1" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"></label>
+                            <label class="field"><span class="field-label" data-builder-move-label="2">Move 2</span><input id="builder-move-2" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"></label>
+                            <label class="field"><span class="field-label" data-builder-move-label="3">Move 3</span><input id="builder-move-3" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"></label>
+                            <label class="field"><span class="field-label" data-builder-move-label="4">Move 4</span><input id="builder-move-4" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"></label>
+                            <datalist id="builder-move-list"></datalist>
+                        </div>
+                        <p class="help-text" data-i18n="builderHint">The legality preview checks the specific combination.</p>
+                        <button id="builder-export" type="button" class="text-button" data-i18n="builderOpenAdvanced">Use in Showdown editor</button>
+                    </section>
+                    <label class="field" id="showdown-field">
                         <span class="field-label" data-i18n="showdownSet">Pokemon Showdown set</span>
                         <textarea id="showdown-set" name="showdownSet" rows="13" spellcheck="false" data-i18n-placeholder="showdownPlaceholder" placeholder="Flutter Mane @ Booster Energy&#10;Ability: Protosynthesis&#10;Tera Type: Fairy&#10;EVs: 4 HP / 252 SpA / 252 Spe&#10;Timid Nature&#10;- Moonblast&#10;- Shadow Ball&#10;- Protect&#10;- Icy Wind"></textarea>
                     </label>
 
-                    <label class="file-drop" for="pkm-file">
+                    <label id="pkm-upload-field" class="file-drop" for="pkm-file">
                         <input id="pkm-file" type="file" accept=".pk3,.pk4,.pk5,.pk6,.pk7,.pb7,.pk8,.pb8,.pa8,.pk9,.pa9">
                         <span class="file-icon" aria-hidden="true">PK</span>
                         <span class="file-copy">
@@ -152,21 +186,22 @@
 
                     <div id="trade-form-error" class="trade-form-error" role="alert" hidden></div>
                     <section id="preview-card" class="preview-card" aria-live="polite" hidden>
-                        <header><span class="preview-verified" data-i18n="previewReady">Legality check passed</span></header>
+                        <header><span id="preview-verification" class="preview-verified" data-i18n="previewReady">Legality check passed</span></header>
                         <div class="preview-summary">
                             <img id="preview-image" alt="" hidden>
                             <div><h3 id="preview-name" class="display-3"></h3><p id="preview-flags" class="help-text"></p></div>
                         </div>
-                        <dl class="preview-details">
+                        <dl id="preview-details" class="preview-details">
                             <div><dt data-i18n="previewLevel">Level</dt><dd id="preview-level"></dd></div>
                             <div><dt data-i18n="previewNature">Nature</dt><dd id="preview-nature"></dd></div>
                             <div><dt data-i18n="previewAbility">Ability</dt><dd id="preview-ability"></dd></div>
                             <div><dt data-i18n="previewItem">Held item</dt><dd id="preview-item"></dd></div>
                             <div class="preview-moves"><dt data-i18n="previewMoves">Moves</dt><dd id="preview-moves"></dd></div>
                         </dl>
+                        <ol id="preview-batch-list" class="preview-batch-list" hidden></ol>
                     </section>
                     <div class="form-row">
-                        <label class="check-field">
+                        <label id="ignore-autoot-field" class="check-field">
                             <input id="ignore-autoot" type="checkbox">
                             <span data-i18n="ignoreAutoOt">Do not apply cached AutoOT</span>
                         </label>

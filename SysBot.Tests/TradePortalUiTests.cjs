@@ -17,7 +17,7 @@ function harness() {
         });
         return nodes.get(id);
     }
-    const mock = { authenticated: false, offline: false, queueRequests: 0, statusRequests: 0, previewRequests: 0, logoutMethod: '', delayQueue: null };
+    const mock = { authenticated: false, offline: false, queueRequests: 0, statusRequests: 0, previewRequests: 0, previewPayload: null, logoutMethod: '', delayQueue: null };
     const profile = { success: true, tradeCode: '12345678', tradeCount: 11, ot: 'Synthetic Trainer', tid: 123456, sid: 4000, lastTrade: 'Eevee', username: 'Synthetic' };
     const sandbox = {
         AbortController,
@@ -32,7 +32,7 @@ function harness() {
             else if (url.endsWith('/auth/logout')) { mock.authenticated = false; mock.logoutMethod = options.method; body = { success: true }; }
             else if (url.endsWith('/profile')) body = profile;
             else if (url.endsWith('/files')) body = { success: true, files: [] };
-            else if (url.endsWith('/preview')) { mock.previewRequests++; body = { success: true, previewToken: 'preview123', expiresInSeconds: 300, pokemon: 'Pikachu', level: 50, shiny: false, moves: ['Thunderbolt'] }; }
+            else if (url.endsWith('/preview')) { mock.previewRequests++; mock.previewPayload = JSON.parse(options.body); body = { success: true, previewToken: 'preview123', expiresInSeconds: 300, pokemon: 'Pikachu', level: 50, shiny: false, moves: ['Thunderbolt'] }; }
             else if (url.endsWith('/status')) { mock.statusRequests++; body = { success: true, queueOpen: true, ready: true, gameMode: 'SV' }; }
             else if (url.endsWith('/queue')) {
                 mock.queueRequests++;
@@ -123,4 +123,35 @@ test('LGPE code presentation uses pictocodes instead of numeric code', () => {
     const h = harness();
     assert.equal(h.run('tradeCodeText({code:"12345678", pictocodes:["Pikachu","Eevee","Diglett"]})'), 'Pikachu · Eevee · Diglett');
     assert.equal(h.run('tradeCodeText({code:"12345678"})'), '1234 5678');
+});
+test('clone request never submits a stale Showdown set or uploaded file', async () => {
+    const h = harness();
+    h.mock.authenticated = true;
+    await h.run('initAuth()'); await flush();
+    h.run("state.tradeType='clone'; state.pkmFile={name:'old.pk9',base64:'abc'}");
+    h.node('showdown-set').value = 'Pikachu';
+    await h.run('previewTrade()');
+    assert.equal(h.mock.previewPayload.tradeType, 'clone');
+    assert.equal(h.mock.previewPayload.showdownSet, '');
+    assert.equal(h.mock.previewPayload.pkmFileBase64, '');
+});
+
+test('Spanish builder labels generate canonical English Showdown syntax', async () => {
+    const h = harness();
+    h.run(`state.builderCatalog = {
+        pokemon: [{ value: 'Pikachu', label: 'Pikachu' }],
+        natures: [{ value: 'Timid', label: 'Miedosa' }],
+        abilities: [{ value: 'Static', label: 'Elec. Estática' }],
+        items: [{ value: 'Light Ball', label: 'Bola Luminosa' }],
+        moves: [{ value: 'Thunderbolt', label: 'Rayo' }]
+    }; state.builderActive = true;`);
+    h.node('builder-pokemon').value = 'Pikachu';
+    h.node('builder-nature').value = 'Miedosa';
+    h.node('builder-ability').value = 'Elec. Estática';
+    h.node('builder-item').value = 'Bola Luminosa';
+    h.node('builder-move-1').value = 'Rayo';
+    h.node('builder-level').value = '50';
+    h.node('builder-shiny').checked = true;
+    const set = h.run('buildShowdownSet()');
+    assert.equal(set, ['Pikachu @ Light Ball', 'Ability: Static', 'Level: 50', 'Shiny: Yes', 'Timid Nature', '- Thunderbolt'].join('\n'));
 });

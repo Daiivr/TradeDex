@@ -56,7 +56,7 @@ public class TwitchSettings
     [Category(Operation), Description("Limite el envío de susurros al bot si se han enviado X mensajes en los últimos Y segundos.")]
     public double ThrottleWhispersSeconds { get; set; } = 60;
 
-    [Category(Startup), Description("Token de inicio de sesión de bot")]
+    [Category(Startup), Description("Token OAuth de usuario: user:read:chat, user:write:chat, user:manage:whispers")]
     public string Token { get; set; } = string.Empty;
 
     [Category(Messages), Description("Determina dónde se envían las notificaciones de transacciones canceladas.")]
@@ -89,7 +89,7 @@ public class TwitchSettings
     public bool IsSudo(string username)
     {
         var sudos = SudoList.Split([",", ", ", " "], StringSplitOptions.RemoveEmptyEntries);
-        return sudos.Contains(username);
+        return sudos.Contains(username, StringComparer.OrdinalIgnoreCase);
     }
 
     public override string ToString() => "Configuración de integración de Twitch";

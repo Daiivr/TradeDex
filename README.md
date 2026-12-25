@@ -63,6 +63,15 @@ Configuration and access rules are controlled by the bot owner. A command may be
 > [!NOTE]
 > TradeDex is a community project, not an official Nintendo or Pokémon application. Use it responsibly and follow the rules of the games and services you connect to.
 
+## Twitch integration
+
+TradeDex can accept single-Pokémon trades from Twitch chat. Configure **Hub → Twitch** with your bot account's `Username`, the target `Channel`, and a **user** OAuth access token with `user:read:chat`, `user:write:chat` and `user:manage:whispers` scopes. An old IRC-only token will need to be reauthorized. Do not share tokens or commit your configuration. A client secret is not required. Start TradeDex as usual; the log should report that chat and whispers connected. Twitch uses EventSub and the Helix APIs rather than the old IRC whisper commands ([Twitch documentation](https://dev.twitch.tv/docs/chat/whispers/)).
+
+- In chat, type `$trade <Showdown set>` (replace `$` if you chose a different prefix). The bot prepares a temporary request.
+- Whisper your eight-digit link code directly to the bot within two minutes, e.g. `1234 5678`. Only a valid private code advances the request to the queue. Never post your code in public chat.
+- `$queue` checks status; `$cancel` clears a pending or queued request. Whisper `$code` to retrieve your code. The private code handshake works even if optional whisper commands are disabled.
+- Twitch numeric-code trades are not available in Let's Go (which uses pictocodes). Use the existing Discord or Trade Portal workflow for that game. If chat or whisper delivery is restricted by Twitch, check the token scopes, the bot's account verification and whisper settings; TradeDex does not fall back to posting a private message publicly.
+
 ## Discord commands
 
 TradeDex uses slash commands for its main request flows. Here are a few starting points:

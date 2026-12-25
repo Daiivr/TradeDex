@@ -11,9 +11,10 @@ namespace SysBot.Pokemon.Twitch
     public static class TwitchCommandsHelper<T> where T : PKM, new()
     {
         // Helper functions for commands
-        public static bool AddToWaitingList(string setstring, string display, string username, ulong mUserId, bool sub, out string msg)
+        public static bool TryCreatePending(TradeQueueInfo<T> info, string setstring, string display, string username, ulong mUserId, bool sub, out TwitchQueue<T>? request, out string msg)
         {
-            if (!TwitchBot<T>.Info.GetCanQueue())
+            request = null;
+            if (!info.GetCanQueue())
             {
                 msg = Localize("Sorry, I am not currently accepting queue requests!");
                 return false;
@@ -103,10 +104,8 @@ namespace SysBot.Pokemon.Twitch
                     var valid = new LegalityAnalysis(pkm).Valid;
                     if (valid)
                     {
-                        var tq = new TwitchQueue<T>(pk, new PokeTradeTrainerInfo(display, mUserId), username, sub);
-                        TwitchBot<T>.QueuePool.RemoveAll(z => z.UserName == username); // remove old requests if any
-                        TwitchBot<T>.QueuePool.Add(tq);
-                        msg = Localize($"@{username} - added to the waiting list. Please whisper your trade code to me! Your request from the waiting list will be removed if you are too slow!");
+                        request = new TwitchQueue<T>(pk, new PokeTradeTrainerInfo(display, mUserId), username, sub);
+                        msg = Localize($"@{username} - added to the waiting list. Whisper your eight-digit trade code to me within two minutes. Do not post it in chat!");
                         return true;
                     }
                 }
@@ -122,21 +121,21 @@ namespace SysBot.Pokemon.Twitch
             return false;
         }
 
-        public static string ClearTrade(string user)
+        public static string ClearTrade(TradeQueueInfo<T> info, string user)
         {
-            var result = TwitchBot<T>.Info.ClearTrade(user);
+            var result = info.ClearTrade(user);
             return GetClearTradeMessage(result);
         }
 
-        public static string ClearTrade(ulong userID)
+        public static string ClearTrade(TradeQueueInfo<T> info, ulong userID)
         {
-            var result = TwitchBot<T>.Info.ClearTrade(userID);
+            var result = info.ClearTrade(userID);
             return GetClearTradeMessage(result);
         }
 
-        public static string GetCode(ulong parse)
+        public static string GetCode(TradeQueueInfo<T> info, ulong parse)
         {
-            var detail = TwitchBot<T>.Info.GetDetail(parse);
+            var detail = info.GetDetail(parse);
             return detail == null
                 ? Localize("Sorry, you are not currently in the queue.")
                 : Localize($"Your trade code is {detail.Trade.Code:0000 0000}");

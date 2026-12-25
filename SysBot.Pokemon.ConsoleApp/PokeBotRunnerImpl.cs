@@ -11,9 +11,9 @@ namespace SysBot.Pokemon.ConsoleApp;
 /// <summary>
 /// Bot Environment implementation with Integrations added.
 /// </summary>
-public class PokeBotRunnerImpl<T> : PokeBotRunner<T> where T : PKM, new()
+public class PokeBotRunnerImpl<T> : PokeBotRunner<T>, IDisposable where T : PKM, new()
 {
-    private static TwitchBot<T>? Twitch;
+    private TwitchBot<T>? twitch;
     private readonly ProgramConfig _config;
 
     public PokeBotRunnerImpl(PokeTradeHub<T> hub, BotFactory<T> fac, ProgramConfig config) : base(hub, fac)
@@ -24,7 +24,7 @@ public class PokeBotRunnerImpl<T> : PokeBotRunner<T> where T : PKM, new()
     protected override void AddIntegrations()
     {
         AddDiscordBot(Hub.Config.Discord);
-        AddTwitchBot(Hub.Config.Twitch);
+        twitch ??= TwitchBot<T>.StartConfigured(Hub);
     }
 
     private void AddDiscordBot(DiscordSettings config)
@@ -61,22 +61,5 @@ public class PokeBotRunnerImpl<T> : PokeBotRunner<T> where T : PKM, new()
         }
     }
 
-    private void AddTwitchBot(TwitchSettings config)
-    {
-        if (string.IsNullOrWhiteSpace(config.Token))
-            return;
-        if (Twitch != null)
-            return; // already created
-
-        if (string.IsNullOrWhiteSpace(config.Channel))
-            return;
-        if (string.IsNullOrWhiteSpace(config.Username))
-            return;
-        if (string.IsNullOrWhiteSpace(config.Token))
-            return;
-
-        Twitch = new TwitchBot<T>(config, Hub.Config);
-        if (config.DistributionCountDown)
-            Hub.BotSync.BarrierReleasingActions.Add(() => Twitch.StartingDistribution(config.MessageStart));
-    }
+    public void Dispose() => twitch?.Dispose();
 }

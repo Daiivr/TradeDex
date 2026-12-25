@@ -435,6 +435,7 @@ namespace SysBot.Pokemon.WinForms
             {
                 _updateCheckTimer?.Dispose();
                 _updateCheckTimer = null;
+                (RunningEnvironment as IDisposable)?.Dispose();
             };
         }
 
@@ -508,7 +509,8 @@ namespace SysBot.Pokemon.WinForms
                 // Update BatchCommandNormalizer to use the new mode
                 BatchCommandNormalizer.CurrentGameMode = newMode;
 
-                // Recreate the running environment with the new mode
+                // Stop integrations belonging to the old hub before switching modes.
+                (RunningEnvironment as IDisposable)?.Dispose();
                 RunningEnvironment = GetRunner(Config);
                 LogUtil.LogInfo($"Running environment recreated for {newMode}", "GameMode");
 

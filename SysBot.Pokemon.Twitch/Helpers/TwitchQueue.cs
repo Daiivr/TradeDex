@@ -1,4 +1,5 @@
 using PKHeX.Core;
+using System;
 
 namespace SysBot.Pokemon.Twitch
 {
@@ -11,6 +12,8 @@ namespace SysBot.Pokemon.Twitch
             UserName = username;
             IsSubscriber = subscriber;
         }
+
+        public DateTime CreatedAt { get; } = DateTime.UtcNow;
 
         public string DisplayName => Trainer.TrainerName;
 

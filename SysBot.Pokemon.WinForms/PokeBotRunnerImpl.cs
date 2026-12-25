@@ -1,6 +1,7 @@
 using PKHeX.Core;
 using SysBot.Base;
 using SysBot.Pokemon.Discord;
+using SysBot.Pokemon.Twitch;
 using SysBot.Pokemon.WinForms;
 using System;
 using System.Threading;
@@ -12,10 +13,11 @@ namespace SysBot.Pokemon;
 /// <summary>
 /// Bot Environment implementation with Integrations added.
 /// </summary>
-public class PokeBotRunnerImpl<T> : PokeBotRunner<T> where T : PKM, new()
+public class PokeBotRunnerImpl<T> : PokeBotRunner<T>, IDisposable where T : PKM, new()
 {
 #pragma warning disable CS0649 // Field is never assigned
     private readonly ProgramConfig? _config;
+    private TwitchBot<T>? twitch;
 #pragma warning restore CS0649
     public PokeBotRunnerImpl(PokeTradeHub<T> hub, BotFactory<T> fac) : base(hub, fac) { }
     public PokeBotRunnerImpl(PokeTradeHubConfig config, BotFactory<T> fac) : base(config, fac) { }
@@ -25,6 +27,7 @@ public class PokeBotRunnerImpl<T> : PokeBotRunner<T> where T : PKM, new()
     protected override void AddIntegrations()
     {
         AddDiscordBot(Hub.Config.Discord.Token);
+        twitch ??= TwitchBot<T>.StartConfigured(Hub);
     }
 
     private void AddDiscordBot(string apiToken)
@@ -64,4 +67,5 @@ public class PokeBotRunnerImpl<T> : PokeBotRunner<T> where T : PKM, new()
         }
     }
 
+    public void Dispose() => twitch?.Dispose();
 }

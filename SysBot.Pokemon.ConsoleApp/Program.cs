@@ -84,6 +84,7 @@ public static class BotContainer
         LogUtil.LogInfo("SysBot", L("Press any key to stop running and exit. You can minimize this window if you want!"));
         Console.ReadKey();
         env.StopAll();
+        (env as IDisposable)?.Dispose();
     }
 
     private static bool AddBot(IPokeBotRunner env, PokeBotState cfg, ProgramMode mode)

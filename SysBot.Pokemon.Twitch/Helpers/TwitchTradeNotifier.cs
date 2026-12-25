@@ -5,7 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using TwitchLib.Client;
 
 namespace SysBot.Pokemon.Twitch
 {
@@ -14,36 +13,22 @@ namespace SysBot.Pokemon.Twitch
         private int BatchTradeNumber { get; set; } = 1;
         private int TotalBatchTrades { get; set; } = 1;
 
-        public TwitchTradeNotifier(T data, PokeTradeTrainerInfo info, int code, string username, TwitchClient client, string channel, TwitchSettings settings, int batchTradeNumber = 1, int totalBatchTrades = 1)
+        public TwitchTradeNotifier(T data, PokeTradeTrainerInfo info, TwitchSettings settings,
+            Action<string, TwitchMessageDestination> send, int batchTradeNumber = 1, int totalBatchTrades = 1)
         {
             Data = data;
             Info = info;
-            Code = code;
-            Username = username;
-            Client = client;
-            Channel = channel;
             Settings = settings;
+            Send = send;
             BatchTradeNumber = batchTradeNumber;
             TotalBatchTrades = totalBatchTrades;
-
-            LogUtil.LogText($"Created trade details for {Username} - {Code}");
         }
 
         public Action<PokeRoutineExecutor<T>>? OnFinish { private get; set; }
-
-        private string Channel { get; }
-
-        private TwitchClient Client { get; }
-
-        private int Code { get; }
-
         private T Data { get; set; }
-
         private PokeTradeTrainerInfo Info { get; }
-
         private TwitchSettings Settings { get; }
-
-        private string Username { get; }
+        private Action<string, TwitchMessageDestination> Send { get; }
 
         public Task SendInitialQueueUpdate()
         {
@@ -129,7 +114,7 @@ namespace SysBot.Pokemon.Twitch
             var dest = Settings.TradeStartDestination;
             if (dest == TwitchMessageDestination.Whisper)
                 msg += Localize($" Your trade code is: {info.Code:0000 0000}");
-            LogUtil.LogText(msg);
+            // The private destination can contain a trade code: never log it.
             SendMessage(msg, dest);
         }
 
@@ -143,23 +128,14 @@ namespace SysBot.Pokemon.Twitch
                 message += Localize(" Use the code you whispered me to search!");
             else if (dest == TwitchMessageDestination.Whisper)
                 message += Localize($" Your trade code is: {info.Code:0000 0000}");
-            LogUtil.LogText(message);
             SendMessage($"@{info.Trainer.TrainerName} {message}", dest);
         }
 
         private void SendMessage(string message, TwitchMessageDestination dest)
         {
             message = Localize(message);
-            switch (dest)
-            {
-                case TwitchMessageDestination.Channel:
-                    Client.SendMessage(Channel, message);
-                    break;
-
-                case TwitchMessageDestination.Whisper:
-                    Client.SendWhisper(Username, message);
-                    break;
-            }
+            if (dest != TwitchMessageDestination.Disabled)
+                Send(message, dest);
         }
 
         private static string Localize(string message) => AppLocalization.LocalizeRuntimeMessage(message);

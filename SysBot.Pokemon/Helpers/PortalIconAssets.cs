@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using PKHeX.Core;
 
@@ -12,9 +14,27 @@ public sealed record PortalIcons(PortalIcon[] Types, PortalIcon[] Tera, PortalIc
 
 public static partial class PortalIconAssets
 {
-    // The same sprite collection used by the Discord integration for its embedded artwork.
-    public const string SpriteRoot = "https://raw.githubusercontent.com/Secludedly/ZE-FusionBot-Sprite-Images/main/";
-    public const string BallRoot = "https://raw.githubusercontent.com/hexbyt3/sprites/main/AltBallImg/";
+    // Versioned same-origin artwork, generated from the bundled PKHeX sprite DLL
+    // and the matching PKHeX release's type and gender resources.
+    public const string ImageRoot = "/trade-icons/pkhex-25.12.21/";
+    private const string ResourceName = "SysBot.Pokemon.Resources.PortalIcons.pkhex-25.12.21.json";
+
+    private static readonly Lazy<Dictionary<string, byte[]>> Images = new(() =>
+    {
+        using var stream = typeof(PortalIconAssets).Assembly.GetManifestResourceStream(ResourceName)
+            ?? throw new InvalidOperationException($"Missing embedded resource: {ResourceName}");
+        return JsonSerializer.Deserialize<Dictionary<string, byte[]>>(stream)
+            ?? throw new InvalidOperationException($"Invalid embedded resource: {ResourceName}");
+    });
+
+    // No disk paths, network requests, or user-controlled resource names.
+    public static bool TryGetImage(string path, out byte[]? image)
+    {
+        image = null;
+        if (!path.StartsWith(ImageRoot, StringComparison.Ordinal) || !path.EndsWith(".png", StringComparison.Ordinal))
+            return false;
+        return Images.Value.TryGetValue(path[ImageRoot.Length..^4], out image);
+    }
 
     [GeneratedRegex(@"^<(?<animated>a?):[A-Za-z0-9_]{2,32}:(?<id>[0-9]{17,20})>$", RegexOptions.CultureInvariant)]
     private static partial Regex DiscordEmojiPattern();
@@ -28,54 +48,51 @@ public static partial class PortalIconAssets
         return $"https://cdn.discordapp.com/emojis/{match.Groups["id"].Value}.{extension}?size=64&quality=lossless";
     }
 
-    private static PortalIcon Resolve(string? configured, string? fallback = null)
+    private static PortalIcon Resolve(string? configured, string? key = null)
     {
         var custom = DiscordImage(configured);
-        return custom is null ? new PortalIcon(fallback) : new PortalIcon(custom, fallback);
+        // PKHeX is the portal's preferred visual style; Discord itself keeps its configured emojis.
+        return key is null ? new PortalIcon(custom) : new PortalIcon(ImageRoot + key + ".png", custom);
     }
+
+    private static string TypeKey(TradeSettings.MoveType type) =>
+        (type == TradeSettings.MoveType.Stellar ? 99 : (int)type).ToString("D2", System.Globalization.CultureInfo.InvariantCulture);
 
     public static PortalIcons Build(TradeSettings.TradeEmbedSettingsCategory? settings)
     {
-        // TradeSettings.MoveType follows PKHeX's canonical 0–17 numbering,
-        // plus index 18 for Stellar displayed by the portal (PKHeX uses 99 on PK9).
+        // TradeSettings.MoveType follows canonical 0–17 numbering, plus index 18
+        // for Stellar in the manifest (PKHeX uses 99 for Stellar).
         var types = Enum.GetValues<TradeSettings.MoveType>();
         var moves = types.Select(type =>
         {
             var configured = settings?.MoveTypeEmojis == true
                 ? settings.CustomTypeEmojis?.FirstOrDefault(x => x?.MoveType == type && DiscordImage(x.EmojiCode) is not null)?.EmojiCode
                 : null;
-            return Resolve(configured, SpriteRoot + "teraicons/icon1/" + type.ToString().ToLowerInvariant() + ".png");
+            return Resolve(configured, "type-" + TypeKey(type));
         }).ToArray();
         var tera = types.Select(type =>
         {
             var configured = settings?.UseTeraEmojis == true
                 ? settings.TeraTypeEmojis?.FirstOrDefault(x => x?.MoveType == type && DiscordImage(x.EmojiCode) is not null)?.EmojiCode
                 : null;
-            var filename = type == TradeSettings.MoveType.Stellar ? "stellar_type.png" : type.ToString().ToLowerInvariant() + "_tera.png";
-            return Resolve(configured, SpriteRoot + "teraicons/icon2/" + filename);
+            return Resolve(configured, "tera-" + TypeKey(type));
         }).ToArray();
 
         return new PortalIcons(moves, tera,
             Enum.GetValues<Ball>().Select(ball => new PortalIcon(BallImage(ball))).ToArray(),
-            [Resolve(settings?.GenderEmojis?.MaleEmoji?.EmojiString), Resolve(settings?.GenderEmojis?.FemaleEmoji?.EmojiString)],
-            Resolve(settings?.ShinyEmojis?.ShinyNormalEmoji?.EmojiString),
-            Resolve(settings?.ShinyEmojis?.ShinySquareEmoji?.EmojiString),
-            Resolve(settings?.SpecialMarksEmojis?.AlphaPLAEmoji?.EmojiString, SpriteRoot + "alpha.png"),
-            Resolve(settings?.SpecialMarksEmojis?.GigantamaxEmoji?.EmojiString),
+            [Resolve(settings?.GenderEmojis?.MaleEmoji?.EmojiString, "gender-0"),
+             Resolve(settings?.GenderEmojis?.FemaleEmoji?.EmojiString, "gender-1"),
+             Resolve(null, "gender-2")],
+            Resolve(settings?.ShinyEmojis?.ShinyNormalEmoji?.EmojiString, "shiny"),
+            Resolve(settings?.ShinyEmojis?.ShinySquareEmoji?.EmojiString, "square-shiny"),
+            Resolve(settings?.SpecialMarksEmojis?.AlphaPLAEmoji?.EmojiString, "alpha"),
+            Resolve(settings?.SpecialMarksEmojis?.GigantamaxEmoji?.EmojiString, "gigantamax"),
             Resolve(settings?.UsePlusMoveEmoji?.EmojiString));
     }
 
     public static string? BallImage(Ball ball)
     {
         if (!Enum.IsDefined(ball) || ball == Ball.None) return null;
-        // Hisui's Poké Ball does not exist at 28x28; the same source provides a 128x128 sprite.
-        if (ball == Ball.LAPoke) return BallRoot + "128x128/lapokeball.png";
-        var name = ball switch
-        {
-            Ball.LAFeather => "feather", Ball.LAWing => "wing", Ball.LAJet => "jet",
-            Ball.LALeaden => "leaden", Ball.LAGigaton => "gigaton", Ball.LAOrigin => "origin",
-            _ => ball.ToString().ToLowerInvariant()
-        };
-        return BallRoot + "28x28/" + name + "ball.png";
+        return ImageRoot + "ball-" + ((int)ball).ToString(System.Globalization.CultureInfo.InvariantCulture) + ".png";
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using PKHeX.Core;
 using SysBot.Pokemon;
@@ -9,21 +10,21 @@ namespace SysBot.Tests;
 public class PortalIconAssetsTests
 {
     [Fact]
-    public void EveryCanonicalTypeHasTheOriginalMoveAndTeraArtwork()
+    public void EveryCanonicalTypeHasAnEmbeddedPKHeXMoveAndTeraImage()
     {
         var icons = PortalIconAssets.Build(null);
         Assert.Equal(19, icons.Types.Length);
         Assert.Equal(19, icons.Tera.Length);
-        Assert.EndsWith("teraicons/icon1/electric.png", icons.Types[(int)MoveType.Electric].Url);
-        Assert.EndsWith("teraicons/icon1/normal.png", icons.Types[0].Url);
-        Assert.EndsWith("teraicons/icon1/stellar.png", icons.Types[18].Url);
-        Assert.EndsWith("teraicons/icon2/electric_tera.png", icons.Tera[(int)MoveType.Electric].Url);
-        Assert.EndsWith("teraicons/icon2/stellar_type.png", icons.Tera[18].Url);
-        Assert.All(icons.Types.Concat(icons.Tera), icon => Assert.StartsWith(PortalIconAssets.SpriteRoot, icon.Url));
+        Assert.EndsWith("type-12.png", icons.Types[(int)MoveType.Electric].Url);
+        Assert.EndsWith("type-00.png", icons.Types[0].Url);
+        Assert.EndsWith("type-99.png", icons.Types[18].Url);
+        Assert.EndsWith("tera-12.png", icons.Tera[(int)MoveType.Electric].Url);
+        Assert.EndsWith("tera-99.png", icons.Tera[18].Url);
+        Assert.All(icons.Types.Concat(icons.Tera), AssertOriginalPng);
     }
 
     [Fact]
-    public void ExactConfiguredDiscordEmojiOverridesOnlyItsOwnTypeAndRetainsOriginalArtworkFallback()
+    public void ConfiguredDiscordImagesRemainFallbacksWithoutChangingPKHeXArtwork()
     {
         var settings = new TradeSettings.TradeEmbedSettingsCategory();
         var electric = settings.CustomTypeEmojis.First(x => x.MoveType == TradeSettings.MoveType.Electric);
@@ -33,16 +34,16 @@ public class PortalIconAssetsTests
         settings.GenderEmojis.MaleEmoji.EmojiString = "<:male:123456789012345679>";
         settings.SpecialMarksEmojis.AlphaPLAEmoji.EmojiString = "<:alpha:123456789012345680>";
         var icons = PortalIconAssets.Build(settings);
-        Assert.Equal("https://cdn.discordapp.com/emojis/123456789012345678.png?size=64&quality=lossless", icons.Types[12].Url);
-        Assert.EndsWith("teraicons/icon1/electric.png", icons.Types[12].Fallback);
-        Assert.Equal("https://cdn.discordapp.com/emojis/987654321098765432.gif?size=64&quality=lossless", icons.Tera[12].Url);
-        Assert.EndsWith("teraicons/icon2/electric_tera.png", icons.Tera[12].Fallback);
-        Assert.EndsWith("teraicons/icon1/fire.png", icons.Types[9].Url);
-        Assert.Contains("123456789012345679.png", icons.Gender[0].Url);
-        Assert.Contains("123456789012345680.png", icons.Alpha.Url);
-        Assert.EndsWith("alpha.png", icons.Alpha.Fallback);
+        Assert.EndsWith("type-12.png", icons.Types[12].Url);
+        Assert.Equal("https://cdn.discordapp.com/emojis/123456789012345678.png?size=64&quality=lossless", icons.Types[12].Fallback);
+        Assert.EndsWith("tera-12.png", icons.Tera[12].Url);
+        Assert.Equal("https://cdn.discordapp.com/emojis/987654321098765432.gif?size=64&quality=lossless", icons.Tera[12].Fallback);
+        Assert.EndsWith("gender-0.png", icons.Gender[0].Url);
+        Assert.Contains("123456789012345679.png", icons.Gender[0].Fallback);
+        Assert.EndsWith("alpha.png", icons.Alpha.Url);
+        Assert.Contains("123456789012345680.png", icons.Alpha.Fallback);
         settings.MoveTypeEmojis = false;
-        Assert.EndsWith("teraicons/icon1/electric.png", PortalIconAssets.Build(settings).Types[12].Url);
+        Assert.Null(PortalIconAssets.Build(settings).Types[12].Fallback);
     }
 
     [Theory]
@@ -54,13 +55,48 @@ public class PortalIconAssetsTests
     public void ArbitraryIconTextDoesNotBecomeAnImageUrl(string code) => Assert.Null(PortalIconAssets.DiscordImage(code));
 
     [Fact]
-    public void CaptureBallUsesTheSameDiscordSpriteRepositoryIncludingDistinctHisuiBall()
+    public void AllCaptureBallsUseDistinctEmbeddedSpritesIncludingHisui()
     {
-        Assert.EndsWith("28x28/pokeball.png", PortalIconAssets.BallImage(Ball.Poke));
-        Assert.EndsWith("128x128/lapokeball.png", PortalIconAssets.BallImage(Ball.LAPoke));
-        Assert.EndsWith("28x28/lagreatball.png", PortalIconAssets.BallImage(Ball.LAGreat));
-        Assert.EndsWith("28x28/featherball.png", PortalIconAssets.BallImage(Ball.LAFeather));
+        Assert.EndsWith("ball-4.png", PortalIconAssets.BallImage(Ball.Poke));
+        Assert.EndsWith("ball-28.png", PortalIconAssets.BallImage(Ball.LAPoke));
+        Assert.EndsWith("ball-29.png", PortalIconAssets.BallImage(Ball.LAGreat));
+        Assert.EndsWith("ball-31.png", PortalIconAssets.BallImage(Ball.LAFeather));
         Assert.Null(PortalIconAssets.BallImage(Ball.None));
         Assert.Null(PortalIconAssets.BallImage((Ball)255));
+        var icons = PortalIconAssets.Build(null);
+        Assert.All(icons.Balls.Skip(1), AssertOriginalPng);
+        Assert.True(PortalIconAssets.TryGetImage(icons.Balls[(int)Ball.Poke].Url!, out var kanto));
+        Assert.True(PortalIconAssets.TryGetImage(icons.Balls[(int)Ball.LAPoke].Url!, out var hisui));
+        Assert.False(kanto!.SequenceEqual(hisui!));
+    }
+
+    [Fact]
+    public void GenderAndSpecialMarksAreAvailableWithoutDiscordConfiguration()
+    {
+        var icons = PortalIconAssets.Build(null);
+        Assert.Equal(3, icons.Gender.Length);
+        Assert.All(icons.Gender, AssertOriginalPng);
+        Assert.All(new[] { icons.Shiny, icons.SquareShiny, icons.Alpha, icons.Gigantamax }, AssertOriginalPng);
+        Assert.Null(icons.PlusMove.Url);
+    }
+
+    [Theory]
+    [InlineData("/trade-icons/pkhex-25.12.21/../type-12.png")]
+    [InlineData("/trade-icons/pkhex-25.12.21/unknown.png")]
+    [InlineData("/trade-icons/pkhex-25.12.21/type-18.png")]
+    [InlineData("/trade-icons/pkhex-25.12.21/type-12.svg")]
+    [InlineData("https://example.com/type-12.png")]
+    public void AssetLookupOnlyServesExactEmbeddedImages(string path)
+    {
+        Assert.False(PortalIconAssets.TryGetImage(path, out var image));
+        Assert.Null(image);
+    }
+
+    private static void AssertOriginalPng(PortalIcon icon)
+    {
+        Assert.StartsWith(PortalIconAssets.ImageRoot, icon.Url);
+        Assert.True(PortalIconAssets.TryGetImage(icon.Url!, out var image));
+        Assert.NotNull(image);
+        Assert.True(image!.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }));
     }
 }

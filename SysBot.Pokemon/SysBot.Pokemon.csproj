@@ -13,6 +13,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\ChineseTranslation\*.json" />
+    <EmbeddedResource Include="Resources\PortalIcons\pkhex-25.12.21.json" LogicalName="SysBot.Pokemon.Resources.PortalIcons.pkhex-25.12.21.json" />
   </ItemGroup>
   <ItemGroup>
   <Reference Include="PKHeX.Core">

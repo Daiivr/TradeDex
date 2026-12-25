@@ -119,10 +119,10 @@ function selectedChoice(choices, input) {
     const value = findBuilderChoice(choices, input);
     return choices?.find(choice => choice.value === value);
 }
-// The manifest comes from the bot's Discord emoji settings and verified GitHub sprite paths.
+// PKHeX artwork is served locally; validated Discord emoji URLs are optional fallbacks.
 function safeIconUrl(value) {
     return typeof value === 'string' && (/^https:\/\/cdn\.discordapp\.com\/emojis\/[0-9]{17,20}\.(png|gif)\?size=64&quality=lossless$/.test(value) ||
-        /^https:\/\/raw\.githubusercontent\.com\/(Secludedly\/ZE-FusionBot-Sprite-Images\/main\/|hexbyt3\/sprites\/main\/AltBallImg\/)[A-Za-z0-9_/-]+\.png$/.test(value)) ? value : '';
+        /^\/trade-icons\/pkhex-25\.12\.21\/(?:type-(?:0[0-9]|1[0-7]|99)|tera-(?:0[0-9]|1[0-7]|99)|gender-[012]|ball-(?:[1-9]|[12][0-9]|3[0-7])|shiny|square-shiny|alpha|gigantamax)\.png$/.test(value)) ? value : '';
 }
 function applyIconManifest(icons) {
     if (icons && Array.isArray(icons.types) && Array.isArray(icons.tera)) state.icons = icons;
@@ -869,8 +869,8 @@ function updateBuilderVisuals(refreshChoices = false) {
     const signature = genders.join(',');
     if (genderSelect.dataset.signature !== signature || refreshChoices) {
         genderSelect.dataset.signature = signature;
-        const options = [new Option('◌ ' + t('builderOptional'), '')];
-        for (const gender of genders) options.push(new Option(genderIcon(gender) + ' ' + genderLabel(gender), String(gender)));
+        const options = [new Option(t('builderOptional'), '')];
+        for (const gender of genders) options.push(new Option(genderLabel(gender), String(gender)));
         genderSelect.replaceChildren(...options);
         genderSelect.value = genders.length === 1 ? String(genders[0]) : genders.includes(Number(currentGender)) && currentGender !== '' ? currentGender : '';
     }

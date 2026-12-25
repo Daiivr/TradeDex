@@ -329,6 +329,16 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             !TryGetTradeSession(request, out _))
             return (401, PortalError("login_required", UserMessageKeys.PortalLoginRequired), "application/json");
 
+        if (path.StartsWith(PortalIconAssets.ImageRoot, StringComparison.Ordinal))
+        {
+            if (request.HttpMethod != "GET")
+                return (405, "Method Not Allowed", "text/plain");
+            if (!PortalIconAssets.TryGetImage(path, out var image))
+                return (404, "Not Found", "text/plain");
+            response.Headers["Cache-Control"] = "public, max-age=86400";
+            return (200, image, "image/png");
+        }
+
         return path switch
         {
             "/" => (200, HtmlTemplate, "text/html"),

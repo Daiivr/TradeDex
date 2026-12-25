@@ -263,21 +263,21 @@ test('the workbench switches pages without invalidating a checked preview', () =
 
 test('real move icons and separate Tera icons use the bot manifest, including Stellar', () => {
     const h = harness();
-    h.run(`const sprites='https://raw.githubusercontent.com/Secludedly/ZE-FusionBot-Sprite-Images/main/';
+    h.run(`const sprites='/trade-icons/pkhex-25.12.21/';
       const icons={types:[],tera:[]};
-      icons.types[12]={url:'https://cdn.discordapp.com/emojis/123456789012345678.png?size=64&quality=lossless',fallback:sprites+'teraicons/icon1/electric.png'};
-      icons.tera[12]={url:sprites+'teraicons/icon2/electric_tera.png'};
-      icons.tera[18]={url:sprites+'teraicons/icon2/stellar_type.png'};
+      icons.types[12]={url:sprites+'type-12.png',fallback:'https://cdn.discordapp.com/emojis/123456789012345678.png?size=64&quality=lossless'};
+      icons.tera[12]={url:sprites+'tera-12.png'};
+      icons.tera[18]={url:sprites+'tera-99.png'};
       applyIconManifest(icons);
       appendType($('move'),12,true);
       appendType($('tera'),12,true,'tera');
       appendType($('stellar'),99,true,'tera');`);
     const icon = id => h.node(id).children[0].children[0].children[0];
-    assert.match(icon('move').src,/cdn\.discordapp\.com\/emojis\/123456789012345678\.png/);
-    assert.match(icon('tera').src,/icon2\/electric_tera\.png$/);
-    assert.match(icon('stellar').src,/icon2\/stellar_type\.png$/);
+    assert.match(icon('move').src,/type-12\.png$/);
+    assert.match(icon('tera').src,/tera-12\.png$/);
+    assert.match(icon('stellar').src,/tera-99\.png$/);
     icon('move').onerror();
-    assert.match(icon('move').src,/icon1\/electric\.png$/);
+    assert.match(icon('move').src,/cdn\.discordapp\.com\/emojis\/123456789012345678\.png/);
     icon('move').onerror();
     assert.equal(icon('move').hidden,true);
     assert.equal(h.node('move').children[0].children[0].children[1].hidden,false);
@@ -290,4 +290,15 @@ test('untrusted icon URLs are rejected and the type remains labeled', () => {
     assert.equal(wrapper.children.length,1);
     assert.equal(wrapper.children[0].tagName,'span');
     assert.equal(wrapper.children[0].hidden,false);
+});
+
+test('PKHeX gender artwork is available for male, female and genderless, and rejects arbitrary local paths', () => {
+    const h = harness();
+    h.run(`const root='/trade-icons/pkhex-25.12.21/';
+      for (let gender=0;gender<3;gender++)
+        appendAssetIcon($('gender-'+gender),{url:root+'gender-'+gender+'.png'},genderIcon(gender),genderLabel(gender));`);
+    for (let gender=0;gender<3;gender++)
+        assert.equal(h.node('gender-'+gender).children[0].children[0].src,'/trade-icons/pkhex-25.12.21/gender-'+gender+'.png');
+    assert.equal(h.run("safeIconUrl('/trade-icons/pkhex-25.12.21/../gender-0.png')"),'');
+    assert.equal(h.run("safeIconUrl('/trade-icons/pkhex-25.12.21/gender-3.png')"),'');
 });

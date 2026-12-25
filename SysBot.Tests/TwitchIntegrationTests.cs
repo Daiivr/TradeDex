@@ -1,4 +1,6 @@
+using System;
 using System.Text.Json;
+using SysBot.Pokemon.Localization;
 using PKHeX.Core;
 using SysBot.Pokemon;
 using SysBot.Pokemon.Twitch;
@@ -6,8 +8,13 @@ using Xunit;
 
 namespace SysBot.Tests;
 
-public class TwitchIntegrationTests
+[Collection("Application language")]
+public class TwitchIntegrationTests : IDisposable
 {
+    private readonly AppLanguage previous = AppLocalization.Language;
+    public TwitchIntegrationTests() => AppLocalization.SetLanguage(AppLanguage.English);
+    public void Dispose() => AppLocalization.SetLanguage(previous);
+
     [Theory]
     [InlineData("12345678", 12345678)]
     [InlineData("0000 0123", 123)]

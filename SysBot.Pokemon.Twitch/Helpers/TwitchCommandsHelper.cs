@@ -2,7 +2,8 @@ using PKHeX.Core;
 using PKHeX.Core.AutoMod;
 using SysBot.Base;
 using SysBot.Pokemon.Helpers;
-using SysBot.Pokemon.Localization;
+using static SysBot.Pokemon.Twitch.TwitchText;
+using static SysBot.Pokemon.Localization.TwitchLocalizationKeys;
 using System;
 using System.Linq;
 
@@ -11,25 +12,30 @@ namespace SysBot.Pokemon.Twitch
     public static class TwitchCommandsHelper<T> where T : PKM, new()
     {
         // Helper functions for commands
-        public static bool TryCreatePending(TradeQueueInfo<T> info, string setstring, string display, string username, ulong mUserId, bool sub, out TwitchQueue<T>? request, out string msg)
+        public static bool TryCreatePending(TradeQueueInfo<T> info, string setstring, string display, string username, ulong mUserId, bool sub, out TwitchQueue<T>? request, out string msg, bool broadcaster = false, bool requestedViaWhisper = false)
         {
             request = null;
             if (!info.GetCanQueue())
             {
-                msg = Localize("Sorry, I am not currently accepting queue requests!");
+                msg = L(NotAccepting);
                 return false;
             }
 
+            if (string.IsNullOrWhiteSpace(setstring))
+            {
+                msg = L(InvalidSet, username);
+                return false;
+            }
             var set = ShowdownUtil.ConvertToShowdown(setstring);
             if (set == null)
             {
-                msg = Localize($"Skipping trade, @{username}: Empty nickname provided for the species.");
+                msg = L(InvalidSet, username);
                 return false;
             }
             var template = AutoLegalityWrapper.GetTemplate(set);
             if (template.Species < 1)
             {
-                msg = Localize($"Skipping trade, @{username}: Please read what you are supposed to type as the command argument.");
+                msg = L(InvalidSpecies, username);
                 return false;
             }
 
@@ -54,7 +60,7 @@ namespace SysBot.Pokemon.Twitch
 
             if (actualInvalidLines.Count != 0)
             {
-                msg = Localize($"Skipping trade, @{username}: Unable to parse Showdown Set:\n{string.Join("\n", actualInvalidLines.Select(l => l.Value))}");
+                msg = L(InvalidLines, username, string.Join("; ", actualInvalidLines.Select(l => l.Value)));
                 return false;
             }
 
@@ -78,7 +84,7 @@ namespace SysBot.Pokemon.Twitch
 
                     if (eggResult != LegalizationResult.Regenerated)
                     {
-                        msg = Localize($"Skipping trade, @{username}: Failed to generate egg.");
+                        msg = L(EggFailed, username);
                         return false;
                     }
                 }
@@ -95,7 +101,7 @@ namespace SysBot.Pokemon.Twitch
 
                 if (!pkm.CanBeTraded())
                 {
-                    msg = Localize($"Skipping trade, @{username}: Provided Pokémon content is blocked from trading!");
+                    msg = L(BlockedPokemon, username);
                     return false;
                 }
 
@@ -104,19 +110,23 @@ namespace SysBot.Pokemon.Twitch
                     var valid = new LegalityAnalysis(pkm).Valid;
                     if (valid)
                     {
-                        request = new TwitchQueue<T>(pk, new PokeTradeTrainerInfo(display, mUserId), username, sub);
-                        msg = Localize($"@{username} - added to the waiting list. Whisper your eight-digit trade code to me within two minutes. Do not post it in chat!");
+                        if (TradeExtensions<T>.IsItemBlocked(pk))
+                        {
+                            msg = L(BlockedItem);
+                            return false;
+                        }
+                        request = new TwitchQueue<T>(pk, new PokeTradeTrainerInfo(display, mUserId), username, sub, broadcaster, requestedViaWhisper);
+                        msg = L(PendingAdded, username);
                         return true;
                     }
                 }
 
-                var reason = result == "Timeout" ? Localize("Set took too long to generate.") : Localize("Unable to legalize the Pokémon.");
-                msg = Localize($"Skipping trade, @{username}: {reason}");
+                msg = L(result == "Timeout" ? LegalTimeout : LegalFailed, username);
             }
             catch (Exception ex)
             {
                 LogUtil.LogSafe(ex, nameof(TwitchCommandsHelper<T>));
-                msg = Localize($"Skipping trade, @{username}: An unexpected problem occurred.");
+                msg = L(UnexpectedTrade, username);
             }
             return false;
         }
@@ -137,21 +147,20 @@ namespace SysBot.Pokemon.Twitch
         {
             var detail = info.GetDetail(parse);
             return detail == null
-                ? Localize("Sorry, you are not currently in the queue.")
-                : Localize($"Your trade code is {detail.Trade.Code:0000 0000}");
+                ? L(NotQueued)
+                : L(Code, detail.Trade.Code);
         }
 
         private static string GetClearTradeMessage(QueueResultRemove result)
         {
             return result switch
             {
-                QueueResultRemove.CurrentlyProcessing => Localize("Looks like you're currently being processed! Did not remove from queue."),
-                QueueResultRemove.CurrentlyProcessingRemoved => Localize("Looks like you're currently being processed! Removed from queue."),
-                QueueResultRemove.Removed => Localize("Removed you from the queue."),
-                _ => Localize("Sorry, you are not currently in the queue."),
+                QueueResultRemove.CurrentlyProcessing => L(Processing),
+                QueueResultRemove.CurrentlyProcessingRemoved => L(ProcessingRemoved),
+                QueueResultRemove.Removed => L(QueueRemoved),
+                _ => L(NotQueued),
             };
         }
 
-        private static string Localize(string message) => AppLocalization.LocalizeRuntimeMessage(message);
     }
 }

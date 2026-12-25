@@ -283,6 +283,8 @@ public static partial class AppLocalization
         AddHudBotControllerCardsAndContextMenuTranslations(spanish, AppLanguage.Spanish);
         AddSharedLabelsLogsAndAlertsTranslations(english, AppLanguage.English);
         AddSharedLabelsLogsAndAlertsTranslations(spanish, AppLanguage.Spanish);
+        AddTwitchTranslations(english, AppLanguage.English);
+        AddTwitchTranslations(spanish, AppLanguage.Spanish);
         AddDiscordQueueModuleTranslations(english, AppLanguage.English);
         AddDiscordQueueModuleTranslations(spanish, AppLanguage.Spanish);
         AddDiscordTradeNotifierTranslations(english, AppLanguage.English);

@@ -69,8 +69,13 @@ TradeDex can accept single-Pokémon trades from Twitch chat. Configure **Hub →
 
 - In chat, type `$trade <Showdown set>` (replace `$` if you chose a different prefix). The bot prepares a temporary request.
 - Whisper your eight-digit link code directly to the bot within two minutes, e.g. `1234 5678`. Only a valid private code advances the request to the queue. Never post your code in public chat.
-- `$queue` checks status; `$cancel` clears a pending or queued request. Whisper `$code` to retrieve your code. The private code handshake works even if optional whisper commands are disabled.
+- `$queue` (`$ts`, `$cola`) checks status and estimated wait; `$cancel` (`$tc`, `$cancelar`) clears a pending or queued request. Whisper `$code` (`$código`) to retrieve your code. The private code handshake works even if optional whisper commands are disabled.
+- All built-in Twitch chat/whisper responses, queue positions, and trade start/search/cancel/finish notifications use the application's current English or Spanish language. The language can change without reconnecting the bot. Custom tutorial/countdown text is sent as configured. Showdown sets use their standard English syntax.
+- Subscribers, channel broadcasters, and configured sudo users receive favored queue priority without bypassing TradeDex's duplicate and capacity checks. Public requests receive a queue confirmation in chat; requests started privately receive queue confirmation only by whisper. Later notifications follow the configured destinations, but the bot never posts a private link code in chat.
+- Admin commands `$tca`, `$pr`, `$pc`, `$tt` and `$tcu` follow the upstream SysBot command model and are limited to the channel broadcaster or configured sudo users. An accepted replacement request replaces the user's previous *pending* request, never an already queued trade.
 - Twitch numeric-code trades are not available in Let's Go (which uses pictocodes). Use the existing Discord or Trade Portal workflow for that game. If chat or whisper delivery is restricted by Twitch, check the token scopes, the bot's account verification and whisper settings; TradeDex does not fall back to posting a private message publicly.
+
+The integration was reviewed against [upstream SysBot.NET](https://github.com/kwsch/SysBot.NET) at commit `0f2a11d`. TradeDex preserves the upstream trade/whisper handshake, command permissions, queue status/ETA, and distribution countdown, but uses the current Twitch APIs and does not automatically broadcast all application echo messages or bypass queue guards.
 
 ## Discord commands
 

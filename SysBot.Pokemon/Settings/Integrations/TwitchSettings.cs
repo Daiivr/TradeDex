@@ -88,11 +88,11 @@ public class TwitchSettings
 
     public bool IsSudo(string username)
     {
-        var sudos = SudoList.Split([",", ", ", " "], StringSplitOptions.RemoveEmptyEntries);
+        var sudos = SudoList.Split([',', ' ', ';', '\n', '\r'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         return sudos.Contains(username, StringComparer.OrdinalIgnoreCase);
     }
 
-    public override string ToString() => "Configuración de integración de Twitch";
+    public override string ToString() => AppLocalization.Language == AppLanguage.Spanish ? "Configuración de integración de Twitch" : "Twitch Integration Settings";
 }
 
 public enum TwitchMessageDestination

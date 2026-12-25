@@ -4,6 +4,7 @@ using Xunit;
 
 namespace SysBot.Tests;
 
+[Collection("Application language")]
 public class AppLocalizationTests
 {
     [Theory]

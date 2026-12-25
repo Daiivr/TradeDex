@@ -267,6 +267,7 @@ internal static class LocalizedPropertyGrid
         ["Configuración de condición de parada"] = "Stop Condition Settings",
         ["Configuración de transmisión"] = "Stream Settings",
         ["Configuración de integración de Twitch"] = "Twitch Integration Settings",
+        ["Token OAuth de usuario: user:read:chat, user:write:chat, user:manage:whispers"] = "User OAuth token: user:read:chat, user:write:chat, user:manage:whispers",
         ["Configuración de integración de YouTube"] = "YouTube Integration Settings",
         ["SysBot.Pokemon.WebServerSettings"] = "Web Server Settings",
         ["Configuración para unirse a la cola"] = "Queue Join Settings",

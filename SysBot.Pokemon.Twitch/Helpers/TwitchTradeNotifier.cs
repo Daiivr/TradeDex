@@ -1,6 +1,7 @@
 using PKHeX.Core;
-using SysBot.Base;
 using SysBot.Pokemon.Localization;
+using static SysBot.Pokemon.Twitch.TwitchText;
+using static SysBot.Pokemon.Localization.TwitchLocalizationKeys;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -52,8 +53,7 @@ namespace SysBot.Pokemon.Twitch
         public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string message)
         {
             message = Localize(message);
-            LogUtil.LogText(message);
-            SendMessage($"@{info.Trainer.TrainerName}: {message}", Settings.NotifyDestination);
+            SendMessage($"@{info.Trainer.TrainerName}: {message}", Settings.NotifyDestination, info.Code);
         }
 
         public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, PokeTradeSummary message)
@@ -62,23 +62,20 @@ namespace SysBot.Pokemon.Twitch
             if (message.Details.Count > 0)
                 msg += ", " + string.Join(", ", message.Details.Select(z => $"{z.Heading}: {z.Detail}"));
             msg = Localize(msg);
-            LogUtil.LogText(msg);
-            SendMessage(msg, Settings.NotifyDestination);
+            SendMessage(msg, Settings.NotifyDestination, info.Code);
         }
 
         public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message)
         {
-            var msg = Localize($"Details for {result.FileName}: " + message);
-            LogUtil.LogText(msg);
-            SendMessage(msg, Settings.NotifyDestination);
+            var msg = L(FileDetails, result.FileName, Localize(message));
+            SendMessage(msg, Settings.NotifyDestination, info.Code);
         }
 
         public void TradeCanceled(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, PokeTradeResult msg)
         {
             OnFinish?.Invoke(routine);
-            var line = Localize($"@{info.Trainer.TrainerName}: Trade canceled, {msg}");
-            LogUtil.LogText(line);
-            SendMessage(line, Settings.TradeCanceledDestination);
+            var line = L(TwitchLocalizationKeys.TradeCanceled, info.Trainer.TrainerName, msg.GetDescription().Trim('_'));
+            SendMessage(line, Settings.TradeCanceledDestination, info.Code);
         }
 
         public void TradeFinished(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result)
@@ -91,51 +88,53 @@ namespace SysBot.Pokemon.Twitch
             {
                 if (BatchTradeNumber == TotalBatchTrades)
                 {
-                    message = Localize($"@{info.Trainer.TrainerName}: All {TotalBatchTrades} trades completed! Thank you for trading!");
+                    message = L(BatchFinished, info.Trainer.TrainerName, TotalBatchTrades);
                 }
                 else
                 {
-                    message = Localize($"@{info.Trainer.TrainerName}: Trade {BatchTradeNumber}/{TotalBatchTrades} completed!");
+                    message = L(BatchProgress, info.Trainer.TrainerName, BatchTradeNumber, TotalBatchTrades);
                 }
             }
             else
             {
-                message = Localize($"@{info.Trainer.TrainerName}: " + (tradedToUser != 0 ? $"Trade finished. Enjoy your {(Species)tradedToUser}!" : "Trade finished!"));
+                message = tradedToUser != 0 ? L(TradeFinishedPokemon, info.Trainer.TrainerName, SpeciesName(tradedToUser)) : L(TwitchLocalizationKeys.TradeFinished, info.Trainer.TrainerName);
             }
 
-            LogUtil.LogText(message);
-            SendMessage(message, Settings.TradeFinishDestination);
+            SendMessage(message, Settings.TradeFinishDestination, info.Code);
         }
 
         public void TradeInitialize(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info)
         {
             var receive = Data.Species == 0 ? string.Empty : Data.IsEgg || (Data.Species == 132 && Data.IsNicknamed) ? $" ({Data.Species} ({Data.Nickname}))" : $" ({Data.Nickname})";
-            var msg = Localize($"@{info.Trainer.TrainerName} (ID: {info.ID}): Initializing trade{receive} with you. Please be ready. Use the code you whispered me to search!");
+            var msg = L(TradeInitializing, info.Trainer.TrainerName, info.ID, receive);
             var dest = Settings.TradeStartDestination;
             if (dest == TwitchMessageDestination.Whisper)
-                msg += Localize($" Your trade code is: {info.Code:0000 0000}");
+                msg += " " + L(Code, info.Code);
             // The private destination can contain a trade code: never log it.
-            SendMessage(msg, dest);
+            SendMessage(msg, dest, info.Code);
         }
 
         public void TradeSearching(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info)
         {
-            var name = Info.TrainerName;
-            var trainer = string.IsNullOrEmpty(name) ? string.Empty : $", @{name}";
-            var message = Localize($"I'm waiting for you{trainer}! My IGN is {routine.InGameName}.");
+            var message = L(TwitchLocalizationKeys.TradeSearching, Info.TrainerName, routine.InGameName);
             var dest = Settings.TradeSearchDestination;
             if (dest == TwitchMessageDestination.Channel)
-                message += Localize(" Use the code you whispered me to search!");
+                message += L(SearchCode);
             else if (dest == TwitchMessageDestination.Whisper)
-                message += Localize($" Your trade code is: {info.Code:0000 0000}");
-            SendMessage($"@{info.Trainer.TrainerName} {message}", dest);
+                message += " " + L(Code, info.Code);
+            SendMessage(message, dest, info.Code);
         }
 
-        private void SendMessage(string message, TwitchMessageDestination dest)
+        private void SendMessage(string message, TwitchMessageDestination dest, int code)
         {
-            message = Localize(message);
-            if (dest != TwitchMessageDestination.Disabled)
-                Send(message, dest);
+            if (dest == TwitchMessageDestination.Disabled) return;
+            if (dest == TwitchMessageDestination.Channel)
+            {
+                // Generic core notifications must never reveal a private link code publicly.
+                message = message.Replace($"{code:0000 0000}", "[**** ****]", StringComparison.Ordinal)
+                    .Replace($"{code:00000000}", "[********]", StringComparison.Ordinal);
+            }
+            Send(message, dest);
         }
 
         private static string Localize(string message) => AppLocalization.LocalizeRuntimeMessage(message);

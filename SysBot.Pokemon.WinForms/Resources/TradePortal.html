@@ -62,221 +62,26 @@
     </div>
 
     <main id="main" class="shell">
-        <section class="hero" id="trade-hero">
-            <div class="hero-text">
-                <p class="eyebrow" data-i18n="webTrades">Web trades</p>
-                <h1 class="display" data-i18n="heroTitle">Trade without Discord chat</h1>
-                <p class="lede" data-i18n="heroText">Login once, paste your Pokemon Showdown set, and follow the live instructions until the trade is complete.</p>
-                <dl class="hero-meta">
-                    <div>
-                        <dt data-i18n="queue">Queue</dt>
-                        <dd id="queue-state" data-i18n="checking">Checking</dd>
-                    </div>
-                    <div>
-                        <dt data-i18n="session">Session</dt>
-                        <dd id="session-state" data-i18n="guest">Guest</dd>
-                    </div>
-                    <div>
-                        <dt data-i18n="mode">Mode</dt>
-                        <dd id="mode-state">Trade</dd>
-                    </div>
-                </dl>
+        <section class="region-banner" id="trade-hero">
+            <div class="region-copy">
+                <div class="region-kicker"><span class="region-kicker-icon" id="region-icon" aria-hidden="true">✦</span><span data-i18n="regionStation">Regional trade station</span><span class="region-index" id="region-index">01</span></div>
+                <h1 id="region-title" class="region-title">Paldea</h1>
+                <p id="region-subtitle" class="region-subtitle"></p>
+                <p id="region-description" class="region-description"></p>
             </div>
-            <figure class="hero-art" aria-hidden="true">
-                <span class="hero-art-chrome top-left" data-i18n="tradeStation">Trade Station</span>
-                <span class="hero-art-chrome top-right">
-                    <span class="hero-art-dot" id="hero-ready-dot"></span><span id="hero-ready-label" data-i18n="checking">Checking</span>
-                </span>
-                <span class="hero-art-scan"></span>
-                <span class="hero-art-emblem" aria-hidden="true">
-                    <svg class="hero-art-emblem-mark" viewBox="760 340 400 400" focusable="false">
-                        <path d="M1125.2,549.8h11.6l-.6,5.5-.5,4.5c-4.8,43-25.2,82.6-57.4,111.7-32.5,29.3-74.5,45.4-118.3,45.4s-85.8-16.1-118.3-45.4c-32.3-29-52.7-68.7-57.4-111.7l-.5-4.5-.6-5.5h11.6c-.2-3.3-.3-6.5-.3-9.8s0-6.5.3-9.8h-11.6l.6-5.5.5-4.5c.8-7.5,2.1-14.9,3.9-22.2l-2.2-11.3c-.4-2.2-9.7-53.4,24.2-89.7,19.4-20.8,42.9-25.1,59.3-25.1s24.2,3.2,24.6,3.4l.8.3c20.5-8.1,42.5-12.3,65-12.3s44.5,4.2,65,12.3l.8-.3c.4-.1,10.6-3.4,24.6-3.4s39.9,4.4,59.3,25.1c33.9,36.3,24.7,87.5,24.2,89.7l-2.2,11.3c1.8,7.3,3.1,14.7,3.9,22.2l.5,4.5.6,5.5h-11.6c.2,3.3.3,6.5.3,9.8s0,6.5-.1,9.8Z"/>
-                        <path d="M1126.8,521.2h-107.4c-8-25.2-31.6-43.5-59.4-43.5s-51.5,18.3-59.4,43.5h-107.4c1.1-9.6,2.9-19,5.6-28l.9-.6c57-35.9,97.7-101.3,99.4-104.1l4-6.5c17.8-6.4,37-9.9,57-9.9s39.2,3.5,57,9.9l4,6.5c1.7,2.8,42.4,68.2,99.4,104.1l.9.6c2.4,9.1,4.3,18.4,5.4,28Z"/>
-                        <path d="M891.4,383.8s-.9,1.5-2.7,4.2c-9.3,14.1-42,60.9-85.2,91.3-2.8,2-5.7,3.9-8.6,5.8,0,0-.4-2.3-.8-6.3-1.3-14.2-1.6-49.5,22.8-75.6,21.8-23.3,49.6-23.5,64.3-21.5,6.3.9,10.2,2.1,10.2,2.1Z"/>
-                        <path d="M1125.9,478.8h0c-.4,4-.8,6.3-.8,6.3-2.9-1.8-5.8-3.8-8.6-5.8-43.2-30.4-75.9-77.1-85.2-91.3-1.8-2.7-2.7-4.2-2.7-4.2,0,0,3.9-1.3,10.2-2.1h0c14.7-2,42.5-1.9,64.3,21.5,24.4,26,24.1,61.4,22.8,75.6Z"/>
-                        <path d="M960,499.6c-15.5,0-29,8.8-35.7,21.6-3,5.6-4.6,12-4.6,18.8s1.7,13.2,4.6,18.8c6.8,12.8,20.2,21.6,35.7,21.6s29-8.8,35.7-21.6c3-5.6,4.6-12,4.6-18.8s-1.6-13.2-4.6-18.8c-6.8-12.8-20.2-21.6-35.7-21.6ZM979.9,558.8c-5,5.3-12,8.6-19.9,8.6s-14.9-3.3-19.9-8.6c-4.6-4.9-7.5-11.5-7.5-18.8s2.8-13.9,7.5-18.8c5-5.3,12-8.6,19.9-8.6s14.9,3.3,19.9,8.6c4.6,4.9,7.5,11.5,7.5,18.8s-2.9,13.9-7.5,18.8Z"/>
-                        <circle cx="960" cy="540" r="22.4"/>
-                        <path d="M1019.4,558.8c-7.9,25.2-31.6,43.5-59.4,43.5s-51.4-18.3-59.4-43.5h-107.4c9.3,83.8,80.4,149,166.8,149s157.5-65.1,166.8-149h-107.4Z"/>
-                        <path d="M937,419.1l23,39.2,23-39.2,21.5,45.5,22.5,4.4s-28.8-62.6-46.8-81.2l-20.1,27.9-20.1-27.9c-18.1,18.6-47,81.2-47,81.2l22.5-4.4,21.5-45.5Z"/>
-                    </svg>
-                </span>
+            <div class="region-art" aria-hidden="true">
+                <div class="region-orbit"><i></i><i></i><i></i></div>
                 <img id="mode-image" src="/sv_mode_image.png" alt="">
-                <span class="hero-art-chrome bottom-left">SYS // TRADE.BOT</span>
-            </figure>
+                <span id="region-symbol" class="region-symbol">✧</span>
+            </div>
+            <div class="region-status">
+                <div class="region-live"><span class="hero-art-dot" id="hero-ready-dot"></span><strong id="hero-ready-label" data-i18n="checking">Checking</strong></div>
+                <dl class="hero-meta"><div><dt data-i18n="queue">Queue</dt><dd id="queue-state" data-i18n="checking">Checking</dd></div><div><dt data-i18n="session">Session</dt><dd id="session-state" data-i18n="guest">Guest</dd></div><div><dt data-i18n="mode">Mode</dt><dd id="mode-state">Trade</dd></div></dl>
+            </div>
         </section>
 
         <section class="workspace" id="trade-workspace">
-            <form id="trade-form" class="composer">
-                <header class="composer-header">
-                    <div>
-                        <p class="eyebrow" data-i18n="request">Request</p>
-                        <h2 id="request-title" class="display-2" data-i18n="requestTitle">Create a trade</h2>
-                    </div>
-                    <div id="user-actions" class="user-actions" hidden>
-                        <div id="user-pill" class="user-pill">
-                            <img id="user-avatar" alt="" hidden>
-                            <span id="user-name"></span>
-                        </div>
-                        <button id="logout-button" class="icon-button" type="button" data-i18n-title="logoutButtonTitle" data-tooltip="Log out" aria-label="Log out">
-                            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                                <path d="M12.5 4.5L17 9m0 0l-4.5 4.5M17 9H7M9 16H4.5A1.5 1.5 0 013 14.5v-9A1.5 1.5 0 014.5 4H9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                    </div>
-                </header>
-
-                <div id="login-panel" class="login-panel" hidden>
-                    <div class="login-copy">
-                        <h3 data-i18n="discordLogin">Discord login required</h3>
-                        <p data-i18n="loginText">Your Discord ID is used for trade codes, saved trainer data, and queue tracking.</p>
-                    </div>
-                    <button id="login-button" type="button" class="primary-button" data-i18n="loginButton">Login with Discord</button>
-                    <p id="login-help" class="help-text"></p>
-                </div>
-
-                <div id="trade-panel" class="trade-panel" hidden>
-                    <label class="field portal-type-field">
-                        <span class="field-label" data-i18n="tradeType">Trade type</span>
-                        <select id="trade-type" class="builder-select" aria-describedby="trade-type-help">
-                            <option value="specific" data-i18n="tradeTypeSpecific">Pokémon trade</option>
-                        </select>
-                    </label>
-                    <p id="trade-type-help" class="help-text" data-i18n="specificHelp">Choose a Pokémon, paste a Showdown set, or upload a file.</p>
-                    <div id="builder-tabs" class="builder-tabs">
-                        <button id="builder-tab" type="button" class="ghost-link" aria-pressed="false" data-i18n="builder">Pokémon builder</button>
-                        <button id="advanced-tab" type="button" class="ghost-link" aria-pressed="true" data-i18n="advancedInput">Showdown / PKHeX</button>
-                    </div>
-                    <section id="builder-panel" class="builder-panel" hidden>
-                        <p id="builder-status" class="help-text" role="status" data-i18n="builderIntro">Choose a Pokémon and optional details.</p>
-                        <div class="builder-identity">
-                            <div class="builder-portrait" id="builder-portrait">
-                                <div class="portrait-ring"></div>
-                                <img class="portrait-placeholder" src="/NormalPokeball.svg" alt="" aria-hidden="true">
-                                <img id="builder-image" alt="" hidden referrerpolicy="no-referrer">
-                                <span id="builder-image-shiny" class="portrait-shiny" hidden aria-hidden="true">✦</span>
-                            </div>
-                            <div class="identity-info">
-                                <div class="builder-dex" id="builder-dex">—</div>
-                                <h3 id="builder-name" data-i18n="builderChoosePokemon">Choose a Pokémon</h3>
-                                <div id="builder-types" class="type-list"></div>
-                                <label class="field builder-search">
-                                    <span class="field-label" data-i18n="builderPokemon">Pokémon species or form</span>
-                                    <input id="builder-pokemon" list="builder-pokemon-list" autocomplete="off" data-i18n-placeholder="builderPokemonPlaceholder" placeholder="Search Pokémon…">
-                                    <datalist id="builder-pokemon-list"></datalist>
-                                </label>
-                            </div>
-                        </div>
-
-                        <section class="builder-section" aria-labelledby="builder-basics-heading">
-                            <header class="builder-section-heading"><span class="section-icon" aria-hidden="true">◈</span><h3 id="builder-basics-heading" data-i18n="builderBasics">Identity & attributes</h3></header>
-                            <div class="builder-grid basics-grid">
-                                <label class="field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">↑</span> <span data-i18n="builderLevel">Level (optional, 1–100)</span></span><input id="builder-level" type="number" min="1" max="100" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional" placeholder="Auto"></label>
-                                <label class="field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">⚥</span> <span data-i18n="builderGender">Gender</span></span><select id="builder-gender" class="builder-select"><option value="" data-i18n="builderOptional">Auto</option></select></label>
-                                <label class="check-field builder-check shiny-check"><input id="builder-shiny" type="checkbox"><span aria-hidden="true">✦</span><span data-i18n="builderShiny">Shiny Pokémon</span></label>
-                                <label id="builder-alpha-field" class="check-field builder-check" hidden><input id="builder-alpha" type="checkbox"><span aria-hidden="true">◆</span><span data-i18n="builderAlpha">Alpha Pokémon</span></label>
-                                <label class="field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">✧</span> <span data-i18n="builderNature">Nature (optional)</span></span><input id="builder-nature" list="builder-nature-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><datalist id="builder-nature-list"></datalist></label>
-                                <label class="field" id="builder-ability-field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">⚡</span> <span data-i18n="builderAbility">Ability (optional)</span></span><input id="builder-ability" list="builder-ability-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><datalist id="builder-ability-list"></datalist></label>
-                                <label class="field" id="builder-item-field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">◆</span> <span data-i18n="builderHeldItem">Held item (optional)</span></span><input id="builder-item" list="builder-item-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><datalist id="builder-item-list"></datalist></label>
-                                <label class="field" id="builder-tera-field" hidden><span class="field-label"><span class="attribute-icon" aria-hidden="true">✦</span> <span data-i18n="builderTera">Tera type</span></span><div class="type-input"><select id="builder-tera" class="builder-select"><option value="" data-i18n="builderOptional">Auto</option></select><span id="builder-tera-icon" class="inline-type"></span></div></label>
-                            </div>
-                        </section>
-                        <section class="builder-section" aria-labelledby="builder-stats-heading">
-                            <header class="builder-section-heading"><span class="section-icon" aria-hidden="true">▥</span><h3 id="builder-stats-heading" data-i18n="builderStats">Training & stats</h3></header>
-                            <p class="help-text" data-i18n="builderStatsHint">Leave IVs and EVs blank for automatic values. Base stats describe the species.</p>
-                            <div class="stat-tools">
-                                <button id="builder-max-ivs" class="ghost-link" type="button" data-i18n="builderMaxIvs">All IVs 31</button>
-                                <button id="builder-clear-stats" class="ghost-link" type="button" data-i18n="builderClearStats">Reset stats</button>
-                            </div>
-                            <div class="builder-stat-table">
-                                <div class="stat-head"><span data-i18n="builderStat">Stat</span><span data-i18n="builderBase">Base</span><span data-i18n="builderIVs">IV</span><span id="builder-ev-head" data-i18n="builderEVs">EV</span></div>
-                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">♥</span><span data-i18n="statHP">HP</span></span><div class="base-stat"><span id="builder-base-hp">—</span><span class="base-meter"><i id="builder-bar-hp"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-hp" aria-label="HP IV" data-i18n-title="builderIVHP" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-hp" aria-label="HP EV" data-i18n-title="builderEVHP" placeholder="—"></div>
-                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">⚔</span><span data-i18n="statAtk">Atk</span></span><div class="base-stat"><span id="builder-base-atk">—</span><span class="base-meter"><i id="builder-bar-atk"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-atk" aria-label="Atk IV" data-i18n-title="builderIVAtk" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-atk" aria-label="Atk EV" data-i18n-title="builderEVAtk" placeholder="—"></div>
-                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">⬟</span><span data-i18n="statDef">Def</span></span><div class="base-stat"><span id="builder-base-def">—</span><span class="base-meter"><i id="builder-bar-def"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-def" aria-label="Def IV" data-i18n-title="builderIVDef" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-def" aria-label="Def EV" data-i18n-title="builderEVDef" placeholder="—"></div>
-                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">✧</span><span data-i18n="statSpA">SpA</span></span><div class="base-stat"><span id="builder-base-spa">—</span><span class="base-meter"><i id="builder-bar-spa"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-spa" aria-label="SpA IV" data-i18n-title="builderIVSpA" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-spa" aria-label="SpA EV" data-i18n-title="builderEVSpA" placeholder="—"></div>
-                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">◈</span><span data-i18n="statSpD">SpD</span></span><div class="base-stat"><span id="builder-base-spd">—</span><span class="base-meter"><i id="builder-bar-spd"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-spd" aria-label="SpD IV" data-i18n-title="builderIVSpD" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-spd" aria-label="SpD EV" data-i18n-title="builderEVSpD" placeholder="—"></div>
-                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">➤</span><span data-i18n="statSpe">Spe</span></span><div class="base-stat"><span id="builder-base-spe">—</span><span class="base-meter"><i id="builder-bar-spe"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-spe" aria-label="Spe IV" data-i18n-title="builderIVSpe" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-spe" aria-label="Spe EV" data-i18n-title="builderEVSpe" placeholder="—"></div>
-                            </div>
-                            <div id="builder-ev-budget" class="ev-budget"><div><span data-i18n="builderEvTotal">EV total</span><strong id="builder-ev-total">0 / 510</strong></div><div class="budget-meter"><i id="builder-ev-bar"></i></div></div>
-                            <p id="builder-no-ev" class="help-text" data-i18n="builderNoEv" hidden>This game does not use conventional EVs; use the advanced editor for game-specific training values.</p>
-                        </section>
-                        <section class="builder-section" aria-labelledby="builder-moves-heading">
-                            <header class="builder-section-heading"><span class="section-icon" aria-hidden="true">⚡</span><h3 id="builder-moves-heading" data-i18n="builderMoves">Moveset</h3><span class="move-count" id="builder-move-count">0 / 4</span></header>
-                            <div class="builder-grid moves-grid">
-                                <label class="field move-field"><span class="field-label" data-builder-move-label="1">Move 1</span><div class="type-input"><input id="builder-move-1" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><span id="builder-move-icon-1" class="inline-type"></span></div></label>
-                                <label class="field move-field"><span class="field-label" data-builder-move-label="2">Move 2</span><div class="type-input"><input id="builder-move-2" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><span id="builder-move-icon-2" class="inline-type"></span></div></label>
-                                <label class="field move-field"><span class="field-label" data-builder-move-label="3">Move 3</span><div class="type-input"><input id="builder-move-3" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><span id="builder-move-icon-3" class="inline-type"></span></div></label>
-                                <label class="field move-field"><span class="field-label" data-builder-move-label="4">Move 4</span><div class="type-input"><input id="builder-move-4" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><span id="builder-move-icon-4" class="inline-type"></span></div></label>
-                                <datalist id="builder-move-list"></datalist>
-                            </div>
-                        </section>
-                        <div class="builder-foot"><p class="help-text" data-i18n="builderHint">The legality preview checks the specific combination.</p><button id="builder-export" type="button" class="ghost-link" data-i18n="builderOpenAdvanced">Use in Showdown editor</button></div>
-                    </section>
-                    <label class="field" id="showdown-field">
-                        <span class="field-label" data-i18n="showdownSet">Pokemon Showdown set</span>
-                        <textarea id="showdown-set" name="showdownSet" rows="13" spellcheck="false" data-i18n-placeholder="showdownPlaceholder" placeholder="Flutter Mane @ Booster Energy&#10;Ability: Protosynthesis&#10;Tera Type: Fairy&#10;EVs: 4 HP / 252 SpA / 252 Spe&#10;Timid Nature&#10;- Moonblast&#10;- Shadow Ball&#10;- Protect&#10;- Icy Wind"></textarea>
-                    </label>
-
-                    <label id="pkm-upload-field" class="file-drop" for="pkm-file">
-                        <input id="pkm-file" type="file" accept=".pk3,.pk4,.pk5,.pk6,.pk7,.pb7,.pk8,.pb8,.pa8,.pk9,.pa9">
-                        <span class="file-icon" aria-hidden="true">PK</span>
-                        <span class="file-copy">
-                            <strong data-i18n="pkhexUpload">Upload PKHeX file</strong>
-                            <small id="pkm-file-label" data-i18n="pkhexHelp">Optional: use a .pk/.pb/.pa file instead of a Showdown set.</small>
-                        </span>
-                        <button id="clear-file-button" type="button" class="text-button" hidden data-i18n="clearFile">Clear</button>
-                    </label>
-
-                    <div id="trade-form-error" class="trade-form-error" role="alert" hidden></div>
-                    <section id="preview-card" class="preview-card" aria-live="polite" hidden>
-                        <header><span id="preview-verification" class="preview-verified" data-i18n="previewReady">Legality check passed</span></header>
-                        <div class="preview-summary">
-                            <img id="preview-image" alt="" hidden referrerpolicy="no-referrer">
-                            <div><h3 id="preview-name" class="display-3"></h3><p id="preview-flags" class="help-text"></p><div id="preview-types" class="type-list"></div></div>
-                        </div>
-                        <dl id="preview-details" class="preview-details">
-                            <div><dt data-i18n="previewLevel">Level</dt><dd id="preview-level"></dd></div>
-                            <div><dt data-i18n="previewNature">Nature</dt><dd id="preview-nature"></dd></div>
-                            <div><dt data-i18n="previewAbility">Ability</dt><dd id="preview-ability"></dd></div>
-                            <div><dt data-i18n="previewItem">Held item</dt><dd id="preview-item"></dd></div>
-                            <div id="preview-gender-row"><dt data-i18n="builderGender">Gender</dt><dd id="preview-gender"></dd></div>
-                            <div id="preview-tera-row"><dt data-i18n="builderTera">Tera type</dt><dd id="preview-tera"></dd></div>
-                            <div class="preview-moves"><dt data-i18n="previewMoves">Moves</dt><dd id="preview-moves" class="preview-move-list"></dd></div>
-                            <div class="preview-moves" id="preview-stat-row" hidden><dt data-i18n="builderStats">Training & stats</dt><dd id="preview-stats" class="preview-stats"></dd></div>
-                        </dl>
-                        <ol id="preview-batch-list" class="preview-batch-list" hidden></ol>
-                    </section>
-                    <div class="form-row">
-                        <label id="ignore-autoot-field" class="check-field">
-                            <input id="ignore-autoot" type="checkbox">
-                            <span data-i18n="ignoreAutoOt">Do not apply cached AutoOT</span>
-                        </label>
-                        <div class="trade-actions">
-                            <button id="preview-button" type="button" class="ghost-link" data-i18n="previewTrade">Preview Pokémon</button>
-                            <button id="submit-button" type="submit" class="primary-button" data-i18n="joinQueue" disabled>Join queue</button>
-                        </div>
-                    </div>
-                </div>
-
-                <section id="trade-terminal" class="terminal" hidden>
-                    <header class="terminal-header">
-                        <span id="terminal-state" class="state-badge">Queued</span>
-                        <span id="terminal-pokemon" class="terminal-pokemon">Pokemon</span>
-                    </header>
-                    <div class="terminal-screen" role="log" aria-live="polite">
-                        <ol id="terminal-list" class="terminal-list"></ol>
-                    </div>
-                    <footer class="terminal-footer">
-                        <div class="terminal-code-block">
-                            <p id="terminal-code-label" class="eyebrow" data-i18n="linkCode">Link code</p>
-                            <strong id="terminal-code" class="terminal-code"></strong>
-                            <button id="terminal-copy-code" class="text-button copy-code" type="button" data-i18n="copyCode">Copy code</button>
-                        </div>
-                        <button id="new-trade-button" type="button" class="primary-button" hidden data-i18n="requestAnotherTrade">Request another trade</button>
-                    </footer>
-                </section>
-            </form>
-
-            <aside class="sidebar">
+            <aside class="sidebar region-sidebar"><div class="rail-heading"><span class="rail-symbol" aria-hidden="true">◉</span><div><strong data-i18n="stationDashboard">Trainer dashboard</strong><small data-i18n="stationDashboardHint">Your trade session</small></div></div>
                 <section class="status-panel">
                     <header class="panel-header">
                         <div>
@@ -353,6 +158,210 @@
                     </dl>
                 </section>
             </aside>
+            <form id="trade-form" class="composer" novalidate>
+                <header class="composer-header">
+                    <div>
+                        <p class="eyebrow" data-i18n="request">Request</p>
+                        <h2 id="request-title" class="display-2" data-i18n="requestTitle">Create a trade</h2>
+                    </div>
+                    <div id="user-actions" class="user-actions" hidden>
+                        <div id="user-pill" class="user-pill">
+                            <img id="user-avatar" alt="" hidden>
+                            <span id="user-name"></span>
+                        </div>
+                        <button id="logout-button" class="icon-button" type="button" data-i18n-title="logoutButtonTitle" data-tooltip="Log out" aria-label="Log out">
+                            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                                <path d="M12.5 4.5L17 9m0 0l-4.5 4.5M17 9H7M9 16H4.5A1.5 1.5 0 013 14.5v-9A1.5 1.5 0 014.5 4H9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+
+                <div id="login-panel" class="login-panel" hidden>
+                    <div class="login-copy">
+                        <h3 data-i18n="discordLogin">Discord login required</h3>
+                        <p data-i18n="loginText">Your Discord ID is used for trade codes, saved trainer data, and queue tracking.</p>
+                    </div>
+                    <button id="login-button" type="button" class="primary-button" data-i18n="loginButton">Login with Discord</button>
+                    <p id="login-help" class="help-text"></p>
+                </div>
+
+                <div id="trade-panel" class="trade-panel" hidden>
+                    <div class="workbench-editor">
+                    <label class="field portal-type-field">
+                        <span class="field-label" data-i18n="tradeType">Trade type</span>
+                        <select id="trade-type" class="builder-select" aria-describedby="trade-type-help">
+                            <option value="specific" data-i18n="tradeTypeSpecific">Pokémon trade</option>
+                        </select>
+                    </label>
+                    <div id="trade-kind-grid" class="trade-kind-grid" role="group" data-i18n-aria="tradeType"></div>
+                    <p id="trade-type-help" class="help-text" data-i18n="specificHelp">Choose a Pokémon, paste a Showdown set, or upload a file.</p>
+                    <div id="builder-tabs" class="builder-tabs">
+                        <button id="builder-tab" type="button" class="ghost-link" aria-pressed="false" data-i18n="builder">Pokémon builder</button>
+                        <button id="advanced-tab" type="button" class="ghost-link" aria-pressed="true" data-i18n="advancedInput">Showdown / PKHeX</button>
+                    </div>
+                    <section id="builder-panel" class="builder-panel" hidden>
+                        <p id="builder-status" class="help-text" role="status" data-i18n="builderIntro">Choose a Pokémon and optional details.</p>
+                        <div class="workbench-tabs" role="group" data-i18n-aria="builderSections">
+                            <button id="workbench-tab-details" data-workbench-tab="details" type="button" aria-pressed="true"><span aria-hidden="true">◈</span><span data-i18n="workbenchDetails">Details</span></button>
+                            <button id="workbench-tab-training" data-workbench-tab="training" type="button" aria-pressed="false"><span aria-hidden="true">▥</span><span data-i18n="workbenchTraining">Training</span></button>
+                            <button id="workbench-tab-moves" data-workbench-tab="moves" type="button" aria-pressed="false"><span aria-hidden="true">ϟ</span><span data-i18n="workbenchMoves">Moves</span></button>
+                            <button id="workbench-tab-game" data-workbench-tab="game" type="button" aria-pressed="false"><span aria-hidden="true">✦</span><span data-i18n="workbenchGame">Game features</span></button>
+                        </div>
+                        <section class="builder-section workbench-page" id="workbench-details" aria-labelledby="builder-basics-heading">
+                            <header class="builder-section-heading"><span class="section-icon" aria-hidden="true">◈</span><h3 id="builder-basics-heading" data-i18n="builderBasics">Identity & attributes</h3></header>
+                            <label class="field builder-search"><span class="field-label" data-i18n="builderPokemon">Pokémon species or form</span><input id="builder-pokemon" list="builder-pokemon-list" autocomplete="off" data-i18n-placeholder="builderPokemonPlaceholder"><datalist id="builder-pokemon-list"></datalist></label>
+                            <div class="builder-grid basics-grid">
+                                <label class="field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">↑</span> <span data-i18n="builderLevel">Level (optional, 1–100)</span></span><input id="builder-level" type="number" min="1" max="100" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional" placeholder="Auto"></label>
+                                <label class="field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">⚥</span> <span data-i18n="builderGender">Gender</span></span><select id="builder-gender" class="builder-select"><option value="" data-i18n="builderOptional">Auto</option></select></label>
+                                <label class="check-field builder-check shiny-check"><input id="builder-shiny" type="checkbox"><span aria-hidden="true">✦</span><span data-i18n="builderShiny">Shiny Pokémon</span></label>
+
+                                <label class="field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">✧</span> <span data-i18n="builderNature">Nature (optional)</span></span><input id="builder-nature" list="builder-nature-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><datalist id="builder-nature-list"></datalist></label>
+                                <label class="field" id="builder-ability-field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">⚡</span> <span data-i18n="builderAbility">Ability (optional)</span></span><input id="builder-ability" list="builder-ability-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><datalist id="builder-ability-list"></datalist></label>
+                                <label class="field" id="builder-item-field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">◆</span> <span data-i18n="builderHeldItem">Held item (optional)</span></span><input id="builder-item" list="builder-item-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><datalist id="builder-item-list"></datalist></label>
+
+                            </div>
+                        </section>
+                        <section class="builder-section workbench-page" id="workbench-training" aria-labelledby="builder-stats-heading" hidden>
+                            <header class="builder-section-heading"><span class="section-icon" aria-hidden="true">▥</span><h3 id="builder-stats-heading" data-i18n="builderStats">Training & stats</h3></header>
+                            <p id="training-hint" class="help-text" data-i18n="builderStatsHint">Leave IVs and EVs blank for automatic values. Base stats describe the species.</p>
+                            <div class="stat-tools">
+                                <button id="builder-max-ivs" class="ghost-link" type="button" data-i18n="builderMaxIvs">All IVs 31</button>
+                                <button id="builder-max-training" class="ghost-link" type="button" hidden data-i18n="builderMaxTraining">Max training</button><button id="builder-clear-stats" class="ghost-link" type="button" data-i18n="builderClearStats">Reset stats</button>
+                            </div>
+                            <div class="builder-stat-table">
+                                <div class="stat-head"><span data-i18n="builderStat">Stat</span><span data-i18n="builderBase">Base</span><span data-i18n="builderIVs">IV</span><span id="builder-ev-head" data-i18n="builderEVs">EV</span><span id="builder-special-head" hidden></span></div>
+                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">♥</span><span data-i18n="statHP">HP</span></span><div class="base-stat"><span id="builder-base-hp">—</span><span class="base-meter"><i id="builder-bar-hp"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-hp" aria-label="HP IV" data-i18n-title="builderIVHP" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-hp" aria-label="HP EV" data-i18n-title="builderEVHP" placeholder="—"><input class="builder-special-input" type="number" min="0" max="10" step="1" inputmode="numeric" id="builder-special-hp" hidden placeholder="—"></div>
+                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">⚔</span><span data-i18n="statAtk">Atk</span></span><div class="base-stat"><span id="builder-base-atk">—</span><span class="base-meter"><i id="builder-bar-atk"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-atk" aria-label="Atk IV" data-i18n-title="builderIVAtk" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-atk" aria-label="Atk EV" data-i18n-title="builderEVAtk" placeholder="—"><input class="builder-special-input" type="number" min="0" max="10" step="1" inputmode="numeric" id="builder-special-atk" hidden placeholder="—"></div>
+                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">⬟</span><span data-i18n="statDef">Def</span></span><div class="base-stat"><span id="builder-base-def">—</span><span class="base-meter"><i id="builder-bar-def"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-def" aria-label="Def IV" data-i18n-title="builderIVDef" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-def" aria-label="Def EV" data-i18n-title="builderEVDef" placeholder="—"><input class="builder-special-input" type="number" min="0" max="10" step="1" inputmode="numeric" id="builder-special-def" hidden placeholder="—"></div>
+                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">✧</span><span data-i18n="statSpA">SpA</span></span><div class="base-stat"><span id="builder-base-spa">—</span><span class="base-meter"><i id="builder-bar-spa"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-spa" aria-label="SpA IV" data-i18n-title="builderIVSpA" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-spa" aria-label="SpA EV" data-i18n-title="builderEVSpA" placeholder="—"><input class="builder-special-input" type="number" min="0" max="10" step="1" inputmode="numeric" id="builder-special-spa" hidden placeholder="—"></div>
+                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">◈</span><span data-i18n="statSpD">SpD</span></span><div class="base-stat"><span id="builder-base-spd">—</span><span class="base-meter"><i id="builder-bar-spd"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-spd" aria-label="SpD IV" data-i18n-title="builderIVSpD" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-spd" aria-label="SpD EV" data-i18n-title="builderEVSpD" placeholder="—"><input class="builder-special-input" type="number" min="0" max="10" step="1" inputmode="numeric" id="builder-special-spd" hidden placeholder="—"></div>
+                                <div class="stat-row"><span class="stat-label"><span aria-hidden="true">➤</span><span data-i18n="statSpe">Spe</span></span><div class="base-stat"><span id="builder-base-spe">—</span><span class="base-meter"><i id="builder-bar-spe"></i></span></div><input type="number" min="0" max="31" step="1" inputmode="numeric" id="builder-iv-spe" aria-label="Spe IV" data-i18n-title="builderIVSpe" placeholder="—"><input class="builder-ev-input" type="number" min="0" max="252" step="1" inputmode="numeric" id="builder-ev-spe" aria-label="Spe EV" data-i18n-title="builderEVSpe" placeholder="—"><input class="builder-special-input" type="number" min="0" max="10" step="1" inputmode="numeric" id="builder-special-spe" hidden placeholder="—"></div>
+                            </div>
+                            <div id="builder-ev-budget" class="ev-budget"><div><span data-i18n="builderEvTotal">EV total</span><strong id="builder-ev-total">0 / 510</strong></div><div class="budget-meter"><i id="builder-ev-bar"></i></div></div>
+                            <p id="builder-no-ev" class="help-text" data-i18n="builderNoEv" hidden>This game does not use conventional EVs; use the advanced editor for game-specific training values.</p>
+                        </section>
+                        <section class="builder-section workbench-page" id="workbench-moves" aria-labelledby="builder-moves-heading" hidden>
+                            <header class="builder-section-heading"><span class="section-icon" aria-hidden="true">⚡</span><h3 id="builder-moves-heading" data-i18n="builderMoves">Moveset</h3><span class="move-count" id="builder-move-count">0 / 4</span></header>
+                            <div class="builder-grid moves-grid">
+                                <label class="field move-field"><span class="field-label" data-builder-move-label="1">Move 1</span><div class="type-input"><input id="builder-move-1" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><span id="builder-move-icon-1" class="inline-type"></span></div></label>
+                                <label class="field move-field"><span class="field-label" data-builder-move-label="2">Move 2</span><div class="type-input"><input id="builder-move-2" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><span id="builder-move-icon-2" class="inline-type"></span></div></label>
+                                <label class="field move-field"><span class="field-label" data-builder-move-label="3">Move 3</span><div class="type-input"><input id="builder-move-3" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><span id="builder-move-icon-3" class="inline-type"></span></div></label>
+                                <label class="field move-field"><span class="field-label" data-builder-move-label="4">Move 4</span><div class="type-input"><input id="builder-move-4" list="builder-move-list" autocomplete="off" data-i18n-placeholder="builderSearchOption"><span id="builder-move-icon-4" class="inline-type"></span></div></label>
+                                <datalist id="builder-move-list"></datalist>
+                            </div>
+                        </section>
+                        <section class="builder-section workbench-page" id="workbench-game" aria-labelledby="game-features-heading" hidden>
+                            <header class="builder-section-heading"><span class="section-icon" aria-hidden="true">✦</span><h3 id="game-features-heading" data-i18n="workbenchGame">Game features</h3></header>
+                            <div class="region-feature-card"><span id="feature-emblem" aria-hidden="true">✧</span><div><h4 id="feature-title"></h4><p id="feature-description"></p></div></div>
+                            <div class="builder-grid basics-grid game-options">
+                                <label id="builder-alpha-field" class="field" hidden><span class="field-label"><span class="attribute-icon" aria-hidden="true">◆</span> <span data-i18n="builderAlpha">Alpha Pokémon</span></span><select id="builder-alpha" class="builder-select"><option value="" data-i18n="builderOptional">Auto</option><option value="yes" data-i18n="featureYes">Yes</option><option value="no" data-i18n="featureNo">No</option></select></label>
+                                <label id="builder-gmax-field" class="field" hidden><span class="field-label"><span class="attribute-icon" aria-hidden="true">⬡</span> <span data-i18n="builderGmax">Gigantamax factor</span></span><select id="builder-gmax" class="builder-select"><option value="" data-i18n="builderOptional">Auto</option><option value="yes" data-i18n="featureYes">Yes</option><option value="no" data-i18n="featureNo">No</option></select></label>
+                                <label id="builder-dynamax-field" class="field" hidden><span class="field-label" data-i18n="builderDynamax">Dynamax level (0–10)</span><input id="builder-dynamax" type="number" min="0" max="10" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional"></label>
+                                <label class="field" id="builder-tera-field" hidden><span class="field-label"><span class="attribute-icon" aria-hidden="true">✦</span> <span data-i18n="builderTera">Tera type</span></span><div class="type-input"><select id="builder-tera" class="builder-select"><option value="" data-i18n="builderOptional">Auto</option></select><span id="builder-tera-icon" class="inline-type"></span></div></label>
+                                <label id="builder-scale-field" class="field" hidden><span class="field-label" data-i18n="builderScale">Size scale (0–255)</span><input id="builder-scale" type="number" min="0" max="255" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional"></label>
+                                <label id="builder-ball-field" class="field"><span class="field-label"><span class="attribute-icon" aria-hidden="true">◉</span> <span data-i18n="builderBall">Capture Ball</span></span><select id="builder-ball" class="builder-select"><option value="" data-i18n="builderOptional">Auto</option></select></label>
+                                <label class="field"><span class="field-label" data-i18n="builderFriendship">Friendship (0–255)</span><input id="builder-friendship" type="number" min="0" max="255" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional"></label>
+                            </div>
+                            <div id="builder-contest" class="contest-section" hidden><h4 data-i18n="builderContest">Super Contest condition</h4><div class="builder-grid contest-grid">
+                                <label class="field"><span class="field-label" data-i18n="contestCool">Cool</span><input id="builder-contest-cool" type="number" min="0" max="255" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional"></label>
+                                <label class="field"><span class="field-label" data-i18n="contestBeauty">Beauty</span><input id="builder-contest-beauty" type="number" min="0" max="255" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional"></label>
+                                <label class="field"><span class="field-label" data-i18n="contestCute">Cute</span><input id="builder-contest-cute" type="number" min="0" max="255" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional"></label>
+                                <label class="field"><span class="field-label" data-i18n="contestSmart">Smart</span><input id="builder-contest-smart" type="number" min="0" max="255" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional"></label>
+                                <label class="field"><span class="field-label" data-i18n="contestTough">Tough</span><input id="builder-contest-tough" type="number" min="0" max="255" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional"></label>
+                                <label class="field"><span class="field-label" data-i18n="contestSheen">Sheen</span><input id="builder-contest-sheen" type="number" min="0" max="255" step="1" inputmode="numeric" data-i18n-placeholder="builderOptional"></label>
+                            </div></div>
+                            <p id="feature-note" class="help-text"></p>
+                        </section>
+                        <div class="builder-foot"><p class="help-text" data-i18n="builderHint">The legality preview checks the specific combination.</p><button id="builder-export" type="button" class="ghost-link" data-i18n="builderOpenAdvanced">Use in Showdown editor</button></div>
+                    </section>
+                    <label class="field" id="showdown-field">
+                        <span class="field-label" data-i18n="showdownSet">Pokemon Showdown set</span>
+                        <textarea id="showdown-set" name="showdownSet" rows="13" spellcheck="false" data-i18n-placeholder="showdownPlaceholder" placeholder="Flutter Mane @ Booster Energy&#10;Ability: Protosynthesis&#10;Tera Type: Fairy&#10;EVs: 4 HP / 252 SpA / 252 Spe&#10;Timid Nature&#10;- Moonblast&#10;- Shadow Ball&#10;- Protect&#10;- Icy Wind"></textarea>
+                    </label>
+
+                    <label id="pkm-upload-field" class="file-drop" for="pkm-file">
+                        <input id="pkm-file" type="file" accept=".pk3,.pk4,.pk5,.pk6,.pk7,.pb7,.pk8,.pb8,.pa8,.pk9,.pa9">
+                        <span class="file-icon" aria-hidden="true">PK</span>
+                        <span class="file-copy">
+                            <strong data-i18n="pkhexUpload">Upload PKHeX file</strong>
+                            <small id="pkm-file-label" data-i18n="pkhexHelp">Optional: use a .pk/.pb/.pa file instead of a Showdown set.</small>
+                        </span>
+                        <button id="clear-file-button" type="button" class="text-button" hidden data-i18n="clearFile">Clear</button>
+                    </label>
+
+                    </div>
+                    <aside class="request-dock" id="request-dock">
+                    <div class="draft-card" id="draft-card">
+                        <div class="draft-heading"><span data-i18n="draftHeading">Your Pokémon</span><span id="draft-state" class="draft-state" data-i18n="draftUnverified">Unverified</span></div>
+                        <div class="builder-portrait" id="builder-portrait">
+                            <div class="portrait-ring"></div>
+                            <img class="portrait-placeholder" src="/NormalPokeball.svg" alt="" aria-hidden="true">
+                            <img id="builder-image" alt="" hidden referrerpolicy="no-referrer">
+                            <span id="builder-image-shiny" class="portrait-shiny" hidden aria-hidden="true">✦</span>
+                        </div>
+                        <div class="identity-info">
+                            <div class="builder-dex" id="builder-dex">—</div>
+                            <h3 id="builder-name" data-i18n="builderChoosePokemon">Choose a Pokémon</h3>
+                            <div id="builder-types" class="type-list"></div>
+                            <div class="draft-chips"><span id="draft-level"></span><span id="draft-gender"></span><span id="draft-special"></span></div>
+                            <dl class="draft-meta"><div><dt data-i18n="builderNature">Nature</dt><dd id="draft-nature">—</dd></div><div id="draft-ability-row"><dt data-i18n="builderAbility">Ability</dt><dd id="draft-ability">—</dd></div><div id="draft-item-row"><dt data-i18n="builderHeldItem">Held item</dt><dd id="draft-item">—</dd></div><div><dt data-i18n="builderMoves">Moves</dt><dd id="draft-moves">0 / 4</dd></div></dl>
+                        </div>
+                    </div>
+                    <div id="draft-placeholder" class="draft-placeholder" hidden><span aria-hidden="true">◉</span><h3 data-i18n="draftRequest">Request preview</h3><p data-i18n="draftRequestHint">Check your request before joining the queue.</p></div>
+                    <div id="trade-form-error" class="trade-form-error" role="alert" hidden></div>
+                    <section id="preview-card" class="preview-card" aria-live="polite" hidden>
+                        <header><span id="preview-verification" class="preview-verified" data-i18n="previewReady">Legality check passed</span></header>
+                        <div class="preview-summary">
+                            <img id="preview-image" alt="" hidden referrerpolicy="no-referrer">
+                            <div><h3 id="preview-name" class="display-3"></h3><p id="preview-flags" class="help-text"></p><div id="preview-types" class="type-list"></div></div>
+                        </div>
+                        <dl id="preview-details" class="preview-details">
+                            <div><dt data-i18n="previewLevel">Level</dt><dd id="preview-level"></dd></div>
+                            <div><dt data-i18n="previewNature">Nature</dt><dd id="preview-nature"></dd></div>
+                            <div id="preview-ability-row"><dt data-i18n="previewAbility">Ability</dt><dd id="preview-ability"></dd></div>
+                            <div id="preview-item-row"><dt data-i18n="previewItem">Held item</dt><dd id="preview-item"></dd></div>
+                            <div id="preview-gender-row"><dt data-i18n="builderGender">Gender</dt><dd id="preview-gender"></dd></div>
+                            <div id="preview-tera-row"><dt data-i18n="builderTera">Tera type</dt><dd id="preview-tera"></dd></div>
+                            <div class="preview-moves" id="preview-game-row" hidden><dt data-i18n="workbenchGame">Game features</dt><dd id="preview-game-details" class="preview-game-details"></dd></div>
+                            <div class="preview-moves"><dt data-i18n="previewMoves">Moves</dt><dd id="preview-moves" class="preview-move-list"></dd></div>
+                            <div class="preview-moves" id="preview-stat-row" hidden><dt data-i18n="builderStats">Training & stats</dt><dd id="preview-stats" class="preview-stats"></dd></div>
+                        </dl>
+                        <ol id="preview-batch-list" class="preview-batch-list" hidden></ol>
+                    </section>
+                    <div class="form-row">
+                        <label id="ignore-autoot-field" class="check-field">
+                            <input id="ignore-autoot" type="checkbox">
+                            <span data-i18n="ignoreAutoOt">Do not apply cached AutoOT</span>
+                        </label>
+                        <div class="trade-actions">
+                            <button id="preview-button" type="button" class="ghost-link" data-i18n="previewTrade">Preview Pokémon</button>
+                            <button id="submit-button" type="submit" class="primary-button" data-i18n="joinQueue" disabled>Join queue</button>
+                        </div>
+                    </div>
+                    </aside>
+                </div>
+
+                <section id="trade-terminal" class="terminal" hidden>
+                    <header class="terminal-header">
+                        <span id="terminal-state" class="state-badge">Queued</span>
+                        <span id="terminal-pokemon" class="terminal-pokemon">Pokemon</span>
+                    </header>
+                    <div class="terminal-screen" role="log" aria-live="polite">
+                        <ol id="terminal-list" class="terminal-list"></ol>
+                    </div>
+                    <footer class="terminal-footer">
+                        <div class="terminal-code-block">
+                            <p id="terminal-code-label" class="eyebrow" data-i18n="linkCode">Link code</p>
+                            <strong id="terminal-code" class="terminal-code"></strong>
+                            <button id="terminal-copy-code" class="text-button copy-code" type="button" data-i18n="copyCode">Copy code</button>
+                        </div>
+                        <button id="new-trade-button" type="button" class="primary-button" hidden data-i18n="requestAnotherTrade">Request another trade</button>
+                    </footer>
+                </section>
+            </form>
+
+
         </section>
         <section id="history-page" class="history-page" hidden>
             <header class="panel-header">

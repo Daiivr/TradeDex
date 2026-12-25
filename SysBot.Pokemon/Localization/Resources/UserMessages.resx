@@ -5133,4 +5133,10 @@ Be sure after you install the fonts that you reload the program.</value>
   <data name="User.PortalBatchLimit" xml:space="preserve">
     <value>Enter between 2 and {0} complete Showdown sets, separated by --- on their own lines.</value>
   </data>
+  <data name="User.PortalGameTraitsInvalid" xml:space="preserve">
+    <value>One or more game-specific settings are invalid for this game.</value>
+  </data>
+  <data name="User.PortalGameTraitsMismatch" xml:space="preserve">
+    <value>The requested game-specific values could not be applied to this Pokémon. Try a different encounter, IV, Ball, or feature selection.</value>
+  </data>
 </root>

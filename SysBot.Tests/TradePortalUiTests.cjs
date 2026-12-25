@@ -216,3 +216,47 @@ test('typed move badges and gender restrictions use catalog metadata', () => {
     assert.equal(h.node('builder-move-icon-1').children[0].className,'type-badge type-12 type-icon-only');
     assert.equal(h.node('builder-base-spa').textContent,95);
 });
+
+test('Hisui and Kanto export real game training clauses, never hidden EVs', () => {
+    const h = harness();
+    h.run(`state.builderCatalog={pokemon:[{value:'Pikachu',label:'Pikachu'}],natures:[],abilities:[],items:[],moves:[],types:[],balls:[{value:'LAPoke',label:'Poké Ball'}]}; state.mode='LA';`);
+    h.node('builder-pokemon').value='Pikachu';
+    h.node('builder-alpha').value='yes';
+    h.node('builder-special-hp').value='10';
+    h.node('builder-special-atk').value='0';
+    h.node('builder-ball').value='LAPoke';
+    h.node('builder-ev-atk').value='252';
+    assert.equal(h.run('buildShowdownSet()'), 'Pikachu\nAlpha: Yes\nCapture Ball: LAPoke\nEffort Levels: 10 HP / 0 Atk');
+    h.node('builder-special-atk').value='11';
+    assert.equal(h.run('buildShowdownSet()'), null);
+    h.run("state.mode='LGPE'; state.builderCatalog.balls=[]");
+    h.node('builder-special-atk').value='200';
+    assert.equal(h.run('buildShowdownSet()'), 'Pikachu\nAwakening Values: 10 HP / 200 Atk');
+});
+
+test('Galar, Sinnoh, Paldea and Lumiose emit only the selected game traits', () => {
+    const h=harness();
+    h.run(`state.builderCatalog={pokemon:[{value:'Pikachu',label:'Pikachu'}],natures:[],abilities:[],items:[],moves:[],types:[],balls:[]}; state.mode='SWSH'`);
+    h.node('builder-pokemon').value='Pikachu';
+    h.node('builder-gmax').value='no';h.node('builder-dynamax').value='0';
+    h.node('builder-scale').value='255';h.node('builder-alpha').value='no';
+    h.node('builder-contest-cool').value='100';h.node('builder-friendship').value='0';
+    assert.equal(h.run('buildShowdownSet()'),'Pikachu\nGigantamax: No\nDynamax Level: 0\nPortal Friendship: 0');
+    h.run("state.mode='BDSP'");
+    assert.equal(h.run('buildShowdownSet()'),'Pikachu\nPortal Friendship: 0\nContest Stats: 100 Cool');
+    h.run("state.mode='SV'");
+    assert.equal(h.run('buildShowdownSet()'),'Pikachu\nPortal Scale: 255\nPortal Friendship: 0');
+    h.run("state.mode='PLZA'");
+    assert.equal(h.run('buildShowdownSet()'),'Pikachu\nAlpha: No\nPortal Scale: 255\nPortal Friendship: 0');
+});
+
+test('the workbench switches pages without invalidating a checked preview', () => {
+    const h=harness();
+    h.run("state.previewToken='sample'; setWorkbenchPage('training')");
+    assert.equal(h.node('workbench-training').hidden,false);
+    assert.equal(h.node('workbench-details').hidden,true);
+    assert.equal(h.run('state.previewToken'),'sample');
+    h.run("setWorkbenchPage('game')");
+    assert.equal(h.node('workbench-training').hidden,true);
+    assert.equal(h.node('workbench-game').hidden,false);
+});

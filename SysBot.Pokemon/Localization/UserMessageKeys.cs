@@ -1653,6 +1653,8 @@ public static class UserMessageKeys
     public const string PortalTradeBusy = "User.PortalTradeBusy";
     public const string PortalGenerationBusy = "User.PortalGenerationBusy";
     public const string PortalInvalidRequest = "User.PortalInvalidRequest";
+    public const string PortalGameTraitsInvalid = "User.PortalGameTraitsInvalid";
+    public const string PortalGameTraitsMismatch = "User.PortalGameTraitsMismatch";
     public const string PortalInvalidSet = "User.PortalInvalidSet";
     public const string PortalInvalidSpecies = "User.PortalInvalidSpecies";
     public const string PortalGeneratedMismatch = "User.PortalGeneratedMismatch";

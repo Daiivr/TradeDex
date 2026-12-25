@@ -11,7 +11,7 @@ public sealed record BuilderSprite(byte Gender, string Normal, string Shiny);
 public sealed record BuilderPokemon(string Value, string Label, ushort Species, byte Form, int[] Types,
     int[] Genders, int[] BaseStats, string[] Abilities, BuilderSprite[] Sprites);
 public sealed record BuilderCatalog(ProgramMode GameMode, IReadOnlyList<BuilderPokemon> Pokemon,
-    IReadOnlyList<BuilderChoice> Natures, IReadOnlyList<BuilderChoice> Abilities, IReadOnlyList<BuilderChoice> Items, IReadOnlyList<BuilderChoice> Moves, IReadOnlyList<BuilderChoice> Types);
+    IReadOnlyList<BuilderChoice> Natures, IReadOnlyList<BuilderChoice> Abilities, IReadOnlyList<BuilderChoice> Items, IReadOnlyList<BuilderChoice> Moves, IReadOnlyList<BuilderChoice> Types, IReadOnlyList<BuilderChoice> Balls);
 
 public static class WebPokemonBuilderCatalog
 {
@@ -79,7 +79,7 @@ public static class WebPokemonBuilderCatalog
             Choices(english.natures, local.natures, start: 0),
             mode is ProgramMode.LGPE or ProgramMode.LA or ProgramMode.PLZA ? [] : Choices(english.abilitylist, local.abilitylist),
             mode is ProgramMode.LGPE or ProgramMode.LA ? [] : Choices(english.itemlist, local.itemlist, i => ItemRestrictions.IsHeldItemAllowed((ushort)i, context)),
-            moves, types);
+            moves, types, PortalGameTraits.BallsFor(mode).Select(ball => new BuilderChoice(ball.ToString(), local.balllist[(int)ball], (int)ball)).ToArray());
     }
 
     private static BuilderSprite CreateSprite(ProgramMode mode, ushort species, byte form, byte gender)

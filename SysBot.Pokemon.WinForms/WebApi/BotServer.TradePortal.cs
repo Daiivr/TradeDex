@@ -615,7 +615,9 @@ public partial class BotServer
                 if (showdown.Length < 2 || showdown.Length > 20000)
                     return (null, PortalError("invalid_set", UserMessageKeys.PortalInvalidSet));
 
-                var set = new ShowdownSet(showdown);
+                if (!PortalGameTraits.TryParse(showdown, PortalGameTraits.ModeFor(new T()), out var parsedShowdown, out var gameTraits))
+                    return (null, PortalError("invalid_game_traits", UserMessageKeys.PortalGameTraitsInvalid));
+                var set = new ShowdownSet(parsedShowdown);
                 if (set.Species == 0)
                     return (null, PortalError("invalid_species", UserMessageKeys.PortalInvalidSpecies));
 
@@ -627,6 +629,8 @@ public partial class BotServer
                     return (null, PortalError("generation_failed", UserMessageKeys.PortalGeneratedMismatch));
                 }
 
+                if (!gameTraits.TryApply(typed))
+                    return (null, PortalError("game_traits_mismatch", UserMessageKeys.PortalGameTraitsMismatch));
                 pk = typed;
             }
 
@@ -759,6 +763,15 @@ public partial class BotServer
             shiny = pk.IsShiny,
             egg = pk.IsEgg,
             gender = pk.Gender,
+            alpha = pk is PA8 la ? (bool?)la.IsAlpha : pk is PA9 za ? za.IsAlpha : null,
+            gigantamax = pk is PK8 sw ? (bool?)sw.CanGigantamax : null,
+            dynamaxLevel = pk is PK8 sw8 ? (int?)sw8.DynamaxLevel : null,
+            scale = pk is PK9 size9 ? (int?)size9.Scale : pk is PA9 sizeZA ? sizeZA.Scale : null,
+            effort = pk is PA8 laEffort ? PortalGameTraits.EffortLevels(laEffort) : null,
+            awakening = pk is PB7 gg ? PortalGameTraits.AwakeningValues(gg) : null,
+            contest = pk is PB8 bd ? PortalGameTraits.ContestValues(bd) : null,
+            ball = pk.Ball < strings.balllist.Length ? strings.balllist[pk.Ball] : string.Empty,
+            friendship = pk.CurrentFriendship,
             types = new[] { (int)pk.PersonalInfo.Type1, (int)pk.PersonalInfo.Type2 }.Distinct().ToArray(),
             teraType = pk is PK9 pk9 ? ((int)pk9.TeraType == 99 ? 18 : (int?)pk9.TeraType) : null,
             ivs = new[] { pk.IV_HP, pk.IV_ATK, pk.IV_DEF, pk.IV_SPA, pk.IV_SPD, pk.IV_SPE },

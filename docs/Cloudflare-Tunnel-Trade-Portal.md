@@ -391,3 +391,18 @@ The portal includes a guided builder using game-specific PKHeX species and form 
 Unsupported requests are excluded for the current game and rejected by the API. Clone, FixOT and batch require the corresponding configured Discord roles; regular and mystery requests use the trade role. Batch must be enabled in settings, with a web limit of 12 Pokémon or the configured maximum, whichever is lower. Mystery Pokémon are generated and checked by the existing mystery pipeline but hidden in preview and queue details. Batch previews are all-or-nothing; a request doesn't join the queue if any set fails. Actual completed batch results are saved from the bot's received-Pokémon tracker, including partial results when available.
 
 The web catalog endpoint is `GET /api/trade/catalog`; it contains Pokémon game data only. The public status response lists supported trade types and their availability based on eligible routines. The preview and submission endpoints independently enforce the game's capabilities, configured roles, queue rules, and validation. These changes require real-console release testing for each supported mode, especially special, mystery and multi-Pokémon trades.
+
+## Regional trading workstations
+
+The active bot game automatically selects a distinct regional workstation: Paldea, Galar, Sinnoh, Hisui, Kanto or Lumiose City. The portal follows the bot's selected language. The editor separates Details, Training, Moves and Game features; the live draft and legality-checked result appear beside the editor on desktop and stack on phones.
+
+| Game | Game-aware builder features |
+| --- | --- |
+| Scarlet/Violet | Tera type, size scale, conventional EVs/IVs |
+| Sword/Shield | Gigantamax factor, Dynamax level (0–10), conventional EVs/IVs |
+| Brilliant Diamond/Shining Pearl | Contest condition and sheen (0–255), conventional EVs/IVs |
+| Legends: Arceus | Explicit Alpha or non-Alpha requests, effort levels (0–10), no conventional EVs |
+| Let's Go Pikachu/Eevee | Awakening values (0–200), no conventional EVs, abilities or held items; pictocodes |
+| Legends: Z-A | Explicit Alpha or non-Alpha requests, size scale, compatible held items including Mega Stones, conventional EVs/IVs |
+
+All modes include game-specific capture Ball choices and optional friendship. Alpha is an encounter constraint, not a freely assigned flag. A Hisui Pokémon's minimum effort level depends on its generated IVs; incompatible lower effort levels are rejected. The builder emits explicit portal-friendly Showdown clauses for effort levels, awakening values, contest condition, scale, capture Ball and friendship. The server parses only those known, bounded game-specific attributes, applies them to the corresponding PKHeX entity, then runs the existing full legality and trade restrictions. Ordinary advanced Showdown and PKHeX file workflows remain available. Mega Evolution is a battle state, not a guaranteed tradeable form. The final preview shows actual generated values; unsupported combinations fail before queueing. Live console verification is still required before releasing.

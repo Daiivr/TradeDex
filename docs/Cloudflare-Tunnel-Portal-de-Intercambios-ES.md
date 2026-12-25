@@ -387,3 +387,18 @@ El creador guiado utiliza los catálogos de PKHeX del juego activo, con etiqueta
 | Lotes (sets Showdown separados por `---`) | SWSH, BDSP, LA, SV, PLZA |
 
 El portal no ofrece tipos incompatibles. Clonación, FixOT y lotes requieren los roles correspondientes de Discord; los intercambios normales y misteriosos requieren el rol de intercambio. Los lotes requieren la opción habilitada y admiten hasta 12 Pokémon o el máximo configurado, el menor de los dos. La identidad de Pokémon misteriosos se mantiene oculta. Se valida todo el lote antes de entrar en cola y se registran los resultados realmente completados. Prueba las funciones con una consola real antes de publicar una versión estable.
+
+## Estaciones regionales de intercambio
+
+El juego activo del bot selecciona automáticamente una estación regional: Paldea, Galar, Sinnoh, Hisui, Kanto o Ciudad Luminalia. El portal sigue el idioma seleccionado en el bot. El editor separa Detalles, Entrenamiento, Movimientos y Características del juego; el borrador y el resultado validado aparecen junto al editor en escritorio y debajo en móviles.
+
+| Juego | Características específicas |
+| --- | --- |
+| Escarlata/Púrpura | Teratipo, escala de tamaño, EV e IV convencionales |
+| Espada/Escudo | Factor Gigamax, nivel Dinamax (0–10), EV e IV convencionales |
+| Diamante Brillante/Perla Reluciente | Condición de Superconcursos y brillo (0–255), EV e IV convencionales |
+| Leyendas: Arceus | Selección explícita de alfa o no alfa, niveles de esfuerzo (0–10), sin EV convencionales |
+| Let's Go Pikachu/Eevee | Valores de despertar (0–200), sin EV convencionales, habilidades ni objetos; pictocódigos |
+| Leyendas: Z-A | Selección explícita de alfa o no alfa, escala, objetos compatibles como megapiedras, EV e IV convencionales |
+
+Todos los juegos incluyen Poké Balls de captura específicas y amistad opcional. El estado alfa depende de un encuentro válido. En Hisui el nivel de esfuerzo mínimo depende de los IV generados; no se aceptan niveles inferiores a ese mínimo. El creador emite cláusulas de Showdown específicas del portal para niveles de esfuerzo, valores de despertar, condición de concurso, escala, Poké Ball de captura y amistad. El servidor interpreta únicamente esos atributos conocidos y limitados del juego, los aplica a la entidad correspondiente de PKHeX y ejecuta las comprobaciones completas de legalidad y restricciones de intercambio ya existentes. Se mantienen el editor avanzado y la carga de archivos PKHeX. La megaevolución es un estado de combate, no una forma necesariamente intercambiable. La vista previa final muestra los valores generados; las combinaciones no válidas se rechazan antes de la cola. Aún se requieren pruebas con consolas reales antes de publicar.

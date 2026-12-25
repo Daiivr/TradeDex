@@ -933,4 +933,193 @@ Level: 50</value>
   <data name="typeStellar" xml:space="preserve">
     <value>Astral</value>
   </data>
+  <data name="regionStation" xml:space="preserve">
+    <value>Estación de intercambio regional</value>
+  </data>
+  <data name="stationDashboard" xml:space="preserve">
+    <value>Panel del entrenador</value>
+  </data>
+  <data name="stationDashboardHint" xml:space="preserve">
+    <value>Tu sesión de intercambio</value>
+  </data>
+  <data name="regionSV" xml:space="preserve">
+    <value>Paldea</value>
+  </data>
+  <data name="regionSWSH" xml:space="preserve">
+    <value>Galar</value>
+  </data>
+  <data name="regionBDSP" xml:space="preserve">
+    <value>Sinnoh</value>
+  </data>
+  <data name="regionLA" xml:space="preserve">
+    <value>Hisui</value>
+  </data>
+  <data name="regionLGPE" xml:space="preserve">
+    <value>Kanto</value>
+  </data>
+  <data name="regionPLZA" xml:space="preserve">
+    <value>Ciudad Luminalia</value>
+  </data>
+  <data name="regionDescriptionSV" xml:space="preserve">
+    <value>Prepara tu Pokémon para el fenómeno Teracristal.</value>
+  </data>
+  <data name="regionDescriptionSWSH" xml:space="preserve">
+    <value>Prepárate para el estadio y el fenómeno Dinamax.</value>
+  </data>
+  <data name="regionDescriptionBDSP" xml:space="preserve">
+    <value>Explora la Pokédex de Sinnoh, los combates y los Superconcursos.</value>
+  </data>
+  <data name="regionDescriptionLA" xml:space="preserve">
+    <value>Registra tu expedición en el diario de campo de la antigua Hisui.</value>
+  </data>
+  <data name="regionDescriptionLGPE" xml:space="preserve">
+    <value>Captura, personaliza y fortalece a tus compañeros de Kanto.</value>
+  </data>
+  <data name="regionDescriptionPLZA" xml:space="preserve">
+    <value>Personaliza tu Pokémon para la vida en Ciudad Luminalia.</value>
+  </data>
+  <data name="workbenchDetails" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="workbenchTraining" xml:space="preserve">
+    <value>Entrenamiento</value>
+  </data>
+  <data name="workbenchMoves" xml:space="preserve">
+    <value>Movimientos</value>
+  </data>
+  <data name="workbenchGame" xml:space="preserve">
+    <value>Características del juego</value>
+  </data>
+  <data name="builderSections" xml:space="preserve">
+    <value>Secciones del creador</value>
+  </data>
+  <data name="draftHeading" xml:space="preserve">
+    <value>Tu Pokémon</value>
+  </data>
+  <data name="draftUnverified" xml:space="preserve">
+    <value>Sin verificar</value>
+  </data>
+  <data name="draftRequest" xml:space="preserve">
+    <value>Vista previa de solicitud</value>
+  </data>
+  <data name="draftRequestHint" xml:space="preserve">
+    <value>Comprueba la solicitud antes de entrar a la cola.</value>
+  </data>
+  <data name="featureYes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="featureNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="builderGmax" xml:space="preserve">
+    <value>Factor Gigamax</value>
+  </data>
+  <data name="builderDynamax" xml:space="preserve">
+    <value>Nivel Dinamax (0–10)</value>
+  </data>
+  <data name="builderScale" xml:space="preserve">
+    <value>Escala de tamaño (0–255)</value>
+  </data>
+  <data name="builderBall" xml:space="preserve">
+    <value>Poké Ball de captura</value>
+  </data>
+  <data name="builderFriendship" xml:space="preserve">
+    <value>Amistad (0–255)</value>
+  </data>
+  <data name="builderContest" xml:space="preserve">
+    <value>Condición de Superconcursos</value>
+  </data>
+  <data name="contestCool" xml:space="preserve">
+    <value>Carisma</value>
+  </data>
+  <data name="contestBeauty" xml:space="preserve">
+    <value>Belleza</value>
+  </data>
+  <data name="contestCute" xml:space="preserve">
+    <value>Dulzura</value>
+  </data>
+  <data name="contestSmart" xml:space="preserve">
+    <value>Ingenio</value>
+  </data>
+  <data name="contestTough" xml:space="preserve">
+    <value>Dureza</value>
+  </data>
+  <data name="contestSheen" xml:space="preserve">
+    <value>Brillo</value>
+  </data>
+  <data name="builderEffort" xml:space="preserve">
+    <value>NE</value>
+  </data>
+  <data name="builderAwakening" xml:space="preserve">
+    <value>VA</value>
+  </data>
+  <data name="builderMaxTraining" xml:space="preserve">
+    <value>Entrenamiento máximo</value>
+  </data>
+  <data name="builderEffortHint" xml:space="preserve">
+    <value>Los niveles de esfuerzo (NE) van de 0 a 10 por estadística. Algunos IV dan un nivel inicial; no se permiten valores inferiores al mínimo.</value>
+  </data>
+  <data name="builderAwakeningHint" xml:space="preserve">
+    <value>Los valores de despertar (VA) van de 0 a 200 por estadística. Let’s Go no usa EV convencionales.</value>
+  </data>
+  <data name="builderTrainingInvalid" xml:space="preserve">
+    <value>Los valores de entrenamiento deben ser enteros dentro del rango del juego.</value>
+  </data>
+  <data name="builderGameInvalid" xml:space="preserve">
+    <value>Elige características válidas y respeta los rangos indicados.</value>
+  </data>
+  <data name="featureTitleSV" xml:space="preserve">
+    <value>Laboratorio Teracristal</value>
+  </data>
+  <data name="featureDescriptionSV" xml:space="preserve">
+    <value>Selecciona el teratipo y, si quieres, la escala de tamaño.</value>
+  </data>
+  <data name="featureNoteSV" xml:space="preserve">
+    <value>La comprobación final rechaza combinaciones imposibles de especie, Poké Ball, forma y tamaño.</value>
+  </data>
+  <data name="featureTitleSWSH" xml:space="preserve">
+    <value>Estadio Dinamax</value>
+  </data>
+  <data name="featureDescriptionSWSH" xml:space="preserve">
+    <value>Configura el nivel Dinamax o el factor Gigamax en Pokémon compatibles.</value>
+  </data>
+  <data name="featureNoteSWSH" xml:space="preserve">
+    <value>No todas las especies pueden gigamaxizarse. La vista previa verifica el Pokémon generado.</value>
+  </data>
+  <data name="featureTitleBDSP" xml:space="preserve">
+    <value>Sala de Superconcursos</value>
+  </data>
+  <data name="featureDescriptionBDSP" xml:space="preserve">
+    <value>Personaliza los seis valores de condición de concurso y el entrenamiento habitual.</value>
+  </data>
+  <data name="featureNoteBDSP" xml:space="preserve">
+    <value>La condición, el brillo y la Poké Ball de captura deben ser legales para el Pokémon.</value>
+  </data>
+  <data name="featureTitleLA" xml:space="preserve">
+    <value>Investigación de Hisui</value>
+  </data>
+  <data name="featureDescriptionLA" xml:space="preserve">
+    <value>Solicita un Pokémon alfa o elige explícitamente uno que no lo sea. Los niveles de esfuerzo están en Entrenamiento.</value>
+  </data>
+  <data name="featureNoteLA" xml:space="preserve">
+    <value>El estado alfa debe corresponder a un encuentro válido. Hisui usa niveles de esfuerzo en lugar de EV.</value>
+  </data>
+  <data name="featureTitleLGPE" xml:space="preserve">
+    <value>Estación de entrenamiento con caramelos</value>
+  </data>
+  <data name="featureDescriptionLGPE" xml:space="preserve">
+    <value>Usa los valores de despertar en Entrenamiento y personaliza la amistad o la Poké Ball.</value>
+  </data>
+  <data name="featureNoteLGPE" xml:space="preserve">
+    <value>En Let’s Go no hay objetos equipados, habilidades ni EV convencionales. El intercambio usa pictocódigos.</value>
+  </data>
+  <data name="featureTitlePLZA" xml:space="preserve">
+    <value>Laboratorio de Luminalia</value>
+  </data>
+  <data name="featureDescriptionPLZA" xml:space="preserve">
+    <value>Elige el estado alfa, la escala de tamaño y objetos compatibles, incluidas las megapiedras.</value>
+  </data>
+  <data name="featureNotePLZA" xml:space="preserve">
+    <value>La megaevolución es una mecánica de combate, no una forma intercambiable permanente. La vista previa verifica el encuentro.</value>
+  </data>
 </root>

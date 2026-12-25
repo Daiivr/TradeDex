@@ -5133,4 +5133,10 @@ Después de instalar las fuentes, reinicia el programa.</value>
   <data name="User.PortalBatchLimit" xml:space="preserve">
     <value>Introduce entre 2 y {0} sets completos de Showdown, separados por --- en una línea independiente.</value>
   </data>
+  <data name="User.PortalGameTraitsInvalid" xml:space="preserve">
+    <value>Uno o varios ajustes específicos no son válidos para este juego.</value>
+  </data>
+  <data name="User.PortalGameTraitsMismatch" xml:space="preserve">
+    <value>No se pudieron aplicar los valores específicos solicitados a este Pokémon. Prueba otro encuentro, IV, Poké Ball o característica.</value>
+  </data>
 </root>

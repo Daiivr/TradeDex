@@ -58,6 +58,10 @@
     <EmbeddedResource Include="Resources\BotControlPanel.html" />
     <EmbeddedResource Include="Resources\BotControlPanel.js" />
     <EmbeddedResource Include="Resources\TradePortal.css" />
+    <EmbeddedResource Include="Resources\TradePortal.Regions.css" />
+    <EmbeddedResource Include="Resources\PortalScenes\*.jpg" />
+    <EmbeddedResource Include="Resources\PortalScenes\*.png" />
+    <EmbeddedResource Include="Resources\PortalScenes\*.woff2" />
     <EmbeddedResource Include="Resources\TradePortal.html" />
     <EmbeddedResource Include="Resources\TradePortal.js" />
     <EmbeddedResource Include="Resources\NormalPokeball.svg" />

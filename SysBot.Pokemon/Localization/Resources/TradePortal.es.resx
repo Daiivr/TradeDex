@@ -604,34 +604,34 @@ Level: 50</value>
     <value>Elige tu Pokémon, personalízalo y comprueba su legalidad antes de intercambiarlo.</value>
   </data>
   <data name="builderPokemon" xml:space="preserve">
-    <value>Especie o forma de Pokémon</value>
+    <value>Pokémon</value>
   </data>
   <data name="builderPokemonPlaceholder" xml:space="preserve">
-    <value>Buscar Pokémon…</value>
+    <value>Buscar por nombre</value>
   </data>
   <data name="builderOptional" xml:space="preserve">
-    <value>Automático / no especificado</value>
+    <value>Auto</value>
   </data>
   <data name="builderLevel" xml:space="preserve">
-    <value>Nivel (opcional, 1–100)</value>
+    <value>Nivel</value>
   </data>
   <data name="builderShiny" xml:space="preserve">
     <value>Pokémon variocolor</value>
   </data>
   <data name="builderNature" xml:space="preserve">
-    <value>Naturaleza (opcional)</value>
+    <value>Naturaleza</value>
   </data>
   <data name="builderAbility" xml:space="preserve">
-    <value>Habilidad (opcional)</value>
+    <value>Habilidad</value>
   </data>
   <data name="builderHeldItem" xml:space="preserve">
-    <value>Objeto equipado (opcional)</value>
+    <value>Objeto</value>
   </data>
   <data name="builderMove" xml:space="preserve">
     <value>Movimiento {number} (opcional)</value>
   </data>
   <data name="builderSearchOption" xml:space="preserve">
-    <value>Busca o deja vacío</value>
+    <value>Auto</value>
   </data>
   <data name="builderOpenAdvanced" xml:space="preserve">
     <value>Usar en el editor de Showdown</value>
@@ -988,7 +988,7 @@ Level: 50</value>
     <value>Movimientos</value>
   </data>
   <data name="workbenchGame" xml:space="preserve">
-    <value>Características del juego</value>
+    <value>Funciones</value>
   </data>
   <data name="builderSections" xml:space="preserve">
     <value>Secciones del creador</value>
@@ -1124,5 +1124,56 @@ Level: 50</value>
   </data>
   <data name="builderPlusMove" xml:space="preserve">
     <value>Movimiento plus</value>
+  </data>
+  <data name="stationNav" xml:space="preserve"><value>Intercambios</value></data>
+  <data name="networkHeading" xml:space="preserve"><value>Un mundo de conexiones.</value></data>
+  <data name="networkEdition" xml:space="preserve"><value>TRADEDEX / RED REGIONAL</value></data>
+  <data name="passportLabel" xml:space="preserve"><value>Tu próximo compañero te espera</value></data>
+  <data name="madeForTrainers" xml:space="preserve"><value>Para entrenadores.</value></data>
+  <data name="stationSV" xml:space="preserve"><value>El intercambio de la academia</value></data>
+  <data name="stationSWSH" xml:space="preserve"><value>El intercambio de la liga</value></data>
+  <data name="stationBDSP" xml:space="preserve"><value>La Sala Unión</value></data>
+  <data name="stationLA" xml:space="preserve"><value>El puesto de intercambio</value></data>
+  <data name="stationLGPE" xml:space="preserve"><value>El club de compañeros</value></data>
+  <data name="stationPLZA" xml:space="preserve"><value>La conexión de la ciudad</value></data>
+  <data name="specialtySV" xml:space="preserve"><value>Descubrimientos teracristal</value></data>
+  <data name="specialtySWSH" xml:space="preserve"><value>Rumbo al estadio</value></data>
+  <data name="specialtyBDSP" xml:space="preserve"><value>Tiempo. Espacio. Conexión.</value></data>
+  <data name="specialtyLA" xml:space="preserve"><value>Una nueva página en tu Pokédex</value></data>
+  <data name="specialtyLGPE" xml:space="preserve"><value>Aventuras y grandes amigos.</value></data>
+  <data name="specialtyPLZA" xml:space="preserve"><value>Una ciudad de posibilidades</value></data>
+  <data name="locationSV" xml:space="preserve"><value>Postal / Ciudad Meseta</value></data>
+  <data name="locationSWSH" xml:space="preserve"><value>Desde / Galar</value></data>
+  <data name="locationBDSP" xml:space="preserve"><value>Mapa de campo / Sinnoh</value></data>
+  <data name="locationLA" xml:space="preserve"><value>Notas de campo / Hisui</value></data>
+  <data name="locationLGPE" xml:space="preserve"><value>Mapa de aventuras / Kanto</value></data>
+  <data name="locationPLZA" xml:space="preserve"><value>Red urbana / Luminalia</value></data>
+  <data name="tradeSteps" xml:space="preserve"><value>Pasos del intercambio</value></data>
+  <data name="menuSV" xml:space="preserve">
+    <value>Poképortal</value>
+  </data>
+  <data name="menuSWSH" xml:space="preserve">
+    <value>Conexión Y</value>
+  </data>
+  <data name="menuBDSP" xml:space="preserve">
+    <value>Sala Unión</value>
+  </data>
+  <data name="menuLA" xml:space="preserve">
+    <value>Puesto de trueque</value>
+  </data>
+  <data name="menuLGPE" xml:space="preserve">
+    <value>Comunicación</value>
+  </data>
+  <data name="menuPLZA" xml:space="preserve">
+    <value>Juego en conexión</value>
+  </data>
+  <data name="leagueCard" xml:space="preserve">
+    <value>Tarjeta de Liga</value>
+  </data>
+  <data name="poketch" xml:space="preserve">
+    <value>Poké-reloj</value>
+  </data>
+  <data name="gameMenu" xml:space="preserve">
+    <value>Menú</value>
   </data>
 </root>

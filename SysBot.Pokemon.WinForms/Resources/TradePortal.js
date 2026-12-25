@@ -52,60 +52,169 @@ const specialTraining = () => state.mode === 'LA' ? { key:'effort', max:10, labe
 const CONTEST_KEYS = ['cool','beauty','cute','smart','tough','sheen'];
 const WORKBENCH_PAGES = ['details','training','moves','game'];
 const REGION_DETAILS = {
-    SV: { index:'01', icon:'✦', symbol:'✧', image:'/sv_mode_image.png' },
-    SWSH: { index:'02', icon:'⬡', symbol:'ϟ', image:'/swsh_mode_image.png' },
-    BDSP: { index:'03', icon:'◇', symbol:'◆', image:'/bdsp_mode_image.png' },
-    LA: { index:'04', icon:'◈', symbol:'◉', image:'/pla_mode_image.png' },
-    LGPE: { index:'05', icon:'★', symbol:'ϟ', image:'/lgpe_mode_image.png' },
-    PLZA: { index:'06', icon:'▥', symbol:'Z', image:'/plza_mode_image.png' },
+    SV: { partner:906, symbol:'✧' },
+    SWSH: { partner:813, symbol:'ϟ', launcher:true },
+    BDSP: { partner:393, symbol:'◆', launcher:true },
+    LA: { partner:722, symbol:'◉' },
+    LGPE: { partner:133, symbol:'★', launcher:true },
+    PLZA: { partner:152, symbol:'Z' },
 };
+
+function setMenuScreen(menu, focus = false) {
+    const panel = $('trade-panel');
+    const home = menu && REGION_DETAILS[state.mode]?.launcher;
+    panel.dataset.screen = home ? 'menu' : 'edit';
+    if (!focus) return;
+    const destination = home ? panel.querySelector('[aria-pressed="true"][data-trade-kind]') : $('menu-back');
+    destination?.focus({preventScroll:true});
+    panel.scrollIntoView({block:'start'});
+}
+
 function applyRegionTheme() {
-    const theme = REGION_DETAILS[state.mode] || REGION_DETAILS.SV;
+    closeChoice();
     const key = Object.hasOwn(REGION_DETAILS,state.mode) ? state.mode : 'SV';
-    document.documentElement.dataset.region = key.toLowerCase();
-    $('region-index').textContent = theme.index;
-    $('region-icon').textContent = theme.icon;
-    $('region-symbol').textContent = theme.symbol;
-    $('region-title').textContent = t('region' + key);
-    $('region-subtitle').textContent = modeLabel(state.mode);
-    $('region-description').textContent = t('regionDescription' + key);
-    $('mode-state').textContent = modeLabel(state.mode);
-    $('mode-image').src = theme.image;
-    $('mode-image').alt = modeLabel(state.mode);
+    const theme = REGION_DETAILS[key];
+    const id = key.toLowerCase();
+    const layout = $('layout-' + id).content;
+    if (layout && $('trade-panel').dataset.layout !== id) {
+        $('trade-panel').dataset.layout = id;
+        const view = layout.cloneNode(true);
+        const slots = { title:'trade-hero', modes:'mode-menu', hint:'trade-type-help',
+            editor:'workbench', summary:'request-dock', actions:'order' };
+        view.querySelectorAll('[data-i18n]').forEach(node => node.textContent = t(node.dataset.i18n));
+        // Move live elements, including their event listeners and the currently chosen file.
+        view.querySelectorAll('slot').forEach(slot => slot.replaceWith($(slots[slot.name])));
+        $('trade-panel').replaceChildren(view);
+        document.documentElement.dataset.region = id;
+        setMenuScreen(true);
+        renderTradeKindCards();
+    }
+    $('station-crest-mark').setAttribute('href', '#crest-' + id);
+    $('region-title').textContent = $('welcome-title').textContent = t('menu' + key);
+    $('region-subtitle').textContent = $('mode-state').textContent = modeLabel(state.mode);
+    document.querySelectorAll('.partner-art').forEach(img => img.src = '/portal-scenes/' + theme.partner + '.png');
     $('feature-emblem').textContent = theme.symbol;
     $('feature-title').textContent = t('featureTitle' + key);
     $('feature-description').textContent = t('featureDescription' + key);
     $('feature-note').textContent = t('featureNote' + key);
+    $('regional-feature-title').textContent = t('featureTitle' + key);
+    $('regional-feature-description').textContent = t('featureDescription' + key);
+    $('regional-feature-glyph').textContent = theme.symbol;
     renderSiteGuide();
 }
+
+function updateLeagueCard(profile) {
+    document.querySelectorAll('[data-trade-count]').forEach(node =>
+        node.textContent = profile ? String(profile.tradeCount ?? 0).padStart(3, '0') : '');
+    document.querySelectorAll('[data-trainer-name]').forEach(node =>
+        node.textContent = profile?.ot || profile?.username || '');
+}
+// Animate the height between real layouts. A second click starts from the
+// currently visible height and replaces the previous animation.
+let editorResize;
+function switchEditorView(change) {
+    const editor = $('workbench');
+    if (!editor.animate || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        change();
+        return;
+    }
+    const from = editor.offsetHeight;
+    editorResize?.cancel();
+    change();
+    const to = editor.offsetHeight;
+    if (!from || !to || from === to) return;
+    editorResize = editor.animate([
+        { height:from + 'px', overflow:'clip' },
+        { height:to + 'px', overflow:'clip' },
+    ], { duration:220, easing:'cubic-bezier(.2,.78,.2,1)' });
+}
+
+function selectWorkbenchPage(page) {
+    if (page === state.workbenchPage) return;
+    const forward = WORKBENCH_PAGES.indexOf(page) > WORKBENCH_PAGES.indexOf(state.workbenchPage);
+    $('builder-panel').dataset.direction = forward ? 'forward' : 'back';
+    switchEditorView(() => setWorkbenchPage(page));
+}
+
 function setWorkbenchPage(page) {
     if (!WORKBENCH_PAGES.includes(page)) return;
     state.workbenchPage = page;
+    $('regional-feature-shortcut').hidden = page === 'game';
     for (const id of WORKBENCH_PAGES) {
         $('workbench-' + id).hidden = id !== page;
         $('workbench-tab-' + id).setAttribute('aria-pressed', String(id === page));
     }
 }
+function tradeHelp(id) {
+    const max = state.tradeTypes?.find(option => option.id === 'batch')?.maxBatch || 4;
+    const help = { specific:'specificHelp', mystery:'mysteryHelp', mysteryEgg:'mysteryEggHelp',
+        clone:'cloneHelp', fixOt:'fixOtHelp', batch:'batchHelp', guide:'guideButtonTitle', history:'history' };
+    return t(help[id] || 'specificHelp', { max });
+}
+
 function renderTradeKindCards() {
     const container = $('trade-kind-grid');
     const options = state.tradeTypes || [{id:'specific',available:true}];
-    const signature = JSON.stringify(options);
+    const signature = JSON.stringify([state.mode,options]);
+    const symbols = ['specific','mystery','mysteryEgg','clone','fixOt','batch','history','guide'];
     if (container.dataset.signature !== signature) {
         container.dataset.signature = signature;
-        const icons = {specific:'◉', mystery:'?', mysteryEgg:'◒', clone:'▣', fixOt:'✎', batch:'▥'};
-        container.replaceChildren(...options.map(option => {
+        const entries = state.mode === 'BDSP' ? [...options,{id:'history',link:true},{id:'guide',link:true}] : options;
+        // Reserve room for every hint so hovering an icon never moves the menu under the pointer.
+        $('hint-measure').replaceChildren(...entries.map(({id}) => {
+            const measure = document.createElement('span');
+            measure.textContent = tradeHelp(id);
+            return measure;
+        }));
+        container.replaceChildren(...entries.map(({id,link,available}) => {
             const button = document.createElement('button');
-            button.type='button'; button.className='trade-kind'; button.dataset.tradeKind=option.id;
-            button.setAttribute('aria-pressed',String(option.id===state.tradeType));
-            button.setAttribute('aria-disabled',String(!option.available));
-            const glyph = document.createElement('span'); glyph.className='trade-kind-icon'; glyph.textContent=icons[option.id] || '◉'; glyph.setAttribute('aria-hidden','true');
-            const name = document.createElement('span'); name.className='trade-kind-label'; name.textContent=t(tradeTypeLabel(option.id));
+            button.type = 'button';
+            button.className = 'trade-kind';
+            if (!link) {
+                button.dataset.tradeKind = id;
+                button.setAttribute('aria-disabled',String(!available));
+            }
+            const glyph = document.createElement('span');
+            glyph.className = 'trade-kind-icon';
+            glyph.setAttribute('aria-hidden','true');
+            const icon = symbols.includes(id) ? id : 'specific';
+            glyph.innerHTML = '<svg class="menu-icon"><use href="#icon-' + icon + '"/></svg>';
+            const name = document.createElement('span');
+            name.className = 'trade-kind-label';
+            name.textContent = t(link ? id : tradeTypeLabel(id));
             button.append(glyph,name);
-            button.onclick=()=>{ $('trade-type').value=option.id; changeTradeType(); };
+            if (REGION_DETAILS[state.mode]?.launcher) {
+                button.onfocus = button.onmouseenter = () => $('trade-hint').textContent = tradeHelp(id);
+                button.onblur = button.onmouseleave = () => $('trade-hint').textContent = tradeHelp(state.tradeType);
+            }
+            button.onclick = event => {
+                if (id === 'history') return setHistoryView(true);
+                if (id === 'guide') { event.stopPropagation(); return $('guide-button').click(); }
+                if (state.tradeType !== id) {
+                    $('trade-type').value = id;
+                    changeTradeType();
+                }
+                if (REGION_DETAILS[state.mode]?.launcher) setMenuScreen(false,true);
+            };
             return button;
         }));
     }
-    document.querySelectorAll('[data-trade-kind]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.tradeKind===state.tradeType)));
+    $('selected-mode').textContent = t(tradeTypeLabel(state.tradeType));
+    $('request-symbol').setAttribute('href','#icon-' + (symbols.includes(state.tradeType) ? state.tradeType : 'specific'));
+    document.querySelectorAll('[data-trade-kind]').forEach(button =>
+        button.setAttribute('aria-pressed',String(button.dataset.tradeKind === state.tradeType)));
+}
+
+function navigateTradeMenu(event) {
+    if (!event.key.startsWith('Arrow')) return;
+    const buttons = Array.from(this.children);
+    const current = buttons.indexOf(event.target);
+    if (current < 0) return;
+    const columns = getComputedStyle(this).gridTemplateColumns.split(' ').length;
+    const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-columns, ArrowDown:columns}[event.key];
+    if (!step) return;
+    event.preventDefault();
+    buttons[(current + step + buttons.length) % buttons.length].focus();
 }
 function showDraft() {
     const builder = state.tradeType === 'specific' && state.builderActive;
@@ -429,6 +538,9 @@ function updateSubmitAvailability() {
 }
 
 function clearPrivateUi() {
+    closeChoice();
+    updateLeagueCard(null);
+    setMenuScreen(true);
     state.authenticated = false;
     state.authEpoch++;
     state.queueVersion++;
@@ -573,6 +685,7 @@ async function refreshProfile() {
         showToast(profile.error || t('profileLoadFailed'));
         return;
     }
+    updateLeagueCard(profile);
     const code = formatCode(profile.tradeCode);
     $('profile-code').textContent = code || '-';
     $('profile-code').disabled = false;
@@ -772,10 +885,8 @@ function renderTradeTypeLayout() {
     $('ignore-autoot-field').hidden = !needsSet;
     $('builder-tab').setAttribute('aria-pressed', String(state.builderActive && specific));
     $('advanced-tab').setAttribute('aria-pressed', String(!state.builderActive || !specific));
-    const max = state.tradeTypes?.find(option => option.id === 'batch')?.maxBatch || 4;
-    const help = { specific:'specificHelp', mystery:'mysteryHelp', mysteryEgg:'mysteryEggHelp',
-        clone:'cloneHelp', fixOt:'fixOtHelp', batch:'batchHelp' }[kind] || 'specificHelp';
-    $('trade-type-help').textContent = t(help, { max });
+    $('trade-hint').textContent = tradeHelp(kind);
+    syncSelectViews();
     $('showdown-set').placeholder = t(batch ? 'batchPlaceholder' : 'showdownPlaceholder');
     renderTradeKindCards();
     if ($('preview-card').hidden) showDraft();
@@ -814,6 +925,239 @@ function clearBuilderInputs() {
     updateBuilderVisuals();
 }
 
+// One listbox lives outside the clipped game panels. The original options
+// remain the source of truth for catalog labels and submitted values.
+const selectViews = new Map();
+let openChoice = null;
+
+function syncSelectViews() {
+    for (const [select, field] of selectViews) {
+        field.value = select.selectedOptions[0]?.textContent || '';
+        field.disabled = select.disabled;
+        if (field.disabled && openChoice?.field === field) closeChoice();
+    }
+}
+
+function closeChoice() {
+    if (!openChoice) return;
+    const { field, list } = openChoice;
+    field.setAttribute('aria-expanded','false');
+    field.removeAttribute('aria-activedescendant');
+    list.hidden = true;
+    list.replaceChildren();
+    openChoice = null;
+}
+
+function positionChoice() {
+    if (!openChoice) return;
+    const { field, list } = openChoice;
+    const rect = field.getBoundingClientRect();
+    const view = window.visualViewport;
+    const left = view?.offsetLeft ?? 0, top = view?.offsetTop ?? 0;
+    const right = left + (view?.width ?? document.documentElement.clientWidth);
+    const bottom = top + (view?.height ?? window.innerHeight);
+    if (!rect.width || rect.bottom < top || rect.top > bottom) return closeChoice();
+    const width = Math.min(Math.max(222, rect.width),right - left - 24);
+    const below = bottom - rect.bottom - 20, above = rect.top - top - 20;
+    const up = below < Math.min(list.scrollHeight + 12,280) && above > below;
+    list.dataset.side = up ? 'above' : 'below';
+    list.style.width = width + 'px';
+    list.style.maxHeight = Math.max(52,Math.min(310,up ? above : below)) + 'px';
+    list.style.left = Math.max(left+12,Math.min(rect.left,right-width-12)) + 'px';
+    list.style.top = (up ? rect.top - list.offsetHeight - 7 : rect.bottom + 7) + 'px';
+}
+
+function choiceSearchKey(value) {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s.()'’\-]/g,'');
+}
+
+// Append more on scroll rather than constructing the entire Pokédex on each keystroke.
+function appendChoices(through) {
+    const { list, entries, selected } = openChoice;
+    const rows = document.createDocumentFragment();
+    for (let i=list.childElementCount; i<Math.min(entries.length,through); i++) {
+        const row = document.createElement('div');
+        row.id = 'choice-option-' + i;
+        row.dataset.index = String(i);
+        row.setAttribute('role','option');
+        row.setAttribute('aria-selected',String(i === selected));
+        row.setAttribute('aria-posinset',String(i+1));
+        row.setAttribute('aria-setsize',String(entries.length));
+        row.textContent = entries[i].label;
+        rows.append(row);
+    }
+    list.append(rows);
+}
+
+function highlightChoice(index, scroll = true) {
+    const menu = openChoice;
+    if (!menu || index === menu.index || !menu.entries.length) return;
+    const { list, field } = menu;
+    index = Math.max(0, Math.min(index, menu.entries.length - 1));
+    if (index >= list.childElementCount) appendChoices(index + 48);
+    list.children[menu.index]?.classList.remove('highlight');
+    const row = list.children[index];
+    row.classList.add('highlight');
+    field.setAttribute('aria-activedescendant',row.id);
+    menu.index = index;
+    if (!scroll) return;
+    if (row.offsetTop < list.scrollTop + 6) list.scrollTop = row.offsetTop - 6;
+    else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight - 6)
+        list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight + 6;
+}
+
+function showChoices(field, source, filter = false) {
+    if (field.disabled || !field.getClientRects().length) return;
+    if (openChoice?.field !== field) closeChoice();
+    const list = $('choice-list');
+    const editable = !field.readOnly;
+    const query = filter ? choiceSearchKey(field.value) : '';
+    const entries = [];
+    if (editable && field.value && !filter && field.id !== 'builder-pokemon')
+        entries.push({value:'',label:t('builderOptional')});
+    for (const option of source.options) {
+        if (option.disabled || option.hidden) continue;
+        // A datalist displays its value and may carry the canonical English
+        // spelling in label. A select displays its label and stores an ID.
+        const label = editable ? option.value : option.label;
+        if (query && !choiceSearchKey(label).includes(query) && !choiceSearchKey(option.label).includes(query)) continue;
+        entries.push({label, value:option.value});
+    }
+    const selected = entries.findIndex(entry => entry.value === (editable ? field.value : source.value));
+    openChoice = { field, source, list, entries, selected, index:-1, prefix:'' };
+    field.setAttribute('aria-expanded','true');
+    field.removeAttribute('aria-activedescendant');
+    list.setAttribute('aria-label',field.closest('.field')?.querySelector('.field-label')?.textContent.trim() || t('tradeType'));
+    list.replaceChildren();
+    list.scrollTop = 0;
+    list.hidden = false;
+    if (entries.length) appendChoices(Math.max(48, selected+12));
+    else {
+        const empty = document.createElement('div');
+        empty.setAttribute('role','option');
+        empty.setAttribute('aria-disabled','true');
+        empty.textContent = isSpanish() ? 'Sin resultados' : 'No matches';
+        list.append(empty);
+    }
+    positionChoice();
+    highlightChoice(selected < 0 ? 0 : selected);
+}
+
+function commitChoice(index) {
+    if (!openChoice) return;
+    const { field, source, entries } = openChoice;
+    const entry = entries[index];
+    if (!entry) return;
+    closeChoice();
+    const target = field.readOnly ? source : field;
+    target.value = entry.value;
+    if (field.readOnly) syncSelectViews();
+    field.focus({preventScroll:true});
+    target.dispatchEvent(new Event('input',{bubbles:true}));
+    target.dispatchEvent(new Event('change',{bubbles:true}));
+}
+
+function choiceKeydown(event, source) {
+    if (event.isComposing || event.metaKey || event.ctrlKey) return;
+    const field = event.currentTarget;
+    const open = openChoice?.field === field;
+    const key = event.key;
+    if (key === 'Tab') return closeChoice();
+    if (open && key === 'Escape') {
+        event.preventDefault();
+        return closeChoice();
+    }
+    if (key === 'Enter' || (field.readOnly && key === ' ')) {
+        if (!open && !field.readOnly) return;
+        event.preventDefault();
+        if (open) commitChoice(openChoice.index);
+        else showChoices(field,source);
+        return;
+    }
+    if (['ArrowDown','ArrowUp','PageDown','PageUp'].includes(key) || (field.readOnly && ['Home','End'].includes(key))) {
+        event.preventDefault();
+        if (!open) showChoices(field,source);
+        const menu = openChoice;
+        if (!menu) return;
+        if (!open && key === 'ArrowDown') return;
+        const destination = {ArrowDown:menu.index+1,ArrowUp:open ? menu.index-1 : menu.entries.length-1,
+            PageDown:menu.index+6,PageUp:menu.index-6,Home:0,End:menu.entries.length-1};
+        highlightChoice(destination[key]);
+    } else if (field.readOnly && key.length === 1 && !event.altKey) {
+        event.preventDefault();
+        if (!open) showChoices(field,source);
+        const menu = openChoice;
+        if (!menu) return;
+        menu.prefix = (event.timeStamp - menu.typedAt < 700 ? menu.prefix : '') + choiceSearchKey(key);
+        menu.typedAt = event.timeStamp;
+        const match = menu.entries.findIndex(item=>choiceSearchKey(item.label).startsWith(menu.prefix));
+        if (match !== -1) highlightChoice(match);
+    }
+}
+
+function setupChoiceMenus() {
+    const list = $('choice-list');
+    for (const original of document.querySelectorAll('#trade-panel input[list], #trade-panel select')) {
+        const source = original.list || original;
+        const wrapper = document.createElement('span');
+        wrapper.className = 'choice-anchor';
+        original.before(wrapper);
+        let field = original;
+        if (source === original) {
+            field = document.createElement('input');
+            field.id = original.id + '-picker';
+            field.className = 'choice-select';
+            field.readOnly = true;
+            if (original.hasAttribute('aria-describedby'))
+                field.setAttribute('aria-describedby',original.getAttribute('aria-describedby'));
+            selectViews.set(original,field);
+            original.hidden = true;
+            original.addEventListener('change',syncSelectViews);
+        } else {
+            field.removeAttribute('list');
+            field.setAttribute('aria-autocomplete','list');
+            field.addEventListener('input',event=>{
+                if (document.activeElement === field && event.isTrusted && !event.isComposing) showChoices(field,source,true);
+            });
+        }
+        wrapper.append(field);
+        field.autocomplete = 'off';
+        field.setAttribute('role','combobox');
+        field.setAttribute('aria-controls',list.id);
+        field.setAttribute('aria-expanded','false');
+        field.addEventListener('click', event => {
+            if (openChoice?.field === field && (field.readOnly || event.offsetX > field.clientWidth-32)) closeChoice();
+            else showChoices(field,source);
+        });
+        field.addEventListener('keydown',event=>choiceKeydown(event,source));
+        field.addEventListener('blur',()=>{ if (openChoice?.field === field) closeChoice(); });
+    }
+    syncSelectViews();
+    list.addEventListener('mousedown',event=>event.preventDefault());
+    list.addEventListener('pointermove',event=>{
+        const index = event.target.closest('[data-index]')?.dataset.index;
+        if (index !== undefined && event.pointerType !== 'touch') highlightChoice(Number(index),false);
+    });
+    list.addEventListener('click',event=>{
+        const index = event.target.closest('[data-index]')?.dataset.index;
+        if (index !== undefined) commitChoice(Number(index));
+    });
+    list.addEventListener('scroll',()=>{
+        if (openChoice && list.scrollTop + list.clientHeight >= list.scrollHeight - 180)
+            appendChoices(list.childElementCount+48);
+    });
+    document.addEventListener('pointerdown',event=>{
+        if (openChoice && !list.contains(event.target) && event.target !== openChoice.field) closeChoice();
+    },true);
+    // The editor may still be settling when the user opens a field.
+    if (window.ResizeObserver) new ResizeObserver(positionChoice).observe($('workbench'));
+    $('trade-panel').addEventListener('animationend',positionChoice);
+    window.addEventListener('resize', positionChoice);
+    window.addEventListener('scroll', positionChoice, {passive:true});
+    window.visualViewport?.addEventListener('resize',positionChoice);
+    window.visualViewport?.addEventListener('scroll',positionChoice);
+}
+
 function populateDatalist(id, choices) {
     const list = $(id);
     const fragment = document.createDocumentFragment();
@@ -829,6 +1173,7 @@ function populateDatalist(id, choices) {
 async function loadBuilderCatalog() {
     if (state.builderCatalog?.gameMode === state.mode) return state.builderCatalog;
     if (state.builderCatalogPromise) return state.builderCatalogPromise;
+    $('builder-status').hidden = false;
     $('builder-status').textContent = t('builderLoading');
     const mode = state.mode;
     state.builderCatalogPromise = (async () => {
@@ -853,7 +1198,7 @@ async function loadBuilderCatalog() {
         $('builder-ability-field').hidden = !catalog.abilities?.length;
         $('builder-item-field').hidden = !catalog.items?.length;
         $('builder-alpha-field').hidden = !['LA', 'PLZA'].includes(state.mode);
-        $('builder-status').textContent = t('builderIntro');
+        $('builder-status').hidden = true;
         const tera = $('builder-tera');
         tera.replaceChildren(new Option(t('builderOptional'), ''), ...(catalog.types || []).filter(choice => choice.type < 19).map(choice => new Option(choice.label, choice.value)));
         $('builder-ball').replaceChildren(new Option(t('builderOptional'), ''), ...(catalog.balls || []).map(choice => new Option(choice.label, choice.value)));
@@ -868,6 +1213,90 @@ function findBuilderChoice(choices, value) {
     const normalized = String(value || '').trim().toLocaleLowerCase(isSpanish() ? 'es' : 'en');
     if (!normalized) return '';
     return choices?.find(choice => [choice.label, choice.value].some(text => String(text).toLocaleLowerCase(isSpanish() ? 'es' : 'en') === normalized))?.value ?? null;
+}
+
+// The number field is the submitted value. A hollow thumb represents a blank
+// (automatic) IV, so moving it to zero must explicitly write "0".
+function syncIvSlider(key) {
+    const field = $('builder-iv-' + key);
+    const range = $('iv-slider-' + key);
+    const blank = field.value === '';
+    range.value = blank ? '0' : field.value;
+    range.classList.toggle('is-auto', blank);
+    range.setAttribute('aria-valuetext', blank ? t('builderOptional') : range.value);
+    range.style.setProperty('--iv-fill', (Number(range.value) / 31 * 100) + '%');
+}
+
+function setupIvSlider(key) {
+    const range = $('iv-slider-' + key);
+    const field = $('builder-iv-' + key);
+    const commit = () => {
+        if (field.value === range.value) return;
+        field.value = range.value;
+        field.dispatchEvent(new Event('input', { bubbles:true }));
+    };
+    range.addEventListener('input', commit);
+    range.addEventListener('change', commit);
+    // A click or Home key on the initial zero position produces no native input event.
+    range.addEventListener('click', commit);
+    range.addEventListener('keydown', event => {
+        if (event.key === 'Delete' || event.key === 'Backspace') {
+            event.preventDefault();
+            field.value = '';
+            field.dispatchEvent(new Event('input', { bubbles:true }));
+        } else if (!field.value && ['Home','ArrowLeft','ArrowDown','PageDown'].includes(event.key)) {
+            commit();
+        }
+    });
+}
+
+function labelNumberButtons(field, name) {
+    const group = field.closest('.number-control');
+    if (!group) return;
+    group.querySelector('.step-up').setAttribute('aria-label', name + ' +1');
+    group.querySelector('.step-down').setAttribute('aria-label', name + ' −1');
+}
+
+function setupNumberControl(field) {
+    const group = document.createElement('div');
+    group.className = 'number-control';
+    field.replaceWith(group);
+    group.append(field);
+    for (const up of [true, false]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = up ? 'step-up' : 'step-down';
+        // The native spinbutton already handles Up and Down on a single tab stop.
+        button.tabIndex = -1;
+        button.setAttribute('aria-controls', field.id);
+        const step = () => {
+            if (field.disabled || field.hidden) return;
+            const previous = field.value;
+            if (up) field.stepUp();
+            else field.stepDown();
+            if (previous !== field.value) field.dispatchEvent(new Event('input', { bubbles:true }));
+        };
+        let timer, repeated = false;
+        const stop = () => clearTimeout(timer);
+        button.addEventListener('pointerdown', event => {
+            if (!event.isPrimary || event.button !== 0) return;
+            button.setPointerCapture(event.pointerId);
+            repeated = false;
+            timer = setTimeout(function repeat() {
+                repeated = true;
+                step();
+                timer = setTimeout(repeat, 85);
+            }, 400);
+        });
+        button.addEventListener('lostpointercapture', stop);
+        button.addEventListener('pointercancel', stop);
+        button.addEventListener('pointerup', stop);
+        button.addEventListener('click', event => {
+            if (!repeated || event.detail === 0) step();
+        });
+        group.append(button);
+    }
+    labelNumberButtons(field, field.getAttribute('aria-label') || field.labels[0]?.textContent.trim() || '');
 }
 
 function updateBuilderVisuals(refreshChoices = false) {
@@ -905,11 +1334,13 @@ function updateBuilderVisuals(refreshChoices = false) {
     $('builder-ball-field').hidden = !catalog?.balls?.length;
     const special = specialTraining();
     $('builder-dex').textContent = species?.species ? '#' + String(species.species).padStart(4, '0') : '—';
+    $('portrait-dex').textContent = species?.species ? String(species.species).padStart(4, '0') : '0000';
     $('builder-name').textContent = species?.label || t('builderChoosePokemon');
     renderTypeList($('builder-types'), species?.types);
     const sprite = species?.sprites?.find(item => String(item.gender) === genderSelect.value) || species?.sprites?.[0];
     const shiny = $('builder-shiny').checked;
     const url = sprite?.[shiny ? 'shiny' : 'normal'];
+    $('sample-art').hidden = !!species;
     const image = $('builder-image');
     if (url && image.dataset.url !== url) {
         image.dataset.url = url;
@@ -926,7 +1357,7 @@ function updateBuilderVisuals(refreshChoices = false) {
     STAT_KEYS.forEach((key, i) => {
         const base = species?.baseStats?.[i];
         $('builder-base-' + key).textContent = base ?? '—';
-        $('builder-bar-' + key).style.width = (Number.isFinite(base) ? Math.min(100, base / 180 * 100) : 0) + '%';
+        syncIvSlider(key);
         const ev = $('builder-ev-' + key);
         ev.hidden = !hasEVs();
         ev.disabled = !hasEVs();
@@ -935,7 +1366,9 @@ function updateBuilderVisuals(refreshChoices = false) {
         extra.disabled = !special;
         if (special) {
             extra.max = String(special.max);
-            extra.setAttribute('aria-label',t('stat'+STAT_NAMES[i]) + ' ' + t(special.label));
+            const label = t('stat'+STAT_NAMES[i]) + ' ' + t(special.label);
+            extra.setAttribute('aria-label',label);
+            labelNumberButtons(extra, label);
         }
     });
     $('builder-ev-head').hidden = !hasEVs();
@@ -989,6 +1422,7 @@ function updateBuilderVisuals(refreshChoices = false) {
     $('draft-item').textContent = $('builder-item').value || '—';
     $('draft-moves').textContent = count + ' / 4';
     $('draft-state').textContent = t('draftUnverified');
+    syncSelectViews();
 }
 
 function setBuilderStats(maximizeIvs = false) {
@@ -1413,6 +1847,7 @@ async function pollQueue() {
             state.mode = String(result.gameMode).toUpperCase();
             state.builderCatalog = null;
             applyRegionTheme();
+            if (state.mode === 'SWSH' && state.authenticated) void refreshProfile();
             clearBuilderInputs();
             invalidatePreview();
             if (state.builderActive) void loadBuilderCatalog();
@@ -2176,7 +2611,10 @@ function playActivity() {
 }
 
 function setHistoryView(open, push = true) {
+    closeChoice();
     state.historyView = open;
+    $('station-link').setAttribute('aria-current', open ? 'false' : 'page');
+    $('history-link').setAttribute('aria-current', open ? 'page' : 'false');
     $('trade-hero').hidden = open;
     $('trade-workspace').hidden = open;
     $('history-page').hidden = !open;
@@ -2318,6 +2756,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     // instead of chaining awaits, so a logged-in user's session resolves
     // (and the login panel never flashes) as soon as possible.
     await initLocalization();
+    setupChoiceMenus();
+    document.querySelectorAll('#builder-panel input[type=number]').forEach(setupNumberControl);
+    STAT_KEYS.forEach(setupIvSlider);
     const modePromise = initMode();
     const authPromise = modePromise.then(initAuth);
     startActivityPolling();
@@ -2327,21 +2768,47 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('trade-form').addEventListener('submit', submitTrade);
     $('preview-button').addEventListener('click', previewTrade);
     $('trade-type').addEventListener('change', changeTradeType);
-    $('builder-tab').addEventListener('click', () => setBuilderActive(true));
-    $('advanced-tab').addEventListener('click', () => setBuilderActive(false));
+    $('menu-back').addEventListener('click', () => setMenuScreen(true,true));
+    $('trade-kind-grid').addEventListener('keydown',navigateTradeMenu);
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || event.defaultPrevented || !REGION_DETAILS[state.mode]?.launcher ||
+            $('trade-panel').hidden || state.historyView || $('trade-panel').dataset.screen !== 'edit' ||
+            !event.target.closest('#trade-panel') || event.target.matches('input,textarea,select')) return;
+        setMenuScreen(true,true);
+    });
+    $('builder-tab').addEventListener('click', () => switchEditorView(() => setBuilderActive(true)));
+    $('advanced-tab').addEventListener('click', () => switchEditorView(() => setBuilderActive(false)));
     $('builder-export').addEventListener('click', exportBuilderSet);
-    const builderChanged = () => { invalidatePreview(); updateBuilderVisuals(); };
+    const builderChanged = ({target}) => {
+        if (target.type === 'range') return; // setupIvSlider dispatches through the number field
+        invalidatePreview();
+        if (target.id.startsWith('builder-iv-')) {
+            syncIvSlider(target.id.slice('builder-iv-'.length));
+            return;
+        }
+        updateBuilderVisuals();
+    };
     $('builder-panel').addEventListener('input', builderChanged);
     $('builder-panel').addEventListener('change', builderChanged);
     $('builder-max-ivs').addEventListener('click', () => setBuilderStats(true));
     $('builder-max-training').addEventListener('click', maximizeTraining);
-    for (const page of WORKBENCH_PAGES) $('workbench-tab-'+page).addEventListener('click', () => setWorkbenchPage(page));
+    for (const page of WORKBENCH_PAGES) $('workbench-tab-'+page).addEventListener('click', () => selectWorkbenchPage(page));
+    $('regional-feature-shortcut').addEventListener('click', () => {
+        selectWorkbenchPage('game');
+        $('workbench-tab-game').focus();
+    });
     $('builder-clear-stats').addEventListener('click', () => setBuilderStats());
     $('builder-image').addEventListener('error', () => { $('builder-image').hidden = true; });
     $('showdown-set').addEventListener('input', invalidatePreview);
     $('ignore-autoot').addEventListener('change', invalidatePreview);
     $('terminal-copy-code').addEventListener('click', () => copyTradeCode('terminal-code'));
     $('trade-copy-code').addEventListener('click', () => copyTradeCode('trade-code'));
+    $('station-link').addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (state.historyView) setHistoryView(false);
+        else if (!$('trade-panel').hidden && REGION_DETAILS[state.mode]?.launcher) setMenuScreen(true,true);
+    });
     $('history-link').addEventListener('click', event => { event.preventDefault(); setHistoryView(true); });
     $('back-to-trade').addEventListener('click', event => { event.preventDefault(); setHistoryView(false); });
     $('history-search').addEventListener('input', renderHistory);

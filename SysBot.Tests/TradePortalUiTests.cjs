@@ -12,7 +12,7 @@ function harness() {
         return { tagName: tag, textContent: '', value: '', hidden: false, disabled: false, checked: false,
             classList: { toggle() {}, remove() {}, add() {} }, setAttribute() {}, removeAttribute() {}, closest() { return null; },
             replaceChildren(...children) { this.children = children; }, append(...children) { this.children ||= []; this.children.push(...children); },
-            appendChild(child) { this.append(child); }, focus() {}, style: {}, dataset: {} };
+            appendChild(child) { this.append(child); }, focus() {}, style: {setProperty(name,value) { this[name]=value; }}, dataset: {} };
     }
     function node(id) {
         if (!nodes.has(id)) {

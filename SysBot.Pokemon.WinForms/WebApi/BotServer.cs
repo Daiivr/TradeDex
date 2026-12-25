@@ -125,7 +125,7 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
                     using var hashInput = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
                     hashInput.AppendData(Encoding.UTF8.GetBytes(LocalizedTradePortalScript.Value));
                     hashInput.AppendData(Encoding.UTF8.GetBytes(LocalizedBotControlScript.Value));
-                    foreach (var name in new[] { "TradePortal.css", "TradePortal.html", "BotControlPanel.css", "BotControlPanel.html" })
+                    foreach (var name in new[] { "TradePortal.css", "TradePortal.Regions.css", "TradePortal.html", "BotControlPanel.css", "BotControlPanel.html" })
                         hashInput.AppendData(LoadEmbeddedResourceBinary(name));
                     var hash = hashInput.GetHashAndReset();
                     _assetVersion = Convert.ToHexString(hash).Substring(0, 10).ToLowerInvariant();
@@ -346,6 +346,22 @@ public partial class BotServer(Main mainForm, int port = 8080, int tcpPort = 808
             "/BotControlPanel.css" => (200, LoadEmbeddedResource("BotControlPanel.css"), "text/css"),
             "/BotControlPanel.js" => (200, LocalizedBotControlScript.Value, "text/javascript"),
             "/TradePortal.css" => (200, LoadEmbeddedResource("TradePortal.css"), "text/css"),
+            "/TradePortal.Regions.css" => (200, LoadEmbeddedResource("TradePortal.Regions.css"), "text/css"),
+            "/portal-scenes/906.png" => (200, LoadEmbeddedResourceBinary("PortalScenes.906.png"), "image/png"),
+            "/portal-scenes/813.png" => (200, LoadEmbeddedResourceBinary("PortalScenes.813.png"), "image/png"),
+            "/portal-scenes/393.png" => (200, LoadEmbeddedResourceBinary("PortalScenes.393.png"), "image/png"),
+            "/portal-scenes/722.png" => (200, LoadEmbeddedResourceBinary("PortalScenes.722.png"), "image/png"),
+            "/portal-scenes/133.png" => (200, LoadEmbeddedResourceBinary("PortalScenes.133.png"), "image/png"),
+            "/portal-scenes/152.png" => (200, LoadEmbeddedResourceBinary("PortalScenes.152.png"), "image/png"),
+            "/portal-scenes/paldea.jpg" => (200, LoadEmbeddedResourceBinary("PortalScenes.paldea.jpg"), "image/jpeg"),
+            "/portal-scenes/galar.jpg" => (200, LoadEmbeddedResourceBinary("PortalScenes.galar.jpg"), "image/jpeg"),
+            "/portal-scenes/sinnoh.jpg" => (200, LoadEmbeddedResourceBinary("PortalScenes.sinnoh.jpg"), "image/jpeg"),
+            "/portal-scenes/hisui.jpg" => (200, LoadEmbeddedResourceBinary("PortalScenes.hisui.jpg"), "image/jpeg"),
+            "/portal-scenes/kanto.jpg" => (200, LoadEmbeddedResourceBinary("PortalScenes.kanto.jpg"), "image/jpeg"),
+            "/portal-scenes/lumiose.jpg" => (200, LoadEmbeddedResourceBinary("PortalScenes.lumiose.jpg"), "image/jpeg"),
+            "/portal-scenes/body.woff2" => (200, LoadEmbeddedResourceBinary("PortalScenes.body.woff2"), "font/woff2"),
+            "/portal-scenes/editorial.woff2" => (200, LoadEmbeddedResourceBinary("PortalScenes.editorial.woff2"), "font/woff2"),
+            "/portal-scenes/condensed.woff2" => (200, LoadEmbeddedResourceBinary("PortalScenes.condensed.woff2"), "font/woff2"),
             "/TradePortal.js" => (200, LocalizedTradePortalScript.Value, "text/javascript"),
             "/api/bot/localization" => (200, GetLocalizationInfo(), "application/json"),
             "/api/trade/catalog" => (200, GetPortalBuilderCatalog(), "application/json"),

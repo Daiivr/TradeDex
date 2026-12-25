@@ -604,34 +604,34 @@ Level: 50</value>
     <value>Choose your Pokémon, customize its details and check legality before trading.</value>
   </data>
   <data name="builderPokemon" xml:space="preserve">
-    <value>Pokémon species or form</value>
+    <value>Pokémon</value>
   </data>
   <data name="builderPokemonPlaceholder" xml:space="preserve">
-    <value>Search Pokémon…</value>
+    <value>Search by name</value>
   </data>
   <data name="builderOptional" xml:space="preserve">
-    <value>Auto / not specified</value>
+    <value>Auto</value>
   </data>
   <data name="builderLevel" xml:space="preserve">
-    <value>Level (optional, 1–100)</value>
+    <value>Level</value>
   </data>
   <data name="builderShiny" xml:space="preserve">
     <value>Shiny Pokémon</value>
   </data>
   <data name="builderNature" xml:space="preserve">
-    <value>Nature (optional)</value>
+    <value>Nature</value>
   </data>
   <data name="builderAbility" xml:space="preserve">
-    <value>Ability (optional)</value>
+    <value>Ability</value>
   </data>
   <data name="builderHeldItem" xml:space="preserve">
-    <value>Held item (optional)</value>
+    <value>Held item</value>
   </data>
   <data name="builderMove" xml:space="preserve">
     <value>Move {number} (optional)</value>
   </data>
   <data name="builderSearchOption" xml:space="preserve">
-    <value>Search or leave blank</value>
+    <value>Auto</value>
   </data>
   <data name="builderOpenAdvanced" xml:space="preserve">
     <value>Use in Showdown editor</value>
@@ -988,7 +988,7 @@ Level: 50</value>
     <value>Moves</value>
   </data>
   <data name="workbenchGame" xml:space="preserve">
-    <value>Game features</value>
+    <value>Features</value>
   </data>
   <data name="builderSections" xml:space="preserve">
     <value>Builder sections</value>
@@ -1124,5 +1124,56 @@ Level: 50</value>
   </data>
   <data name="builderPlusMove" xml:space="preserve">
     <value>Plus move</value>
+  </data>
+  <data name="stationNav" xml:space="preserve"><value>Trade station</value></data>
+  <data name="networkHeading" xml:space="preserve"><value>A world of connections.</value></data>
+  <data name="networkEdition" xml:space="preserve"><value>TRADEDEX / REGIONAL NETWORK</value></data>
+  <data name="passportLabel" xml:space="preserve"><value>Your next partner awaits</value></data>
+  <data name="madeForTrainers" xml:space="preserve"><value>Made for trainers.</value></data>
+  <data name="stationSV" xml:space="preserve"><value>The academy exchange</value></data>
+  <data name="stationSWSH" xml:space="preserve"><value>The league exchange</value></data>
+  <data name="stationBDSP" xml:space="preserve"><value>The union room</value></data>
+  <data name="stationLA" xml:space="preserve"><value>The village trading post</value></data>
+  <data name="stationLGPE" xml:space="preserve"><value>The partner club</value></data>
+  <data name="stationPLZA" xml:space="preserve"><value>The city link</value></data>
+  <data name="specialtySV" xml:space="preserve"><value>Terastal discoveries</value></data>
+  <data name="specialtySWSH" xml:space="preserve"><value>Ready for the stadium</value></data>
+  <data name="specialtyBDSP" xml:space="preserve"><value>Time. Space. Connection.</value></data>
+  <data name="specialtyLA" xml:space="preserve"><value>A new page in your Pokédex</value></data>
+  <data name="specialtyLGPE" xml:space="preserve"><value>Big adventures. Best friends.</value></data>
+  <data name="specialtyPLZA" xml:space="preserve"><value>A city of possibilities</value></data>
+  <data name="locationSV" xml:space="preserve"><value>Postcard / Mesagoza</value></data>
+  <data name="locationSWSH" xml:space="preserve"><value>On location / Galar</value></data>
+  <data name="locationBDSP" xml:space="preserve"><value>Field map / Sinnoh</value></data>
+  <data name="locationLA" xml:space="preserve"><value>Field notes / Hisui</value></data>
+  <data name="locationLGPE" xml:space="preserve"><value>Adventure map / Kanto</value></data>
+  <data name="locationPLZA" xml:space="preserve"><value>City network / Lumiose</value></data>
+  <data name="tradeSteps" xml:space="preserve"><value>Trade steps</value></data>
+  <data name="menuSV" xml:space="preserve">
+    <value>Poké Portal</value>
+  </data>
+  <data name="menuSWSH" xml:space="preserve">
+    <value>Y-Comm</value>
+  </data>
+  <data name="menuBDSP" xml:space="preserve">
+    <value>Union Room</value>
+  </data>
+  <data name="menuLA" xml:space="preserve">
+    <value>Trading Post</value>
+  </data>
+  <data name="menuLGPE" xml:space="preserve">
+    <value>Communicate</value>
+  </data>
+  <data name="menuPLZA" xml:space="preserve">
+    <value>Link Play</value>
+  </data>
+  <data name="leagueCard" xml:space="preserve">
+    <value>League Card</value>
+  </data>
+  <data name="poketch" xml:space="preserve">
+    <value>Pokétch</value>
+  </data>
+  <data name="gameMenu" xml:space="preserve">
+    <value>Menu</value>
   </data>
 </root>

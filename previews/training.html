@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeDex · Training preview</title>
+<style>
+@font-face{font-family:Outfit;src:url(/portal-scenes/body.woff2)}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#101420;color:white;font:500 14px Outfit,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px}
+a{color:#c5d9ff;text-decoration:none}a:hover{text-decoration:underline}
+select{margin-left:auto;color:white;background:#242c41;font:inherit;padding:6px 10px;border:1px solid #525e77;border-radius:6px;min-width:0}
+iframe{border:none;flex:1;width:100%}
+@media(max-width:620px){header span{display:none}a{white-space:nowrap}select{max-width:60vw}}
+</style>
+</head>
+<body>
+<header><a href="index.html">‹ Gallery</a><span>TradeDex preview · Sample data</span>
+<select aria-label="Preview game">
+<option value="SV">Scarlet &amp; Violet</option><option value="SWSH">Sword &amp; Shield</option>
+<option value="BDSP">Brilliant Diamond &amp; Shining Pearl</option><option value="LA">Legends Arceus</option>
+<option value="LGPE">Let’s Go!</option><option value="PLZA">Legends Z-A</option>
+</select></header>
+<iframe title="TradeDex training menu"></iframe>
+<script>
+const select = document.querySelector('select');
+const frame = document.querySelector('iframe');
+const query = new URLSearchParams(location.search);
+const requested = query.get('mode');
+const menus = query.get('view') === 'moves';
+const options = (menus ? '&view=moves' : '') + (query.get('lang')==='es' ? '&lang=es' : '');
+const toggle = document.createElement('a');
+toggle.textContent = menus ? 'Training' : 'Moves';
+document.querySelector('header').insertBefore(toggle, select);
+select.value = [...select.options].some(option => option.value === requested) ? requested : 'PLZA';
+toggle.href = '?mode='+select.value+(menus ? '' : '&view=moves')+(query.get('lang')==='es' ? '&lang=es' : '');
+select.onchange = () => location.search = '?mode=' + select.value + options;
+if (location.protocol === 'file:') {
+ location.replace('http://127.0.0.1:4173/previews/training.html?mode=' + select.value + options);
+} else {
+ frame.onload = () => {
+  const doc = frame.contentDocument;
+  let tries = 0;
+  // Only the isolated preview catalog has exactly one example species.
+  const prepare = () => {
+   const catalog = doc.querySelector('#builder-pokemon-list');
+   if (!catalog?.options.length || doc.querySelector('#trade-panel').hidden) {
+    if (++tries < 100) setTimeout(prepare,50);
+    return;
+   }
+   if (catalog.options.length !== 1) return;
+   if (doc.querySelector('#trade-panel').dataset.screen === 'menu') doc.querySelector('[data-trade-kind="specific"]').click();
+   function fill(id, value) {
+    const field=doc.getElementById('builder-' + id);
+    field.value=value;
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+   }
+   fill('pokemon',catalog.options[0].value);
+   fill('level',50);
+   for(const [key,n] of Object.entries({hp:24,atk:31,def:9,spa:17,spd:0,spe:29}))fill('iv-'+key,n);
+   doc.querySelector(menus ? '#workbench-tab-moves' : '#workbench-tab-training').click();
+   const ready = () => {
+    if(frame.clientWidth < 741) doc.querySelector('.workbench-tabs').scrollIntoView({block:'start'});
+    if(menus) {
+     const move=doc.querySelector('#builder-move-3');
+     move.focus({preventScroll:true});
+     move.click();
+    }
+   };
+   Promise.allSettled(doc.querySelector('#workbench').getAnimations({subtree:true}).map(a=>a.finished)).then(ready);
+  };
+  prepare();
+ };
+ frame.src='/trade?mode='+select.value+(query.get('lang')==='es' ? '&lang=es' : '');
+}
+</script>
+</body>
+</html>

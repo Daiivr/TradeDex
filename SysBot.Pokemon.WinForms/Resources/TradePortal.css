@@ -1,3 +1,5 @@
+/* Fallbacks and shared control styles. Regional menus override this layer. */
+@layer portalBase {
 :root {
     color-scheme: dark;
 
@@ -3980,7 +3982,7 @@ body { background: radial-gradient(ellipse at 80% 0%, #25224b 0, transparent 45%
 .base-stat > span:first-child { min-width:29px; }
 .base-meter,.budget-meter { height:6px; background:#0b1626; border-radius:8px; overflow:hidden; flex:1; }
 .base-meter i,.budget-meter i { display:block; height:100%; background:linear-gradient(90deg,#6c84ed,#63e0c8); border-radius:8px; transition:width .18s; width:0; }
-.stat-row input { min-height:38px!important; padding:6px!important; text-align:center; font-variant-numeric:tabular-nums; }
+.stat-row input[type=number] { min-height:38px; padding:6px; text-align:center; font-variant-numeric:tabular-nums; }
 .ev-budget { margin-top:14px; background:#102133; padding:11px 12px; border-radius:10px; }
 .ev-budget > div:first-child { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:12px; margin-bottom:8px; }
 .ev-budget strong { color:var(--cyan); font-family:var(--mono); }
@@ -4396,3 +4398,5 @@ body { background:var(--region-pattern), var(--region-paper); background-size: a
 /* The batch sprite rule is for the Pokémon portrait, not its Ball. */
 .preview-batch-ball .portal-asset-icon { width:24px; height:24px; }
 .preview-batch-item .preview-batch-ball .portal-icon-image { width:100%; height:100%; object-fit:contain; }
+
+}

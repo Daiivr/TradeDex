@@ -1,0 +1,62 @@
+name: Publish Twitch test prerelease
+on:
+  push:
+    branches: [release/twitch-test-1]
+    paths: [.github/workflows/twitch-test-release.yml]
+permissions:
+  contents: write
+concurrency:
+  group: twitch-test-release-1
+  cancel-in-progress: false
+jobs:
+  prerelease:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out verified Twitch changes
+        uses: actions/checkout@v4
+        with:
+          ref: 1d65bd48bbfed1d00af65132d144decade2f4f2e
+          persist-credentials: false
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Run tests
+        shell: pwsh
+        run: |
+          dotnet test SysBot.Tests/SysBot.Tests.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw 'Tests failed; prerelease not published.' }
+      - name: Publish Windows x64 self-contained test EXE
+        shell: pwsh
+        run: |
+          dotnet publish SysBot.Pokemon.WinForms/SysBot.Pokemon.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=1.11 -o release
+          if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
+          if (!(Test-Path 'release/TradeDex_1.11.exe' -PathType Leaf)) { throw 'Expected single EXE not found.' }
+          Move-Item 'release/TradeDex_1.11.exe' 'release/TradeDex_1.11_TwitchTest1.exe'
+          $digest = (Get-FileHash 'release/TradeDex_1.11_TwitchTest1.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
+          "SHA256: $digest" | Set-Content -Encoding utf8 'release/SHA256.txt'
+      - name: Publish prerelease (never replace stable)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @'
+          **Experimental Twitch integration test build.** This is not the stable release; please test in a separate folder and back up your configuration.
+
+          - Starts Twitch alongside Discord and uses Twitch EventSub / Helix chat and private whispers.
+          - Supports English and Spanish responses based on the selected app language, upstream command permissions, queue estimates, and private trade-code handoff.
+          - The existing stable release remains v1.11. Numeric-code Twitch trades are not supported for Let's Go (pictocode trades).
+
+          **Test instructions**
+          1. Run the test executable on Windows x64.
+          2. Set the bot account username, channel, and Twitch user OAuth token in Hub > Twitch. The token must authorize `user:read:chat`, `user:write:chat`, and `user:manage:whispers`.
+          3. Start a trade bot. In Twitch chat use `$trade <Showdown set>`, then whisper the eight-digit trade code to the bot. Check queue position with `$queue` and complete a trade.
+          4. Try English and Spanish, and report any errors in issue #1. Never post or share your Twitch token or private trade codes.
+
+          Source: 1d65bd48bbfed1d00af65132d144decade2f4f2e. Automated tests must pass before this build is published; a live Twitch-to-Switch test is still needed.
+          '@
+          $notes += "`n`n" + (Get-Content 'release/SHA256.txt' -Raw)
+          Set-Content -Path 'release/notes.md' -Value $notes -Encoding utf8
+          gh release create 'v1.11-twitch-test.1' 'release/TradeDex_1.11_TwitchTest1.exe' --repo $env:GITHUB_REPOSITORY --target '1d65bd48bbfed1d00af65132d144decade2f4f2e' --title 'TradeDex v1.11 - Twitch Integration Test 1' --notes-file 'release/notes.md' --prerelease --latest=false
+          if ($LASTEXITCODE -ne 0) { throw 'Test prerelease creation failed.' }

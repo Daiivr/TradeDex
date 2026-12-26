@@ -14,10 +14,33 @@ using static SysBot.Pokemon.Localization.TwitchLocalizationKeys;
 
 namespace SysBot.Pokemon.Twitch;
 
-internal sealed record TwitchMessage(ulong UserId, string Login, string DisplayName, string Text, bool Whisper, bool Broadcaster, bool Subscriber);
+internal sealed record TwitchMessage(ulong UserId, string Login, string DisplayName, string Text, bool Whisper, bool Broadcaster, bool Subscriber, string ChannelId = "");
+
+internal interface ITwitchSharedTransport : IDisposable
+{
+    string ClientId { get; }
+    string UserId { get; }
+    string ChannelId { get; }
+    Task ValidateAsync(CancellationToken ct);
+    Task ResolveChannelAsync(CancellationToken ct);
+    Task ListenSharedAsync(Func<string[]> channels, Action<TwitchMessage> receive, Action<string[]> connected, CancellationToken ct);
+    Task SendForChannelAsync(string channelId, string message, ulong? recipient, CancellationToken ct);
+}
+
+// Public-facing messages are formed only from a known operation and numeric status.
+internal sealed class TwitchApiException(string operation, int status) : Exception
+{
+    public string Operation { get; } = operation;
+    public int Status { get; } = status;
+    public override string Message => L(HttpFailure, Operation, Status);
+}
+
+internal sealed class TwitchSetupException(string message) : Exception(message);
+internal sealed class TwitchAuthenticationException(string message) : Exception(message);
+
 
 // Twitch's supported chat/whisper transport: EventSub WebSocket + Helix. No client secret is needed.
-internal sealed class TwitchTransport : IDisposable
+internal sealed class TwitchTransport : ITwitchSharedTransport
 {
     private static readonly Uri EventSub = new("wss://eventsub.wss.twitch.tv/ws");
     private readonly HttpClient http;
@@ -38,19 +61,23 @@ internal sealed class TwitchTransport : IDisposable
             token = token[6..];
     }
 
-    internal async Task ValidateAsync(CancellationToken ct)
+    public string ClientId => clientId;
+    public string UserId => userId;
+    public string ChannelId => broadcasterId;
+
+    public async Task ValidateAsync(CancellationToken ct)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, "https://id.twitch.tv/oauth2/validate");
         request.Headers.Authorization = new AuthenticationHeaderValue("OAuth", token);
         using var response = await http.SendAsync(request, ct).ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode) throw new InvalidOperationException(L(TokenInvalid, (int)response.StatusCode));
+        if (!response.IsSuccessStatusCode) throw new TwitchAuthenticationException(L(TokenInvalid, (int)response.StatusCode));
         using var doc = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync(ct), cancellationToken: ct);
         var root = doc.RootElement;
         if (!string.Equals(root.GetProperty("login").GetString(), settings.Username.Trim(), StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException(L(TokenWrongUser));
+            throw new TwitchAuthenticationException(L(TokenWrongUser));
         var scopes = root.GetProperty("scopes").EnumerateArray().Select(s => s.GetString()).ToHashSet();
         if (!scopes.Contains("user:read:chat") || !scopes.Contains("user:write:chat") || !scopes.Contains("user:manage:whispers"))
-            throw new InvalidOperationException(L(TokenScopes));
+            throw new TwitchAuthenticationException(L(TokenScopes));
         clientId = root.GetProperty("client_id").GetString()!;
         userId = root.GetProperty("user_id").GetString()!;
     }
@@ -65,33 +92,52 @@ internal sealed class TwitchTransport : IDisposable
         return request;
     }
 
-    internal async Task ResolveChannelAsync(CancellationToken ct)
+    public async Task ResolveChannelAsync(CancellationToken ct)
     {
         using var request = Request(HttpMethod.Get, "users?login=" + Uri.EscapeDataString(settings.Channel.Trim().TrimStart('#')));
         using var response = await http.SendAsync(request, ct).ConfigureAwait(false);
-        response.EnsureSuccessStatusCode();
+        EnsureSuccess(response, "Helix users");
         using var doc = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync(ct), cancellationToken: ct);
         var channels = doc.RootElement.GetProperty("data");
         if (channels.GetArrayLength() != 1)
-            throw new InvalidOperationException(L(ChannelMissing));
+            throw new TwitchSetupException(L(ChannelMissing));
         broadcasterId = channels[0].GetProperty("id").GetString()!;
     }
 
-    internal async Task SubscribeAsync(string type, object condition, string sessionId, CancellationToken ct)
+    private static void EnsureSuccess(HttpResponseMessage response, string operation)
+    {
+        if (!response.IsSuccessStatusCode)
+            throw new TwitchApiException(operation, (int)response.StatusCode);
+    }
+
+    internal async Task<string> SubscribeAsync(string type, object condition, string sessionId, CancellationToken ct)
     {
         using var request = Request(HttpMethod.Post, "eventsub/subscriptions", new
         {
             type, version = "1", condition, transport = new { method = "websocket", session_id = sessionId },
         });
         using var response = await http.SendAsync(request, ct).ConfigureAwait(false);
-        response.EnsureSuccessStatusCode();
+        EnsureSuccess(response, type);
+        // The subscription ID is needed to release channels when workers exit.
+        // Older mock/empty responses can omit it; reconnect rather than attempting a blind delete.
+        var json = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+        if (string.IsNullOrWhiteSpace(json)) return string.Empty;
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.GetProperty("data")[0].GetProperty("id").GetString()!;
     }
 
-    public async Task ListenAsync(Action<TwitchMessage> receive, Action<bool> connected, CancellationToken ct)
+    private async Task DeleteSubscriptionAsync(string id, CancellationToken ct)
+    {
+        using var request = Request(HttpMethod.Delete, "eventsub/subscriptions?id=" + Uri.EscapeDataString(id));
+        using var response = await http.SendAsync(request, ct).ConfigureAwait(false);
+        if ((int)response.StatusCode != 404) EnsureSuccess(response, "EventSub delete");
+    }
+
+    public async Task ListenSharedAsync(Func<string[]> channels, Action<TwitchMessage> receive, Action<string[]> connected, CancellationToken ct)
     {
         await ValidateAsync(ct).ConfigureAwait(false);
-        await ResolveChannelAsync(ct).ConfigureAwait(false);
         ClientWebSocket? socket = null;
+        Task<JsonDocument>? reading = null;
         try
         {
             socket = await OpenAsync(EventSub, ct).ConfigureAwait(false);
@@ -99,13 +145,46 @@ internal sealed class TwitchTransport : IDisposable
             var session = WelcomeSession(welcome.RootElement);
             var sessionId = session.GetProperty("id").GetString()!;
             var timeout = TimeSpan.FromSeconds(session.GetProperty("keepalive_timeout_seconds").GetInt32() + 5);
-            await SubscribeAsync("channel.chat.message", new { broadcaster_user_id = broadcasterId, user_id = userId }, sessionId, ct).ConfigureAwait(false);
+            // One whisper subscription per account, regardless of number of game instances.
             await SubscribeAsync("user.whisper.message", new { user_id = userId }, sessionId, ct).ConfigureAwait(false);
-            connected(true);
+            var subscribed = new Dictionary<string, string>(StringComparer.Ordinal);
+            var nextRetry = new Dictionary<string, DateTime>(StringComparer.Ordinal);
             var validated = DateTime.UtcNow;
             while (!ct.IsCancellationRequested)
             {
-                using var doc = await ReadAsync(socket, timeout, ct).ConfigureAwait(false);
+                // Reconcile subscriptions on the same socket; no new sessions as workers join.
+                var desired = channels().ToHashSet(StringComparer.Ordinal);
+                foreach (var removed in subscribed.Keys.Where(ch => !desired.Contains(ch)).ToArray())
+                {
+                    if (subscribed[removed].Length == 0)
+                        throw new TwitchSetupException(L(InvalidEvent)); // reconnect to safely remove unknown subscription
+                    await DeleteSubscriptionAsync(subscribed[removed], ct).ConfigureAwait(false);
+                    subscribed.Remove(removed);
+                    connected(subscribed.Keys.ToArray());
+                }
+                foreach (var channel in desired.Where(ch => !subscribed.ContainsKey(ch)))
+                {
+                    if (nextRetry.TryGetValue(channel, out var next) && next > DateTime.UtcNow)
+                        continue;
+                    try
+                    {
+                        subscribed[channel] = await SubscribeAsync("channel.chat.message", new { broadcaster_user_id = channel, user_id = userId }, sessionId, ct).ConfigureAwait(false);
+                        nextRetry.Remove(channel);
+                        connected(subscribed.Keys.ToArray());
+                    }
+                    catch (TwitchApiException ex)
+                    {
+                        SysBot.Base.LogUtil.LogError(ex.Message, "TwitchBot");
+                        nextRetry[channel] = DateTime.UtcNow.AddSeconds(30);
+                    }
+                }
+                foreach (var obsolete in nextRetry.Keys.Where(ch => !desired.Contains(ch)).ToArray())
+                    nextRetry.Remove(obsolete);
+                reading ??= ReadAsync(socket, timeout, ct);
+                if (await Task.WhenAny(reading, Task.Delay(500, ct)).ConfigureAwait(false) != reading)
+                    continue;
+                using var doc = await reading.ConfigureAwait(false);
+                reading = null;
                 var root = doc.RootElement;
                 var metadata = root.GetProperty("metadata");
                 var kind = metadata.GetProperty("message_type").GetString();
@@ -114,7 +193,7 @@ internal sealed class TwitchTransport : IDisposable
                     var url = root.GetProperty("payload").GetProperty("session").GetProperty("reconnect_url").GetString()!;
                     var uri = new Uri(url);
                     if (uri.Scheme != "wss" || !uri.Host.Equals(EventSub.Host, StringComparison.OrdinalIgnoreCase))
-                        throw new InvalidOperationException(L(ReconnectHost));
+                        throw new TwitchSetupException(L(ReconnectHost));
                     using var reconnectTimeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
                     reconnectTimeout.CancelAfter(TimeSpan.FromSeconds(25));
                     var replacement = await OpenAsync(uri, reconnectTimeout.Token).ConfigureAwait(false);
@@ -123,24 +202,43 @@ internal sealed class TwitchTransport : IDisposable
                         using var resumed = await ReadAsync(replacement, TimeSpan.FromSeconds(15), reconnectTimeout.Token).ConfigureAwait(false);
                         var resumedSession = WelcomeSession(resumed.RootElement);
                         timeout = TimeSpan.FromSeconds(resumedSession.GetProperty("keepalive_timeout_seconds").GetInt32() + 5);
+                        sessionId = resumedSession.GetProperty("id").GetString()!;
                     }
                     catch { replacement.Dispose(); throw; }
                     socket.Dispose();
-                    socket = replacement; // subscriptions migrate with the session; do not subscribe again
+                    socket = replacement; // existing subscription IDs migrate with the session
                 }
                 else if (kind == "revocation")
-                    throw new InvalidOperationException(L(SubscriptionRevoked));
+                {
+                    // A revoked channel must not disconnect every other game.
+                    var revoked = root.GetProperty("payload").GetProperty("subscription");
+                    var revokedType = revoked.GetProperty("type").GetString();
+                    if (revokedType == "user.whisper.message")
+                        throw new TwitchSetupException(L(SubscriptionRevoked));
+                    var condition = revoked.GetProperty("condition");
+                    if (condition.TryGetProperty("broadcaster_user_id", out var broadcaster))
+                    {
+                        var channel = broadcaster.GetString()!;
+                        subscribed.Remove(channel);
+                        connected(subscribed.Keys.ToArray());
+                        nextRetry[channel] = DateTime.UtcNow.AddSeconds(30);
+                        SysBot.Base.LogUtil.LogError(L(SubscriptionRevoked), "TwitchBot");
+                    }
+                }
                 else if (kind == "notification")
                 {
                     var id = metadata.GetProperty("message_id").GetString()!;
-                    if (!seen.Add(id))
-                        continue;
+                    if (!seen.Add(id)) continue;
                     seenOrder.Enqueue(id);
-                    if (seenOrder.Count > 2048)
-                        seen.Remove(seenOrder.Dequeue());
-                    var message = ParseMessage(root, userId, broadcasterId);
-                    if (message != null)
-                        receive(message);
+                    if (seenOrder.Count > 2048) seen.Remove(seenOrder.Dequeue());
+                    var payload = root.GetProperty("payload");
+                    var eventData = payload.GetProperty("event");
+                    var channel = eventData.TryGetProperty("broadcaster_user_id", out var eventChannel) ? eventChannel.GetString()! : string.Empty;
+                    if (channel.Length == 0 || subscribed.ContainsKey(channel))
+                    {
+                        var message = ParseMessage(root, userId, channel);
+                        if (message != null) receive(message);
+                    }
                 }
                 if (DateTime.UtcNow - validated >= TimeSpan.FromHours(1))
                 {
@@ -151,8 +249,24 @@ internal sealed class TwitchTransport : IDisposable
         }
         finally
         {
-            connected(false);
+            connected([]);
+            // Graceful close releases Twitch's subscriptions promptly, especially on leader
+            // handover. A short independent deadline still guarantees termination on network loss.
+            if (socket?.State == WebSocketState.Open)
+            {
+                try
+                {
+                    using var closeTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+                    await socket.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, string.Empty, closeTimeout.Token).ConfigureAwait(false);
+                }
+                catch (Exception) { /* no raw network diagnostics */ }
+            }
             socket?.Dispose();
+            if (reading != null)
+            {
+                try { (await reading.ConfigureAwait(false)).Dispose(); }
+                catch (Exception) { /* No raw network response is logged. */ }
+            }
         }
     }
 
@@ -174,13 +288,13 @@ internal sealed class TwitchTransport : IDisposable
         if (data.TryGetProperty("source_broadcaster_user_id", out var source) && source.ValueKind == JsonValueKind.String && source.GetString() != channelId)
             return null;
         var subscriber = data.GetProperty("badges").EnumerateArray().Any(b => b.GetProperty("set_id").GetString() is "subscriber" or "founder");
-        return new TwitchMessage(chatter, data.GetProperty("chatter_user_login").GetString()!, data.GetProperty("chatter_user_name").GetString()!, data.GetProperty("message").GetProperty("text").GetString()!, false, chatter.ToString() == channelId, subscriber);
+        return new TwitchMessage(chatter, data.GetProperty("chatter_user_login").GetString()!, data.GetProperty("chatter_user_name").GetString()!, data.GetProperty("message").GetProperty("text").GetString()!, false, chatter.ToString() == channelId, subscriber, channelId);
     }
 
     private static JsonElement WelcomeSession(JsonElement root)
     {
         if (root.GetProperty("metadata").GetProperty("message_type").GetString() != "session_welcome")
-            throw new InvalidOperationException(L(WelcomeMissing));
+            throw new TwitchSetupException(L(WelcomeMissing));
         return root.GetProperty("payload").GetProperty("session");
     }
 
@@ -214,21 +328,23 @@ internal sealed class TwitchTransport : IDisposable
         return JsonDocument.Parse(stream.ToArray());
     }
 
-    public async Task SendAsync(string message, ulong? recipient, CancellationToken ct)
+    public Task SendAsync(string message, ulong? recipient, CancellationToken ct) => SendForChannelAsync(broadcasterId, message, recipient, ct);
+
+    public async Task SendForChannelAsync(string channelId, string message, ulong? recipient, CancellationToken ct)
     {
         // Twitch limits new whispers and chat messages to 500 characters.
         if (string.IsNullOrWhiteSpace(message)) return;
         if (message.Length > 500) message = message[..(char.IsHighSurrogate(message[499]) ? 499 : 500)];
         using var request = recipient.HasValue
             ? Request(HttpMethod.Post, $"whispers?from_user_id={userId}&to_user_id={recipient.Value}", new { message })
-            : Request(HttpMethod.Post, "chat/messages", new { broadcaster_id = broadcasterId, sender_id = userId, message });
+            : Request(HttpMethod.Post, "chat/messages", new { broadcaster_id = channelId, sender_id = userId, message });
         using var response = await http.SendAsync(request, ct).ConfigureAwait(false);
-        response.EnsureSuccessStatusCode();
+        EnsureSuccess(response, recipient.HasValue ? "Helix whispers" : "Helix chat");
         if (!recipient.HasValue)
         {
             using var doc = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync(ct), cancellationToken: ct);
             if (!doc.RootElement.GetProperty("data")[0].GetProperty("is_sent").GetBoolean())
-                throw new InvalidOperationException(L(ChatRejected));
+                throw new TwitchSetupException(L(ChatRejected));
         }
     }
 

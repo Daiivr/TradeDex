@@ -116,7 +116,7 @@ namespace SysBot.Pokemon.Twitch
                             return false;
                         }
                         request = new TwitchQueue<T>(pk, new PokeTradeTrainerInfo(display, mUserId), username, sub, broadcaster, requestedViaWhisper);
-                        msg = L(PendingAdded, username);
+                        msg = L(typeof(T) == typeof(PB7) ? LgpePendingAdded : PendingAdded, username);
                         return true;
                     }
                 }
@@ -148,7 +148,7 @@ namespace SysBot.Pokemon.Twitch
             var detail = info.GetDetail(parse);
             return detail == null
                 ? L(NotQueued)
-                : L(Code, detail.Trade.Code);
+                : typeof(T) == typeof(PB7) ? TwitchPictocode.Describe(detail.Trade.LGPETradeCode) : L(Code, detail.Trade.Code);
         }
 
         private static string GetClearTradeMessage(QueueResultRemove result)

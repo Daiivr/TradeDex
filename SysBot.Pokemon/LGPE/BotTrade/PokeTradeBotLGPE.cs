@@ -741,11 +741,11 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
         if (poke.LGPETradeCode == null || !poke.LGPETradeCode.Any())
         {
             poke.LGPETradeCode = new List<Pictocodes> { Pictocodes.Pikachu, Pictocodes.Pikachu, Pictocodes.Pikachu };
-            Log($"Usando el código de intercambio predeterminado: {string.Join(", ", poke.LGPETradeCode)}");
+            Log("Usando el código de intercambio predeterminado.");
         }
         else
         {
-            Log($"Ingresando el código de intercambio: {string.Join(", ", poke.LGPETradeCode)}");
+            Log("Ingresando el código de intercambio.");
             TradeProgressChanged?.Invoke(22);
         }
 
@@ -754,7 +754,7 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
 
         foreach (Pictocodes pc in poke.LGPETradeCode)
         {
-            Log($"Ingresando pictograma {codePosition}/3: {pc}");
+            Log($"Ingresando pictograma {codePosition}/3.");
             TradeProgressChanged?.Invoke(38);
 
             if ((int)pc > 4)

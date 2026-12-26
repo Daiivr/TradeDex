@@ -1,7 +1,6 @@
 using System;
 using System.ComponentModel;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Windows.Forms;
 
@@ -15,7 +14,7 @@ namespace SysBot.Pokemon.WinForms.Controls;
 // public surface that callers expect (Value as decimal, clamped to Min/Max) is preserved.
 public sealed class FlatNumericUpDown : Panel
 {
-    private static int ArrowZoneWidth => DesktopPaint.Px(23);
+    private static int ArrowZoneWidth => DesktopPaint.FieldButtonInset;
 
     private readonly TextBox _editor;
     private decimal _value;
@@ -96,8 +95,7 @@ public sealed class FlatNumericUpDown : Panel
     }
 
     private bool _hover;
-    private bool _hoverUp;
-    private bool _hoverDown;
+    private int _hotStep;
 
     public FlatNumericUpDown()
     {
@@ -128,7 +126,7 @@ public sealed class FlatNumericUpDown : Panel
         MouseEnter += (_, _) => { _hover = true; Invalidate(); };
         MouseLeave += (_, _) =>
         {
-            _hover = false; _hoverUp = false; _hoverDown = false;
+            _hover = false; _hotStep = 0;
             Invalidate();
         };
 
@@ -159,61 +157,27 @@ public sealed class FlatNumericUpDown : Panel
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);
-        var g = e.Graphics;
-        g.SmoothingMode = SmoothingMode.AntiAlias;
-
-        var colors = ThemeManager.CurrentColors;
-        var arrowZone = new Rectangle(Width - ArrowZoneWidth - 1, 1, ArrowZoneWidth, Height - 2);
-        DesktopPaint.Field(g, this, _editor.Focused, _hover);
-        var up = new Rectangle(arrowZone.X - DesktopPaint.Px(2), arrowZone.Y + DesktopPaint.Px(3),
-            arrowZone.Width - DesktopPaint.Px(3), arrowZone.Height / 2 - DesktopPaint.Px(4));
-        var down = up;
-        down.Y += arrowZone.Height / 2 - DesktopPaint.Px(1);
-        void Arrow(Rectangle zone, bool isUp, bool hot)
-        {
-            var tint = ThemeManager.Blend(colors.Background, colors.Accent, hot ? .36f : .15f);
-            DesktopPaint.Chip(g, zone, tint);
-            DesktopPaint.Caret(g, zone.Left + zone.Width/2, zone.Top + zone.Height/2,
-                hot ? colors.ForeColor : colors.Accent, isUp, 3);
-        }
-        Arrow(up, true, _hoverUp);
-        Arrow(down, false, _hoverDown);
+        DesktopPaint.Field(e.Graphics, this, _editor.Focused, _hover, DesktopPaint.FieldButtons.Stepper, _hotStep);
     }
 
     protected override void OnMouseMove(MouseEventArgs e)
     {
         base.OnMouseMove(e);
-        var rect = ArrowRect();
-        if (rect.Contains(e.Location))
-        {
-            int splitY = rect.Y + rect.Height / 2;
-            bool up = e.Y < splitY;
-            if (up != _hoverUp || (!up) != _hoverDown)
-            {
-                _hoverUp = up;
-                _hoverDown = !up;
-                Invalidate();
-            }
-        }
-        else if (_hoverUp || _hoverDown)
-        {
-            _hoverUp = _hoverDown = false;
-            Invalidate();
-        }
+        int step = DesktopPaint.StepAt(ClientSize, e.Location);
+        if (step == _hotStep) return;
+        _hotStep = step;
+        Cursor = step == 0 ? Cursors.IBeam : Cursors.Hand;
+        Invalidate();
     }
 
     protected override void OnMouseDown(MouseEventArgs e)
     {
-        var rect = ArrowRect();
-        if (e.Button == MouseButtons.Left && rect.Contains(e.Location))
-        {
-            int splitY = rect.Y + rect.Height / 2;
-            if (e.Y < splitY) Increment_Value(); else Decrement_Value();
-            _editor.Focus();
-            return;
-        }
         base.OnMouseDown(e);
         _editor.Focus();
+        if (e.Button != MouseButtons.Left) return;
+        int step = DesktopPaint.StepAt(ClientSize, e.Location);
+        if (step > 0) Increment_Value();
+        else if (step < 0) Decrement_Value();
     }
 
     private void OnEditorKeyDown(object? sender, KeyEventArgs e)
@@ -289,7 +253,4 @@ public sealed class FlatNumericUpDown : Panel
         base.OnBackColorChanged(e);
         if (_editor != null) _editor.BackColor = BackColor;
     }
-
-    private Rectangle ArrowRect()
-        => new Rectangle(Width - ArrowZoneWidth - 1, 1, ArrowZoneWidth, Height - 2);
 }

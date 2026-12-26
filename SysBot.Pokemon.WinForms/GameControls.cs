@@ -15,7 +15,7 @@ internal static partial class DesktopPaint
     {
         int x = rect.Left, y = rect.Top, r = rect.Right, b = rect.Bottom;
         int cut = Math.Min(Math.Min(rect.Width, rect.Height) / 3, Px(kind switch {
-            Shape.Panel => 13, Shape.Chip => 5, Shape.Entry => 7, _ => 10 }));
+            Shape.Panel => 13, Shape.Chip => 5, Shape.Entry when rect.Width == rect.Height => 4, Shape.Entry => 7, _ => 10 }));
         var path = new GraphicsPath();
         switch (Mode)
         {
@@ -163,49 +163,109 @@ internal static partial class DesktopPaint
     internal static void EntrySurface(Graphics g, Rectangle rect, Color fill, bool focus, bool hover)
     {
         if (rect.Width < 3 || rect.Height < 3) return;
-        var p = ThemeManager.CurrentColors;
         using var shape = Profile(rect, Shape.Entry);
-        var edge = focus ? p.Accent : hover ? ThemeManager.Blend(p.Shadow, p.Accent, .66f) : ThemeManager.Blend(p.Shadow,p.Muted,.19f);
-        Face(g, shape, fill, edge, focus);
+        Face(g, shape, fill, EntryBorder(focus, hover), focus);
     }
 
-    internal static void Field(Graphics g, System.Windows.Forms.Control control, bool focus, bool hover)
+    internal enum FieldButtons { None, Dropdown, Stepper }
+
+    private static Rectangle FieldBounds(Size size) => new(1, 1, size.Width - 3, size.Height - 3);
+    private static int Slant(Rectangle rect) => Mode == ProgramMode.SWSH ? Math.Min(Px(7), Math.Min(rect.Width,rect.Height)/3) : 0;
+    private static int SegmentWidth => Px(23);
+    internal static int FieldButtonInset => SegmentWidth + Px(Mode == ProgramMode.SWSH ? 7 : 3);
+
+    private static float DividerX(Rectangle bounds, float y) =>
+        bounds.Right - SegmentWidth - Slant(bounds) * (y - bounds.Top) / bounds.Height;
+
+    // Use the painted outline and the same sloping divider for the hit test.
+    internal static int StepAt(Size size, Point pt)
     {
-        // WM_PRINT can share a DC with the whole form. Limit the fill to the field.
-        using var canvas = new SolidBrush(control.Parent?.BackColor ?? ThemeManager.CurrentColors.PanelBase);
-        g.FillRectangle(canvas, control.ClientRectangle);
-        EntrySurface(g, new Rectangle(1, 1, control.Width-3, control.Height-3), control.BackColor, focus, hover);
+        var bounds = FieldBounds(size);
+        if (bounds.Height < 4 || !bounds.Contains(pt) || pt.X < DividerX(bounds, pt.Y)) return 0;
+        using var outline = Profile(bounds, Shape.Entry);
+        if (!outline.IsVisible(pt)) return 0;
+        return pt.Y < bounds.Top + bounds.Height / 2f ? 1 : -1;
     }
 
-    internal static void ArrowButton(Graphics g, Rectangle zone, bool up, bool hover)
+    internal static void Field(Graphics g, System.Windows.Forms.Control control, bool focus, bool hover,
+        FieldButtons buttons = FieldButtons.None, int hotStep = 0, bool expanded = false)
     {
         var p = ThemeManager.CurrentColors;
-        var fill = ThemeManager.Blend(p.Background, p.Accent, hover ? .33f : .15f);
-        var ink = p.Accent;
-        var rect = Rectangle.Inflate(zone, -Px(4), -Px(6));
-        rect.Offset(-Px(2), 0);
-        if (rect.Width < 3 || rect.Height < 3) return;
-        switch (Mode)
+        // WM_PRINT can share a DC with the whole form. Limit the fill to the field.
+        using var canvas = new SolidBrush(control.Parent?.BackColor ?? p.PanelBase);
+        g.FillRectangle(canvas, control.ClientRectangle);
+        var rect = FieldBounds(control.ClientSize);
+        if (buttons == FieldButtons.None || rect.Width < FieldButtonInset + 2 || rect.Height < 8)
         {
-            case ProgramMode.SWSH:
-                fill = hover ? p.Accent : ThemeManager.Blend(p.Background, ThemeManager.GameDetail, .23f);
-                ink = hover ? p.Background : Color.FromArgb(255, 95, 132);
-                rect.Offset(-Px(1), 0);
-                break;
-            case ProgramMode.PLZA:
-                ink = ThemeManager.GameDetail;
-                break;
-            case ProgramMode.LGPE:
-            case ProgramMode.BDSP:
-                rect = new Rectangle(rect.X, zone.Top + (zone.Height-rect.Width)/2, rect.Width, rect.Width);
-                ink = Mode == ProgramMode.LGPE ? p.Accent : ThemeManager.GameDetail;
-                break;
-            case ProgramMode.LA:
-                fill = ThemeManager.Blend(p.Background, ThemeManager.GameDetail, hover ? .65f : .39f);
-                break;
+            EntrySurface(g, rect, control.BackColor, focus, hover);
+            return;
         }
-        Chip(g, rect, fill);
-        Caret(g, rect.Left + rect.Width / 2, rect.Top + rect.Height / 2, ink, up, 4);
+
+        bool stepper = buttons == FieldButtons.Stepper;
+        var ink = !control.Enabled ? p.Muted : Mode switch
+        {
+            ProgramMode.SWSH when !stepper => Color.FromArgb(255, 105, 139),
+            ProgramMode.BDSP or ProgramMode.PLZA => ThemeManager.GameDetail,
+            _ => p.Accent
+        };
+        var edge = EntryBorder(focus, hover);
+        int middle = rect.Top + (rect.Height + 1) / 2;
+        int divider = rect.Right - SegmentWidth;
+        int cut = Slant(rect);
+        using var outline = Profile(rect, Shape.Entry);
+        using var surface = new SolidBrush(control.BackColor);
+        using var key = new SolidBrush(ThemeManager.Blend(p.Hover, ink, .055f));
+        using var selected = new SolidBrush(ThemeManager.Blend(p.Hover, ink, .25f));
+        using var join = new Pen(ThemeManager.Blend(p.Hover, edge, .55f), Math.Max(1, Px(1)));
+        using var border = new Pen(edge, focus ? Px(2) : 1f);
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+
+        // Both arrows occupy one continuous cap. Only its interior is divided.
+        // Painting through the field's path keeps curved and angled edges identical.
+        g.FillPath(stepper || !hover && !expanded ? key : selected, outline);
+        if (stepper && hotStep != 0)
+        {
+            var previous = g.Save();
+            int top = hotStep > 0 ? 0 : middle;
+            g.SetClip(new Rectangle(0, top, control.Width, hotStep > 0 ? middle : control.Height), CombineMode.Intersect);
+            g.FillPath(selected, outline);
+            g.Restore(previous);
+        }
+        var state = g.Save();
+        using (var body = new GraphicsPath())
+        {
+            body.AddPolygon(new Point[] { new(0,0),new(divider,0),new(divider-cut,control.Height),new(0,control.Height) });
+            g.SetClip(body, CombineMode.Intersect);
+            g.FillPath(surface, outline);
+        }
+        g.Restore(state);
+        g.DrawLine(join, divider, rect.Top, divider-cut, rect.Bottom);
+        if (stepper)
+        {
+            float start = DividerX(rect, middle);
+            g.DrawLine(join, start, middle, start + SegmentWidth, middle);
+        }
+        g.DrawPath(border, outline);
+
+        void Arrow(int y, bool up, bool active)
+        {
+            int cx = (int)Math.Round(DividerX(rect,y) + SegmentWidth / 2f);
+            if (Mode == ProgramMode.LGPE && stepper) cx -= Px(1);
+            Caret(g, cx, y, active ? p.ForeColor : ink, up, stepper ? 4 : 5);
+        }
+        if (stepper)
+        {
+            Arrow((rect.Top + middle) / 2, true, hotStep > 0);
+            Arrow((middle + rect.Bottom + 1) / 2, false, hotStep < 0);
+        }
+        else Arrow(middle, expanded, false);
+    }
+
+    private static Color EntryBorder(bool focus, bool hover)
+    {
+        var p = ThemeManager.CurrentColors;
+        return focus ? p.Accent : hover ? ThemeManager.Blend(p.Shadow, p.Accent, .66f)
+            : ThemeManager.Blend(p.Shadow, p.Muted, .19f);
     }
 
     internal static void Caret(Graphics g, int cx, int cy, Color color, bool up, int radius)

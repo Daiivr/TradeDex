@@ -167,9 +167,9 @@ namespace SysBot.Pokemon.WinForms
             int inner = w - gutter * 2;
             int space = w < Px(760) ? Px(8) : Px(12);
             int width = inner - 5 * space;
-            int port = Math.Max(Px(76), width * 12 / 100);
+            int port = Math.Max(Px(84), width * 12 / 100);
             int protocol = Math.Max(Px(91), width * 15 / 100);
-            int game = Math.Max(Px(77), width * 13 / 100);
+            int game = Math.Max(Px(84), width * 13 / 100);
             int add = Math.Clamp(width / 5, Px(132), Px(176));
             int ip = (width - add - port - protocol - game) / 2;
             int routine = width - add - ip - port - protocol - game;
@@ -259,6 +259,7 @@ namespace SysBot.Pokemon.WinForms
                 box.BackColor = p.Background;
                 box.ForeColor = p.ForeColor;
             }
+            _NUD_Port.PerformLayout();
             foreach (var row in _FLP_Bots.Controls.OfType<BotController>()) row.ApplyTheme();
             Invalidate(true);
         }

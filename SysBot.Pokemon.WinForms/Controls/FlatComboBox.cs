@@ -101,16 +101,12 @@ public sealed class FlatComboBox : ComboBox
     private void PaintChrome(Graphics g)
     {
         var colors = ThemeManager.CurrentColors;
-        int arrowAreaWidth = DesktopPaint.Px(27);
-        var arrowRect = new Rectangle(Width - arrowAreaWidth, 0, arrowAreaWidth, Height);
-
-        DesktopPaint.Field(g, this, _focused, _hover);
+        int arrowAreaWidth = DesktopPaint.FieldButtonInset;
+        DesktopPaint.Field(g, this, _focused, _hover, DesktopPaint.FieldButtons.Dropdown, expanded: DroppedDown);
         int pad = DesktopPaint.Px(12);
         var textBounds = new Rectangle(pad, 0, Width - arrowAreaWidth - pad, Height);
         TextRenderer.DrawText(g, Text, Font, textBounds, Enabled ? ForeColor : colors.Muted,
             TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix |
             TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
-
-        DesktopPaint.ArrowButton(g, arrowRect, DroppedDown, _focused || _hover);
     }
 }

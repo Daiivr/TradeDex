@@ -1277,7 +1277,21 @@ namespace SysBot.Pokemon.WinForms
                 var box = new Rectangle(1, (Height - side) / 2, side, side);
                 DesktopPaint.EntrySurface(e.Graphics, box, Checked ? p.Accent : p.PanelBase, Focused, false);
                 if (Checked)
-                    DesktopPaint.Icon(e.Graphics, IconChar.Check, side, p.Background, box.X, box.Y);
+                {
+                    // The vector tick's bounds share the field's center at every DPI.
+                    float cx = box.Left + box.Width / 2f;
+                    float cy = box.Top + box.Height / 2f;
+                    float dx = side * (Main.Config.Mode == ProgramMode.SWSH ? .225f : .26f), dy = side * .19f;
+                    using var tick = new Pen(p.Background, side * .115f)
+                    {
+                        StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round
+                    };
+                    e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                    e.Graphics.DrawLines(tick, new PointF[]
+                    {
+                        new(cx-dx,cy), new(cx-dx*.30f,cy+dy), new(cx+dx,cy-dy)
+                    });
+                }
                 int start = side + DesktopPaint.Px(9);
                 TextRenderer.DrawText(e.Graphics, Text, Font, new Rectangle(start, 0, Width - start, Height),
                     ForeColor, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);

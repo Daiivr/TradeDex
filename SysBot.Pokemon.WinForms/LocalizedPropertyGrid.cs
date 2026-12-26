@@ -303,6 +303,21 @@ internal static class LocalizedPropertyGrid
 
         public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
         {
+            // These expandable settings return legacy Spanish descriptions from ToString.
+            // Resolve their compact captions directly so switching language works both ways.
+            if (destinationType == typeof(string))
+            {
+                string? key = value switch
+                {
+                    TradeSettings => "SettingsText.0000",
+                    DistributionSettings => "SettingsText.0036",
+                    TradeAbuseSettings => "SettingsText.0051",
+                    _ => null
+                };
+                if (key != null && ResourceCatalog.GetExplicitCatalog(SettingsCatalog, AppLocalization.Language).TryGetValue(key, out var title))
+                    return title;
+            }
+
             var converted = parent.ConvertTo(context, culture, value, destinationType);
             return destinationType == typeof(string) && converted is string text
                 ? LocalizeValueText(text, propertyName)

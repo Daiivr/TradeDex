@@ -1546,22 +1546,22 @@
     <value>peso</value>
   </data>
   <data name="Overrides.0000" xml:space="preserve">
-    <value>Bot Trade</value>
+    <value>Bot de intercambios</value>
   </data>
   <data name="Overrides.0001" xml:space="preserve">
-    <value>Bot Encounter</value>
+    <value>Bot de encuentros</value>
   </data>
   <data name="Overrides.0002" xml:space="preserve">
     <value>Bot</value>
   </data>
   <data name="Overrides.0003" xml:space="preserve">
-    <value>Integration</value>
+    <value>Integraciones</value>
   </data>
   <data name="Overrides.0004" xml:space="preserve">
-    <value>Operation</value>
+    <value>Operación</value>
   </data>
   <data name="Overrides.0005" xml:space="preserve">
-    <value>Feature Toggle</value>
+    <value>Funciones</value>
   </data>
   <data name="Overrides.0006" xml:space="preserve">
     <value>Depuración</value>
@@ -1906,10 +1906,10 @@
     <value>Tiempos</value>
   </data>
   <data name="Overrides.0120" xml:space="preserve">
-    <value>Trade</value>
+    <value>Intercambios</value>
   </data>
   <data name="Overrides.0121" xml:space="preserve">
-    <value>Abuso de trade</value>
+    <value>Prevención de abusos</value>
   </data>
   <data name="Overrides.0122" xml:space="preserve">
     <value>Twitch</value>
@@ -1936,7 +1936,7 @@
     <value>Legalidad</value>
   </data>
   <data name="SettingsText.0000" xml:space="preserve">
-    <value>Ajustes de configuración de Trade</value>
+    <value>Ajustes de intercambio</value>
   </data>
   <data name="SettingsText.0001" xml:space="preserve">
     <value>Ajustes de configuración de trade</value>
@@ -2044,7 +2044,7 @@
     <value>Configuracion de recuperacion de bots</value>
   </data>
   <data name="SettingsText.0036" xml:space="preserve">
-    <value>Configuración comercial de distribución</value>
+    <value>Ajustes de distribución</value>
   </data>
   <data name="SettingsText.0037" xml:space="preserve">
     <value>Configuración de carpeta/dump</value>
@@ -2089,7 +2089,7 @@
     <value>Tiempos Específicos de Incursiones</value>
   </data>
   <data name="SettingsText.0051" xml:space="preserve">
-    <value>Configuración de Monitoreo de Abuso de Intercambios</value>
+    <value>Supervisión de abusos en intercambios</value>
   </data>
   <data name="SettingsText.0052" xml:space="preserve">
     <value>Cualquiera permitido</value>
@@ -2107,10 +2107,10 @@
     <value>Bot</value>
   </data>
   <data name="SettingsText.0057" xml:space="preserve">
-    <value>Integration</value>
+    <value>Integraciones</value>
   </data>
   <data name="SettingsText.0058" xml:space="preserve">
-    <value>Operation</value>
+    <value>Operación</value>
   </data>
   <data name="SettingsText.0059" xml:space="preserve">
     <value>FeatureToggle</value>
@@ -2668,7 +2668,7 @@
     <value>Timings</value>
   </data>
   <data name="SettingsText.0244" xml:space="preserve">
-    <value>Trade</value>
+    <value>Intercambios</value>
   </data>
   <data name="SettingsText.0245" xml:space="preserve">
     <value>Trade Abuse</value>
@@ -2683,7 +2683,7 @@
     <value>Recovery</value>
   </data>
   <data name="SettingsText.0249" xml:space="preserve">
-    <value>Web Server</value>
+    <value>Servidor web</value>
   </data>
   <data name="SettingsText.0250" xml:space="preserve">
     <value>Folder</value>

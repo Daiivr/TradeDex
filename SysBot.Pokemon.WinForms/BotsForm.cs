@@ -167,7 +167,7 @@ namespace SysBot.Pokemon.WinForms
             int inner = w - gutter * 2;
             int space = w < Px(760) ? Px(8) : Px(12);
             int width = inner - 5 * space;
-            int port = Math.Max(Px(84), width * 12 / 100);
+            int port = Math.Clamp(width * 13 / 100, Px(94), Px(110));
             int protocol = Math.Max(Px(91), width * 15 / 100);
             int game = Math.Max(Px(84), width * 13 / 100);
             int add = Math.Clamp(width / 5, Px(132), Px(176));

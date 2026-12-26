@@ -172,23 +172,34 @@ internal static partial class DesktopPaint
     private static Rectangle FieldBounds(Size size) => new(1, 1, size.Width - 3, size.Height - 3);
     private static int Slant(Rectangle rect) => Mode == ProgramMode.SWSH ? Math.Min(Px(7), Math.Min(rect.Width,rect.Height)/3) : 0;
     private static int SegmentWidth => Px(23);
+    private static int StepperWidth => Px(28);
     internal static int FieldButtonInset => SegmentWidth + Px(Mode == ProgramMode.SWSH ? 7 : 3);
 
-    private static float DividerX(Rectangle bounds, float y) =>
-        bounds.Right - SegmentWidth - Slant(bounds) * (y - bounds.Top) / bounds.Height;
+    private static float StepperDividerX(Rectangle bounds, float y) =>
+        bounds.Right - StepperWidth - Slant(bounds) * (y - bounds.Top) / bounds.Height;
+
+    internal static Rectangle NumberBounds(Size size, int height)
+    {
+        var rect = FieldBounds(size);
+        int inset = Math.Max(Px(6), Slant(rect) + Px(1));
+        // A parallelogram loses equal space at opposite ends. The midpoint
+        // of the remaining text area stays fixed when the mode changes.
+        int width = Math.Max(0, rect.Width - StepperWidth - 2 * inset);
+        return new Rectangle(rect.Left + inset, Math.Max(0, (size.Height - height) / 2), width, height);
+    }
 
     // Use the painted outline and the same sloping divider for the hit test.
     internal static int StepAt(Size size, Point pt)
     {
         var bounds = FieldBounds(size);
-        if (bounds.Height < 4 || !bounds.Contains(pt) || pt.X < DividerX(bounds, pt.Y)) return 0;
+        if (bounds.Height < 4 || !bounds.Contains(pt) || pt.X < StepperDividerX(bounds, pt.Y)) return 0;
         using var outline = Profile(bounds, Shape.Entry);
         if (!outline.IsVisible(pt)) return 0;
         return pt.Y < bounds.Top + bounds.Height / 2f ? 1 : -1;
     }
 
     internal static void Field(Graphics g, System.Windows.Forms.Control control, bool focus, bool hover,
-        FieldButtons buttons = FieldButtons.None, int hotStep = 0, bool expanded = false)
+        FieldButtons buttons = FieldButtons.None, int hotStep = 0, bool expanded = false, bool pressed = false)
     {
         var p = ThemeManager.CurrentColors;
         // WM_PRINT can share a DC with the whole form. Limit the fill to the field.
@@ -202,7 +213,7 @@ internal static partial class DesktopPaint
         }
 
         bool stepper = buttons == FieldButtons.Stepper;
-        var ink = !control.Enabled ? p.Muted : Mode switch
+        var ink = !control.Enabled ? p.Muted : stepper && ThemeManager.CurrentThemeName != "Game" ? p.Accent : Mode switch
         {
             ProgramMode.SWSH when !stepper => Color.FromArgb(255, 105, 139),
             ProgramMode.BDSP or ProgramMode.PLZA => ThemeManager.GameDetail,
@@ -210,12 +221,12 @@ internal static partial class DesktopPaint
         };
         var edge = EntryBorder(focus, hover);
         int middle = rect.Top + (rect.Height + 1) / 2;
-        int divider = rect.Right - SegmentWidth;
+        int divider = rect.Right - (stepper ? StepperWidth : SegmentWidth);
         int cut = Slant(rect);
         using var outline = Profile(rect, Shape.Entry);
         using var surface = new SolidBrush(control.BackColor);
         using var key = new SolidBrush(ThemeManager.Blend(p.Hover, ink, .055f));
-        using var selected = new SolidBrush(ThemeManager.Blend(p.Hover, ink, .25f));
+        using var selected = new SolidBrush(pressed ? ink : ThemeManager.Blend(p.Hover, ink, .25f));
         using var join = new Pen(ThemeManager.Blend(p.Hover, edge, .55f), Math.Max(1, Px(1)));
         using var border = new Pen(edge, focus ? Px(2) : 1f);
         g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -234,7 +245,7 @@ internal static partial class DesktopPaint
         var state = g.Save();
         using (var body = new GraphicsPath())
         {
-            body.AddPolygon(new Point[] { new(0,0),new(divider,0),new(divider-cut,control.Height),new(0,control.Height) });
+            body.AddPolygon(new Point[] { new(0,0),new(divider,rect.Top),new(divider-cut,rect.Bottom),new(0,control.Height) });
             g.SetClip(body, CombineMode.Intersect);
             g.FillPath(surface, outline);
         }
@@ -242,23 +253,51 @@ internal static partial class DesktopPaint
         g.DrawLine(join, divider, rect.Top, divider-cut, rect.Bottom);
         if (stepper)
         {
-            float start = DividerX(rect, middle);
-            g.DrawLine(join, start, middle, start + SegmentWidth, middle);
+            float start = StepperDividerX(rect, middle);
+            g.DrawLine(join, start, middle, start + StepperWidth, middle);
         }
         g.DrawPath(border, outline);
 
-        void Arrow(int y, bool up, bool active)
-        {
-            int cx = (int)Math.Round(DividerX(rect,y) + SegmentWidth / 2f);
-            if (Mode == ProgramMode.LGPE && stepper) cx -= Px(1);
-            Caret(g, cx, y, active ? p.ForeColor : ink, up, stepper ? 4 : 5);
-        }
         if (stepper)
+            StepperArrows(g, rect, ink, hotStep, pressed);
+        else
+            Caret(g, rect.Right - (SegmentWidth + cut) / 2, middle, ink, expanded, 5);
+    }
+
+    // The arrows share a vertical axis even on the sloped Galar key.
+    // Mirror the paths about the divider, including at fractional display scales.
+    private static void StepperArrows(Graphics g, Rectangle rect, Color ink, int hotStep, bool pressed)
+    {
+        float x = rect.Right - (StepperWidth + Slant(rect)) / 2f;
+        if (Mode == ProgramMode.LGPE) x -= Px(1);
+        float center = rect.Top + rect.Height / 2f;
+        float unit = rect.Height / 33f;
+        bool solid = Mode is ProgramMode.SWSH or ProgramMode.SV or ProgramMode.LA;
+        for (int direction = 1; direction >= -1; direction -= 2)
         {
-            Arrow((rect.Top + middle) / 2, true, hotStep > 0);
-            Arrow((middle + rect.Bottom + 1) / 2, false, hotStep < 0);
+            bool hot = direction == hotStep;
+            var color = hot ? pressed ? ThemeManager.CurrentColors.Background : ThemeManager.CurrentColors.ForeColor : ink;
+            float y = center - direction * rect.Height / 4f;
+            float half = (hot && pressed ? 3.7f : 4.3f) * unit;
+            float offset = 2.1f * unit * direction;
+            if (solid)
+            {
+                using var brush = new SolidBrush(color);
+                g.FillPolygon(brush, new PointF[] {
+                    new(x-half, y+offset), new(x, y-1.45f*offset), new(x+half, y+offset)
+                });
+            }
+            else
+            {
+                using var line = new Pen(color, 1.85f * unit)
+                {
+                    StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round
+                };
+                g.DrawLines(line, new PointF[] {
+                    new(x-half, y+offset), new(x, y-offset), new(x+half, y+offset)
+                });
+            }
         }
-        else Arrow(middle, expanded, false);
     }
 
     private static Color EntryBorder(bool focus, bool hover)

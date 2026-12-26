@@ -14,8 +14,6 @@ namespace SysBot.Pokemon.WinForms.Controls;
 // public surface that callers expect (Value as decimal, clamped to Min/Max) is preserved.
 public sealed class FlatNumericUpDown : Panel
 {
-    private static int ArrowZoneWidth => DesktopPaint.FieldButtonInset;
-
     private readonly TextBox _editor;
     private decimal _value;
     private decimal _minimum;
@@ -96,6 +94,7 @@ public sealed class FlatNumericUpDown : Panel
 
     private bool _hover;
     private int _hotStep;
+    private int _pressedStep;
 
     public FlatNumericUpDown()
     {
@@ -103,19 +102,22 @@ public sealed class FlatNumericUpDown : Panel
         SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.ResizeRedraw, true);
 
         BackColor = Color.FromArgb(30, 32, 36);
+        ForeColor = Color.FromArgb(232, 234, 238);
+        Cursor = Cursors.IBeam;
         Padding = new Padding(0);
 
         _editor = new TextBox
         {
             BorderStyle = BorderStyle.None,
             BackColor = BackColor,
-            ForeColor = Color.FromArgb(232, 234, 238),
+            ForeColor = ForeColor,
             Font = new Font("Segoe UI", 9.5F, FontStyle.Regular),
-            TextAlign = HorizontalAlignment.Left,
+            TextAlign = HorizontalAlignment.Center,
             Margin = new Padding(0),
         };
         Controls.Add(_editor);
 
+        _editor.FontChanged += (_, _) => LayoutEditor();
         _editor.GotFocus += (_, _) => Invalidate();
         _editor.LostFocus += (_, _) => { CommitTextToValue(); Invalidate(); };
         _editor.KeyDown += OnEditorKeyDown;
@@ -127,6 +129,7 @@ public sealed class FlatNumericUpDown : Panel
         MouseLeave += (_, _) =>
         {
             _hover = false; _hotStep = 0;
+            Cursor = Cursors.IBeam;
             Invalidate();
         };
 
@@ -148,16 +151,14 @@ public sealed class FlatNumericUpDown : Panel
     private void LayoutEditor()
     {
         if (_editor == null) return;
-        int textHeight = TextRenderer.MeasureText("0", _editor.Font).Height;
-        int y = Math.Max(0, (Height - textHeight) / 2);
-        _editor.Location = new Point(DesktopPaint.Px(12), y);
-        _editor.Size = new Size(Math.Max(0, Width - ArrowZoneWidth - DesktopPaint.Px(15)), textHeight);
+        _editor.Bounds = DesktopPaint.NumberBounds(ClientSize, _editor.PreferredHeight);
     }
 
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);
-        DesktopPaint.Field(e.Graphics, this, _editor.Focused, _hover, DesktopPaint.FieldButtons.Stepper, _hotStep);
+        DesktopPaint.Field(e.Graphics, this, _editor.Focused, _hover, DesktopPaint.FieldButtons.Stepper, _hotStep,
+            pressed: _pressedStep != 0 && _pressedStep == _hotStep);
     }
 
     protected override void OnMouseMove(MouseEventArgs e)
@@ -176,8 +177,25 @@ public sealed class FlatNumericUpDown : Panel
         _editor.Focus();
         if (e.Button != MouseButtons.Left) return;
         int step = DesktopPaint.StepAt(ClientSize, e.Location);
+        _pressedStep = _hotStep = step;
+        Invalidate();
         if (step > 0) Increment_Value();
         else if (step < 0) Decrement_Value();
+    }
+
+    protected override void OnMouseUp(MouseEventArgs e)
+    {
+        base.OnMouseUp(e);
+        _pressedStep = 0;
+        Invalidate();
+    }
+
+    protected override void OnMouseCaptureChanged(EventArgs e)
+    {
+        base.OnMouseCaptureChanged(e);
+        if (Capture || _pressedStep == 0) return;
+        _pressedStep = 0;
+        Invalidate();
     }
 
     private void OnEditorKeyDown(object? sender, KeyEventArgs e)
@@ -246,6 +264,12 @@ public sealed class FlatNumericUpDown : Panel
         if (v < _minimum) return _minimum;
         if (v > _maximum) return _maximum;
         return v;
+    }
+
+    protected override void OnForeColorChanged(EventArgs e)
+    {
+        base.OnForeColorChanged(e);
+        if (_editor != null) _editor.ForeColor = ForeColor;
     }
 
     protected override void OnBackColorChanged(EventArgs e)

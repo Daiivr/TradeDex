@@ -84,7 +84,10 @@ function applyRegionTheme() {
         view.querySelectorAll('[data-i18n]').forEach(node => node.textContent = t(node.dataset.i18n));
         // Move live elements, including their event listeners and the currently chosen file.
         view.querySelectorAll('slot').forEach(slot => slot.replaceWith($(slots[slot.name])));
+        leagueSize?.disconnect();
         $('trade-panel').replaceChildren(view);
+        const card = $('trade-panel').querySelector('.league-card');
+        if (card) leagueSize?.observe(card);
         document.documentElement.dataset.region = id;
         setMenuScreen(true);
         renderTradeKindCards();
@@ -103,11 +106,46 @@ function applyRegionTheme() {
     renderSiteGuide();
 }
 
+// Measure layout pixels before the League Card's rotation. Allow italic glyphs
+// to overhang, and wrap exceptionally long usernames at a readable size.
+function fitLeagueName() {
+    const [label] = document.querySelectorAll('[data-trainer-name]');
+    const width = label?.clientWidth;
+    if (!width || !label.textContent) return;
+    label.style.removeProperty('font-size');
+    label.style.width = 'max-content';
+    const natural = label.offsetWidth;
+    const size = parseFloat(getComputedStyle(label).fontSize);
+    label.style.removeProperty('width');
+    if (natural > width) {
+        const fitted = Math.floor(size * (width - 2) / natural);
+        const minimum = Math.max(14, size / 2);
+        // Once a single line would be too small, make use of both lines.
+        const twoLines = Math.min(size * .62, fitted * 1.8);
+        label.style.fontSize = Math.max(14, Math.floor(fitted >= minimum ? fitted : twoLines)) + 'px';
+    }
+}
+
+const leagueSize = window.ResizeObserver ? new ResizeObserver(fitLeagueName) : null;
+if (!leagueSize) window.addEventListener('resize', fitLeagueName);
+document.fonts?.addEventListener('loadingdone', fitLeagueName);
+
 function updateLeagueCard(profile) {
     document.querySelectorAll('[data-trade-count]').forEach(node =>
         node.textContent = profile ? String(profile.tradeCount ?? 0).padStart(3, '0') : '');
-    document.querySelectorAll('[data-trainer-name]').forEach(node =>
-        node.textContent = profile?.ot || profile?.username || '');
+    const name = String(profile?.ot || profile?.username || '').trim();
+    document.querySelectorAll('[data-trainer-name]').forEach(label => {
+        if (label.textContent === name) return;
+        // Keep the original text intact. Prefer natural breaks in joined names.
+        const parts = name.split(/(?<=[a-z])(?=[A-Z])/);
+        label.replaceChildren();
+        parts.forEach((part, index) => {
+            if (index) label.append(document.createElement('wbr'));
+            label.append(part);
+        });
+        label.style.wordBreak = parts.length === 1 && !/\s/.test(name) ? 'break-all' : '';
+        fitLeagueName();
+    });
 }
 // Animate the height between real layouts. A second click starts from the
 // currently visible height and replaces the previous animation.

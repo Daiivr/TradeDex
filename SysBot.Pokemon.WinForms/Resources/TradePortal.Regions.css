@@ -244,8 +244,20 @@ body:has(.history-page:not([hidden])){display:flex;flex-direction:column}
 .league-ribbon .crest{color:#ffe437}
 .league-photo img{position:absolute;inset:10% -6% auto auto;width:105%;height:78%;object-fit:contain;filter:drop-shadow(3px 3px white) drop-shadow(-3px -3px white) drop-shadow(3px 6px #22142c)}
 .jersey{position:absolute;right:7%;top:5%;font:italic 700 min(15vw,230px)/1 var(--sport);letter-spacing:-.055em;color:#ffffffb0}
-.league-name{inset:auto 0 0;align-items:baseline;justify-content:space-between;clip-path:none;background:linear-gradient(116deg,#151625 60%,#fe2252 60.5%);padding:6% 7%;border-top:4px solid white}
-.league-name b{font-size:1.6em;max-width:60%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.league-name{
+ inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:0;align-items:stretch;
+ clip-path:none;background:#151625;padding:0 0 0 6%;border-top:4px solid white;min-height:3.22em;
+ font-size:clamp(18px,1.9vw,26px);transition-property:none
+}
+/* The italic ink extends beyond the advance width, notably on a final X. */
+.league-name b{
+ min-width:0;align-self:center;margin:6px 7% 6px 0;font-size:1.6em;line-height:1.08;
+ overflow-wrap:anywhere;text-wrap:balance;unicode-bidi:plaintext;transition-property:none
+}
+.league-name>span{
+ display:grid;place-items:center;background:#fe2252;padding-left:12%;
+ clip-path:polygon(25% 0,100% 0,100% 100%,0 100%)
+}
 .league-menu .menu-title,.league-sheet .edit-heading,[data-region=swsh] .login-copy h2{margin-bottom:28px;padding:8px 14% 13px 6%;transform:skewX(-18deg);background:linear-gradient(90deg,#191720 0 81%,transparent 81% 83%,#fff 83% 87%,transparent 87% 89%,#191720 89% 91%,transparent 91%);color:white}
 .league-menu h2,.league-menu .station-crest{transform:skewX(12deg);font:italic 700 clamp(46px,5vw,78px)/1 var(--sport);letter-spacing:-.03em;text-transform:uppercase}
 .league-menu .station-crest{font-size:52px;color:var(--active)}
@@ -627,7 +639,8 @@ body:has(.history-page:not([hidden])){display:flex;flex-direction:column}
  .league-home{display:flex;flex-direction:column;gap:26px}
  .league-card{aspect-ratio:1.6;transform:rotate(-5deg);width:min(77vw,360px);box-shadow:-5px 9px #17161e;border:5px solid white}
  .league-ribbon{font-size:16px;padding:5px 20px 5px 7px}
- .league-name{font-size:14px;padding:4px 12px}
+ .league-name{font-size:14px;min-height:2.5em;padding-left:5%}
+ .league-name b{margin-block:4px}
  .league-photo img{height:94%;width:65%;inset:-5% -3% auto auto}
  .jersey{inset:20% auto auto 5%;font-size:min(20vw,96px)}
  .league-menu{width:100%}

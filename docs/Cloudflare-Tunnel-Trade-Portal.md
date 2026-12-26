@@ -41,7 +41,7 @@ A stable public site requires a domain added to Cloudflare. A Quick Tunnel chang
 
 ## 1. Enable the TradeDex Web Server
 
-Use the latest source from `feat/trade-portal-regions` for the [six game menus](Trade-Portal-Design.md). With the .NET 10 SDK on Windows, run this command from the repository root in PowerShell.
+Use `feat/desktop-game-themes` for both the [Windows themes](TradeDex-Desktop.md) and the [six web menus](Trade-Portal-Design.md). With the .NET 10 SDK on Windows, run this command from the repository root in PowerShell.
 
 ```powershell
 dotnet publish SysBot.Pokemon.WinForms/SysBot.Pokemon.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish-portal

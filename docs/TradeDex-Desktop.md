@@ -2,6 +2,10 @@
 
 Extract the whole Windows x64 package to a writable folder and keep the two PKHeX DLLs next to TradeDex_1.11.exe. The Windows build includes the .NET runtime. Before upgrading an existing installation, close TradeDex and back up its folder, including config.json. The package contains no personal configuration.
 
+[Compare all six themes and web menus](../README.md#game-gallery) · [Hub](../previews/desktop/hub.png) · [Logs](../previews/desktop/logs.png) · [Game cursors](../previews/desktop/cursors.png)
+
+[![Sword and Shield bot manager showing active, paused and stopped consoles](../previews/desktop/swsh.png)](../previews/desktop/swsh.png)
+
 ## Match the game
 
 1. In the sidebar choose **Theme → Game** or **Tema → Game**. Fresh installs use Game automatically. TradeDex preserves saved presets such as Mono until you change them.

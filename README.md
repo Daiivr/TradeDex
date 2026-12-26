@@ -1,89 +1,105 @@
-<p align="center">
-  <img src="SysBot.Pokemon.WinForms/Resources/picture_logo.png" alt="TradeDex" width="540">
-</p>
+<h1 align="center"><img src="docs/images/tradedex.png" alt="TradeDex — Nintendo Switch trade manager" width="100%"></h1>
 
 <p align="center">
-  A desktop control center for Pokémon trading bots on Nintendo Switch.
-  Manage your bots in one place, take trade requests through Discord, and keep track of every queue.
+  <a href="#game-gallery"><b>Gallery</b></a> ·
+  <a href="#getting-started"><b>Setup</b></a> ·
+  <a href="#local-control-panel-and-trade-portal"><b>Web</b></a> ·
+  <a href="#full-command-reference"><b>Commands</b></a> ·
+  <a href="https://github.com/Daiivr/TradeDex/releases/latest"><b>Releases</b></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/Daiivr/TradeDex/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Daiivr/TradeDex?style=flat-square&color=16b8e6"></a>
-  <a href="https://github.com/Daiivr/TradeDex/actions/workflows/release.yml"><img alt="Release build" src="https://img.shields.io/github/actions/workflow/status/Daiivr/TradeDex/release.yml?style=flat-square&label=release%20build"></a>
-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-7756d8?style=flat-square"></a>
-  <img alt="Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-0b73c5?style=flat-square">
-</p>
+**TradeDex** manages Pokémon trade bots on Windows. Trainers can build a Pokémon in their browser or request a trade through Discord or Twitch. [Build this branch](#build-from-source) to get the designs below.
 
-<p align="center">
-  <a href="https://github.com/Daiivr/TradeDex/releases/latest">Download TradeDex</a> ·
-  <a href="#getting-started">Getting started</a> ·
-  <a href="#full-command-reference">Commands</a> ·
-  <a href="docs/Cloudflare-Tunnel-Trade-Portal.md">Trade Portal guide</a>
-</p>
+## Game gallery
 
----
+Select a screenshot to enlarge it or **Mobile** for the phone layout. All previews use sample data.
 
-## What is TradeDex?
+| Windows app | Web Trade Portal |
+| :---: | :---: |
+| [<img src="previews/desktop/swsh.png" alt="Galar bot manager with Scorbunny in the stadium" width="430">](previews/desktop/swsh.png)<br>**Sword & Shield** · `SWSH` | [<img src="docs/images/swsh.webp" alt="Galar Y-Comm showing League Card next to six circular trade commands" width="430">](previews/swsh.png)<br>**Galar** · Y-Comm · [Mobile](previews/swsh-mobile.png) |
+| [<img src="previews/desktop/sv.png" alt="Paldea bot manager with Sprigatito and the blue academy console list" width="430">](previews/desktop/sv.png)<br>**Scarlet & Violet** · `SV` | [<img src="docs/images/sv.webp" alt="Paldea Poké Portal showing trade list beside the Sprigatito builder" width="430">](previews/sv.png)<br>**Paldea** · Poké Portal · [Mobile](previews/sv-mobile.png) |
+| [<img src="previews/desktop/bdsp.png" alt="Sinnoh bot manager with Piplup and crystal accents" width="430">](previews/desktop/bdsp.png)<br>**Brilliant Diamond & Shining Pearl** · `BDSP` | [<img src="docs/images/bdsp.webp" alt="Sinnoh Union Room showing eight apps over the Sinnoh map" width="430">](previews/bdsp.png)<br>**Sinnoh** · Union Room · [Mobile](previews/bdsp-mobile.png) |
+| [<img src="previews/desktop/la.png" alt="Hisui bot manager with Rowlet and gold brushwork" width="430">](previews/desktop/la.png)<br>**Legends: Arceus** · `PLA` | [<img src="docs/images/la.webp" alt="Hisui Trading Post showing Rowlet in a field journal with ribbon tabs" width="430">](previews/la.png)<br>**Hisui** · Trading Post · [Mobile](previews/la-mobile.png) |
+| [<img src="previews/desktop/lgpe.png" alt="Kanto bot manager with Eevee and mint controls" width="430">](previews/desktop/lgpe.png)<br>**Let’s Go, Pikachu! & Eevee!** · `LGPE` | [<img src="docs/images/lgpe.webp" alt="Kanto Communicate showing Eevee above the trade icons on the Kanto map" width="430">](previews/lgpe.png)<br>**Kanto** · Communicate · [Mobile](previews/lgpe-mobile.png) |
+| [<img src="previews/desktop/plza.png" alt="Lumiose bot manager with Chikorita and the Lumiose skyline" width="430">](previews/desktop/plza.png)<br>**Legends: Z-A** · `PLZA` | [<img src="docs/images/plza.webp" alt="Lumiose Link Play showing street menu and party editor with Chikorita in the center" width="430">](previews/plza.png)<br>**Lumiose** · Link Play · [Mobile](previews/plza-mobile.png) |
 
-TradeDex is a Windows application for running and managing Pokémon trade bots. Its desktop interface brings together bot controls, queues, logs, configuration, and trade activity. A connected Discord bot lets your community request trades through slash commands while TradeDex handles the queue and the Switch connection.
+<details>
+<summary><strong>Inside the Windows app</strong> · Hub, activity log and all six cursor sets</summary>
 
-It supports these games:
+| Hub settings | Activity log |
+| :---: | :---: |
+| [<img src="previews/desktop/hub.png" width="430" alt="Searchable Hub settings in the Lumiose theme">](previews/desktop/hub.png) | [<img src="previews/desktop/logs.png" width="430" alt="Lumiose activity log with search and match navigation">](previews/desktop/logs.png) |
 
-| Game | Abbreviation |
-| --- | --- |
-| Let's Go, Pikachu! / Let's Go, Eevee! | LGPE |
-| Sword / Shield | SWSH |
-| Brilliant Diamond / Shining Pearl | BDSP |
-| Legends: Arceus | PLA |
-| Scarlet / Violet | SV |
-| Legends: Z-A | PLZA |
+Use **Ctrl+F** to find settings or log entries. The arrow and hover hand follow the game even when you keep a saved theme such as Mono.
 
-### Highlights
+[![Six game pointers and matching hands at full size on light and dark backgrounds](previews/desktop/cursors.png)](previews/desktop/cursors.png)
 
-- Run and monitor multiple bots from a themed desktop dashboard, with English and Spanish interface text.
-- Accept standard, hidden, item, egg, clone, dump, FixOT, event, and batch trade requests through Discord.
-- Let users create Pokémon with guided, game-specific slash commands or submit Showdown sets and supported PKM files.
-- Track queue position, trade counts, profiles, and medals; review activity and logs from the app.
-- Use the local web control panel and Trade Portal when enabled in your configuration.
-- Check GitHub releases from the app for new versions.
+[Windows guide and Spanish installation notes](docs/TradeDex-Desktop.md)
 
-### Desktop controls
+</details>
 
-The app includes bot start, stop, restart, and routine controls; per-game mode panels; queue and trade-status views; searchable logs; configurable themes; and update notices. Where configured, owners can also use Switch-control helpers, SysDVR, and the local web dashboard. The control panel is designed for Windows rather than a browser-only deployment.
+<details>
+<summary><strong>Inside the Trade Portal</strong> · Pokémon builder, training and move selection</summary>
 
-## Localization
+Choose a species, paste a Showdown set or upload a supported PKM file. Drag the IV sliders or type exact values, then preview the Pokémon before joining the queue.
 
-TradeDex uses shared English and Spanish .NET resource catalogs for app and web translations. See the [localization guide](docs/Localization.md) for adding and maintaining translations.
+| Training | Move selection |
+| :---: | :---: |
+| [<img src="previews/iv-controls.png" width="430" alt="IV sliders, stat values and stepper controls">](previews/iv-controls.png) | [<img src="previews/dropdowns.png" width="430" alt="Game-specific dropdown menus for choosing moves">](previews/dropdowns.png) |
+
+Explore the [Galar builder](previews/swsh-editor.png), [Sinnoh Pokétch](previews/bdsp-editor.png), [Kanto bag](previews/lgpe-editor.png) and [shiny checkboxes](previews/shiny-checkboxes.png).
+
+To try the menus without connecting a bot, run `node tools/preview-portal.cjs` in the repository root and open the [local gallery](http://127.0.0.1:4173/previews/index.html). It uses sample data and cannot send trades.
+
+</details>
 
 ## Getting started
 
-1. Download the latest **`TradeDex_<version>.exe`** from [Releases](https://github.com/Daiivr/TradeDex/releases/latest). The release asset is a single, self-contained Windows x64 executable; there is no ZIP to unpack.
-2. Run the EXE and configure your Switch connection and bot settings in the desktop app.
-3. If you want Discord requests, add your bot token and configure the channels and roles your server should use.
-4. Start a bot, then try a trade request or use `/help` in Discord to see the commands available to your server.
+> The [latest release](https://github.com/Daiivr/TradeDex/releases/latest) comes from `main` and may look different. The `feat/desktop-game-themes` branch includes both the desktop and portal designs.
 
-Configuration and access rules are controlled by the bot owner. A command may be unavailable if its game, queue, role, or feature is disabled.
+1. **Install TradeDex.** [Build from source](#build-from-source) or use the published Windows x64 executable.
+2. **Connect a console.** Open **Bots**, choose the game and routine, enter the Switch connection details and select **Add bot**.
+3. **Choose how to accept trades.** Configure the [web portal](#local-control-panel-and-trade-portal), add a bot token and channel permissions in **Hub → Discord**, or set up [Twitch](#twitch-integration).
+4. **Start the bot.** Select **Start** and check **Logs** for the connection. Test one request and follow its progress in the queue.
 
-> [!NOTE]
-> TradeDex is a community project, not an official Nintendo or Pokémon application. Use it responsibly and follow the rules of the games and services you connect to.
+Set **Theme → Game** to match the desktop to **Bots → Game**. The portal follows the active game automatically. Changing games can stop running bots.
 
-## Twitch integration
+Use **EN** or **ES** in the title bar to switch between English and Spanish in the app and portal. See the [localization guide](docs/Localization.md) to contribute translations.
 
-TradeDex can accept single-Pokémon trades from Twitch chat. Configure **Hub → Twitch** with your bot account's `Username`, the target `Channel`, and a **user** OAuth access token with `user:read:chat`, `user:write:chat` and `user:manage:whispers` scopes. An old IRC-only token will need to be reauthorized. Do not share tokens or commit your configuration. A client secret is not required. Start TradeDex as usual; the log should report that chat and whispers connected. Twitch uses EventSub and the Helix APIs rather than the old IRC whisper commands ([Twitch documentation](https://dev.twitch.tv/docs/chat/whispers/)).
+## Local control panel and Trade Portal
 
-- In chat, type `$trade <Showdown set>` (replace `$` if you chose a different prefix). The bot prepares a temporary request.
-- Whisper your eight-digit link code directly to the bot within two minutes, e.g. `1234 5678`. Only a valid private code advances the request to the queue. Never post your code in public chat.
-- `$queue` (`$ts`, `$cola`) checks status and estimated wait; `$cancel` (`$tc`, `$cancelar`) clears a pending or queued request. Whisper `$code` (`$código`) to retrieve your code. The private code handshake works even if optional whisper commands are disabled.
-- All built-in Twitch chat/whisper responses, queue positions, and trade start/search/cancel/finish notifications use the application's current English or Spanish language. The language can change without reconnecting the bot. Custom tutorial/countdown text is sent as configured. Showdown sets use their standard English syntax.
-- Subscribers, channel broadcasters, and configured sudo users receive favored queue priority without bypassing TradeDex's duplicate and capacity checks. Public requests receive a queue confirmation in chat; requests started privately receive queue confirmation only by whisper. Later notifications follow the configured destinations, but the bot never posts a private link code in chat.
-- Admin commands `$tca`, `$pr`, `$pc`, `$tt` and `$tcu` follow the upstream SysBot command model and are limited to the channel broadcaster or configured sudo users. An accepted replacement request replaces the user's previous *pending* request, never an already queued trade.
-- Twitch numeric-code trades are not available in Let's Go (which uses pictocodes). Use the existing Discord or Trade Portal workflow for that game. If chat or whisper delivery is restricted by Twitch, check the token scopes, the bot's account verification and whisper settings; TradeDex does not fall back to posting a private message publicly.
+In **Hub → Web Server**, enable `EnableWebServer` and restart TradeDex. With the default port, you can open both pages on the host PC.
 
-The integration was reviewed against [upstream SysBot.NET](https://github.com/kwsch/SysBot.NET) at commit `0f2a11d`. TradeDex preserves the upstream trade/whisper handshake, command permissions, queue status/ETA, and distribution countdown, but uses the current Twitch APIs and does not automatically broadcast all application echo messages or bypass queue guards.
+| Page | Local address | Who uses it |
+| --- | --- | --- |
+| Trade Portal | `http://localhost:8080/trade` | Trainers create requests, follow the queue and review trade history. |
+| Control panel | `http://localhost:8080/` | Bot owners manage the service. Keep this page private. |
+
+**Using Cloudflare Tunnel?** Follow the setup guide in [English](docs/Cloudflare-Tunnel-Trade-Portal.md) or [Spanish](docs/Cloudflare-Tunnel-Portal-de-Intercambios-ES.md). When upgrading, check the WAF exceptions for `/TradePortal.Regions.css` and the path prefixes `/portal-scenes/` and `/trade-icons/pkhex-25.12.21/`. Follow the guide’s full rule and asset checks. Keep the local preview server on port 4173 private.
+
+[Game menus and controls](docs/Trade-Portal-Design.md) · [Windows setup](docs/TradeDex-Desktop.md) · [Phone layouts](previews/all-mobile.png)
+
+## Build from source
+
+On Windows x64, install Git and the .NET 10 SDK. For a fresh copy of this branch, run the following in PowerShell.
+
+```powershell
+git clone --branch feat/desktop-game-themes --single-branch https://github.com/Daiivr/TradeDex.git
+Set-Location TradeDex
+dotnet test SysBot.Tests/SysBot.Tests.csproj
+dotnet publish SysBot.Pokemon.WinForms/SysBot.Pokemon.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o ./publish/desktop
+```
+
+Open `publish/desktop` and run `TradeDex_<version>.exe`. Keep `PKHeX.Core.dll` and `PKHeX.Core.AutoMod.dll` beside it. The executable includes the web assets. When upgrading, back up your configuration, close TradeDex and replace the complete build.
 
 ## Discord commands
 
-TradeDex uses slash commands for its main request flows. Here are a few starting points:
+Start with `/trade` for a Showdown set or PKM file. Use `/queue status` to check your place and `/queue clear` to leave. The bot’s `/help` lists the commands available to your role.
+
+For a guided build, choose the command for your game. TradeDex supports `/create-swsh`, `/create-sv`, `/create-bdsp`, `/create-pla`, `/create-lgpe` and `/create-plza`.
+
+<details>
+<summary><strong>Common Discord requests</strong></summary>
 
 | Command | What it does |
 | --- | --- |
@@ -99,13 +115,14 @@ TradeDex uses slash commands for its main request flows. Here are a few starting
 | `/events list` and `/events request` | Browse and request event files. |
 | `/help` | See the complete command list, including owner-only tools. |
 
-Guided creation commands are available for each supported game: `/create-lgpe`, `/create-swsh`, `/create-bdsp`, `/create-pla`, `/create-sv`, and `/create-plza`. TradeDex also has commands for legality checks, profiles, stored trade codes, PokéPaste, mystery trades, and more. Some older prefix commands remain in the codebase, but slash commands are the recommended Discord interface.
+</details>
 
 ## Full command reference
 
-The tables below cover the main request flows as well as the older prefix commands. A slash command may use a guided form rather than the exact text shown in a prefix example. Role and owner restrictions are set in your Discord configuration; `/help` shows the commands available to your server.
+Expand a category for slash commands, prefix aliases and examples. Some slash commands open a guided form. Available actions depend on the game, channel, queue and roles configured by the owner.
 
-### Trades and Pokémon tools
+<details>
+<summary><strong>Trades and Pokémon tools</strong></summary>
 
 | Slash command | Prefix command / alias | Purpose |
 | --- | --- | --- |
@@ -124,7 +141,10 @@ The tables below cover the main request flows as well as the older prefix comman
 | `/legalize` | `legalize`, `alm` | Attempt to legalize a PKM file. |
 | `/validate`, `/verbose` | `validate`, `lc`, `verbose`, `lcv` | Check legality, with optional verbose output. |
 
-### Batch, events, and file libraries
+</details>
+
+<details>
+<summary><strong>Batch, events, and file libraries</strong></summary>
 
 | Slash command | Prefix command / alias | Purpose |
 | --- | --- | --- |
@@ -138,7 +158,10 @@ The tables below cover the main request flows as well as the older prefix comman
 | `/battleready list`, `/battleready request` | `battleReadyList`, `battleReadyRequest` | Browse and request battle-ready files. |
 | `/homeready list`, `/homeready request` | `homeReadylist`, `homeReadyRequest` | Browse and request HOME-ready files. |
 
-### Queue, profile, and trade codes
+</details>
+
+<details>
+<summary><strong>Queue, profile, and trade codes</strong></summary>
 
 | Slash command | Prefix command / alias | Purpose |
 | --- | --- | --- |
@@ -149,11 +172,12 @@ The tables below cover the main request flows as well as the older prefix comman
 | `/myinfo` | `profile`, `tp` | View your trainer profile, trade count, and medals. |
 | `/help`, `/info` | `help`, `info` | Show commands or bot information. |
 
-Owners and moderators also have tools for queue control, bot start/stop/restart, user and server restrictions, announcements, logging, and Switch control. Those commands are intentionally omitted from the public quick-reference table because access depends on the server's configuration. The bot's help command is the authoritative list for a running instance.
+</details>
 
-### Owner and moderator prefix commands
+<details>
+<summary><strong>Owner and moderator prefix commands</strong></summary>
 
-These are the established management commands from the prefix-command interface. They are not all slash commands. Availability depends on the bot's owner, sudo list, roles, and channel restrictions.
+These management commands use the configured prefix. Check the owner, sudo, role and channel settings before using them.
 
 | Area | Commands | Purpose |
 | --- | --- | --- |
@@ -170,14 +194,12 @@ These are the established management commands from the prefix-command interface.
 
 For example, `botChange <routine>` changes the bot's routine, `queueClearUser @user` removes a user, and `announce <message>` sends an owner announcement. Use the in-bot help and your configuration to confirm syntax before running a management command.
 
-### Complete prefix-command index
+</details>
 
 <details>
-<summary>Expand the full command and alias reference</summary>
+<summary><strong>All prefix commands, examples and permissions</strong></summary>
 
-This preserves the detailed prefix-command examples from the previous README. The slash-command groups above are the preferred Discord interface; availability and permissions depend on the current bot configuration.
-
-### ⚡ Basic Commands
+### Basic Commands
 
 | Command | Aliases | Summary | Example | Permission |
 |---------|---------|---------|---------|------------|
@@ -199,7 +221,7 @@ This preserves the detailed prefix-command examples from the previous README. Th
 | `deleteTradeCode` | dtc | Deletes the stored Link Trade Code for the user. | `dtc` | Everyone |
 | `changeTradeCode` | ctc | Change your stored Link Trade Code. | `ctc 12345678` | Everyone |
 
-### 🎯 Advanced Trade Features
+### Advanced Trade Features
 
 | Command | Aliases | Summary | Example | Permission |
 |---------|---------|---------|---------|------------|
@@ -220,7 +242,7 @@ This preserves the detailed prefix-command examples from the previous README. Th
 | `specialRequest` | sr, srp | Lists Wondercard events or requests specific ones. | `srp <game> <page2>` | Everyone |
 | `getEvent` | ge, gep | Downloads the requested event as a PKM file. | `getEvent <eventID>` | Everyone |
 
-### 📦 Batch Trading
+### Batch Trading
 
 | Command | Aliases | Summary | Example | Permission |
 |---------|---------|---------|---------|------------|
@@ -232,7 +254,7 @@ This preserves the detailed prefix-command examples from the previous README. Th
 | `batchTradeMysteryEgg` | btme | Trade multiple Mystery eggs. | `btme <number>` | Everyone |
 | `itemBatchTrade` | ibt | Trade a specific item multiple times. | `ibt <item name> <number>` | Everyone |
 
-### 📊 Queue Management
+### Queue Management
 
 | Command | Aliases | Summary | Example | Permission |
 |---------|---------|---------|---------|------------|
@@ -249,7 +271,7 @@ This preserves the detailed prefix-command examples from the previous README. Th
 | `dumplist` | dl, dq | Prints the users in the Dump queue. | `dumplist` | Sudo, Owner |
 | `seedList` | sl, scq, seedCheckQueue, seedQueue, seedList | Show seed check queue users. | `seedList` | Sudo, Owner |
 
-### 🛠 Admin Tools
+### Admin Tools
 
 | Command | Aliases | Summary | Example | Permission |
 |---------|---------|---------|---------|------------|
@@ -269,7 +291,7 @@ This preserves the detailed prefix-command examples from the previous README. Th
 | `bannedIDSummary` | printBannedID, bannedIDPrint | Show list of banned IDs. | `bannedIDSummary` | Sudo, Owner |
 | `blacklistSummary` | printBlacklist, blacklistPrint | Show list of blacklisted users. | `blacklistSummary` | Sudo, Owner |
 
-### 🎮 Switch Control
+### Switch Control
 
 | Command | Aliases | Summary | Example | Permission |
 |---------|---------|---------|---------|------------|
@@ -285,7 +307,7 @@ This preserves the detailed prefix-command examples from the previous README. Th
 | `sysDvr` | — | Show instructions for SysDVR. | `sysDvr` | Owner |
 | `startController` | controllerstart, startcontrol, controlstart, startremote, remotestart, sbr, controller | Start Switch Remote controller. | `startController` | Owner |
 
-### 📡 Bot Management
+### Bot Management
 
 | Command | Aliases | Summary | Example | Permission |
 |---------|---------|---------|---------|------------|
@@ -301,7 +323,7 @@ This preserves the detailed prefix-command examples from the previous README. Th
 | `status` | stats | Get the bot environment status. | `status` | Sudo, Owner |
 | `kill` | shutdown | Shutdown the bot. | `kill` | Owner |
 
-### 📢 Echo & Logging
+### Echo & Logging
 
 | Command | Aliases | Summary | Example | Permission |
 |---------|---------|---------|---------|------------|
@@ -316,7 +338,7 @@ This preserves the detailed prefix-command examples from the previous README. Th
 | `logClear` | — | Clear log settings for current channel. | `logClear` | Sudo, Owner |
 | `logInfo` | — | Dump logging settings. | `logInfo` | Sudo, Owner |
 
-### 🔐 Permissions & Guild
+### Permissions & Guild
 
 | Command | Aliases | Summary | Example | Permission |
 |---------|---------|---------|---------|------------|
@@ -325,7 +347,7 @@ This preserves the detailed prefix-command examples from the previous README. Th
 | `leaveGuild` | lg | Leave a guild by ID. | `leaveGuild <ID>` | Sudo, Owner |
 | `leaveAll` | — | Leave all servers. | `leaveAll` | Sudo, Owner |
 
-### 🎲 Misc & Fun
+### Misc & Fun
 
 | Command | Aliases | Summary | Example | Permission |
 |---------|---------|---------|---------|------------|
@@ -335,12 +357,14 @@ This preserves the detailed prefix-command examples from the previous README. Th
 
 </details>
 
-
 ## How trading works
+
+<details>
+<summary><strong>Trainer details, link codes, medals and file handling</strong></summary>
 
 ### AutoOT and trainer details
 
-When AutoOT is enabled, TradeDex can apply trainer information from the connected save during a trade. Requests can also carry explicit trainer information where the command and legality settings allow it. If you need to preserve the trainer details already inside an uploaded PKM file, use the trade option that disables AutoOT rather than relying on the default behavior. The exact result depends on the Pokémon's legality and game-specific restrictions.
+When AutoOT is enabled, TradeDex can apply trainer information from the connected save during a trade. Requests can also carry explicit trainer information where the command and legality settings allow it. If you need to preserve the trainer details already inside an uploaded PKM file, use the trade option that disables AutoOT. The exact result depends on the Pokémon's legality and game-specific restrictions.
 
 ### Personal Link Trade Codes
 
@@ -354,7 +378,12 @@ Trade requests enter game-appropriate queues. Users can check their position or 
 
 Owners can set `UserDMsToBotForwarder` under Hub → Discord to forward non-command DMs sent to the bot, including attachments, to a chosen channel. Restart the bot after changing that setting, and consider the privacy expectations of your community before enabling it. Event, battle-ready, and HOME-ready file libraries are served from folders configured by the owner. A PKM filename ending in an eight-digit code, such as `Great Tusk-Tera(Steel)-03760382.pk9`, can provide a trade code for that request.
 
+</details>
+
 ## Showdown and batch-command options
+
+<details>
+<summary><strong>Set fields, stat presets and characteristics</strong></summary>
 
 TradeDex accepts Showdown sets and normalizes a number of batch-editor properties into readable set lines. These are useful when a request needs more than species, moves, and held item. Support varies by game and by what PKHeX can generate legally.
 
@@ -375,7 +404,7 @@ TradeDex accepts Showdown sets and normalizes a number of batch-editor propertie
 | `.Nickname=` | `Nickname:` | Custom nickname or a supported suggestion. |
 | `.MoveX_PP=` / `.MoveX_PPUps=` | `PPUps:` | PP-up settings for moves. |
 
-For example, these lines can be included alongside a normal Pokémon set:
+These lines can accompany a normal Pokémon set.
 
 ```text
 Set EVs: Suggest
@@ -392,7 +421,7 @@ The [batch normalizer](SysBot.Pokemon/Helpers/BatchCommandNormalizer.cs) contain
 
 ### Characteristic reference
 
-The characteristic shown by a Pokémon depends on its IVs and other internal values; requesting a characteristic is not the same as setting one arbitrary string. The following names are useful when constructing a set:
+A Pokémon’s characteristic depends on its IVs and other internal values. Use these names when constructing a set.
 
 | Stat | Characteristic names |
 | --- | --- |
@@ -403,25 +432,33 @@ The characteristic shown by a Pokémon depends on its IVs and other internal val
 | Special Defense | Strong willed · Somewhat vain · Strongly defiant · Hates to lose · Somewhat stubborn |
 | Speed | Likes to run · Alert to sounds · Impetuous and silly · Somewhat of a clown · Quick to flee |
 
-## Local control panel and Trade Portal
+</details>
 
-With the web server enabled, open `http://localhost:8080/` for local administration or `http://localhost:8080/trade` for the [six game menus](docs/Trade-Portal-Design.md). The active bot selects the game. [View the desktop previews](previews/all-regions.png) or [phone previews](previews/all-mobile.png).
+## Twitch integration
 
-**Upgrading a Cloudflare Tunnel installation?** Build `feat/trade-portal-regions` and restart TradeDex with the new executable. Include `/TradePortal.Regions.css` and the prefixes `/portal-scenes/` and `/trade-icons/pkhex-25.12.21/` in the public portal’s path exceptions. The [English guide](docs/Cloudflare-Tunnel-Trade-Portal.md) and [Spanish guide](docs/Cloudflare-Tunnel-Portal-de-Intercambios-ES.md) include the full WAF Block rule, cache settings and checks for missing assets. Keep the admin panel private.
+Trainers can request one Pokémon at a time through Twitch chat. They send their eight-digit link code by private whisper. For Let’s Go pictocodes, use Discord or the Trade Portal.
 
-## Build from source
+<details>
+<summary><strong>Twitch setup, chat commands and whisper delivery</strong></summary>
 
-TradeDex targets .NET 10. On Windows, install the .NET 10 SDK, clone this repository, and run:
+Configure **Hub → Twitch** with your bot account's `Username`, the target `Channel`, and a **user** OAuth access token with `user:read:chat`, `user:write:chat` and `user:manage:whispers` scopes. An old IRC-only token will need to be reauthorized. Do not share tokens or commit your configuration. You can leave the client secret blank. When you start TradeDex, check the log for chat and whisper connections. Twitch uses EventSub and the Helix APIs ([Twitch documentation](https://dev.twitch.tv/docs/chat/whispers/)).
 
-```powershell
-dotnet test SysBot.Tests/SysBot.Tests.csproj
-dotnet publish SysBot.Pokemon.WinForms/SysBot.Pokemon.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-```
+- In chat, type `$trade <Showdown set>` (replace `$` if you chose a different prefix). The bot prepares a temporary request.
+- Whisper your eight-digit link code directly to the bot within two minutes, for example `1234 5678`. Only a valid private code advances the request to the queue. Never post your code in public chat.
+- `$queue` (`$ts`, `$cola`) checks status and estimated wait. `$cancel` (`$tc`, `$cancelar`) clears a pending or queued request. Whisper `$code` (`$código`) to retrieve your code. The private code handshake works even if optional whisper commands are disabled.
+- All built-in Twitch chat/whisper responses, queue positions, and trade start/search/cancel/finish notifications use the application's current English or Spanish language. The language can change without reconnecting the bot. Custom tutorial/countdown text is sent as configured. Showdown sets use their standard English syntax.
+- Subscribers, channel broadcasters, and configured sudo users receive favored queue priority without bypassing TradeDex's duplicate and capacity checks. Public requests receive a queue confirmation in chat. Requests started privately receive queue confirmation only by whisper. Later notifications follow the configured destinations, but the bot never posts a private link code in chat.
+- Admin commands `$tca`, `$pr`, `$pc`, `$tt` and `$tcu` follow the upstream SysBot command model and are limited to the channel broadcaster or configured sudo users. An accepted replacement request replaces the user's previous *pending* request, never an already queued trade.
+- Twitch numeric-code trades are not available in Let's Go (which uses pictocodes). Use the existing Discord or Trade Portal workflow for that game. If chat or whisper delivery is restricted by Twitch, check the token scopes, the bot's account verification and whisper settings. TradeDex does not fall back to posting a private message publicly.
 
-The publish target names the output `TradeDex_<version>.exe` using the version in `SysBot.Pokemon/Helpers/TradeBot.cs`. The [release workflow](.github/workflows/release.yml) builds and attaches that EXE to a GitHub release when a new version is pushed to `main`.
+The integration was reviewed against [upstream SysBot.NET](https://github.com/kwsch/SysBot.NET) at commit `0f2a11d`. TradeDex preserves the upstream trade/whisper handshake, command permissions, queue status/ETA, and distribution countdown, but uses the current Twitch APIs and does not automatically broadcast all application echo messages or bypass queue guards.
+
+</details>
 
 ## Project roots and credits
 
 TradeDex builds on the work of the Pokémon bot and legality-tool communities, including [SysBot.NET](https://github.com/kwsch/SysBot.NET), [PokeBot](https://github.com/hexbyt3/PokeBot), [PKHeX](https://github.com/kwsch/PKHeX), and Auto Legality Mod. Thank you to their authors and contributors.
 
 This repository is distributed under the [GNU Affero General Public License v3.0](LICENSE). The Pokémon name and related game assets belong to their respective owners.
+
+TradeDex is an independent fan project. Nintendo and The Pokémon Company have no affiliation with it. [Artwork sources](docs/Trade-Portal-Design.md#references-and-artwork-provenance) · [Release workflow](.github/workflows/release.yml) · [Back to gallery](#game-gallery)

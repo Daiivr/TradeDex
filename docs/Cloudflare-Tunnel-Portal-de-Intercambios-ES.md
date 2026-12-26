@@ -41,7 +41,7 @@ Un sitio público estable requiere un dominio agregado a Cloudflare. Un Quick Tu
 
 ## 1. Activar el Servidor Web de TradeDex
 
-Para usar los [seis menús de juego](Trade-Portal-Design.md), descarga la versión más reciente de la rama `feat/trade-portal-regions`. Instala el SDK de .NET 10 en Windows y ejecuta este comando en PowerShell desde la raíz del repositorio.
+Para usar los [temas de Windows](TradeDex-Desktop.md) y los [seis menús web](Trade-Portal-Design.md), descarga la rama `feat/desktop-game-themes`. Instala el SDK de .NET 10 en Windows y ejecuta este comando en PowerShell desde la raíz del repositorio.
 
 ```powershell
 dotnet publish SysBot.Pokemon.WinForms/SysBot.Pokemon.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish-portal

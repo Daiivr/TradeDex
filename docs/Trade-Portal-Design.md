@@ -2,6 +2,8 @@
 
 The trade portal reads the game from the bot status API. Players choose trade types within that game. Selecting a game in the local gallery changes only the sample data.
 
+[Compare the six web menus with their Windows themes](../README.md#game-gallery) · [Mobile previews](../previews/all-mobile.png)
+
 ## Six ways to start a trade
 
 - **Scarlet and Violet** opens the [Poké Portal](https://twinfinite.net/guides/how-trade-with-friends-pokemon-scarlet-violet/). Pick a command on the left to update the link panel. On phones, swipe the command strip.
@@ -39,7 +41,7 @@ The game templates in `TradePortal.html` move the existing controls into differe
 
 ## Publishing with Cloudflare Tunnel
 
-Build the WinForms project from `feat/trade-portal-regions` and restart TradeDex with the updated executable. Route the public hostname to the local TradeDex service (by default `http://localhost:8080`). Leave the tunnel path empty and keep the gallery on port 4173 private.
+Build the WinForms project from `feat/desktop-game-themes` and restart TradeDex with the updated executable. Route the public hostname to the local TradeDex service (by default `http://localhost:8080`). Leave the tunnel path empty and keep the gallery on port 4173 private.
 
 The portal’s WAF Block rule needs exceptions for `/TradePortal.Regions.css`, `/portal-scenes/` and `/trade-icons/pkhex-25.12.21/`. The latter two are path prefixes. Follow the [English guide](Cloudflare-Tunnel-Trade-Portal.md) or [Spanish guide](Cloudflare-Tunnel-Portal-de-Intercambios-ES.md) to protect admin routes and verify each resource.
 

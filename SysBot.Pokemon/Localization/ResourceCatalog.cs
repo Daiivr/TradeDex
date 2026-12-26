@@ -33,7 +33,7 @@ public static class ResourceCatalog
         if (key.StartsWith("Discord", StringComparison.Ordinal)) return "Discord";
         if (key.StartsWith("Twitch.", StringComparison.Ordinal)) return "Twitch";
         if (key.StartsWith("Log", StringComparison.Ordinal) && !key.StartsWith("Logs", StringComparison.Ordinal)) return "Logs";
-        if (key.StartsWith("Nav", StringComparison.Ordinal) || key.StartsWith("Language", StringComparison.Ordinal) || key.StartsWith("Bots", StringComparison.Ordinal) ||
+        if (key.StartsWith("Desktop", StringComparison.Ordinal) || key.StartsWith("Nav", StringComparison.Ordinal) || key.StartsWith("Language", StringComparison.Ordinal) || key.StartsWith("Bots", StringComparison.Ordinal) ||
             key.StartsWith("Hub", StringComparison.Ordinal) || key.StartsWith("Logs", StringComparison.Ordinal) || key.StartsWith("Context", StringComparison.Ordinal) ||
             key.StartsWith("Menu", StringComparison.Ordinal) || key.StartsWith("Dialog", StringComparison.Ordinal) || key.StartsWith("Hud", StringComparison.Ordinal) ||
             key.StartsWith("Window", StringComparison.Ordinal) || key.StartsWith("Theme", StringComparison.Ordinal) || key.StartsWith("Control", StringComparison.Ordinal) ||

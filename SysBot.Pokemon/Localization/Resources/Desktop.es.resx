@@ -52,31 +52,31 @@
     <value>Crea un nuevo espacio de bot.</value>
   </data>
   <data name="BotsReboot" xml:space="preserve">
-    <value>REINICIAR</value>
+    <value>Reiniciar</value>
   </data>
   <data name="BotsRebootTooltip" xml:space="preserve">
     <value>Reinicia el juego y detiene todos los bots listados.</value>
   </data>
   <data name="BotsReload" xml:space="preserve">
-    <value>RECARGAR</value>
+    <value>Recargar</value>
   </data>
   <data name="BotsReloadTooltip" xml:space="preserve">
     <value>Recarga la aplicacion limpiamente.</value>
   </data>
   <data name="BotsStart" xml:space="preserve">
-    <value>INICIAR</value>
+    <value>Iniciar</value>
   </data>
   <data name="BotsStartTooltip" xml:space="preserve">
     <value>Inicia juntos todos los bots listados.</value>
   </data>
   <data name="BotsStop" xml:space="preserve">
-    <value>DETENER</value>
+    <value>Detener</value>
   </data>
   <data name="BotsStopTooltip" xml:space="preserve">
     <value>Detiene todos los bots en ejecucion listados.</value>
   </data>
   <data name="BotsUpdate" xml:space="preserve">
-    <value>ACTUALIZAR</value>
+    <value>Actualizar</value>
   </data>
   <data name="BotsUpdateAvailableTooltip" xml:space="preserve">
     <value>Haz clic para ver detalles de la actualizacion y descargar la ultima version.</value>
@@ -158,5 +158,65 @@
   </data>
   <data name="NavLogs" xml:space="preserve">
     <value>Registros</value>
+  </data>
+  <data name="HubCategories" xml:space="preserve">
+    <value>Categorías</value>
+  </data>
+  <data name="HubCollapse" xml:space="preserve">
+    <value>Contraer todo</value>
+  </data>
+  <data name="HubFind" xml:space="preserve">
+    <value>Buscar un ajuste</value>
+  </data>
+  <data name="DesktopTheme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="DesktopTitleBots" xml:space="preserve">
+    <value>Gestor de bots</value>
+  </data>
+  <data name="DesktopTitleHub" xml:space="preserve">
+    <value>Ajustes del hub</value>
+  </data>
+  <data name="DesktopTitleLogs" xml:space="preserve">
+    <value>Registro de actividad</value>
+  </data>
+  <data name="DesktopBotList" xml:space="preserve">
+    <value>Mis consolas</value>
+  </data>
+  <data name="DesktopAddBot" xml:space="preserve">
+    <value>Añadir bot</value>
+  </data>
+  <data name="DesktopAddress" xml:space="preserve">
+    <value>Dirección IP</value>
+  </data>
+  <data name="DesktopPort" xml:space="preserve">
+    <value>Puerto</value>
+  </data>
+  <data name="DesktopProtocol" xml:space="preserve">
+    <value>Conexión</value>
+  </data>
+  <data name="DesktopRoutine" xml:space="preserve">
+    <value>Rutina</value>
+  </data>
+  <data name="DesktopGame" xml:space="preserve">
+    <value>Juego</value>
+  </data>
+  <data name="DesktopEmptyTitle" xml:space="preserve">
+    <value>Aún no hay bots</value>
+  </data>
+  <data name="DesktopEmptyHelp" xml:space="preserve">
+    <value>Introduce los datos de tu consola para añadir tu primer bot.</value>
+  </data>
+  <data name="DesktopModePrompt" xml:space="preserve">
+    <value>Cambiar de juego detendrá los bots en ejecución ({0}). ¿Continuar?</value>
+  </data>
+  <data name="DesktopMinimize" xml:space="preserve">
+    <value>Minimizar</value>
+  </data>
+  <data name="DesktopMaximize" xml:space="preserve">
+    <value>Maximizar o restaurar</value>
+  </data>
+  <data name="DesktopClose" xml:space="preserve">
+    <value>Cerrar</value>
   </data>
 </root>

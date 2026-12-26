@@ -5,14 +5,15 @@ using System.Drawing;
 using System.IO;
 using System.Net;
 using System.Net.Http;
-using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using FontAwesome.Sharp;
 using SysBot.Pokemon.Localization;
+using SysBot.Pokemon.WinForms.Controls;
 using SysBot.Pokemon.WinForms.Helpers;
+using static DesktopPaint;
 
 namespace SysBot.Pokemon.WinForms
 {
@@ -34,7 +35,7 @@ namespace SysBot.Pokemon.WinForms
 
             InitializeComponent();
             ConfigureDynamicUpdateInfo();
-            labelChangelogTitle.Text = $"{SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Changelog_ED652AD207)} ({newVersion}):";
+            labelChangelogTitle.Text = $"{SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Changelog_ED652AD207)} ({newVersion})";
             DarkScrollHelper.Apply(changelogBrowser);
             DarkScrollHelper.ApplyNativeTree(changelogBrowser);
             Load += async (sender, e) => await FetchAndDisplayChangelog();
@@ -70,199 +71,82 @@ namespace SysBot.Pokemon.WinForms
         private void InitializeComponent()
         {
             var theme = ThemeManager.CurrentColors;
-
-            labelUpdateInfo = new Label();
-            buttonDownload = new Button();
-            changelogBrowser = new WebBrowser();
-            labelChangelogTitle = new Label();
             SuspendLayout();
-
-            // ── Form chrome ───────────────────────────────────────────────
-            // FormBorderStyle.None drops the Windows native title bar. The neon outline is
-            // drawn in OnPaint (below). Padding(1) reserves a 1px ring around the form
-            // that docked children (titleBar Top, buttonDownload Bottom) DON'T cover — so
-            // the Paint stroke stays visible on all four sides. BackColor stays PanelBase
-            // (dark) so any gap between absolute-positioned controls shows as dark rather
-            // than accent blue.
+            AutoScaleMode = AutoScaleMode.None;
             FormBorderStyle = FormBorderStyle.None;
-            BackColor = theme.PanelBase;
+            BackColor = theme.Background;
             Padding = new Padding(1);
-            ClientSize = new Size(708, 321 + 41);
+            ClientSize = new Size(Px(708), Px(420));
             ForeColor = theme.ForeColor;
-            Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            Font = new Font("Segoe UI", 9.75F);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "UpdateForm";
             StartPosition = FormStartPosition.CenterScreen;
             KeyPreview = true;
             KeyDown += (_, ke) => { if (ke.KeyCode == Keys.Escape) Close(); };
-            Paint += (_, e) =>
-            {
-                using var pen = new Pen(theme.Accent, 1);
-                e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
-            };
 
-            // ── Title bar (docked Top) ───────────────────────────────────
-            var titleBar = new Panel
+            var titleBar = DialogChrome.Header(this);
+            labelUpdateInfo = new Label
             {
-                Dock = DockStyle.Top,
-                Height = 40,
-                BackColor = theme.PanelBase,
-            };
-            var titleIcon = new IconPictureBox
-            {
-                BackColor = Color.Transparent,
-                IconChar = IconChar.Download,
-                IconColor = theme.Accent,
-                IconFont = IconFont.Auto,
-                IconSize = 17,
-                Location = new Point(18, 12),
-                Size = new Size(18, 18),
-                TabStop = false,
-            };
-            var titleLabel = new Label
-            {
-                AutoSize = false,
-                TextAlign = ContentAlignment.MiddleLeft,
-                Font = new Font("Segoe UI", 10F, FontStyle.Regular),
+                Name = "labelUpdateInfo",
                 ForeColor = theme.ForeColor,
-                Location = new Point(46, 0),
-                Size = new Size(532, 40),
-                Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Update_7953D5BF33),
+                Location = new Point(Px(20), Px(58)),
+                Size = new Size(Px(668), Px(42)),
+                TextAlign = ContentAlignment.MiddleLeft,
+                TabIndex = 0,
+                Text = AppLocalization.Get(UserMessageKeys.CheckingForUpdates_E512407E02),
             };
-            TextChanged += (_, _) => titleLabel.Text = Text;
-            titleBar.Controls.Add(titleIcon);
-            titleBar.Controls.Add(titleLabel);
-
-            var btnClose = new IconButton
+            labelChangelogTitle = new Label
             {
-                Anchor = AnchorStyles.Top | AnchorStyles.Right,
-                BackColor = Color.Transparent,
-                FlatStyle = FlatStyle.Flat,
-                IconChar = IconChar.Times,
-                IconColor = Color.FromArgb(180, 184, 192),
-                IconSize = 14,
-                Size = new Size(40, 40),
-                Cursor = Cursors.Hand,
-                DialogResult = DialogResult.Cancel,
+                Name = "labelChangelogTitle",
+                ForeColor = theme.Accent,
+                Font = new Font("Segoe UI Semibold", 10F),
+                Location = new Point(Px(20), Px(106)),
+                Size = new Size(Px(668), Px(23)),
+                TabIndex = 3,
             };
-            btnClose.FlatAppearance.BorderSize = 0;
-            btnClose.FlatAppearance.MouseOverBackColor = Color.Transparent;
-            btnClose.MouseEnter += (_, _) => btnClose.IconColor = Color.FromArgb(232, 70, 80);
-            btnClose.MouseLeave += (_, _) => btnClose.IconColor = Color.FromArgb(180, 184, 192);
-            btnClose.Click += (_, _) => Close();
-            titleBar.Controls.Add(btnClose);
-            titleBar.Resize += (_, _) => btnClose.Location = new Point(titleBar.Width - 40, 0);
-            btnClose.Location = new Point(titleBar.Width - 40, 0);
 
-            var titleHair = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = theme.Shadow };
-
-            // Form background behind the docked content (visible only as the 1px neon ring,
-            // because all the docked children fully cover the interior).
-            // Note: the body region is the form itself — Padding(1) keeps the 1px neon ring
-            // visible, and the original control positions below now live directly on the form,
-            // shifted to sit under the title bar.
-
-            //
-            // labelUpdateInfo — same coordinates as the original layout, kept absolute.
-            //
-            labelUpdateInfo.AutoSize = true;
-            labelUpdateInfo.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
-            labelUpdateInfo.ForeColor = theme.ForeColor;
-            labelUpdateInfo.Location = new Point(20, 41 + 18);
-            labelUpdateInfo.Name = "labelUpdateInfo";
-            labelUpdateInfo.Size = new Size(158, 20);
-            labelUpdateInfo.TabIndex = 0;
-            labelUpdateInfo.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.CheckingForUpdates_E512407E02);
-            //
-            // labelChangelogTitle
-            //
-            labelChangelogTitle.AutoSize = true;
-            labelChangelogTitle.ForeColor = theme.Muted;
-            labelChangelogTitle.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point);
-            labelChangelogTitle.Location = new Point(20, 41 + 52);
-            labelChangelogTitle.Name = "labelChangelogTitle";
-            labelChangelogTitle.Size = new Size(85, 18);
-            labelChangelogTitle.TabIndex = 3;
-            labelChangelogTitle.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.Changelog_A656F17510).ToUpperInvariant();
-            //
-            // changelogBrowser — GitHub-style rendered markdown, anchored to all four sides.
-            //
-            changelogBrowser.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            changelogBrowser.AllowWebBrowserDrop = false;
-            changelogBrowser.BackColor = theme.Hover;
-            changelogBrowser.IsWebBrowserContextMenuEnabled = false;
-            changelogBrowser.Location = new Point(20, 41 + 78);
-            changelogBrowser.MinimumSize = new Size(20, 20);
-            changelogBrowser.Name = "changelogBrowser";
-            changelogBrowser.ScriptErrorsSuppressed = true;
-            changelogBrowser.ScrollBarsEnabled = true;
-            changelogBrowser.Size = new Size(666, 180);
-            changelogBrowser.TabIndex = 2;
-            changelogBrowser.WebBrowserShortcutsEnabled = true;
-            changelogBrowser.DocumentText = BuildChangelogHtml(SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.LoadingChangelog_8C58BF3435));
+            changelogBrowser = new WebBrowser
+            {
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
+                AllowWebBrowserDrop = false,
+                BackColor = theme.PanelBase,
+                IsWebBrowserContextMenuEnabled = false,
+                Location = new Point(Px(30), Px(145)),
+                MinimumSize = new Size(Px(20), Px(20)),
+                Name = "changelogBrowser",
+                ScriptErrorsSuppressed = true,
+                ScrollBarsEnabled = true,
+                Size = new Size(Px(648), Px(188)),
+                TabIndex = 2,
+                WebBrowserShortcutsEnabled = true,
+            };
+            changelogBrowser.DocumentText = BuildChangelogHtml(AppLocalization.Get(UserMessageKeys.LoadingChangelog_8C58BF3435));
             changelogBrowser.DocumentCompleted += (_, _) => DarkScrollHelper.ApplyNativeTree(changelogBrowser);
             changelogBrowser.Navigating += ChangelogBrowser_Navigating;
-            //
-            // buttonDownload — same Dock=Bottom as the original layout.
-            //
-            buttonDownload.BackColor = theme.Hover;
-            buttonDownload.Dock = DockStyle.Bottom;
-            buttonDownload.FlatStyle = FlatStyle.Flat;
-            buttonDownload.FlatAppearance.BorderSize = 0;
-            buttonDownload.FlatAppearance.MouseOverBackColor = theme.Shadow;
-            buttonDownload.FlatAppearance.MouseDownBackColor = theme.Shadow;
-            buttonDownload.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
-            buttonDownload.ForeColor = theme.ForeColor;
-            buttonDownload.Cursor = Cursors.Hand;
-            buttonDownload.Name = "buttonDownload";
-            buttonDownload.Size = new Size(706, 46);
-            buttonDownload.TabIndex = 1;
-            buttonDownload.Text = SysBot.Pokemon.Localization.AppLocalization.Get(SysBot.Pokemon.Localization.UserMessageKeys.DownloadUpdate_18AF6E5923);
-            buttonDownload.UseVisualStyleBackColor = false;
-            buttonDownload.Click += ButtonDownload_Click;
-
-            // Order matters: docked-Bottom button is added BEFORE the anchored controls so
-            // WinForms reserves its space first. The two title-bar children are added LAST
-            // so they dock above everything else.
-            Controls.Add(buttonDownload);
-            Controls.Add(labelUpdateInfo);
-            Controls.Add(labelChangelogTitle);
-            Controls.Add(changelogBrowser);
-            Controls.Add(titleHair);
-            Controls.Add(titleBar);
-
-            DragHelper.Attach(this, titleBar);
-            DragHelper.Attach(this, titleIcon);
-            DragHelper.Attach(this, titleLabel);
-
-            // Form background fills any uncovered area — match the body color so the only
-            // accent that shows is the 1px Padding ring around the edge.
-            // (Form.BackColor stays = theme.Accent for the neon border; the area underneath
-            // every control is the controls' own BackColor = theme.PanelBase / theme.Hover.)
-
-            ResumeLayout(false);
-            PerformLayout();
-        }
-
-        // Small helper that lets a borderless Form be dragged by clicking on a child control.
-        private static class DragHelper
-        {
-            [DllImport("user32.dll")]
-            private static extern bool ReleaseCapture();
-
-            [DllImport("user32.dll")]
-            private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, int lParam);
-
-            public static void Attach(Form form, Control handle)
+            Paint += (_, e) =>
             {
-                handle.MouseDown += (_, e) =>
-                {
-                    if (e.Button != MouseButtons.Left) return;
-                    ReleaseCapture();
-                    SendMessage(form.Handle, 0xA1, 0x2, 0);
-                };
-            }
+                using var pen = new Pen(theme.Shadow);
+                e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
+                var frame = Rectangle.Inflate(changelogBrowser.Bounds, Px(10), Px(10));
+                DesktopPaint.PanelSurface(e.Graphics, frame, theme.PanelBase, theme.Shadow);
+            };
+
+            buttonDownload = new FancyButton
+            {
+                Name = "buttonDownload",
+                Glyph = IconChar.CloudArrowDown,
+                Primary = true,
+                Anchor = AnchorStyles.Bottom | AnchorStyles.Right,
+                Location = new Point(Px(348), Px(359)),
+                Size = new Size(Px(340), Px(42)),
+                TabIndex = 1,
+                Text = AppLocalization.Get(UserMessageKeys.DownloadUpdate_18AF6E5923),
+            };
+            buttonDownload.Click += ButtonDownload_Click;
+            Controls.AddRange(new Control[] { buttonDownload, labelUpdateInfo, labelChangelogTitle, changelogBrowser, titleBar });
+            ResumeLayout(true);
         }
 
         private void UpdateFormText()
@@ -302,8 +186,8 @@ namespace SysBot.Pokemon.WinForms
         {
             var theme = ThemeManager.CurrentColors;
             string body = MarkdownToHtml(markdown);
-            string background = ToHex(theme.Hover);
-            string surface = ToHex(theme.PanelBase);
+            string background = ToHex(theme.PanelBase);
+            string surface = ToHex(theme.Hover);
             string border = ToHex(theme.Shadow);
             string text = ToHex(theme.ForeColor);
             string muted = ToHex(theme.Muted);

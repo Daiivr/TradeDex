@@ -15,7 +15,7 @@ namespace SysBot.Pokemon.WinForms.Controls;
 // public surface that callers expect (Value as decimal, clamped to Min/Max) is preserved.
 public sealed class FlatNumericUpDown : Panel
 {
-    private const int ArrowZoneWidth = 18;
+    private static int ArrowZoneWidth => DesktopPaint.Px(23);
 
     private readonly TextBox _editor;
     private decimal _value;
@@ -152,8 +152,8 @@ public sealed class FlatNumericUpDown : Panel
         if (_editor == null) return;
         int textHeight = TextRenderer.MeasureText("0", _editor.Font).Height;
         int y = Math.Max(0, (Height - textHeight) / 2);
-        _editor.Location = new Point(8, y);
-        _editor.Size = new Size(Math.Max(0, Width - ArrowZoneWidth - 12), textHeight);
+        _editor.Location = new Point(DesktopPaint.Px(12), y);
+        _editor.Size = new Size(Math.Max(0, Width - ArrowZoneWidth - DesktopPaint.Px(15)), textHeight);
     }
 
     protected override void OnPaint(PaintEventArgs e)
@@ -163,35 +163,21 @@ public sealed class FlatNumericUpDown : Panel
         g.SmoothingMode = SmoothingMode.AntiAlias;
 
         var colors = ThemeManager.CurrentColors;
-        Color border = _editor.Focused ? colors.Accent : (_hover ? ThemeManager.Shade(colors.Shadow, 0.24f) : colors.Shadow);
-        using (var pen = new Pen(border, 1))
-            g.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
-
         var arrowZone = new Rectangle(Width - ArrowZoneWidth - 1, 1, ArrowZoneWidth, Height - 2);
-        using (var bg = new SolidBrush(BackColor))
-            g.FillRectangle(bg, arrowZone);
-
-        int cx = arrowZone.X + arrowZone.Width / 2;
-        int upCy = arrowZone.Y + arrowZone.Height / 4;
-        int dnCy = arrowZone.Y + arrowZone.Height * 3 / 4;
-
-        DrawChevron(g, cx, upCy, isUp: true, _hoverUp ? colors.ForeColor : colors.Muted);
-        DrawChevron(g, cx, dnCy, isUp: false, _hoverDown ? colors.ForeColor : colors.Muted);
-    }
-
-    private static void DrawChevron(Graphics g, int cx, int cy, bool isUp, Color color)
-    {
-        using var pen = new Pen(color, 1.4f) { StartCap = LineCap.Round, EndCap = LineCap.Round };
-        if (isUp)
+        DesktopPaint.Field(g, this, _editor.Focused, _hover);
+        var up = new Rectangle(arrowZone.X - DesktopPaint.Px(2), arrowZone.Y + DesktopPaint.Px(3),
+            arrowZone.Width - DesktopPaint.Px(3), arrowZone.Height / 2 - DesktopPaint.Px(4));
+        var down = up;
+        down.Y += arrowZone.Height / 2 - DesktopPaint.Px(1);
+        void Arrow(Rectangle zone, bool isUp, bool hot)
         {
-            g.DrawLine(pen, cx - 3, cy + 1, cx, cy - 2);
-            g.DrawLine(pen, cx, cy - 2, cx + 3, cy + 1);
+            var tint = ThemeManager.Blend(colors.Background, colors.Accent, hot ? .36f : .15f);
+            DesktopPaint.Chip(g, zone, tint);
+            DesktopPaint.Caret(g, zone.Left + zone.Width/2, zone.Top + zone.Height/2,
+                hot ? colors.ForeColor : colors.Accent, isUp, 3);
         }
-        else
-        {
-            g.DrawLine(pen, cx - 3, cy - 1, cx, cy + 2);
-            g.DrawLine(pen, cx, cy + 2, cx + 3, cy - 1);
-        }
+        Arrow(up, true, _hoverUp);
+        Arrow(down, false, _hoverDown);
     }
 
     protected override void OnMouseMove(MouseEventArgs e)

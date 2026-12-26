@@ -1,180 +1,154 @@
+using FontAwesome.Sharp;
+using SysBot.Pokemon.WinForms.Helpers;
 using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-// Minimalist flat button. Replaces the original animated "FancyButton".
-// Behavior:
-//  - Flat fill, 1px hairline border (theme Shadow), 4px corner radius.
-//  - Hover: subtle bg shift to theme Hover color (80ms fade).
-//  - Pressed: a touch darker.
-//  - GlowColor is repurposed as a thin accent strip on the left edge, so callers
-//    that distinguish buttons by GlowColor (Start=green, Stop=red, Reboot=magenta, etc.)
-//    still get a visible cue — without the old pulsing/shake/glow effects.
-//
-// Public properties (StartColor/EndColor/HoverColor/HoverStartColor/HoverEndColor/ClickColor/
-// GlowOpacity) are kept for source compatibility but no longer drive painting.
+internal static partial class DesktopPaint
+{
+    internal static int Px(int value) => DpiHelper.Scale(value);
+
+    internal static GraphicsPath Round(Rectangle rect, int radius)
+    {
+        var path = new GraphicsPath();
+        int d = Math.Min(Math.Min(rect.Width, rect.Height), radius * 2);
+        if (d <= 1) path.AddRectangle(rect);
+        else
+        {
+            path.AddArc(rect.X, rect.Y, d, d, 180, 90);
+            path.AddArc(rect.Right - d, rect.Y, d, d, 270, 90);
+            path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0, 90);
+            path.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+        }
+        return path;
+    }
+
+    internal static void Surface(Graphics g, Rectangle rect, int radius, Color fill, Color edge, int weight = 1)
+    {
+        if (rect.Width <= 1 || rect.Height <= 1) return;
+        using var shape = Round(rect, Px(radius));
+        using var bg = new SolidBrush(fill);
+        using var stroke = new Pen(edge, weight);
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.FillPath(bg, shape);
+        g.DrawPath(stroke, shape);
+    }
+
+    internal static void Icon(Graphics g, IconChar glyph, int size, Color color, int x, int y)
+    {
+        using var icon = FormsIconHelper.ToBitmap(glyph, IconFont.Solid, size, color, 0, FlipOrientation.Normal);
+        g.DrawImageUnscaled(icon, x, y);
+    }
+}
+
 public class FancyButton : Button
 {
-    [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public Color StartColor { get; set; } = Color.Empty;
-
-    [Browsable(false)]
+    internal IconChar Glyph { get; set; } = IconChar.None;
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public Color EndColor { get; set; } = Color.Empty;
-
-    [Browsable(false)]
+    internal bool Primary { get; set; }
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public Color HoverColor { get; set; } = Color.Empty;
+    internal bool Quiet { get; set; }
 
-    [Browsable(false)]
-    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public Color HoverStartColor { get; set; } = Color.Empty;
-
-    [Browsable(false)]
-    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public Color HoverEndColor { get; set; } = Color.Empty;
-
-    [Browsable(false)]
-    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public Color ClickColor { get; set; } = Color.Empty;
-
-    [Browsable(false)]
-    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public int GlowOpacity { get; set; } = 0;
-
-    // The accent stripe color (e.g. Start = LimeGreen, Stop = Red). Set Color.Empty to hide.
-    [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public Color GlowColor { get; set; } = Color.Empty;
-
-    [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public int CornerRadius { get; set; } = 4;
-
-    [Browsable(false)]
+    public int CornerRadius { get; set; } = 8;
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public Point TextOffset { get; set; } = Point.Empty;
+    public Point TextOffset { get; set; }
 
-    private bool _hover;
     private bool _pressed;
+    private bool _hover;
+    private float _highlight;
+    private readonly Timer _fade = new() { Interval = 16 };
 
     public FancyButton()
     {
         FlatStyle = FlatStyle.Flat;
         FlatAppearance.BorderSize = 0;
-        BackColor = Color.Transparent;
-        ForeColor = Color.FromArgb(232, 234, 238);
+        UseVisualStyleBackColor = false;
+        Font = new Font("Segoe UI Semibold", 10);
         Cursor = Cursors.Hand;
-
-        try
-        {
-            Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Regular);
-        }
-        catch
-        {
-            Font = new Font(FontFamily.GenericSansSerif, 9.5F, FontStyle.Bold);
-        }
-
         DoubleBuffered = true;
-        SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.ResizeRedraw, true);
-
-        MouseEnter += (_, _) => { _hover = true; Invalidate(); };
-        MouseLeave += (_, _) => { _hover = false; _pressed = false; Invalidate(); };
-        MouseDown += (_, e) => { if (e.Button == MouseButtons.Left) { _pressed = true; Invalidate(); } };
-        MouseUp += (_, e) => { if (e.Button == MouseButtons.Left) { _pressed = false; Invalidate(); } };
+        SetStyle(ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+        _fade.Tick += (_, _) =>
+        {
+            _highlight = Math.Clamp(_highlight + (_hover ? .18f : -.14f), 0, 1);
+            if (_highlight is 0 or 1) _fade.Stop();
+            Invalidate();
+        };
+        MouseEnter += (_, _) => { _hover = true; _fade.Start(); };
+        MouseLeave += (_, _) => { _hover = _pressed = false; _fade.Start(); };
+        MouseDown += (_, e) => { _pressed = e.Button == MouseButtons.Left; Invalidate(); };
+        MouseUp += (_, _) => { _pressed = false; Invalidate(); };
+        KeyDown += (_, e) => { if (e.KeyCode == Keys.Space) { _pressed = true; Invalidate(); } };
+        KeyUp += (_, _) => { _pressed = false; Invalidate(); };
+        LostFocus += (_, _) => { _pressed = false; Invalidate(); };
     }
 
-    private static Color GetSurface() => ThemeManager.GetCurrentColors()?.PanelBase ?? Color.FromArgb(22, 23, 26);
-    private static Color GetHover() => ThemeManager.GetCurrentColors()?.Hover ?? Color.FromArgb(30, 32, 36);
-    private static Color GetBorder() => ThemeManager.GetCurrentColors()?.Shadow ?? Color.FromArgb(36, 38, 42);
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) _fade.Dispose();
+        base.Dispose(disposing);
+    }
 
     protected override void OnPaint(PaintEventArgs e)
     {
+        var p = ThemeManager.CurrentColors;
         var g = e.Graphics;
-        g.SmoothingMode = SmoothingMode.AntiAlias;
+        var canvas = Parent?.BackColor ?? p.Background;
+        var normal = Primary && Enabled ? p.Accent : Quiet ? canvas : p.PanelBase;
+        var fill = ThemeManager.Blend(normal, Primary ? Color.White : p.Hover, Enabled ? _highlight * (Primary ? .2f : 1) : 0);
+        if (_pressed && Enabled) fill = ThemeManager.Shade(fill, -.12f);
+        var fg = !Enabled ? p.Muted : Primary ? Color.FromArgb(12, 27, 35) : Quiet && !_hover ? p.Muted : p.ForeColor;
+        var edge = Focused && ShowFocusCues ? (Primary ? Color.White : p.Accent) :
+            Primary || Quiet ? fill : ThemeManager.Blend(p.Shadow, p.Muted, _highlight * .52f);
+        if (canvas.A == 255) g.Clear(canvas);
+        var rect = new Rectangle(1, 1, Width - 3, Height - 3);
+        DesktopPaint.ButtonSurface(g, rect, fill, edge, Primary, Quiet, Focused && ShowFocusCues, Enabled);
 
-        // Clear with the parent color so rounded corners look clean.
-        g.Clear(Parent?.BackColor ?? GetSurface());
-
-        var rect = new Rectangle(0, 0, Width - 1, Height - 1);
-        Color fill;
-        if (!Enabled) fill = GetSurface();
-        else if (_pressed) fill = Darken(GetHover(), 0.06f);
-        else if (_hover) fill = GetHover();
-        else fill = GetSurface();
-
-        int r = Math.Max(0, CornerRadius);
-        using (var path = RoundedRect(rect, r))
+        bool compact = Width < DesktopPaint.Px(70);
+        var mode = SysBot.Pokemon.WinForms.Main.Config.Mode;
+        bool stadium = mode == SysBot.Pokemon.ProgramMode.SWSH && !compact;
+        var label = stadium ? Text.ToUpperInvariant() : Text;
+        using var themedFont = compact ? null : mode switch
         {
-            using (var b = new SolidBrush(fill)) g.FillPath(b, path);
-            using (var pen = new Pen(GetBorder(), 1)) g.DrawPath(pen, path);
-        }
-
-        // Top accent strip — horizontal band that brightens slightly on hover.
-        if (GlowColor != Color.Empty && GlowColor.A > 0)
+            SysBot.Pokemon.ProgramMode.SWSH => new Font("Segoe UI", Math.Min(Font.Size, 9.75f), FontStyle.Bold | FontStyle.Italic),
+            SysBot.Pokemon.ProgramMode.LA => new Font("Georgia", Math.Min(Font.Size, 9.5f), FontStyle.Bold),
+            SysBot.Pokemon.ProgramMode.LGPE => new Font("Segoe UI", Font.Size, FontStyle.Bold),
+            _ => null
+        };
+        var font = themedFont ?? Font;
+        int size = DesktopPaint.Px(Width < DesktopPaint.Px(128) ? 16 : 18);
+        int leading = Glyph != IconChar.None || Image != null ? size + (Text.Length == 0 ? 0 : DesktopPaint.Px(6)) : 0;
+        const TextFormatFlags flags = TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine;
+        int inset = DesktopPaint.Px(compact ? 6 : stadium ? 28 : 20);
+        int available = Math.Max(0, Width - leading - inset);
+        int measured = TextRenderer.MeasureText(g, label, font, Size.Empty, flags).Width;
+        using var smallFont = measured > available && themedFont != null
+            ? new Font(font.FontFamily, Math.Max(8.5f, font.Size * available / measured), font.Style) : null;
+        if (smallFont != null)
         {
-            Color stripeColor = _hover ? Lighten(GlowColor, 0.15f) : GlowColor;
-            int stripeHeight = 3;
-            var stripe = new Rectangle(2, 2, Width - 4, stripeHeight);
-            using var sb = new SolidBrush(stripeColor);
-            g.FillRectangle(sb, stripe);
+            font = smallFont;
+            measured = TextRenderer.MeasureText(g, label, font, Size.Empty, flags).Width;
+            if (measured > available && stadium)
+            {
+                label = Text;
+                measured = TextRenderer.MeasureText(g, label, font, Size.Empty, flags).Width;
+            }
         }
-
-        // Image (used by icon-style buttons in BotsForm).
-        Image? imageToRender = Image ?? BackgroundImage;
-        if (imageToRender != null)
-        {
-            const int padding = 6;
-            var imageRect = new Rectangle(padding + 4, padding, Width - (2 * padding) - 4, Height - (2 * padding));
-            try { g.DrawImage(imageToRender, imageRect); }
-            catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"FancyButton image draw failed: {ex.Message}"); }
-        }
-
-        if (!string.IsNullOrEmpty(Text))
-        {
-            var textColor = Enabled ? ForeColor : Color.FromArgb(120, ForeColor);
-            var textRect = ClientRectangle;
-            textRect.Offset(TextOffset);
-            TextRenderer.DrawText(g, Text, Font, textRect, textColor,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
-        }
-    }
-
-    private static GraphicsPath RoundedRect(Rectangle bounds, int radius)
-    {
-        var path = new GraphicsPath();
-        if (radius <= 0)
-        {
-            path.AddRectangle(bounds);
-            return path;
-        }
-        int d = radius * 2;
-        path.AddArc(bounds.X, bounds.Y, d, d, 180, 90);
-        path.AddArc(bounds.Right - d, bounds.Y, d, d, 270, 90);
-        path.AddArc(bounds.Right - d, bounds.Bottom - d, d, d, 0, 90);
-        path.AddArc(bounds.X, bounds.Bottom - d, d, d, 90, 90);
-        path.CloseFigure();
-        return path;
-    }
-
-    private static Color Darken(Color c, float amount)
-    {
-        amount = Math.Clamp(amount, 0f, 1f);
-        return Color.FromArgb(c.A,
-            (int)(c.R * (1f - amount)),
-            (int)(c.G * (1f - amount)),
-            (int)(c.B * (1f - amount)));
-    }
-
-    private static Color Lighten(Color c, float amount)
-    {
-        amount = Math.Clamp(amount, 0f, 1f);
-        return Color.FromArgb(c.A,
-            (int)(c.R + (255 - c.R) * amount),
-            (int)(c.G + (255 - c.G) * amount),
-            (int)(c.B + (255 - c.B) * amount));
+        int textWidth = Math.Min(measured, available);
+        int x = (Width - leading - textWidth) / 2 - (stadium ? DesktopPaint.Px(1) : 0);
+        int y = _pressed ? 1 : 0;
+        if (Glyph != IconChar.None)
+            DesktopPaint.Icon(g, Glyph, size, GlowColor.IsEmpty || !Enabled ? fg : GlowColor, x, (Height - size) / 2 + y);
+        else if (Image != null)
+            g.DrawImage(Image, x, (Height - size) / 2 + y, size, size);
+        if (Text.Length > 0)
+            TextRenderer.DrawText(g, label, font, new Rectangle(x + leading + TextOffset.X, y + TextOffset.Y, textWidth + 2, Height),
+                fg, flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
     }
 }

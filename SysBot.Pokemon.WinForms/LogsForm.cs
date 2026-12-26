@@ -1,485 +1,278 @@
-using System;
-using System.ComponentModel;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Windows.Forms;
-using System.Collections.Generic;
+using FontAwesome.Sharp;
 using SysBot.Pokemon.Localization;
 using SysBot.Pokemon.WinForms.Helpers;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
 
-namespace SysBot.Pokemon.WinForms
+namespace SysBot.Pokemon.WinForms;
+
+public partial class LogsForm : Form
 {
-    public partial class LogsForm : Form
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public RichTextBox LogsBox { get; } = new()
     {
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public RichTextBox LogsBox { get; private set; }
+        Dock = DockStyle.Fill,
+        ReadOnly = true,
+        HideSelection = false,
+        BorderStyle = BorderStyle.None,
+        WordWrap = true,
+        ScrollBars = RichTextBoxScrollBars.Vertical,
+    };
 
-        private Panel searchBoxShell = null!;
-        private TextBox searchBox = null!;
-        private Button nextButton = null!;
-        private Button prevButton = null!;
-        private Button clearButton = null!;
-        private Label resultLabel = null!;
-        private Label placeholderLabel = null!;
-        private Panel _logsPanel = null!;
-        private Panel _topPanel = null!;
+    private readonly FancyButton _previous = new() { Glyph = IconChar.ArrowUp };
+    private readonly FancyButton _next = new() { Glyph = IconChar.ArrowDown };
+    private readonly FancyButton _clear = new() { Glyph = IconChar.Xmark };
+    private readonly WorkspaceToolbar _toolbar;
+    private readonly WorkspaceSurface _surface = new();
+    private readonly Label _empty = new() { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter };
+    private readonly ContextMenuStrip _menu = new() { ShowImageMargin = false, Renderer = new LogMenuRenderer() };
+    private readonly Font _logFont = new("Consolas", 10.5F);
+    private readonly Font _emptyFont = new("Segoe UI Semibold", 11F);
+    private readonly List<int> _matches = [];
+    private int _current = -1;
+    private int _styledLength;
+    private bool _formatting;
+    private AppLanguage? _language;
 
-        private List<int> matchIndices = new();
-        private int currentMatchIndex = -1;
-        private bool searchPlaceholderActive;
-        private bool suppressSearchTextChanged;
-        private string? resultLocalizationKey;
-        private object[] resultLocalizationArgs = Array.Empty<object>();
-
-        public LogsForm()
+    public LogsForm()
+    {
+        InitializeComponent();
+        Padding = WorkspaceToolbar.Insets;
+        _toolbar = new WorkspaceToolbar(_previous, _next, _clear);
+        _toolbar.Search.TextChanged += (_, _) =>
         {
-            InitializeComponent();
+            // Native RichEdit reports background-color changes as TextChanged.
+            // Keep highlighting from recursively styling the whole log per hit.
+            _formatting = true;
+            try { FindMatches(); }
+            finally { _formatting = false; }
+        };
+        _previous.Click += (_, _) => MoveToMatch(-1);
+        _next.Click += (_, _) => MoveToMatch(1);
+        _clear.Click += (_, _) =>
+        {
+            _toolbar.Search.Clear();
+            _toolbar.Search.Focus();
+        };
+        _menu.Items.Add(string.Empty, null, (_, _) => LogsBox.Copy());
+        _menu.Items.Add(string.Empty, null, (_, _) => LogsBox.Clear());
+        _menu.Items.Add(string.Empty, null, (_, _) => LogsBox.SelectAll());
+        foreach (ToolStripItem item in _menu.Items)
+            item.Padding = new Padding(DpiHelper.Scale(12), DpiHelper.Scale(6), DpiHelper.Scale(12), DpiHelper.Scale(6));
+        LogsBox.ContextMenuStrip = _menu;
+        LogsBox.Font = _logFont;
+        LogsBox.TextChanged += (_, _) => RefreshLog();
+        _empty.Font = _emptyFont;
+        _empty.Paint += (_, e) =>
+        {
+            int icon = DpiHelper.Scale(32);
+            DesktopPaint.Icon(e.Graphics, IconChar.Terminal, icon, ThemeManager.GameAccent,
+                (_empty.Width - icon) / 2, _empty.Height / 2 - DpiHelper.Scale(55));
+        };
+        _surface.Controls.Add(_empty);
+        _surface.Controls.Add(LogsBox);
+        Controls.Add(_surface);
+        Controls.Add(_toolbar);
+        DarkScrollHelper.Apply(LogsBox);
+        ApplyLocalization();
+        ApplyTheme();
+    }
 
-            // Use FontManager for custom fonts with fallback
-            Font logsFont;
-            try
-            {
-                logsFont = FontManager.Get("Ubuntu Mono", 8);
-            }
-            catch
-            {
-                logsFont = new Font("Ubuntu Mono", 8);
-            }
+    public void ApplyTheme()
+    {
+        var colors = ThemeManager.CurrentColors;
+        BackColor = colors.Background;
+        _toolbar.ApplyTheme();
+        _surface.ApplyTheme();
+        _empty.ForeColor = colors.Muted;
+        _menu.BackColor = _empty.BackColor = LogsBox.BackColor = colors.PanelBase;
+        _menu.ForeColor = LogsBox.ForeColor = colors.ForeColor;
+        int selected = _current;
+        _styledLength = 0;
+        RefreshLog();
+        if (selected >= 0 && selected < _matches.Count)
+        {
+            _current = selected;
+            UpdateResult();
+        }
+    }
 
-            var theme = ThemeManager.CurrentColors;
-            LogsBox = new RichTextBox
-            {
-                Dock = DockStyle.Fill,
-                ReadOnly = true,
-                Font = new Font("Consolas", 9F, FontStyle.Regular),
-                BackColor = theme.Background,
-                ForeColor = Color.FromArgb(200, 204, 210),
-                BorderStyle = BorderStyle.None,
-                WordWrap = true,
-                ScrollBars = RichTextBoxScrollBars.Both,
-                ContextMenuStrip = CreateContextMenu()
-            };
+    public void ApplyLocalization()
+    {
+        if (_language == AppLocalization.Language)
+            return;
+        _language = AppLocalization.Language;
+        Text = AppLocalization.Get(LocalizationKeys.NavLogs);
+        _empty.Text = AppLocalization.Get(LocalizationKeys.LogsNothingLogged);
+        _toolbar.Localize(LocalizationKeys.LogsSearchPlaceholder);
+        _previous.Text = ButtonText(LocalizationKeys.LogsPrevious);
+        _next.Text = ButtonText(LocalizationKeys.LogsNext);
+        _clear.Text = ButtonText(LocalizationKeys.LogsClear);
+        _menu.Items[0].Text = AppLocalization.Get(LocalizationKeys.ContextCopy);
+        _menu.Items[1].Text = AppLocalization.Get(LocalizationKeys.ContextClear);
+        _menu.Items[2].Text = AppLocalization.Get(LocalizationKeys.ContextSelectAll);
+        UpdateResult();
+    }
 
-            // Use the same font for placeholder with fallback
-            Font placeholderFont;
-            try
-            {
-                placeholderFont = FontManager.Get("Ubuntu Mono", 10, FontStyle.Italic);
-            }
-            catch
-            {
-                placeholderFont = new Font("Ubuntu Mono", 10, FontStyle.Italic);
-            }
+    private static string ButtonText(string key)
+    {
+        var text = AppLocalization.Get(key);
+        return AppLocalization.Culture.TextInfo.ToTitleCase(text.ToLower(AppLocalization.Culture));
+    }
 
-            placeholderLabel = new Label
-            {
-                Text = AppLocalization.Get(LocalizationKeys.LogsNothingLogged),
-                ForeColor = theme.Muted,
-                BackColor = Color.Transparent,
-                AutoSize = false,
-                TextAlign = ContentAlignment.MiddleCenter,
-                Dock = DockStyle.Fill,
-                Font = new Font("Segoe UI", 10F, FontStyle.Regular)
-            };
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        => _toolbar.HandleShortcut(keyData, MoveToMatch) || base.ProcessCmdKey(ref msg, keyData);
 
-            _logsPanel = new Panel { Dock = DockStyle.Fill };
-            _logsPanel.Controls.Add(placeholderLabel);
-            _logsPanel.Controls.Add(LogsBox);
-
-            _topPanel = CreateSearchPanel();
-
-            // Add the panels in correct order
-            Controls.Add(_logsPanel);   // ✅ instead of LogsBox directly
-            Controls.Add(_topPanel);
-
-            LogsBox.TextChanged += LogsBox_TextChanged;
-            DarkScrollHelper.Apply(LogsBox);
-            ApplyLocalization();
-            ApplyTheme();
+    private void RefreshLog()
+    {
+        if (_formatting)
+            return;
+        _empty.Visible = LogsBox.TextLength == 0;
+        if (LogsBox.TextLength == 0)
+        {
+            _styledLength = 0;
+            _matches.Clear();
+            _current = -1;
+            UpdateResult();
+            return;
         }
 
-        public void ApplyTheme()
+        // LogTextBoxForwarder appends "[timestamp] [source] message" lines.
+        // Tint only the newly appended prefixes. Keep the text and clipboard intact.
+        _formatting = true;
+        int start = LogsBox.SelectionStart;
+        int length = LogsBox.SelectionLength;
+        try
         {
-            var colors = ThemeManager.CurrentColors;
-            BackColor = colors.Background;
-
-            if (_topPanel != null)
-                _topPanel.BackColor = colors.PanelBase;
-            if (_logsPanel != null)
-                _logsPanel.BackColor = colors.Background;
-            if (LogsBox != null)
-            {
-                LogsBox.BackColor = colors.Background;
-                LogsBox.ForeColor = colors.ForeColor;
-            }
-            if (placeholderLabel != null)
-                placeholderLabel.ForeColor = colors.Muted;
-            if (searchBoxShell != null)
-            {
-                searchBoxShell.BackColor = colors.ControlBackground;
-                searchBoxShell.Invalidate();
-            }
-            if (searchBox != null)
-            {
-                searchBox.BackColor = colors.ControlBackground;
-                searchBox.ForeColor = colors.ForeColor;
-            }
-            if (resultLabel != null)
-                resultLabel.ForeColor = colors.Muted;
-            foreach (var button in new[] { nextButton, prevButton, clearButton })
-            {
-                if (button == null)
-                    continue;
-                button.BackColor = colors.PanelBase;
-                button.ForeColor = colors.CommandButtonForeColor;
-                button.FlatAppearance.BorderColor = colors.Border;
-                button.FlatAppearance.MouseOverBackColor = colors.Highlight;
-            }
-        }
-
-        public void ApplyLocalization()
-        {
-            Text = AppLocalization.Get(LocalizationKeys.NavLogs);
-            placeholderLabel.Text = AppLocalization.Get(LocalizationKeys.LogsNothingLogged);
-            if (nextButton != null)
-                nextButton.Text = AppLocalization.Get(LocalizationKeys.LogsNext);
-            if (prevButton != null)
-                prevButton.Text = AppLocalization.Get(LocalizationKeys.LogsPrevious);
-            if (clearButton != null)
-                clearButton.Text = AppLocalization.Get(LocalizationKeys.LogsClear);
-            if (searchBox != null && searchPlaceholderActive)
-                ShowSearchPlaceholder();
-            RefreshResultLabel();
-            if (LogsBox != null)
-                LogsBox.ContextMenuStrip = CreateContextMenu();
-        }
-
-        private void LogsBox_TextChanged(object? sender, EventArgs e)
-        {
-            placeholderLabel.Visible = string.IsNullOrEmpty(LogsBox.Text);
-        }
-
-        private Panel CreateSearchPanel()
-        {
-            var theme = ThemeManager.CurrentColors;
-            var panel = new Panel
-            {
-                Dock = DockStyle.Top,
-                Height = 36,
-                BackColor = theme.PanelBase
-            };
-
-            searchBoxShell = new Panel
-            {
-                Location = new Point(6, 5),
-                Size = new Size(204, 26),
-                BackColor = Color.FromArgb(34, 36, 41)
-            };
-            searchBoxShell.Paint += SearchBoxShell_Paint;
-
-            searchBox = new TextBox
-            {
-                BorderStyle = BorderStyle.None,
-                BackColor = searchBoxShell.BackColor,
-                ForeColor = theme.Muted,
-                Font = new Font("Segoe UI", 9F, FontStyle.Italic),
-                Location = new Point(10, 5),
-                Size = new Size(184, 18),
-            };
-            ShowSearchPlaceholder();
-
-            searchBox.Enter += (s, e) =>
-            {
-                if (searchPlaceholderActive)
-                    HideSearchPlaceholder();
-
-                searchBoxShell.Invalidate();
-            };
-
-            searchBox.Leave += (s, e) =>
-            {
-                if (string.IsNullOrWhiteSpace(searchBox.Text))
-                {
-                    ShowSearchPlaceholder();
-                }
-
-                searchBoxShell.Invalidate();
-            };
-
-            searchBox.TextChanged += SearchBox_TextChanged;
-
-            // Button font with fallback
-            Font buttonFont;
-            try
-            {
-                buttonFont = FontManager.Get("Montserrat", 8);
-            }
-            catch
-            {
-                buttonFont = new Font("Montserrat", 8);
-            }
-
-            nextButton = new FancyButton
-            {
-                Text = AppLocalization.Get(LocalizationKeys.LogsNext),
-                Location = new Point(216, 5),
-                Size = new Size(76, 26),
-                Font = buttonFont
-            };
-            nextButton.Click += (s, e) => PerformSearch(SearchDirection.Forward);
-
-            prevButton = new FancyButton
-            {
-                Text = AppLocalization.Get(LocalizationKeys.LogsPrevious),
-                Location = new Point(298, 5),
-                Size = new Size(76, 26),
-                Font = buttonFont
-            };
-            prevButton.Click += (s, e) => PerformSearch(SearchDirection.Backward);
-
-            clearButton = new FancyButton
-            {
-                Text = AppLocalization.Get(LocalizationKeys.LogsClear),
-                Location = new Point(380, 5),
-                Size = new Size(84, 26),
-                Font = buttonFont
-            };
-            clearButton.Click += (s, e) =>
-            {
-                ClearHighlights();
-                matchIndices.Clear();
-                currentMatchIndex = -1;
-                SetResultLabel(null);
-                ShowSearchPlaceholder();
-            };
-
-            resultLabel = new Label
-            {
-                AutoSize = true,
-                Location = new Point(474, 10),
-                ForeColor = theme.ForeColor,
-                Font = buttonFont
-            };
-
-            searchBoxShell.Controls.Add(searchBox);
-            panel.Controls.Add(searchBoxShell);
-            panel.Controls.Add(nextButton);
-            panel.Controls.Add(prevButton);
-            panel.Controls.Add(resultLabel);
-            panel.Controls.Add(clearButton);
-
-            return panel;
-        }
-
-        private void SearchBox_TextChanged(object? sender, EventArgs e)
-        {
-            if (suppressSearchTextChanged || searchPlaceholderActive)
-                return;
-
-            DoSearch(searchBox.Text);
-        }
-
-        private void DoSearch(string term)
-        {
-            ClearHighlights();
-            matchIndices.Clear();
-            currentMatchIndex = -1;
-
-            if (string.IsNullOrWhiteSpace(term))
-            {
-                SetResultLabel(LocalizationKeys.LogsNoSearchTerm);
-                return;
-            }
-
             var text = LogsBox.Text;
-            int start = 0;
-            while ((start = text.IndexOf(term, start, StringComparison.OrdinalIgnoreCase)) >= 0)
+            var colors = ThemeManager.CurrentColors;
+            int first = text.Length > _styledLength ? _styledLength : 0;
+            LogsBox.Select(first, text.Length - first);
+            LogsBox.SelectionColor = colors.ForeColor;
+            LogsBox.SelectionBackColor = colors.PanelBase;
+            for (int offset = first; offset < text.Length;)
             {
-                matchIndices.Add(start);
-                start += term.Length;
+                int end = text.IndexOf('\n', offset);
+                if (end < 0)
+                    end = text.Length;
+                var line = text.AsSpan(offset, end - offset);
+                int source = line.IndexOf("] [", StringComparison.Ordinal);
+                if (line.StartsWith("[", StringComparison.Ordinal) && source > 0)
+                {
+                    LogsBox.Select(offset, source + 1);
+                    LogsBox.SelectionColor = colors.Muted;
+                    source += 2;
+                    int close = line[source..].IndexOf(']');
+                    if (close > 0)
+                    {
+                        LogsBox.Select(offset + source, close + 1);
+                        LogsBox.SelectionColor = ThemeManager.GameAccent;
+                    }
+                }
+                offset = end + 1;
             }
-
-            if (matchIndices.Count == 0)
-            {
-                SetResultLabel(LocalizationKeys.LogsNoMatches);
-                return;
-            }
-
-            foreach (int index in matchIndices)
-            {
-                LogsBox.Select(index, term.Length);
-                LogsBox.SelectionBackColor = Color.DarkOrange;
-            }
-
-            MoveToMatch(0);
+            _styledLength = text.Length;
+            if (_toolbar.Search.TextLength > 0)
+                FindMatches(appendFrom: first);
         }
-
-        private void MoveToMatch(int direction)
+        finally
         {
-            if (matchIndices.Count == 0)
-                return;
-
-            if (direction == 0)
-                currentMatchIndex = 0;
-            else
-                currentMatchIndex = (currentMatchIndex + direction + matchIndices.Count) % matchIndices.Count;
-
-            int matchPos = matchIndices[currentMatchIndex];
-            LogsBox.Select(matchPos, searchBox.Text.Length);
-            LogsBox.ScrollToCaret();
-
-            if (!searchBox.Focused)
-                LogsBox.Focus();
-
-
-            SetResultLabel(LocalizationKeys.LogsMatchCount, currentMatchIndex + 1, matchIndices.Count);
+            LogsBox.Select(start, length);
+            _formatting = false;
         }
+    }
 
-        private void ClearHighlights()
+    private void FindMatches(int appendFrom = -1)
+    {
+        string term = _toolbar.Search.Text;
+        if (appendFrom <= 0)
         {
-            var originalColor = ThemeManager.CurrentColors.Background;
-
-            LogsBox.SelectAll();
-            LogsBox.SelectionBackColor = originalColor;
-            LogsBox.DeselectAll();
-        }
-
-        private void SearchBox_Enter(object sender, EventArgs e)
-        {
-            if (searchPlaceholderActive)
-                HideSearchPlaceholder();
-        }
-
-        private void SearchBox_Leave(object sender, EventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(searchBox.Text))
-                ShowSearchPlaceholder();
-        }
-        private enum SearchDirection
-        {
-            Current = 0,
-            Forward = 1,
-            Backward = -1
-        }
-        private void PerformSearch(SearchDirection direction)
-        {
-            string term = searchBox.Text;
-
-            if (string.IsNullOrWhiteSpace(term) || term == AppLocalization.Get(LocalizationKeys.LogsSearchPlaceholder))
-            {
-                SetResultLabel(LocalizationKeys.LogsEnterSearchTerm);
-                return;
-            }
-
-            // If it's the initial "Current" search, perform the scan
-            if (direction == SearchDirection.Current)
-            {
-                DoSearch(term);
-                return;
-            }
-
-            if (matchIndices.Count == 0)
-            {
-                SetResultLabel(LocalizationKeys.LogsNoMatches);
-                return;
-            }
-
-            // Forward or Backward movement
-            int move = (int)direction;
-            MoveToMatch(move);
-        }
-
-        private ContextMenuStrip CreateContextMenu()
-        {
-            var contextMenu = new ContextMenuStrip();
-            contextMenu.Items.Add(new ToolStripMenuItem(AppLocalization.Get(LocalizationKeys.ContextCopy), null, (sender, e) => LogsBox.Copy()));
-            contextMenu.Items.Add(new ToolStripMenuItem(AppLocalization.Get(LocalizationKeys.ContextClear), null, (sender, e) => LogsBox.Clear()));
-            contextMenu.Items.Add(new ToolStripMenuItem(AppLocalization.Get(LocalizationKeys.ContextSelectAll), null, (sender, e) =>
+            if (_matches.Count > 0 && LogsBox.TextLength > 0)
             {
                 LogsBox.SelectAll();
-            }));
-
-            return contextMenu;
+                LogsBox.SelectionBackColor = LogsBox.BackColor;
+                LogsBox.DeselectAll();
+            }
+            _matches.Clear();
+            _current = -1;
         }
 
-        private void SearchBoxShell_Paint(object? sender, PaintEventArgs e)
+        if (!string.IsNullOrWhiteSpace(term))
         {
-            var theme = ThemeManager.CurrentColors;
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-
-            var rect = new Rectangle(0, 0, searchBoxShell.Width - 1, searchBoxShell.Height - 1);
-            using var path = RoundedRect(rect, 4);
-            using var fill = new SolidBrush(searchBoxShell.BackColor);
-            using var border = new Pen(searchBox.Focused ? theme.Accent : Color.FromArgb(58, 62, 70), searchBox.Focused ? 1.5f : 1f);
-
-            e.Graphics.FillPath(fill, path);
-            e.Graphics.DrawPath(border, path);
-
-            if (searchBox.Focused)
+            var colors = ThemeManager.CurrentColors;
+            var highlight = ThemeManager.Blend(colors.PanelBase, ThemeManager.GameAccent, .22f);
+            var text = LogsBox.Text;
+            int start = Math.Max(0, appendFrom);
+            while ((start = text.IndexOf(term, start, StringComparison.OrdinalIgnoreCase)) >= 0)
             {
-                using var accent = new SolidBrush(theme.Accent);
-                e.Graphics.FillRectangle(accent, 1, 1, 3, searchBoxShell.Height - 2);
+                _matches.Add(start);
+                LogsBox.Select(start, term.Length);
+                LogsBox.SelectionBackColor = highlight;
+                start += term.Length;
             }
         }
 
-        private static GraphicsPath RoundedRect(Rectangle bounds, int radius)
+        if (_matches.Count > 0 && _current < 0)
         {
-            var path = new GraphicsPath();
-            int diameter = radius * 2;
-
-            path.AddArc(bounds.X, bounds.Y, diameter, diameter, 180, 90);
-            path.AddArc(bounds.Right - diameter, bounds.Y, diameter, diameter, 270, 90);
-            path.AddArc(bounds.Right - diameter, bounds.Bottom - diameter, diameter, diameter, 0, 90);
-            path.AddArc(bounds.X, bounds.Bottom - diameter, diameter, diameter, 90, 90);
-            path.CloseFigure();
-
-            return path;
-        }
-
-        private void ShowSearchPlaceholder()
-        {
-            if (searchBox == null)
-                return;
-
-            suppressSearchTextChanged = true;
-            searchPlaceholderActive = true;
-            searchBox.Text = AppLocalization.Get(LocalizationKeys.LogsSearchPlaceholder);
-            searchBox.ForeColor = Color.FromArgb(172, 178, 188);
-            searchBox.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
-            suppressSearchTextChanged = false;
-        }
-
-        private void HideSearchPlaceholder()
-        {
-            suppressSearchTextChanged = true;
-            searchPlaceholderActive = false;
-            searchBox.Text = string.Empty;
-            searchBox.ForeColor = ThemeManager.CurrentColors.ForeColor;
-            searchBox.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
-            suppressSearchTextChanged = false;
-        }
-
-        private void SetResultLabel(string? localizationKey, params object[] args)
-        {
-            resultLocalizationKey = localizationKey;
-            resultLocalizationArgs = args;
-            RefreshResultLabel();
-        }
-
-        private void RefreshResultLabel()
-        {
-            if (resultLabel == null)
-                return;
-
-            if (string.IsNullOrEmpty(resultLocalizationKey))
+            _current = 0;
+            if (appendFrom < 0)
             {
-                resultLabel.Text = string.Empty;
+                MoveToMatch(0);
                 return;
             }
-
-            resultLabel.Text = resultLocalizationArgs.Length == 0
-                ? AppLocalization.Get(resultLocalizationKey)
-                : AppLocalization.Format(resultLocalizationKey, resultLocalizationArgs);
         }
+        UpdateResult();
+    }
+
+    private void MoveToMatch(int step)
+    {
+        if (_matches.Count == 0)
+        {
+            _toolbar.Search.Focus();
+            return;
+        }
+        _current = (_current + step + _matches.Count) % _matches.Count;
+        LogsBox.Select(_matches[_current], _toolbar.Search.TextLength);
+        LogsBox.ScrollToCaret();
+        UpdateResult();
+    }
+
+    private sealed class LogMenuRenderer : ToolStripProfessionalRenderer
+    {
+        protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
+            => e.Graphics.Clear(ThemeManager.CurrentColors.PanelBase);
+
+        protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
+        {
+            using var border = new Pen(ThemeManager.CurrentColors.Shadow);
+            e.Graphics.DrawRectangle(border, 0, 0, e.ToolStrip.Width - 1, e.ToolStrip.Height - 1);
+        }
+
+        protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
+        {
+            if (!e.Item.Selected)
+                return;
+            DesktopPaint.MenuSelection(e.Graphics, new Rectangle(1, 1, e.Item.Width - 2, e.Item.Height - 2));
+        }
+
+        protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+        {
+            var colors = ThemeManager.CurrentColors;
+            e.TextColor = e.Item.Enabled ? colors.ForeColor : colors.Muted;
+            base.OnRenderItemText(e);
+        }
+    }
+
+    private void UpdateResult()
+    {
+        _previous.Enabled = _next.Enabled = _matches.Count > 0;
+        _clear.Enabled = _toolbar.Search.TextLength > 0;
+        string result = string.IsNullOrWhiteSpace(_toolbar.Search.Text) ? string.Empty :
+            _matches.Count == 0 ? AppLocalization.Get(LocalizationKeys.LogsNoMatches) :
+            AppLocalization.Format(LocalizationKeys.LogsMatchCount, _current + 1, _matches.Count);
+        _toolbar.SetResult(result);
     }
 }

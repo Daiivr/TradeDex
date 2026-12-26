@@ -1,87 +1,68 @@
+using SysBot.Pokemon;
 using SysBot.Pokemon.WinForms;
 using System.Collections.Generic;
 using System.Drawing;
 
 public static class ThemeManager
 {
-    // Modern minimalist palette. Four restrained dark presets — single accent, near-black surfaces,
-    // hairline borders. PanelBase = sidebar/title bar. Shadow = hairline / divider. Hover = subtle lift.
+    // All controls share the same roles, including the native property grid and pop-up lists.
     public static Dictionary<string, ThemeColors> ThemePresets { get; } = new()
     {
-        ["Graphite"] = new ThemeColors
-        {
-            PanelBase = Color.FromArgb(22, 23, 26),
-            Shadow    = Color.FromArgb(36, 38, 42),
-            Hover     = Color.FromArgb(30, 32, 36),
-            Accent    = Color.FromArgb(96, 165, 250),
-            ForeColor = Color.FromArgb(232, 234, 238),
-            Muted     = Color.FromArgb(140, 144, 152),
-            Background = Color.FromArgb(15, 16, 19),
-        },
-
-        ["Onyx"] = new ThemeColors
-        {
-            PanelBase = Color.FromArgb(14, 15, 18),
-            Shadow    = Color.FromArgb(30, 32, 36),
-            Hover     = Color.FromArgb(22, 23, 26),
-            Accent    = Color.FromArgb(120, 180, 255),
-            ForeColor = Color.FromArgb(232, 234, 238),
-            Muted     = Color.FromArgb(128, 132, 140),
-            Background = Color.FromArgb(8, 9, 11),
-        },
-
-        ["Slate"] = new ThemeColors
-        {
-            PanelBase = Color.FromArgb(26, 29, 35),
-            Shadow    = Color.FromArgb(42, 46, 54),
-            Hover     = Color.FromArgb(34, 38, 46),
-            Accent    = Color.FromArgb(125, 211, 252),
-            ForeColor = Color.FromArgb(230, 234, 241),
-            Muted     = Color.FromArgb(148, 156, 170),
-            Background = Color.FromArgb(18, 20, 25),
-        },
-
-        ["Mono"] = new ThemeColors
-        {
-            PanelBase = Color.FromArgb(18, 18, 18),
-            Shadow    = Color.FromArgb(44, 44, 44),
-            Hover     = Color.FromArgb(28, 28, 28),
-            Accent    = Color.FromArgb(245, 245, 245),
-            ForeColor = Color.FromArgb(245, 245, 245),
-            Muted     = Color.FromArgb(140, 140, 140),
-            Background = Color.FromArgb(10, 10, 10),
-        },
-
-        ["Cute"] = new ThemeColors
-        {
-            PanelBase = Color.FromArgb(24, 24, 24),
-            Shadow    = Color.FromArgb(84, 48, 60),
-            Hover     = Color.FromArgb(48, 36, 48),
-            Accent    = Color.FromArgb(228, 84, 132),
-            ForeColor = Color.FromArgb(252, 252, 252),
-            Muted     = Color.FromArgb(240, 120, 156),
-            Background = Color.FromArgb(12, 12, 12),
-        },
+        ["Game"]     = Palette(0x0C1630, 0x15264A, 0x233964, 0x324B78, 0x52E6DE, 0xACBFDB),
+        ["Graphite"] = Palette(0x0E1421, 0x182132, 0x232F45, 0x303F57, 0x55E5C9, 0xA9B9CF),
+        ["Onyx"]     = Palette(0x090D13, 0x111822, 0x1C2633, 0x2C3947, 0x77B9FF, 0xA3B1C4),
+        ["Slate"]    = Palette(0x171E2E, 0x212D41, 0x2C3B54, 0x405471, 0x8ADFFD, 0xB7C8DE),
+        ["Mono"]     = Palette(0x101114, 0x1A1C21, 0x26292F, 0x393C43, 0xEDF1F6, 0xAFB5C0),
+        ["Cute"]     = Palette(0x1D1423, 0x291E32, 0x3B2940, 0x553953, 0xFF95BA, 0xD7B2CC)
     };
 
-    public static string CurrentThemeName { get; private set; } = "Graphite";
+    private static ThemeColors Palette(int background, int surface, int hover, int border, int accent, int muted)
+    {
+        static Color Rgb(int value) => Color.FromArgb(255, Color.FromArgb(value));
+        return new ThemeColors
+        {
+            Background = Rgb(background), PanelBase = Rgb(surface), Hover = Rgb(hover),
+            Shadow = Rgb(border), Accent = Rgb(accent), Muted = Rgb(muted), ForeColor = Rgb(0xF2F6FC)
+        };
+    }
 
-    public static ThemeColors CurrentColors => ThemePresets[CurrentThemeName];
+    private static readonly Dictionary<ProgramMode, ThemeColors> Games = new()
+    {
+        [ProgramMode.SV] = Palette(0x0C1630, 0x15264A, 0x233964, 0x324B78, 0x52E6DE, 0xACBFDB),
+        [ProgramMode.SWSH] = Palette(0x10121B, 0x1D202D, 0x282D40, 0x394157, 0xFFDA42, 0xB6BDD6),
+        [ProgramMode.BDSP] = Palette(0x111D32, 0x1D3050, 0x294369, 0x425E83, 0x88D5FF, 0xBAD0EF),
+        [ProgramMode.LA] = Palette(0x191D1B, 0x262D2A, 0x343D37, 0x4A554C, 0xEFCA87, 0xC8C3AF),
+        [ProgramMode.LGPE] = Palette(0x0A1C20, 0x123036, 0x1D4348, 0x32595F, 0x83F1B2, 0xB0D2CC),
+        [ProgramMode.PLZA] = Palette(0x121127, 0x201E3F, 0x302D54, 0x4A4570, 0x92F9C7, 0xC1BCDF)
+    };
+
+    public static string CurrentThemeName { get; private set; } = "Game";
+    public static ThemeColors CurrentColors { get; private set; } = Games[ProgramMode.SV];
+
+    // A saved surface preference survives a game change. Art and the two
+    // identifying colors always follow the running game.
+    internal static Color GameAccent => Games.TryGetValue(Main.Config.Mode, out var style)
+        ? style.Accent : Games[ProgramMode.SV].Accent;
+    internal static Color GameDetail => Main.Config.Mode switch
+    {
+        ProgramMode.SWSH => Color.FromArgb(255, 48, 94),
+        ProgramMode.BDSP => Color.FromArgb(255, 139, 170),
+        ProgramMode.LA => Color.FromArgb(210, 94, 66),
+        ProgramMode.LGPE => Color.FromArgb(255, 215, 82),
+        ProgramMode.PLZA => Color.FromArgb(199, 255, 47),
+        _ => Color.FromArgb(255, 213, 60)
+    };
 
     public static void ApplyTheme(Main form, string themeName)
     {
-        if (!ThemePresets.TryGetValue(themeName, out var colors))
-        {
-            // Fall back to the default if a legacy theme name is still saved in config.
-            themeName = "Graphite";
-            colors = ThemePresets[themeName];
-        }
-
+        if (!ThemePresets.ContainsKey(themeName)) themeName = "Game";
+        var colors = ThemePresets[themeName];
+        if (themeName == "Game")
+            colors = Games.TryGetValue(Main.Config.Mode, out var game) ? game : Games[ProgramMode.SV];
         CurrentThemeName = themeName;
+        CurrentColors = colors;
 
-        // Neon outline — the form's BackColor shows through the 1px Padding ring as a
-        // glowing border so the window stays distinct on dark desktops.
-        form.BackColor = colors.Accent;
+        form.BackColor = colors.Shadow;
 
         // Workspace background — slightly deeper than the chrome for subtle depth.
         form.panelMain.BackColor = colors.Background;
@@ -110,8 +91,6 @@ public static class ThemeManager
         form.btnLogs.ForeColor = colors.ForeColor;
         form.lblTitle.ForeColor = colors.Muted;
 
-        // Reapply hover handlers so they pick up the new palette.
-        form.SetupThemeAwareButtons();
         form.ApplyThemeArtwork();
 
         // Cascade the theme into the child forms (Bots/Hub/Logs) and their controls
@@ -119,7 +98,7 @@ public static class ThemeManager
     }
 
     public static ThemeColors? GetCurrentColors()
-        => ThemePresets.TryGetValue(CurrentThemeName, out var colors) ? colors : null;
+        => CurrentColors;
 
     // ──────────────────────────────────────────────────────────────────────
     //  Color helpers — used to derive the secondary surface colors so every

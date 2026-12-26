@@ -108,7 +108,7 @@ Recuperandose: {4}
     <value>No</value>
   </data>
   <data name="CommonYes" xml:space="preserve">
-    <value>Si</value>
+    <value>Sí</value>
   </data>
   <data name="DownloadFonts" xml:space="preserve">
     <value>Descargar fuentes</value>

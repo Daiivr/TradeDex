@@ -84,7 +84,6 @@ internal sealed class ThemedGameVersionPriorityCollectionEditor : ThemedCollecti
 
 internal abstract class ThemedCollectionEditor : CollectionEditor
 {
-    private const int TitleBarHeight = 40;
     private static readonly ConditionalWeakTable<Form, object?> BorderlessForms = new();
     private static readonly ConditionalWeakTable<ListBox, FlatHorizontalScrollBar> ListScrollBars = new();
     private readonly string title;
@@ -131,6 +130,9 @@ internal abstract class ThemedCollectionEditor : CollectionEditor
         {
             case PropertyGrid grid:
                 ApplyPropertyGridTheme(grid, colors, surface, field, border);
+                break;
+            case FancyButton:
+                // The shared title bar paints its own close control.
                 break;
             case Button button:
                 ApplyButtonTheme(button, colors, field, border);
@@ -191,80 +193,25 @@ internal abstract class ThemedCollectionEditor : CollectionEditor
         form.SuspendLayout();
         form.FormBorderStyle = FormBorderStyle.None;
         form.Padding = new Padding(1);
-        form.ClientSize = new Size(form.ClientSize.Width, form.ClientSize.Height + TitleBarHeight + 1);
+        // Keep the framework's Cancel button, including its validation and editor callbacks.
+        var cancel = form.CancelButton;
+        var titleBar = Controls.DialogChrome.Header(form);
+        if (cancel != null) form.CancelButton = cancel;
+        titleBar.Name = "TradeDexCollectionEditorTitleBar";
+        form.ClientSize = new Size(form.ClientSize.Width, form.ClientSize.Height + titleBar.Height);
         form.Paint += (_, e) =>
         {
-            using var pen = new Pen(colors.Accent, 1);
+            using var pen = new Pen(colors.Shadow, 1);
             e.Graphics.DrawRectangle(pen, 0, 0, form.Width - 1, form.Height - 1);
         };
 
         foreach (var control in existingControls)
-            control.Top += TitleBarHeight + 1;
+            if (control.Dock == DockStyle.None)
+                control.Top += titleBar.Height;
 
-        var titleBar = new Panel
-        {
-            Name = "TradeDexCollectionEditorTitleBar",
-            Dock = DockStyle.Top,
-            Height = TitleBarHeight,
-            BackColor = colors.PanelBase,
-        };
-
-        var titleLabel = new Label
-        {
-            AutoSize = false,
-            Text = form.Text,
-            TextAlign = ContentAlignment.MiddleLeft,
-            Font = new Font("Segoe UI", 9.5F, FontStyle.Regular),
-            ForeColor = colors.ForeColor,
-            Location = new Point(18, 0),
-            Size = new Size(Math.Max(120, form.ClientSize.Width - 72), TitleBarHeight),
-        };
-        titleBar.Controls.Add(titleLabel);
-
-        var closeButton = new Button
-        {
-            Anchor = AnchorStyles.Top | AnchorStyles.Right,
-            Text = "x",
-            FlatStyle = FlatStyle.Flat,
-            BackColor = Color.Transparent,
-            ForeColor = colors.ForeColor,
-            Size = new Size(40, TitleBarHeight),
-            Cursor = Cursors.Hand,
-            TabStop = false,
-        };
-        closeButton.FlatAppearance.BorderSize = 0;
-        closeButton.FlatAppearance.MouseOverBackColor = colors.Hover;
-        closeButton.FlatAppearance.MouseDownBackColor = colors.Shadow;
-        closeButton.Click += (_, _) =>
-        {
-            form.DialogResult = DialogResult.Cancel;
-            form.Close();
-        };
-        titleBar.Controls.Add(closeButton);
-
-        var titleHairline = new Panel
-        {
-            Dock = DockStyle.Top,
-            Height = 1,
-            BackColor = colors.Border,
-        };
-
-        void ResizeTitleControls()
-        {
-            closeButton.Location = new Point(titleBar.Width - closeButton.Width, 0);
-            titleLabel.Size = new Size(Math.Max(120, closeButton.Left - 18), TitleBarHeight);
-        }
-
-        titleBar.Resize += (_, _) => ResizeTitleControls();
-        ResizeTitleControls();
-
-        DragHelper.Attach(form, titleBar);
-        DragHelper.Attach(form, titleLabel);
-        form.Controls.Add(titleHairline);
         form.Controls.Add(titleBar);
-        titleBar.BringToFront();
-        titleHairline.BringToFront();
-        form.ResumeLayout(false);
+        titleBar.SendToBack(); // Reserve the header before the framework docks its fill panel.
+        form.ResumeLayout(true);
     }
 
     private static void ApplyListBoxTheme(ListBox list, ThemeColors colors)
@@ -324,8 +271,8 @@ internal abstract class ThemedCollectionEditor : CollectionEditor
         scrollBar.Bounds = new Rectangle(listBottomLeft.X, listBottomLeft.Y, list.Width, height);
         scrollBar.Configure(
             ThemeManager.Shade(colors.ControlBackground, 0.03f),
-            ThemeManager.Shade(colors.ControlBackground, 0.22f),
-            ThemeManager.Shade(colors.ControlBackground, 0.34f));
+            ThemeManager.Blend(colors.ControlBackground, colors.Accent, .47f),
+            colors.Accent);
 
         var visibleWidth = Math.Max(1, list.ClientSize.Width);
         var maximum = Math.Max(0, list.HorizontalExtent - visibleWidth);
@@ -399,7 +346,7 @@ internal abstract class ThemedCollectionEditor : CollectionEditor
         grid.LineColor = border;
         grid.DisabledItemForeColor = colors.Muted;
         grid.SelectedItemWithFocusBackColor = colors.Accent;
-        grid.SelectedItemWithFocusForeColor = Color.White;
+        grid.SelectedItemWithFocusForeColor = colors.Background;
         grid.ToolbarVisible = true;
         grid.HelpVisible = false;
         grid.PropertySort = PropertySort.Categorized;
@@ -467,13 +414,45 @@ internal abstract class ThemedCollectionEditor : CollectionEditor
 
     private static void ApplyButtonTheme(Button button, ThemeColors colors, Color field, Color border)
     {
+        bool primary = IsAccept(button);
         button.UseVisualStyleBackColor = false;
-        button.BackColor = string.Equals(button.Text, "OK", StringComparison.OrdinalIgnoreCase) ? colors.Accent : field;
-        button.ForeColor = Color.White;
+        button.BackColor = primary ? colors.Accent : field;
+        button.ForeColor = primary ? colors.Background : colors.ForeColor;
         button.FlatStyle = FlatStyle.Flat;
         button.FlatAppearance.BorderColor = border;
         button.FlatAppearance.MouseOverBackColor = ThemeManager.Shade(button.BackColor, 0.08f);
         button.FlatAppearance.MouseDownBackColor = ThemeManager.Shade(button.BackColor, -0.12f);
+
+        // Preserve the framework's split buttons, move arrows and property editor glyphs.
+        // Only repaint the text buttons. Their click handlers, mnemonics and dialog results
+        // remain on the original controls.
+        if (button.GetType() != typeof(Button) || button.Image != null || string.IsNullOrEmpty(button.Text))
+            return;
+        button.Paint -= PaintTextButton;
+        button.Paint += PaintTextButton;
+    }
+
+    private static bool IsAccept(Button button) =>
+        button.DialogResult == DialogResult.OK || ReferenceEquals(button.FindForm()?.AcceptButton, button);
+
+    private static void PaintTextButton(object? sender, PaintEventArgs e)
+    {
+        if (sender is not Button button || button.Width < 8 || button.Height < 8) return;
+        var p = ThemeManager.CurrentColors;
+        bool primary = IsAccept(button);
+        bool hover = button.Enabled && button.ClientRectangle.Contains(button.PointToClient(Control.MousePosition));
+        bool pressed = hover && button.Capture && Control.MouseButtons.HasFlag(MouseButtons.Left);
+        var fill = primary && button.Enabled ? p.Accent : p.Hover;
+        if (hover) fill = ThemeManager.Shade(fill, pressed ? -.13f : .09f);
+        var edge = button.Focused ? (primary ? p.ForeColor : p.Accent) : primary && button.Enabled ? fill : p.Border;
+        var text = !button.Enabled ? p.Muted : primary ? p.Background : p.ForeColor;
+        var rect = new Rectangle(1, 1, button.Width - 3, button.Height - 3);
+        e.Graphics.Clear(button.Parent?.BackColor ?? p.PanelBase);
+        DesktopPaint.ButtonSurface(e.Graphics, rect, fill, edge, primary, false, button.Focused, button.Enabled);
+        if (pressed) rect.Offset(0, 1);
+        TextRenderer.DrawText(e.Graphics, button.Text, button.Font, rect, text,
+            TextFormatFlags.SingleLine | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
+            TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
     }
 
     private static IEnumerable<Control> GetControlTree(Control root)
@@ -521,27 +500,6 @@ internal abstract class ThemedCollectionEditor : CollectionEditor
     private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
     private static IntPtr MakeWParam(int lowWord, int highWord) => (IntPtr)((highWord << 16) | (lowWord & 0xFFFF));
-
-    private static class DragHelper
-    {
-        [DllImport("user32.dll")]
-        private static extern bool ReleaseCapture();
-
-        [DllImport("user32.dll")]
-        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, int lParam);
-
-        public static void Attach(Form form, Control handle)
-        {
-            handle.MouseDown += (_, e) =>
-            {
-                if (e.Button != MouseButtons.Left)
-                    return;
-
-                ReleaseCapture();
-                SendMessage(form.Handle, 0xA1, 0x2, 0);
-            };
-        }
-    }
 
     private sealed class FlatHorizontalScrollBar : Control
     {
@@ -606,8 +564,7 @@ internal abstract class ThemedCollectionEditor : CollectionEditor
                 return;
 
             var thumb = GetThumbBounds();
-            using var thumbBrush = new SolidBrush(ClientRectangle.Contains(PointToClient(MousePosition)) || dragging ? hoverThumbColor : thumbColor);
-            e.Graphics.FillRectangle(thumbBrush, thumb);
+            DesktopPaint.Chip(e.Graphics, thumb, ClientRectangle.Contains(PointToClient(MousePosition)) || dragging ? hoverThumbColor : thumbColor);
         }
 
         protected override void OnMouseDown(MouseEventArgs e)
@@ -687,6 +644,31 @@ internal abstract class ThemedCollectionEditor : CollectionEditor
 
 internal sealed class ThemedToolStripRenderer(ThemeColors colors) : ToolStripProfessionalRenderer(new ThemedToolStripColorTable(colors))
 {
+    protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
+        => e.Graphics.Clear(colors.PanelBase);
+
+    protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
+    {
+        if (e.Item.Enabled && (e.Item.Selected || e.Item.Pressed))
+            DesktopPaint.MenuSelection(e.Graphics, new Rectangle(Point.Empty, e.Item.Size));
+    }
+
+    protected override void OnRenderButtonBackground(ToolStripItemRenderEventArgs e)
+    {
+        if (e.Item.Selected || e.Item.Pressed || e.Item is ToolStripButton { Checked: true })
+        {
+            var rect = new Rectangle(1, 1, e.Item.Width - 3, e.Item.Height - 3);
+            DesktopPaint.ButtonSurface(e.Graphics, rect, colors.Hover, colors.Accent,
+                false, false, e.Item.Pressed, e.Item.Enabled);
+        }
+    }
+
+    protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+    {
+        e.TextColor = e.Item.Enabled ? colors.ForeColor : colors.Muted;
+        base.OnRenderItemText(e);
+    }
+
     protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
     {
         // Keep PropertyGrid toolbars visually flush with the dark editor surface.

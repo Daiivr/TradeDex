@@ -1,15 +1,78 @@
 using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using FontAwesome.Sharp;
+using SysBot.Pokemon.Localization;
+using static DesktopPaint;
 
 namespace SysBot.Pokemon.WinForms.Controls;
 
 public enum ThemedMessageIcon { None, Info, Warning, Error, Question, Success }
 
-// Custom modal dialog used in place of the native MessageBox so error/alert/prompt
-// surfaces match the rest of the redesigned WinForms UI.
+// The header shares the same regional motif as the main title bar.
+internal static class DialogChrome
+{
+    [DllImport("user32.dll")]
+    private static extern bool ReleaseCapture();
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, int lParam);
+
+    internal static Panel Header(Form dialog)
+    {
+        var theme = ThemeManager.CurrentColors;
+        var bar = new Panel
+        {
+            Dock = DockStyle.Top,
+            Height = Px(48),
+            BackColor = theme.PanelBase,
+        };
+        var title = new Label
+        {
+            Text = dialog.Text,
+            TextAlign = ContentAlignment.MiddleLeft,
+            AutoEllipsis = true,
+            UseMnemonic = false,
+            ForeColor = theme.ForeColor,
+            Font = new Font("Segoe UI Semibold", 11F),
+        };
+        var close = new FancyButton
+        {
+            Glyph = IconChar.Xmark,
+            Quiet = true,
+            AccessibleName = AppLocalization.Get(LocalizationKeys.DesktopClose),
+            DialogResult = DialogResult.Cancel,
+            TabStop = false,
+        };
+        bar.Controls.AddRange(new Control[] { title, close });
+        dialog.CancelButton = close;
+        dialog.TextChanged += (_, _) => title.Text = dialog.Text;
+        bar.Resize += (_, _) =>
+        {
+            close.SetBounds(bar.Width - Px(44), Px(6), Px(36), Px(36));
+            title.SetBounds(Px(20), 0, Math.Max(1, close.Left - Px(132)), bar.Height - 1);
+            bar.Invalidate();
+        };
+        bar.Paint += (_, e) =>
+        {
+            GameArtwork.Decoration(e.Graphics, close.Left, bar.Height - 1);
+            using var line = new Pen(theme.Shadow);
+            e.Graphics.DrawLine(line, 0, bar.Height - 1, bar.Width, bar.Height - 1);
+        };
+        bar.MouseDown += Drag;
+        title.MouseDown += Drag;
+        return bar;
+
+        void Drag(object? sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left) return;
+            ReleaseCapture();
+            SendMessage(dialog.Handle, 0xA1, 0x2, 0);
+        }
+    }
+}
+
 public sealed class ThemedMessageBox : Form
 {
     public static DialogResult Show(string message, string title = "TradeDex",
@@ -23,214 +86,97 @@ public sealed class ThemedMessageBox : Form
 
     private ThemedMessageBox(string message, string title, MessageBoxButtons buttons, ThemedMessageIcon icon)
     {
-        var theme = ThemeManager.GetCurrentColors() ?? ThemeManager.ThemePresets["Graphite"];
-
+        var theme = ThemeManager.CurrentColors;
+        Text = title;
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.CenterParent;
         ShowInTaskbar = false;
-        // Form's BackColor is set to the theme accent so it shows through the 1px Padding
-        // ring as a neon outline — same trick used on the main window.
-        BackColor = theme.Accent;
-        ForeColor = theme.ForeColor;
-        Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
-        MinimumSize = new Size(360, 160);
         AutoScaleMode = AutoScaleMode.None;
-        KeyPreview = true;
+        BackColor = theme.Shadow;
+        ForeColor = theme.ForeColor;
+        Font = new Font("Segoe UI", 10F);
         Padding = new Padding(1);
-
-        // ── Title bar ────────────────────────────────────────────────
-        var titleBar = new Panel
-        {
-            Dock = DockStyle.Top,
-            Height = 40,
-            BackColor = theme.PanelBase,
-        };
-
-        var lblTitle = new Label
-        {
-            Text = title,
-            AutoSize = false,
-            TextAlign = ContentAlignment.MiddleLeft,
-            Font = new Font("Segoe UI", 10F, FontStyle.Regular),
-            ForeColor = theme.ForeColor,
-            Location = new Point(18, 0),
-            Size = new Size(420, 40),
-        };
-        titleBar.Controls.Add(lblTitle);
-
-        var btnClose = new IconButton
-        {
-            Anchor = AnchorStyles.Top | AnchorStyles.Right,
-            BackColor = Color.Transparent,
-            FlatStyle = FlatStyle.Flat,
-            IconChar = IconChar.Times,
-            IconColor = Color.FromArgb(180, 184, 192),
-            IconSize = 14,
-            Size = new Size(40, 40),
-            Cursor = Cursors.Hand,
-            DialogResult = DialogResult.Cancel,
-        };
-        btnClose.FlatAppearance.BorderSize = 0;
-        btnClose.FlatAppearance.MouseOverBackColor = Color.Transparent;
-        btnClose.MouseEnter += (_, _) => btnClose.IconColor = Color.FromArgb(232, 70, 80);
-        btnClose.MouseLeave += (_, _) => btnClose.IconColor = Color.FromArgb(180, 184, 192);
-        titleBar.Controls.Add(btnClose);
-        titleBar.Resize += (_, _) => btnClose.Location = new Point(titleBar.Width - 40, 0);
-        btnClose.Location = new Point(titleBar.Width - 40, 0);
-
-        // Hairline divider under the title.
-        var titleHair = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = theme.Shadow };
-
-        // ── Footer with buttons ──────────────────────────────────────
-        var footer = new Panel
+        var titleBar = DialogChrome.Header(this);
+        var footer = new FlowLayoutPanel
         {
             Dock = DockStyle.Bottom,
-            Height = 64,
-            BackColor = theme.PanelBase,
-            Padding = new Padding(20, 14, 20, 16),
-        };
-        var footerHair = new Panel { Dock = DockStyle.Bottom, Height = 1, BackColor = theme.Shadow };
-
-        var buttonRow = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Fill,
+            Height = Px(64),
+            Padding = new Padding(Px(18), Px(12), Px(18), Px(12)),
             FlowDirection = FlowDirection.RightToLeft,
             BackColor = theme.PanelBase,
             WrapContents = false,
         };
-        footer.Controls.Add(buttonRow);
-
-        // ── Body ─────────────────────────────────────────────────────
         var body = new Panel
         {
             Dock = DockStyle.Fill,
-            BackColor = theme.PanelBase,
-            Padding = new Padding(22, 22, 22, 14),
+            BackColor = theme.Background,
+            AutoScroll = true,
         };
 
-        var iconBox = new IconPictureBox
+        bool hasIcon = icon != ThemedMessageIcon.None;
+        if (hasIcon)
         {
-            IconColor = GetIconColor(icon, theme),
-            IconChar = GetIconChar(icon),
-            IconSize = 28,
-            Size = new Size(32, 32),
-            BackColor = Color.Transparent,
-            Location = new Point(22, 24),
-            Visible = icon != ThemedMessageIcon.None,
-        };
-        body.Controls.Add(iconBox);
+            body.Controls.Add(new IconPictureBox
+            {
+                IconColor = GetIconColor(icon, theme),
+                IconChar = GetIconChar(icon),
+                Size = new Size(Px(30), Px(30)),
+                IconSize = Px(27),
+                BackColor = theme.Background,
+                Location = new Point(Px(20), Px(22)),
+                TabStop = false,
+            });
+        }
 
-        var lblMessage = new Label
+        // Measure again at the actual wrap width so lengthy errors stay readable.
+        const TextFormatFlags flags = TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix;
+        int left = Px(hasIcon ? 64 : 20);
+        int width = Math.Clamp(TextRenderer.MeasureText(message, Font, new Size(Px(530), 0), flags).Width + left + Px(32),
+            Px(440), Px(630));
+        int wrap = width - left - Px(22) - SystemInformation.VerticalScrollBarWidth;
+        int messageHeight = Math.Max(Px(32), TextRenderer.MeasureText(message, Font, new Size(wrap, 0), flags).Height + Px(4));
+        body.Controls.Add(new Label
         {
             Text = message,
-            AutoSize = false,
             TextAlign = ContentAlignment.MiddleLeft,
             ForeColor = theme.ForeColor,
-            Font = new Font("Segoe UI", 9.75F, FontStyle.Regular),
-            Location = new Point(icon == ThemedMessageIcon.None ? 22 : 64, 18),
-            Size = new Size(400, 80),
-        };
-        body.Controls.Add(lblMessage);
+            UseMnemonic = false,
+            Location = new Point(left, Px(20)),
+            Size = new Size(wrap, messageHeight),
+        });
+        body.AutoScrollMinSize = new Size(0, messageHeight + Px(40));
+        int maxHeight = Screen.FromPoint(Cursor.Position).WorkingArea.Height - Px(40);
+        ClientSize = new Size(width, Math.Min(maxHeight, titleBar.Height + messageHeight + Px(40) + footer.Height + 3));
 
-        // ── Buttons ──────────────────────────────────────────────────
-        switch (buttons)
+        if (buttons is MessageBoxButtons.YesNo or MessageBoxButtons.YesNoCancel)
         {
-            case MessageBoxButtons.OK:
-                buttonRow.Controls.Add(MakeButton("OK", DialogResult.OK, primary: true));
-                break;
-            case MessageBoxButtons.OKCancel:
-                buttonRow.Controls.Add(MakeButton("OK", DialogResult.OK, primary: true));
-                buttonRow.Controls.Add(MakeButton("Cancel", DialogResult.Cancel));
-                break;
-            case MessageBoxButtons.YesNo:
-                buttonRow.Controls.Add(MakeButton("Yes", DialogResult.Yes, primary: true));
-                buttonRow.Controls.Add(MakeButton("No", DialogResult.No));
-                break;
-            case MessageBoxButtons.YesNoCancel:
-                buttonRow.Controls.Add(MakeButton("Yes", DialogResult.Yes, primary: true));
-                buttonRow.Controls.Add(MakeButton("No", DialogResult.No));
-                buttonRow.Controls.Add(MakeButton("Cancel", DialogResult.Cancel));
-                break;
-            default:
-                buttonRow.Controls.Add(MakeButton("OK", DialogResult.OK, primary: true));
-                break;
-        }
-
-        Controls.Add(body);
-        Controls.Add(footerHair);
-        Controls.Add(footer);
-        Controls.Add(titleHair);
-        Controls.Add(titleBar);
-
-        // Size to fit content.
-        using (var g = CreateGraphics())
-        {
-            var measured = TextRenderer.MeasureText(g, message, lblMessage.Font, new Size(560, 0), TextFormatFlags.WordBreak);
-            int width = Math.Max(400, Math.Min(620, measured.Width + (icon == ThemedMessageIcon.None ? 44 : 90) + 40));
-            int height = Math.Max(160, measured.Height + 40 + 64 + 56);
-            ClientSize = new Size(width, height);
-            lblMessage.Size = new Size(width - (icon == ThemedMessageIcon.None ? 44 : 90), height - 40 - 64 - 30);
-        }
-
-        // Neon outline is now produced by Form.BackColor (=theme.Accent) showing through
-        // the 1px Padding ring — no Paint handler needed.
-
-        // Drag-to-move on the title bar.
-        Drag.Attach(this, titleBar);
-        Drag.Attach(this, lblTitle);
-
-        KeyDown += (_, e) =>
-        {
-            if (e.KeyCode == Keys.Escape && buttons != MessageBoxButtons.OK)
-            {
-                DialogResult = DialogResult.Cancel;
-                Close();
-            }
-            else if (e.KeyCode == Keys.Enter)
-            {
-                DialogResult = buttons == MessageBoxButtons.YesNo || buttons == MessageBoxButtons.YesNoCancel
-                    ? DialogResult.Yes
-                    : DialogResult.OK;
-                Close();
-            }
-        };
-
-        AcceptButton = (Button?)buttonRow.Controls[0];
-    }
-
-    private static Button MakeButton(string text, DialogResult result, bool primary = false)
-    {
-        var theme = ThemeManager.GetCurrentColors() ?? ThemeManager.ThemePresets["Graphite"];
-        var btn = new Button
-        {
-            Text = text,
-            DialogResult = result,
-            Size = new Size(96, 32),
-            Margin = new Padding(8, 0, 0, 0),
-            FlatStyle = FlatStyle.Flat,
-            Font = new Font("Segoe UI", 9.5F, FontStyle.Regular),
-            Cursor = Cursors.Hand,
-            UseVisualStyleBackColor = false,
-        };
-
-        if (primary)
-        {
-            btn.BackColor = theme.Accent;
-            btn.ForeColor = Color.FromArgb(15, 16, 19);
-            btn.FlatAppearance.BorderSize = 0;
-            btn.FlatAppearance.MouseOverBackColor = ControlPaint.Light(theme.Accent, 0.1f);
-            btn.FlatAppearance.MouseDownBackColor = ControlPaint.Dark(theme.Accent, 0.05f);
+            AddButton(AppLocalization.Get(LocalizationKeys.CommonYes), DialogResult.Yes, true);
+            AddButton(AppLocalization.Get(LocalizationKeys.CommonNo), DialogResult.No);
         }
         else
+            AddButton("OK", DialogResult.OK, true);
+        if (buttons is MessageBoxButtons.OKCancel or MessageBoxButtons.YesNoCancel)
+            AddButton(ResourceCatalog.GetExplicitCatalog("TradePortal", AppLocalization.Language)["cancel"], DialogResult.Cancel);
+
+        Controls.Add(body);
+        Controls.Add(new Panel { Dock = DockStyle.Bottom, Height = 1, BackColor = theme.Shadow });
+        Controls.Add(footer);
+        Controls.Add(titleBar);
+        AcceptButton = (Button)footer.Controls[0];
+        ActiveControl = footer.Controls[0];
+
+        void AddButton(string text, DialogResult result, bool primary = false)
         {
-            btn.BackColor = theme.Hover;
-            btn.ForeColor = theme.ForeColor;
-            btn.FlatAppearance.BorderSize = 1;
-            btn.FlatAppearance.BorderColor = theme.Shadow;
-            btn.FlatAppearance.MouseOverBackColor = theme.Shadow;
-            btn.FlatAppearance.MouseDownBackColor = theme.Shadow;
+            footer.Controls.Add(new FancyButton
+            {
+                Text = text,
+                Primary = primary,
+                DialogResult = result,
+                Size = new Size(Px(112), Px(40)),
+                Margin = new Padding(Px(6), 0, 0, 0),
+                TabIndex = footer.Controls.Count,
+            });
         }
-        return btn;
     }
 
     private static IconChar GetIconChar(ThemedMessageIcon icon) => icon switch
@@ -252,24 +198,4 @@ public sealed class ThemedMessageBox : Form
         ThemedMessageIcon.Success => Color.FromArgb(74, 222, 128),
         _ => theme.Muted,
     };
-
-    // Small drag helper so the borderless ThemedMessageBox can be moved by its title bar.
-    private static class Drag
-    {
-        [System.Runtime.InteropServices.DllImport("user32.dll")]
-        private static extern bool ReleaseCapture();
-
-        [System.Runtime.InteropServices.DllImport("user32.dll")]
-        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, int lParam);
-
-        public static void Attach(Form form, Control handle)
-        {
-            handle.MouseDown += (_, e) =>
-            {
-                if (e.Button != MouseButtons.Left) return;
-                ReleaseCapture();
-                SendMessage(form.Handle, 0xA1, 0x2, 0);
-            };
-        }
-    }
 }

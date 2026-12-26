@@ -26,6 +26,7 @@ namespace SysBot.Pokemon.WinForms
 
         protected override void Dispose(bool disposing)
         {
+            if (disposing) DisposeDesktop();
             if (disposing && (components != null))
             {
                 components.Dispose();
@@ -41,12 +42,11 @@ namespace SysBot.Pokemon.WinForms
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Main));
-            panelLeftSide = new Panel();
-            btnLogs = new IconButton();
-            btnHub = new IconButton();
+            panelLeftSide = new DoubleBufferedPanel();
+            btnLogs = new SectionButton();
+            btnHub = new SectionButton();
             CB_Themes = new SysBot.Pokemon.WinForms.Controls.FlatComboBox();
-            btnBots = new IconButton();
+            btnBots = new SectionButton();
             panelImageLogo = new Panel();
             panel6 = new Panel();
             panel5 = new Panel();
@@ -54,13 +54,10 @@ namespace SysBot.Pokemon.WinForms
             pictureLogo = new PictureBox();
             lblTitle = new Label();
             panel4 = new Panel();
-            panelTitleBar = new Panel();
+            panelTitleBar = new DoubleBufferedPanel();
             btnClose = new IconPictureBox();
             btnMaximize = new IconPictureBox();
             btnMinimize = new IconPictureBox();
-            childFormIcon = new IconPictureBox();
-            lblTitleChildForm = new Label();
-            upperPanelImage = new PictureBox();
             shadowPanelTop = new Panel();
             shadowPanelLeft = new Panel();
             panelMain = new Panel();
@@ -73,8 +70,6 @@ namespace SysBot.Pokemon.WinForms
             ((System.ComponentModel.ISupportInitialize)btnClose).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnMaximize).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnMinimize).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)childFormIcon).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)upperPanelImage).BeginInit();
             panelMain.SuspendLayout();
             SuspendLayout();
             // 
@@ -223,7 +218,6 @@ namespace SysBot.Pokemon.WinForms
             // 
             pictureLogo.BackColor = Color.Transparent;
             pictureLogo.BackgroundImageLayout = ImageLayout.Zoom;
-            pictureLogo.Image = (Image)resources.GetObject("pictureLogo.Image");
             pictureLogo.Location = new Point(20, 14);
             pictureLogo.Name = "pictureLogo";
             pictureLogo.Size = new Size(180, 80);
@@ -261,9 +255,6 @@ namespace SysBot.Pokemon.WinForms
             panelTitleBar.Controls.Add(btnMaximize);
             panelTitleBar.Controls.Add(panel4);
             panelTitleBar.Controls.Add(btnMinimize);
-            panelTitleBar.Controls.Add(childFormIcon);
-            panelTitleBar.Controls.Add(lblTitleChildForm);
-            panelTitleBar.Controls.Add(upperPanelImage);
             panelTitleBar.Dock = DockStyle.Top;
             panelTitleBar.Location = new Point(220, 0);
             panelTitleBar.Name = "panelTitleBar";
@@ -315,39 +306,7 @@ namespace SysBot.Pokemon.WinForms
             btnMinimize.TabIndex = 2;
             btnMinimize.TabStop = false;
             btnMinimize.Cursor = Cursors.Hand;
-            // 
-            // childFormIcon
-            // 
-            childFormIcon.BackColor = Color.Transparent;
-            childFormIcon.IconChar = IconChar.Home;
-            childFormIcon.IconColor = Color.FromArgb(220, 224, 232);
-            childFormIcon.IconFont = IconFont.Auto;
-            childFormIcon.IconSize = 28;
-            childFormIcon.Location = new Point(22, 14);
-            childFormIcon.Name = "childFormIcon";
-            childFormIcon.Size = new Size(28, 28);
-            childFormIcon.TabIndex = 1;
-            childFormIcon.TabStop = false;
-            // 
-            // lblTitleChildForm
-            // 
-            lblTitleChildForm.AutoSize = true;
-            lblTitleChildForm.Font = new Font("Segoe UI Semibold", 17F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTitleChildForm.ForeColor = Color.FromArgb(238, 240, 244);
-            lblTitleChildForm.Location = new Point(58, 9);
-            lblTitleChildForm.Name = "lblTitleChildForm";
-            lblTitleChildForm.Size = new Size(170, 32);
-            lblTitleChildForm.TabIndex = 0;
-            lblTitleChildForm.Text = "Loading ...";
-            // 
-            // upperPanelImage
-            // 
-            upperPanelImage.Location = new Point(728, 5);
-            upperPanelImage.Name = "upperPanelImage";
-            upperPanelImage.Size = new Size(100, 50);
-            upperPanelImage.TabIndex = 0;
-            upperPanelImage.TabStop = false;
-            // 
+            //
             // shadowPanelTop
             // 
             shadowPanelTop.BackColor = Color.FromArgb(36, 38, 42);
@@ -413,10 +372,6 @@ namespace SysBot.Pokemon.WinForms
             Name = "Main";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "TradeDex";
-            // Neon outline. Padding(1) on the form leaves a 1px gap around all docked
-            // children; the form's own BackColor (set in ThemeManager.ApplyTheme to the
-            // theme accent) shows through as a glowing edge so the window doesn't
-            // dissolve into a same-color desktop.
             Padding = new Padding(1);
             BackColor = Color.FromArgb(96, 165, 250);
             panelLeftSide.ResumeLayout(false);
@@ -427,29 +382,9 @@ namespace SysBot.Pokemon.WinForms
             ((System.ComponentModel.ISupportInitialize)btnClose).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnMaximize).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnMinimize).EndInit();
-            ((System.ComponentModel.ISupportInitialize)childFormIcon).EndInit();
-            ((System.ComponentModel.ISupportInitialize)upperPanelImage).EndInit();
             panelMain.ResumeLayout(false);
             ResumeLayout(false);
         }
-
-        private void panelTitleBar_Paint(object sender, PaintEventArgs e)
-{
-    // Draw the existing image first
-    if (panelTitleBar.BackgroundImage != null)
-        e.Graphics.DrawImage(panelTitleBar.BackgroundImage, 0, 0, panelTitleBar.Width, panelTitleBar.Height);
-
-    // Draw sparkles
-    foreach (var sp in sparkles)
-    {
-        int alpha = (int)(255 * (float)sp.Life / sp.MaxLife);
-        using (Brush brush = new SolidBrush(Color.FromArgb(alpha, 255, 255, 255)))
-        {
-            e.Graphics.FillEllipse(brush, sp.Position.X, sp.Position.Y, sp.Size, sp.Size);
-        }
-    }
-}
-
 
         #endregion
 
@@ -457,8 +392,6 @@ namespace SysBot.Pokemon.WinForms
         internal Panel panelImageLogo;
         internal PictureBox pictureLogo;
         internal Panel panelTitleBar;
-        internal Label lblTitleChildForm;
-        internal FontAwesome.Sharp.IconPictureBox childFormIcon;
         internal FontAwesome.Sharp.IconPictureBox btnMaximize;
         internal FontAwesome.Sharp.IconPictureBox btnMinimize;
         internal FontAwesome.Sharp.IconPictureBox btnClose;

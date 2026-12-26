@@ -7,12 +7,7 @@ using System.Windows.Forms;
 
 namespace SysBot.Pokemon.WinForms.Controls;
 
-// Minimalist ComboBox that hides the legacy Windows dropdown button and renders
-// its own chevron, theme-aware background, hairline border, and themed list items.
-// DropDownStyle is forced to DropDownList (no inline edit), matching every usage
-// in this codebase. The actual selected-text rendering is left to the base control
-// so accessibility, localization and IME handling continue to work — we just paint
-// the chrome on top of it.
+// Native keyboard selection and drop-down behavior with theme-aware chrome.
 public sealed class FlatComboBox : ComboBox
 {
     private const int WM_PAINT = 0x000F;
@@ -49,6 +44,8 @@ public sealed class FlatComboBox : ComboBox
         MouseEnter += (_, _) => { _hover = true; Invalidate(); };
         MouseLeave += (_, _) => { _hover = false; Invalidate(); };
         GotFocus += (_, _) => { _focused = true; Invalidate(); };
+        DropDown += (_, _) => Invalidate();
+        DropDownClosed += (_, _) => Invalidate();
         LostFocus += (_, _) => { _focused = false; Invalidate(); };
     }
 
@@ -60,7 +57,7 @@ public sealed class FlatComboBox : ComboBox
         string text = GetItemText(Items[e.Index]) ?? string.Empty;
         bool drawingSelectedValue = (e.State & DrawItemState.ComboBoxEdit) == DrawItemState.ComboBoxEdit;
         bool selected = (e.State & DrawItemState.Selected) == DrawItemState.Selected;
-        Color bg = selected ? colors.Hover : colors.PanelBase;
+        Color bg = drawingSelectedValue ? BackColor : colors.PanelBase;
         Color fg = colors.ForeColor;
 
         using (var b = new SolidBrush(bg))
@@ -73,16 +70,13 @@ public sealed class FlatComboBox : ComboBox
             e.Graphics.DrawLine(separatorPen, e.Bounds.Left + 6, y, e.Bounds.Right - 6, y);
         }
 
-        // Subtle accent strip on the selected row.
-        if (selected)
-        {
-            using var accent = new SolidBrush(colors.Accent);
-            e.Graphics.FillRectangle(accent, e.Bounds.X, e.Bounds.Y, 2, e.Bounds.Height);
-        }
+        if (selected && !drawingSelectedValue)
+            DesktopPaint.MenuSelection(e.Graphics, e.Bounds);
 
-        var textRect = new Rectangle(e.Bounds.X + 10, e.Bounds.Y, e.Bounds.Width - 14, e.Bounds.Height);
+        int pad = DesktopPaint.Px(18);
+        var textRect = new Rectangle(e.Bounds.X + pad, e.Bounds.Y, e.Bounds.Width - pad - DesktopPaint.Px(6), e.Bounds.Height);
         TextRenderer.DrawText(e.Graphics, text, e.Font ?? Font, textRect, fg,
-            TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
     }
 
     private static bool ShouldDrawSeparatorBefore(string text, int index)
@@ -91,7 +85,12 @@ public sealed class FlatComboBox : ComboBox
     protected override void WndProc(ref Message m)
     {
         base.WndProc(ref m);
-        if (m.Msg == WM_PAINT)
+        if ((m.Msg == 0x0317 || m.Msg == 0x0318) && m.WParam != IntPtr.Zero) // print / print client
+        {
+            using var dc = Graphics.FromHdc(m.WParam);
+            PaintChrome(dc);
+        }
+        else if (m.Msg == WM_PAINT)
         {
             using var g = Graphics.FromHwnd(Handle);
             g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -102,25 +101,16 @@ public sealed class FlatComboBox : ComboBox
     private void PaintChrome(Graphics g)
     {
         var colors = ThemeManager.CurrentColors;
-        int arrowAreaWidth = 22;
+        int arrowAreaWidth = DesktopPaint.Px(27);
         var arrowRect = new Rectangle(Width - arrowAreaWidth, 0, arrowAreaWidth, Height);
 
-        // Cover the legacy dropdown button with the theme background so it never peeks through.
-        using (var bg = new SolidBrush(BackColor))
-            g.FillRectangle(bg, arrowRect);
+        DesktopPaint.Field(g, this, _focused, _hover);
+        int pad = DesktopPaint.Px(12);
+        var textBounds = new Rectangle(pad, 0, Width - arrowAreaWidth - pad, Height);
+        TextRenderer.DrawText(g, Text, Font, textBounds, Enabled ? ForeColor : colors.Muted,
+            TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix |
+            TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
 
-        // Draw a chevron centered in the arrow zone.
-        int cx = arrowRect.X + arrowRect.Width / 2;
-        int cy = arrowRect.Y + arrowRect.Height / 2;
-        using (var pen = new Pen(colors.Muted, 1.5f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
-        {
-            g.DrawLine(pen, cx - 4, cy - 2, cx, cy + 2);
-            g.DrawLine(pen, cx, cy + 2, cx + 4, cy - 2);
-        }
-
-        // Outer hairline border. Slightly brighter on focus/hover.
-        Color border = _focused ? colors.Accent : (_hover ? ThemeManager.Shade(colors.Shadow, 0.24f) : colors.Shadow);
-        using (var pen = new Pen(border, 1))
-            g.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
+        DesktopPaint.ArrowButton(g, arrowRect, DroppedDown, _focused || _hover);
     }
 }

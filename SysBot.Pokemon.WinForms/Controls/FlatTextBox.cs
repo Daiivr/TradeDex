@@ -83,11 +83,14 @@ public sealed class FlatTextBox : Panel
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);
-        var g = e.Graphics;
-        var colors = ThemeManager.CurrentColors;
-        Color border = _inner.Focused ? colors.Accent : (_hover ? ThemeManager.Shade(colors.Shadow, 0.24f) : colors.Shadow);
-        using var pen = new Pen(border, 1);
-        g.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
+        DesktopPaint.Field(e.Graphics, this, _inner.Focused, _hover);
+    }
+
+    protected override void OnResize(EventArgs eventargs)
+    {
+        base.OnResize(eventargs);
+        if (_inner != null)
+            Padding = new Padding(DesktopPaint.Px(12), Math.Max(1, (Height - _inner.PreferredHeight) / 2), DesktopPaint.Px(8), 1);
     }
 
     protected override void OnBackColorChanged(EventArgs e)

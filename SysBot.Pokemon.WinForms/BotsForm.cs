@@ -1,23 +1,15 @@
+using FontAwesome.Sharp;
 using SysBot.Base;
-using SysBot.Pokemon;
+using SysBot.Pokemon.Localization;
 using SysBot.Pokemon.WinForms.Controls;
+using SysBot.Pokemon.WinForms.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using SysBot.Base;
-using SysBot.Pokemon;
-using SysBot.Pokemon.Localization;
-using System.IO;
-using System.Linq;
-using System.Text.Json;
-using System.Text.Json.Nodes;
-using SysBot.Pokemon.WinForms.Controls;
-using SysBot.Pokemon.WinForms.Helpers;
-using System.Diagnostics;
-
+using static DesktopPaint;
 
 namespace SysBot.Pokemon.WinForms
 {
@@ -59,373 +51,269 @@ namespace SysBot.Pokemon.WinForms
         private ComboBox _CB_GameMode = null!;
 
         private FlowLayoutPanel _FLP_Bots = null!;
-#pragma warning disable CS0169 // Field is never used
-        private PictureBox? _pictureBox1;
-#pragma warning restore CS0169
-        private PictureBox _updateNotificationImage = null!;
-        private Label _updateVersionLabel = null!;
-        private string _availableUpdateVersion = string.Empty;
+        private readonly Label[] _captions = new Label[5];
+        private readonly Label _roster = new() { AutoSize = true, Font = new Font("Segoe UI Semibold", 13F) };
+        private readonly Label _total = new() { TextAlign = ContentAlignment.MiddleCenter, Font = new Font("Segoe UI Semibold", 9F) };
+        private readonly Panel _rule = new();
+        private readonly Panel _connection = new() { Padding = Padding.Empty };
+        private readonly Panel _empty = new();
+        private bool _sizingRows;
 
         public BotsForm()
         {
             AutoScaleMode = AutoScaleMode.None;
+            FormBorderStyle = FormBorderStyle.None;
+            DoubleBuffered = true;
+            ClientSize = new Size(Px(860), Px(540));
             InitializeControls();
-            _isInitializing = true;
-            LoadGameModeFromConfig();
-            _isInitializing = false;
+            SelectGame(Main.Config.Mode);
+            _CB_Protocol.SelectedValue = (int)SwitchProtocol.WiFi;
+            _CB_Routine.SelectedValue = (int)PokeRoutineType.FlexTrade;
         }
 
         private void InitializeControls()
         {
-            _toolTips = new ToolTip
-            {
-                AutoPopDelay = 1000,
-                InitialDelay = 2000,
-                ReshowDelay = 1000,
-                ShowAlways = true
-            };
-
-            // Buttons — GlowColor is rendered as a quiet 3px left-edge stripe by the modernized FancyButton.
-            _B_Start = new FancyButton { Text = AppLocalization.Get(LocalizationKeys.BotsStart), Location = new Point(11, 7), Size = new Size(108, 44) };
-            _B_Start.GlowColor = Color.FromArgb(74, 222, 128);
-            _toolTips.SetToolTip(_B_Start, AppLocalization.Get(LocalizationKeys.BotsStartTooltip));
-            _toolTips.AutoPopDelay = 2500;      // How long it stays visible
-            _toolTips.InitialDelay = 500;       // Delay before it shows up
-            _toolTips.ReshowDelay = 1000;        // Delay between tooltips
-            _toolTips.ShowAlways = true;        // Show even if the form isn’t active
-
-            _B_Stop = new FancyButton { Text = AppLocalization.Get(LocalizationKeys.BotsStop), Location = new Point(126, 7), Size = new Size(108, 44) };
-            _B_Stop.GlowColor = Color.FromArgb(248, 113, 113);
-            _toolTips.SetToolTip(_B_Stop, AppLocalization.Get(LocalizationKeys.BotsStopTooltip));
-            _toolTips.AutoPopDelay = 2500;      // How long it stays visible
-            _toolTips.InitialDelay = 2000;       // Delay before it shows up
-            _toolTips.ReshowDelay = 1000;        // Delay between tooltips
-            _toolTips.ShowAlways = true;        // Show even if the form isn’t active
-
-            _B_RebootStop = new FancyButton { Text = AppLocalization.Get(LocalizationKeys.BotsReboot), Location = new Point(241, 7), Size = new Size(108, 44) };
-            _B_RebootStop.GlowColor = Color.FromArgb(192, 132, 252);
-            _toolTips.SetToolTip(_B_RebootStop, AppLocalization.Get(LocalizationKeys.BotsRebootTooltip));
-            _toolTips.AutoPopDelay = 2500;      // How long it stays visible
-            _toolTips.InitialDelay = 2000;       // Delay before it shows up
-            _toolTips.ReshowDelay = 1000;        // Delay between tooltips
-            _toolTips.ShowAlways = true;        // Show even if the form isn’t active
-
-            _updater = new FancyButton { Text = AppLocalization.Get(LocalizationKeys.BotsUpdate), Location = new Point(356, 7), Size = new Size(108, 44) };
-            _toolTips.SetToolTip(_updater, AppLocalization.Get(LocalizationKeys.BotsUpdateTooltip));
-            _toolTips.AutoPopDelay = 2500;      // How long it stays visible
-            _toolTips.InitialDelay = 2000;       // Delay before it shows up
-            _toolTips.ReshowDelay = 1000;        // Delay between tooltips
-            _toolTips.ShowAlways = true;        // Show even if the form isn’t active
-
-            // Positioned with 12px gaps from both the routine combo and the game-mode combo.
-            // Routine combo: x=318..448. + button: x=460..492. GameMode: x=504.
-            _B_New = new FancyButton { Text = "+", Location = new Point(460, 56), Size = new Size(32, 30) };
-            _B_New.GlowColor = Color.Empty;
-            _B_New.Font = new Font("Segoe UI", 12, FontStyle.Bold);
-            _B_New.TextOffset = new Point(0, -3);
-            _toolTips.SetToolTip(_B_New, AppLocalization.Get(LocalizationKeys.BotsNewTooltip));
-            _toolTips.AutoPopDelay = 2500;      // How long it stays visible
-            _toolTips.InitialDelay = 2000;       // Delay before it shows up
-            _toolTips.ReshowDelay = 1000;        // Delay between tooltips
-            _toolTips.ShowAlways = true;        // Show even if the form isn’t active
-
-            _B_Reload = new FancyButton { Text = AppLocalization.Get(LocalizationKeys.BotsReload), Location = new Point(471, 7), Size = new Size(108, 44) };
-            _B_Reload.GlowColor = Color.FromArgb(251, 191, 36);
-            _toolTips.SetToolTip(_B_Reload, AppLocalization.Get(LocalizationKeys.BotsReloadTooltip));
-            _toolTips.AutoPopDelay = 2500;      // How long it stays visible
-            _toolTips.InitialDelay = 2000;       // Delay before it shows up
-            _toolTips.ReshowDelay = 1000;        // Delay between tooltips
-            _toolTips.ShowAlways = true;        // Show even if the form isn't active
-
+            SuspendLayout();
+            _toolTips = new ToolTip { AutoPopDelay = 4500, InitialDelay = 450, ReshowDelay = 150, ShowAlways = true };
+            _B_Start = new FancyButton { Glyph = IconChar.Play, Primary = true, TabIndex = 0 };
+            _B_Stop = new FancyButton { Glyph = IconChar.Stop, GlowColor = Color.FromArgb(255, 126, 138), TabIndex = 1 };
+            _B_RebootStop = new FancyButton { Glyph = IconChar.RotateRight, TabIndex = 2 };
+            _updater = new FancyButton { Glyph = IconChar.CloudArrowDown, Quiet = true, TabIndex = 3 };
+            _B_Reload = new FancyButton { Glyph = IconChar.ArrowsRotate, Quiet = true, TabIndex = 4 };
             _B_Reload.Click += (_, _) => RestartApplication();
 
-            // Update Notification Image
-            _updateNotificationImage = new PictureBox
-            {
-                SizeMode = PictureBoxSizeMode.AutoSize,
-                Size = new Size(132, 23),
-                Location = new Point(574, 59),
-                BackColor = Color.Transparent,
-                Visible = false,
-                Cursor = Cursors.Hand
-            };
-
-            // Load the update notification image from embedded resources
-            try
-            {
-                var assembly = System.Reflection.Assembly.GetExecutingAssembly();
-                var resourceName = "SysBot.Pokemon.WinForms.Resources.new-release-update.png";
-                using (var stream = assembly.GetManifestResourceStream(resourceName))
-                {
-                    if (stream != null)
-                    {
-                        _updateNotificationImage.Image = Image.FromStream(stream);
-                        System.Diagnostics.Debug.WriteLine("Update notification image loaded from embedded resources");
-                    }
-                    else
-                    {
-                        System.Diagnostics.Debug.WriteLine("Update notification image resource not found");
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Failed to load update notification image: {ex.Message}");
-            }
-
-            _updateNotificationImage.Click += (s, e) => _updater.PerformClick();
-            _toolTips.SetToolTip(_updateNotificationImage, AppLocalization.Get(LocalizationKeys.BotsUpdateAvailableTooltip));
-
-            // Update Version Label (displays version number above the image)
-            _updateVersionLabel = new Label
-            {
-                AutoSize = true,
-                Location = new Point(576, 44),
-                Font = new Font("Segoe UI", 7F, FontStyle.Bold),
-                ForeColor = Color.White,
-                BackColor = Color.Transparent,
-                Visible = false,
-                Text = "",
-                Cursor = Cursors.Hand
-            };
-            _updateVersionLabel.Click += (s, e) => _updater.PerformClick();
-            _toolTips.SetToolTip(_updateVersionLabel, AppLocalization.Get(LocalizationKeys.BotsUpdateAvailableTooltip));
-
-            // Colors for boxes and controls (pulled from the current theme).
-            var theme = ThemeManager.CurrentColors;
-            Color inputBg = theme.Hover;
-            Color whiteText = theme.ForeColor;
-
-            // Controls — themed FlatTextBox / FlatNumericUpDown match the FlatComboBox styling.
-            // Row laid out with uniform 12px gaps and a shared 30px height so everything
-            // aligns to the same baseline.
-            // IP(12..142) gap NUD(154..224) gap Protocol(236..306) gap Routine(318..448) gap +(460..492) gap GameMode(504..600)
-            const int rowHeight = 30;
-            _TB_IP = new FlatTextBox { Location = new Point(12, 57), Size = new Size(130, rowHeight), BackColor = inputBg, ForeColor = whiteText, Text = "192.168.0.1" };
-            _NUD_Port = new FlatNumericUpDown { Location = new Point(154, 57), Size = new Size(70, rowHeight), Maximum = 65535, Minimum = 0, Value = 6000, BackColor = inputBg, ForeColor = whiteText };
-
-            _CB_Protocol = new FlatComboBox { Location = new Point(236, 57), Size = new Size(70, rowHeight), BackColor = inputBg, ForeColor = whiteText };
-            var protocols = ((SwitchProtocol[])Enum.GetValues(typeof(SwitchProtocol)))
-                .Select(z => new { Text = z.ToString(), Value = (int)z }).ToArray();
-            _CB_Protocol.DisplayMember = "Text";
-            _CB_Protocol.ValueMember = "Value";
-            _CB_Protocol.DataSource = protocols;
+            _TB_IP = new FlatTextBox { Text = "192.168.0.1", TabIndex = 0 };
+            _NUD_Port = new FlatNumericUpDown { Maximum = 65535, Minimum = 0, Value = 6000, TabIndex = 1 };
+            _CB_Protocol = Picker(2);
+            _CB_Protocol.DataSource = Enum.GetValues<SwitchProtocol>().Select(z => new { Text = z.ToString(), Value = (int)z }).ToArray();
             _CB_Protocol.SelectedValue = (int)SwitchProtocol.WiFi;
-
-            _CB_Routine = new FlatComboBox { Location = new Point(318, 57), Size = new Size(130, rowHeight), BackColor = inputBg, ForeColor = whiteText };
-            var routines = ((PokeRoutineType[])Enum.GetValues(typeof(PokeRoutineType)))
-                .Select(z => new { Text = z.ToString(), Value = (int)z }).ToArray();
-            _CB_Routine.DisplayMember = "Text";
-            _CB_Routine.ValueMember = "Value";
-            _CB_Routine.DataSource = routines;
+            _CB_Routine = Picker(3);
+            _CB_Routine.DropDownWidth = Px(218);
+            _CB_Routine.DataSource = Enum.GetValues<PokeRoutineType>().Select(z => new { Text = z.ToString(), Value = (int)z }).ToArray();
             _CB_Routine.SelectedValue = (int)PokeRoutineType.FlexTrade;
-
-            _CB_GameMode = new FlatComboBox { Location = new Point(504, 57), Size = new Size(96, rowHeight), BackColor = inputBg, ForeColor = whiteText };
-            _CB_GameMode.Items.AddRange(new object[]
-            {
-                new GameModeItem("SWSH", "SWSH"),
-                new GameModeItem("BDSP", "BDSP"),
-                new GameModeItem("PLA", "PLA"),
-                new GameModeItem("SV", "SV"),
-                new GameModeItem("LGPE", "LGPE"),
-                new GameModeItem("PLZA", "PLZA"),
-            });
-            _CB_GameMode.SelectedIndex = -1;
+            _CB_GameMode = Picker(4);
+            _CB_GameMode.Items.AddRange(new object[] { "SWSH", "BDSP", "PLA", "SV", "LGPE", "PLZA" });
             _CB_GameMode.SelectedIndexChanged += CB_GameMode_SelectedIndexChanged;
+            _B_New = new FancyButton { Glyph = IconChar.Plus, TabIndex = 5 };
 
+            _connection.TabIndex = 5;
+            _connection.Paint += (_, e) =>
+            {
+                var p = ThemeManager.CurrentColors;
+                e.Graphics.Clear(p.Background);
+                DesktopPaint.PanelSurface(e.Graphics, new Rectangle(0, 0, _connection.Width - 1, _connection.Height - 1), p.PanelBase, p.Shadow);
+            };
+            _connection.Resize += (_, _) => _connection.Invalidate();
+            for (int i = 0; i < _captions.Length; i++)
+            {
+                _captions[i] = new Label { AutoSize = true, Font = new Font("Segoe UI Semibold", 9.5F) };
+                _connection.Controls.Add(_captions[i]);
+            }
+            _connection.Controls.AddRange(new Control[] { _TB_IP, _NUD_Port, _CB_Protocol, _CB_Routine, _CB_GameMode, _B_New });
             _FLP_Bots = new FlowLayoutPanel
             {
-                Location = new Point(10, 89),
-                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom,
-                Size = new Size(ClientSize.Width - 18, ClientSize.Height - 100),
-                AutoScroll = true,
-                BorderStyle = BorderStyle.None,
-                WrapContents = false,
-                FlowDirection = FlowDirection.TopDown,
-                BackColor = theme.Background,
-                Padding = new Padding(0),
-                Margin = new Padding(0)
+                TabIndex = 6, AutoScroll = true, BorderStyle = BorderStyle.None, WrapContents = false,
+                FlowDirection = FlowDirection.TopDown, Padding = Padding.Empty, Margin = Padding.Empty
             };
             DarkScrollHelper.Apply(_FLP_Bots);
-
-            this.BackColor = theme.Background;
-
-            Controls.AddRange(new Control[] {
-                _B_Start, _B_Stop, _B_RebootStop, _updater, _B_New,
-                _B_Reload, _TB_IP, _NUD_Port, _CB_Protocol, _CB_Routine, _CB_GameMode,
-                _FLP_Bots, _updateNotificationImage, _updateVersionLabel
-            });
-
+            _FLP_Bots.Layout += (_, _) => SizeRows();
+            _FLP_Bots.ClientSizeChanged += (_, _) => SizeRows();
+            _FLP_Bots.ControlAdded += (_, _) => UpdateRoster();
+            _FLP_Bots.ControlRemoved += (_, _) => UpdateRoster();
+            _empty.Paint += PaintEmpty;
+            _empty.Resize += (_, _) => _empty.Invalidate();
+            _total.Paint += (_, e) =>
+            {
+                var p = ThemeManager.CurrentColors;
+                var g = e.Graphics;
+                var box = new Rectangle(0, 0, _total.Width - 1, _total.Height - 1);
+                var tint = ThemeManager.Blend(p.Background, p.Accent, .13f);
+                DesktopPaint.Chip(g, box, tint);
+                TextRenderer.DrawText(g, _total.Text, _total.Font, box, p.Accent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            };
+            Controls.AddRange(new Control[] { _B_Start, _B_Stop, _B_RebootStop, _updater, _B_Reload, _connection, _roster, _total, _rule, _empty, _FLP_Bots });
             ApplyLocalization();
-            Size = new Size(722, 53);
-
             ApplyTheme();
+            UpdateRoster();
+            Resize += (_, _) => LayoutWorkspace();
+            ResumeLayout();
+            LayoutWorkspace();
         }
 
-        private sealed record GameModeItem(string Display, string Code)
+        private static FlatComboBox Picker(int index) => new()
         {
-            public override string ToString() => Display;
+            DisplayMember = "Text", ValueMember = "Value", TabIndex = index,
+            ItemHeight = Px(36) - 6, Font = new Font("Segoe UI", 9.5F)
+        };
+
+        private void LayoutWorkspace()
+        {
+            if (_FLP_Bots == null || ClientSize.Width < 50 || ClientSize.Height < 50) return;
+            bool compact = ClientSize.Height < Px(425);
+            int x = ClientSize.Width < Px(780) ? Px(16) : Px(24);
+            int w = ClientSize.Width - x * 2, y = compact ? Px(9) : Px(18);
+            int h = compact ? Px(37) : Px(42);
+            int gap = Px(8);
+            int unit = Math.Min(Px(133), (w - 4 * gap) / 5);
+            _B_Start.SetBounds(x, y, unit, h);
+            _B_Stop.SetBounds(_B_Start.Right + gap, y, unit, h);
+            _B_RebootStop.SetBounds(_B_Stop.Right + gap, y, unit, h);
+            _B_Reload.SetBounds(x + w - unit, y, unit, h);
+            _updater.SetBounds(_B_Reload.Left - unit - gap, y, unit, h);
+
+            int gutter = compact ? Px(10) : Px(15);
+            int top = gutter + Px(22), fieldHeight = _CB_Protocol.Height;
+            _connection.SetBounds(x, y + h + gutter, w, top + fieldHeight + gutter);
+            int inner = w - gutter * 2;
+            int space = w < Px(760) ? Px(8) : Px(12);
+            int width = inner - 5 * space;
+            int port = Math.Max(Px(76), width * 12 / 100);
+            int protocol = Math.Max(Px(91), width * 15 / 100);
+            int game = Math.Max(Px(77), width * 13 / 100);
+            int add = Math.Clamp(width / 5, Px(132), Px(176));
+            int ip = (width - add - port - protocol - game) / 2;
+            int routine = width - add - ip - port - protocol - game;
+            int left = gutter;
+            void Place(Control control, int index, int size)
+            {
+                _captions[index].Location = new Point(left + Px(1), gutter - Px(2));
+                control.SetBounds(left, top, size, fieldHeight);
+                left += size + space;
+            }
+            Place(_TB_IP, 0, ip);
+            Place(_NUD_Port, 1, port);
+            Place(_CB_Protocol, 2, protocol);
+            Place(_CB_Routine, 3, routine);
+            Place(_CB_GameMode, 4, game);
+            _B_New.SetBounds(left - 1, top - 1, add + 2, fieldHeight + 2);
+            y = _connection.Bottom + (compact ? Px(8) : Px(16));
+            _roster.Location = new Point(x - 3, y);
+            _total.SetBounds(_roster.Right + Px(8), y + (_roster.Height - Px(21)) / 2, Px(30), Px(21));
+            _rule.SetBounds(_total.Right + Px(13), y + _roster.Height / 2, Math.Max(0, x + w - _total.Right - Px(13)), 1);
+            int listTop = _roster.Bottom + (compact ? Px(7) : Px(12));
+            _FLP_Bots.SetBounds(x, listTop, w, Math.Max(0, ClientSize.Height - listTop - Px(10)));
+            _empty.Bounds = _FLP_Bots.Bounds;
+            SizeRows();
         }
 
-        /// <summary>
-        /// Recolors this form and all of its controls to the currently selected theme.
-        /// Called on construction and whenever the theme changes (via <see cref="Main.RefreshChildThemes"/>).
-        /// </summary>
+        private void PaintEmpty(object? sender, PaintEventArgs e)
+        {
+            var p = ThemeManager.CurrentColors;
+            var g = e.Graphics;
+            int w = _empty.Width, h = _empty.Height;
+            int mid = h / 2 + (h > Px(138) ? Px(18) : 0);
+            if (h > Px(138))
+            {
+                var tile = new Rectangle(w/2 - Px(34), mid - Px(73), Px(68), Px(43));
+                DesktopPaint.PanelSurface(g, tile, p.PanelBase, p.Shadow);
+                DesktopPaint.Icon(g, IconChar.Gamepad, Px(34), p.Accent, w/2 - Px(17), tile.Y + Px(5));
+            }
+            const TextFormatFlags flags = TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix;
+            TextRenderer.DrawText(g, _empty.AccessibleName, _roster.Font, new Rectangle(0, mid - Px(19), w, Px(26)), p.ForeColor, flags);
+            TextRenderer.DrawText(g, _empty.AccessibleDescription, _B_New.Font, new Rectangle(0, mid + Px(10), w, Px(22)), p.Muted, flags);
+        }
+
+        private void SizeRows()
+        {
+            if (_sizingRows || _FLP_Bots.IsDisposed) return;
+            _sizingRows = true;
+            try
+            {
+                // Base the gutter on the full height so a newly inserted row cannot cause
+                // the horizontal and vertical scroll bars to keep each other visible.
+                int rowsHeight = _FLP_Bots.Controls.OfType<BotController>().Sum(c => c.Height + c.Margin.Vertical);
+                int gutter = rowsHeight > _FLP_Bots.Height ? SystemInformation.VerticalScrollBarWidth + Px(5) : 0;
+                int width = Math.Max(1, _FLP_Bots.Width - gutter - _FLP_Bots.Padding.Horizontal);
+                foreach (var row in _FLP_Bots.Controls.OfType<BotController>())
+                    row.Width = width - row.Margin.Horizontal;
+            }
+            finally { _sizingRows = false; }
+        }
+
+        private void UpdateRoster()
+        {
+            if (Disposing || IsDisposed) return;
+            int count = _FLP_Bots.Controls.OfType<BotController>().Count();
+            _total.Text = count.ToString();
+            _empty.Visible = count == 0;
+            _FLP_Bots.Visible = count > 0;
+            _B_Start.Enabled = _B_Stop.Enabled = _B_RebootStop.Enabled = count > 0;
+            _B_New.Primary = count == 0;
+            _B_New.GlowColor = count == 0 ? Color.Empty : ThemeManager.CurrentColors.Accent;
+            _B_New.Invalidate();
+            SizeRows();
+        }
+
         public void ApplyTheme()
         {
-            var colors = ThemeManager.CurrentColors;
-
-            BackColor = colors.PanelBase;
-            _FLP_Bots.BackColor = colors.ListBackground;
-
-            // Input controls
+            var p = ThemeManager.CurrentColors;
+            BackColor = _empty.BackColor = _FLP_Bots.BackColor = p.Background;
+            _roster.ForeColor = p.ForeColor;
+            _rule.BackColor = p.Shadow;
+            _empty.ForeColor = p.Muted;
+            _connection.BackColor = p.PanelBase;
+            _B_New.GlowColor = _B_New.Primary ? Color.Empty : p.Accent;
+            foreach (var label in _captions) label.ForeColor = p.Muted;
             foreach (var box in new Control[] { _TB_IP, _NUD_Port, _CB_Protocol, _CB_Routine, _CB_GameMode })
             {
-                box.BackColor = colors.ControlBackground;
-                box.ForeColor = colors.ForeColor;
+                box.BackColor = p.Background;
+                box.ForeColor = p.ForeColor;
             }
-
-            _updateVersionLabel.ForeColor = colors.ForeColor;
-
-            // Command buttons (Start/Stop/Reboot/Update/Reload + the "+" add button)
-            // draw their own text, so recolor them explicitly per theme.
-            foreach (var fb in new[] { _B_Start, _B_Stop, _B_RebootStop, _updater, _B_Reload, _B_New })
-                fb.ForeColor = colors.CommandButtonForeColor;
-            ApplyCommandButtonPalette();
-
-            // Cascade to the bot controllers hosted in the list
-            foreach (Control c in _FLP_Bots.Controls)
-            {
-                if (c is BotController controller)
-                    controller.ApplyTheme();
-            }
-        }
-
-        private void ApplyCommandButtonPalette()
-        {
-            bool cute = string.Equals(ThemeManager.CurrentThemeName, "Cute", StringComparison.OrdinalIgnoreCase);
-
-            _B_Start.GlowColor = cute ? Color.FromArgb(252, 204, 96) : Color.FromArgb(74, 222, 128);
-            _B_Stop.GlowColor = cute ? Color.FromArgb(228, 84, 132) : Color.FromArgb(248, 113, 113);
-            _B_RebootStop.GlowColor = cute ? Color.FromArgb(240, 120, 156) : Color.FromArgb(192, 132, 252);
-            _updater.GlowColor = cute ? Color.FromArgb(240, 132, 168) : Color.Empty;
-            _B_Reload.GlowColor = cute ? Color.FromArgb(252, 204, 96) : Color.FromArgb(251, 191, 36);
-            _B_New.GlowColor = cute ? Color.FromArgb(228, 84, 132) : Color.Empty;
-
-            foreach (var fb in new[] { _B_Start, _B_Stop, _B_RebootStop, _updater, _B_Reload, _B_New })
-                fb.Invalidate();
+            foreach (var row in _FLP_Bots.Controls.OfType<BotController>()) row.ApplyTheme();
+            Invalidate(true);
         }
 
         public void ApplyLocalization()
         {
             Text = AppLocalization.Get(LocalizationKeys.NavBots);
-            _B_Start.Text = AppLocalization.Get(LocalizationKeys.BotsStart);
-            _B_Stop.Text = AppLocalization.Get(LocalizationKeys.BotsStop);
-            _B_RebootStop.Text = AppLocalization.Get(LocalizationKeys.BotsReboot);
-            _updater.Text = AppLocalization.Get(LocalizationKeys.BotsUpdate);
-            _B_Reload.Text = AppLocalization.Get(LocalizationKeys.BotsReload);
-            if (_updateVersionLabel.Visible && !string.IsNullOrWhiteSpace(_availableUpdateVersion))
-                _updateVersionLabel.Text = AppLocalization.Format(LocalizationKeys.BotsUpdateNowTo, _availableUpdateVersion);
-            _toolTips.SetToolTip(_B_Start, AppLocalization.Get(LocalizationKeys.BotsStartTooltip));
-            _toolTips.SetToolTip(_B_Stop, AppLocalization.Get(LocalizationKeys.BotsStopTooltip));
-            _toolTips.SetToolTip(_B_RebootStop, AppLocalization.Get(LocalizationKeys.BotsRebootTooltip));
-            _toolTips.SetToolTip(_updater, AppLocalization.Get(LocalizationKeys.BotsUpdateTooltip));
-            _toolTips.SetToolTip(_B_New, AppLocalization.Get(LocalizationKeys.BotsNewTooltip));
-            _toolTips.SetToolTip(_B_Reload, AppLocalization.Get(LocalizationKeys.BotsReloadTooltip));
-            _toolTips.SetToolTip(_updateNotificationImage, AppLocalization.Get(LocalizationKeys.BotsUpdateAvailableTooltip));
-            _toolTips.SetToolTip(_updateVersionLabel, AppLocalization.Get(LocalizationKeys.BotsUpdateAvailableTooltip));
+            _roster.Text = AppLocalization.Get(LocalizationKeys.DesktopBotList);
+            _empty.AccessibleName = AppLocalization.Get(LocalizationKeys.DesktopEmptyTitle);
+            _empty.AccessibleDescription = AppLocalization.Get(LocalizationKeys.DesktopEmptyHelp);
+            _empty.Invalidate();
+            var keys = new[] { LocalizationKeys.DesktopAddress, LocalizationKeys.DesktopPort, LocalizationKeys.DesktopProtocol, LocalizationKeys.DesktopRoutine, LocalizationKeys.DesktopGame };
+            Control[] fields = { _TB_IP.Inner, _NUD_Port.Inner, _CB_Protocol, _CB_Routine, _CB_GameMode };
+            for (int i = 0; i < _captions.Length; i++)
+                fields[i].AccessibleName = _captions[i].Text = AppLocalization.Get(keys[i]);
+
+            void Set(Button button, string label, string help)
+            {
+                button.Text = AppLocalization.Get(label);
+                button.AccessibleDescription = AppLocalization.Get(help);
+                _toolTips.SetToolTip(button, button.AccessibleDescription);
+            }
+            Set(_B_Start, LocalizationKeys.BotsStart, LocalizationKeys.BotsStartTooltip);
+            Set(_B_Stop, LocalizationKeys.BotsStop, LocalizationKeys.BotsStopTooltip);
+            Set(_B_RebootStop, LocalizationKeys.BotsReboot, LocalizationKeys.BotsRebootTooltip);
+            Set(_updater, LocalizationKeys.BotsUpdate, LocalizationKeys.BotsUpdateTooltip);
+            Set(_B_Reload, LocalizationKeys.BotsReload, LocalizationKeys.BotsReloadTooltip);
+            Set(_B_New, LocalizationKeys.DesktopAddBot, LocalizationKeys.BotsNewTooltip);
+            LayoutWorkspace();
+        }
+
+        internal void SelectGame(ProgramMode mode)
+        {
+            _isInitializing = true;
+            try { _CB_GameMode.SelectedItem = mode == ProgramMode.LA ? "PLA" : mode.ToString(); }
+            finally { _isInitializing = false; }
         }
 
         private void CB_GameMode_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            if (_isInitializing)
-                return; // Don't do anything if we're still initializing
-
-            if (_CB_GameMode.SelectedIndex == -1)
-                return;
-
-            var selectedMode = (_CB_GameMode.SelectedItem as GameModeItem)?.Code;
-            ProgramMode newMode = selectedMode switch
-            {
-                "SWSH" => ProgramMode.SWSH,
-                "BDSP" => ProgramMode.BDSP,
-                "PLA" => ProgramMode.LA,
-                "SV" => ProgramMode.SV,
-                "LGPE" => ProgramMode.LGPE,
-                "PLZA" => ProgramMode.PLZA,
-                _ => ProgramMode.SWSH
-            };
-
-            try
-            {
-                // Use Main instance to switch mode live
-                if (Main.Instance != null)
-                {
-                    Main.Instance.SwitchGameMode(newMode);
-                }
-                else
-                {
-                    SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(
-                        AppLocalization.Get(LocalizationKeys.BotsMainFormUnavailable),
-                        AppLocalization.Get(LocalizationKeys.BotsModeSwitchErrorTitle),
-                        MessageBoxButtons.OK,
-                        SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Error);
-                }
-            }
+            if (_isInitializing || _CB_GameMode.SelectedItem is not string code || Main.Instance == null) return;
+            if (!Enum.TryParse<ProgramMode>(code == "PLA" ? "LA" : code, out var next)) return;
+            try { Main.Instance.SwitchGameMode(next); }
             catch (Exception ex)
             {
-                SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(AppLocalization.Format(LocalizationKeys.BotsFailedSwitchMode, ex.Message), AppLocalization.Get(LocalizationKeys.DialogErrorTitle), MessageBoxButtons.OK, SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Error);
+                ThemedMessageBox.Show(AppLocalization.Format(LocalizationKeys.BotsFailedSwitchMode, ex.Message),
+                    AppLocalization.Get(LocalizationKeys.DialogErrorTitle), MessageBoxButtons.OK, ThemedMessageIcon.Error);
             }
+            finally { SelectGame(Main.Config.Mode); }
         }
 
-        private void LoadGameModeFromConfig()
+        protected override void Dispose(bool disposing)
         {
-            try
-            {
-                string exePath = System.Diagnostics.Process.GetCurrentProcess().MainModule!.FileName!;
-                string exeDir = Path.GetDirectoryName(exePath)!;
-                string configPath = Path.Combine(exeDir, "config.json");
-
-                if (!File.Exists(configPath))
-                {
-                    SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(AppLocalization.Format(LocalizationKeys.BotsConfigFileNotFound, configPath));
-                    return;
-                }
-
-                string json = File.ReadAllText(configPath);
-                using var doc = JsonDocument.Parse(json);
-                int mode = 1; // default to SWSH
-
-                if (doc.RootElement.TryGetProperty("Mode", out var modeElement))
-                    mode = modeElement.GetInt32();
-
-                string modeText = mode switch
-                {
-                    1 => "SWSH",
-                    2 => "BDSP",
-                    3 => "PLA",
-                    4 => "SV",
-                    5 => "LGPE",
-                    6 => "PLZA",
-                    _ => "SWSH"
-                };
-
-                int index = -1;
-                for (int i = 0; i < _CB_GameMode.Items.Count; i++)
-                {
-                    if (_CB_GameMode.Items[i] is GameModeItem gm && gm.Code == modeText)
-                    {
-                        index = i;
-                        break;
-                    }
-                }
-                if (index >= 0)
-                    _CB_GameMode.SelectedIndex = index;
-            }
-            catch (Exception ex)
-            {
-                SysBot.Pokemon.WinForms.Controls.ThemedMessageBox.Show(AppLocalization.Format(LocalizationKeys.BotsFailedLoadConfig, ex.Message), icon: SysBot.Pokemon.WinForms.Controls.ThemedMessageIcon.Error);
-            }
+            if (disposing) _toolTips?.Dispose();
+            base.Dispose(disposing);
         }
 
         private void RestartApplication()
@@ -452,24 +340,7 @@ namespace SysBot.Pokemon.WinForms
             if (cfg == null)
                 return;
 
-            // Create a new BotController
-            var controller = new BotController
-            {
-                Margin = new Padding(0),
-                Padding = new Padding(0),
-            };
-
-            // 👇 Grab size from the first existing controller
-            if (_FLP_Bots.Controls.Count > 0 && _FLP_Bots.Controls[0] is BotController existing)
-            {
-                controller.Size = existing.Size;
-            }
-            else
-            {
-                // Default size if no others exist
-                controller.Size = new Size(722, 53);
-            }
-
+            var controller = new BotController();
             controller.Initialize(runner, cfg);
             controller.Remove += (_, _) => RemoveBot(controller);
             controller.Click += (_, _) => LoadBotSettingsToUI(cfg);
@@ -497,6 +368,7 @@ namespace SysBot.Pokemon.WinForms
         {
             _FLP_Bots.Controls.Remove(controller);
             BotControls.Remove(controller);
+            controller.Dispose();
         }
 
         public void ReadAllBotStates()
@@ -514,25 +386,7 @@ namespace SysBot.Pokemon.WinForms
             _CB_Routine.SelectedValue = (int)cfg.InitialRoutine;
         }
 
-        // StyleComboBox removed — FlatComboBox now handles its own painting.
-
-        /// <summary>
-        /// Shows or hides the update notification image with the specified version.
-        /// </summary>
-        /// <param name="isUpdateAvailable">Whether an update is available</param>
-        /// <param name="newVersion">The new version string (e.g., "v7.3.9")</param>
         public void SetUpdateNotification(bool isUpdateAvailable, string newVersion = "")
-        {
-            if (InvokeRequired)
-            {
-                BeginInvoke(new Action(() => SetUpdateNotification(isUpdateAvailable, newVersion)));
-                return;
-            }
-
-            _availableUpdateVersion = string.Empty;
-            _updateVersionLabel.Visible = false;
-            _updateNotificationImage.Visible = false;
-            Main.Instance?.SetUpdateNotification(isUpdateAvailable, newVersion);
-        }
+            => Main.Instance?.SetUpdateNotification(isUpdateAvailable, newVersion);
     }
 }

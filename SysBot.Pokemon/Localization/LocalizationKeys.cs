@@ -2,6 +2,26 @@ namespace SysBot.Pokemon.Localization;
 
 public static class LocalizationKeys
 {
+    public const string HubCategories = nameof(HubCategories);
+    public const string HubCollapse = nameof(HubCollapse);
+    public const string HubFind = nameof(HubFind);
+    public const string DesktopTheme = nameof(DesktopTheme);
+    public const string DesktopTitleBots = nameof(DesktopTitleBots);
+    public const string DesktopTitleHub = nameof(DesktopTitleHub);
+    public const string DesktopTitleLogs = nameof(DesktopTitleLogs);
+    public const string DesktopBotList = nameof(DesktopBotList);
+    public const string DesktopAddBot = nameof(DesktopAddBot);
+    public const string DesktopAddress = nameof(DesktopAddress);
+    public const string DesktopPort = nameof(DesktopPort);
+    public const string DesktopProtocol = nameof(DesktopProtocol);
+    public const string DesktopRoutine = nameof(DesktopRoutine);
+    public const string DesktopGame = nameof(DesktopGame);
+    public const string DesktopEmptyTitle = nameof(DesktopEmptyTitle);
+    public const string DesktopEmptyHelp = nameof(DesktopEmptyHelp);
+    public const string DesktopModePrompt = nameof(DesktopModePrompt);
+    public const string DesktopMinimize = nameof(DesktopMinimize);
+    public const string DesktopMaximize = nameof(DesktopMaximize);
+    public const string DesktopClose = nameof(DesktopClose);
     public const string NavBots = nameof(NavBots);
     public const string NavHub = nameof(NavHub);
     public const string NavLogs = nameof(NavLogs);

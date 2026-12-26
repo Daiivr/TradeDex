@@ -1,3 +1,4 @@
+using FontAwesome.Sharp;
 using SysBot.Base;
 using SysBot.Pokemon.Localization;
 using SysBot.Pokemon.WinForms.Controls;
@@ -8,7 +9,6 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -23,244 +23,169 @@ public partial class BotController : UserControl
     public EventHandler? Remove;
     public List<BotController> BotControls { get; } = new();
     private string _status = "DISCONNECTED";
-    private Timer _glowTimer;
-    private float _glowPhase = 60f;
-    private bool _glowIncreasing = true;
-    private Color _glowBaseColor = Color.Red;
-    private Panel _progressBarContainer = null!;
-    private Panel _progressFill = null!;
-    private Timer _progressAnimationTimer = null!;
-#pragma warning disable CS0169 // Field is never used
-    private Timer? _shimmerTimer;
-#pragma warning restore CS0169
-    private Timer _sparkleTimer = null!;
-    private int _targetProgress = 0;
-    private int _currentProgress = 0;
-    private Color _glowColor = Color.FromArgb(96, 165, 250);
-#pragma warning disable CS0649 // Field is never assigned
-    private int _shimmerX;
-#pragma warning restore CS0649
-    private int _sparkleX = -50;
-    private int _sparkleWidth = 50;
-    // Calm accent-only progress gradient (Graphite theme accent blue → lighter tint).
-    private Color _startColor = Color.FromArgb(59, 130, 246);
-    private Color _endColor = Color.FromArgb(125, 211, 252);
+    private readonly Panel _progressBarContainer = new();
+    private readonly Panel _progressFill = new();
+    private readonly Timer _progressAnimationTimer;
+    private readonly Timer _holdTimer;
+    private int _targetProgress;
+    private int _currentProgress;
+    private int _sparkleX;
+    private bool _hovered;
+    private bool _holdAt100;
+    private bool _unknownConnection = true;
 
-    // Running-Pikachu mascot that surfs the leading edge of the progress fill.
     private PictureBox? _pikachu;
-    private float _pikachuX = 0f;
-    private Point _lastPikachuLocation;
-    private bool _hasPikachuLocation;
+    private float _pikachuX;
     private const float PikachuFollowEasing = 0.22f;
     private const float PikachuMaxStepPixels = 4.5f;
     private const float PikachuSnapDistancePixels = 0.35f;
-    private bool _holdAt100 = false;
-    private Timer _holdTimer = null!;
-
 
     public BotController()
     {
+        SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint |
+                 ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
         InitializeComponent();
-        btnActions.Text = global::SysBot.Pokemon.Localization.AppLocalization.Get(global::SysBot.Pokemon.Localization.UserMessageKeys.Menu_3D6916EECB);
-        InitializeContextMenu();
-        AppLocalization.LanguageChanged += (_, _) => ApplyLocalization();
-        ApplyLocalization();
+        RCMenu.VisibleChanged += (_, _) => btnActions.Invalidate();
 
-        this.Margin = new Padding(0);
-        this.Padding = new Padding(0);
-        this.SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint, true);
-        this.UpdateStyles();
-
-        _glowTimer = new Timer { Interval = 30 };
-        _glowTimer.Tick += (s, e) => AnimateStatusGlow();
-        _glowTimer.Start();
-
-        // Disable mouse highlight effects
-        foreach (Control control in Controls)
-        {
-            control.MouseEnter += (_, _) => BackColor = BackColor;
-            control.MouseLeave += (_, _) => BackColor = BackColor;
-        }
-
-        _progressBarContainer = new Panel
-        {
-            Dock = DockStyle.Bottom,
-            Height = 2,
-            BackColor = Color.FromArgb(15, 16, 19),
-            Margin = Padding.Empty,
-            Padding = Padding.Empty,
-        };
-        _progressBarContainer.BorderStyle = BorderStyle.None;
-
-        _progressFill = new Panel
-        {
-            Height = _progressBarContainer.Height,
-            Width = 0,
-            Location = new Point(0, 0),
-            BackColor = _glowColor,
-            Anchor = AnchorStyles.Left | AnchorStyles.Top
-        };
-        _progressFill.BorderStyle = BorderStyle.None;
-
+        _progressBarContainer.Visible = false;
         _progressBarContainer.Controls.Add(_progressFill);
+        _progressFill.Paint += PaintProgress;
+        _progressBarContainer.Paint += PaintProgress;
         Controls.Add(_progressBarContainer);
-
         InitializePikachu();
 
-        _progressAnimationTimer = new Timer { Interval = 15 };
+        _progressAnimationTimer = new Timer(components) { Interval = 20 };
         _progressAnimationTimer.Tick += (_, _) => AnimateProgress();
-        _progressAnimationTimer.Start();
-
-        // Sparkle animation timer
-        _sparkleTimer = new Timer { Interval = 20 }; // ~50 FPS
-        _sparkleTimer.Tick += (s, e) =>
+        _holdTimer = new Timer(components) { Interval = 6000 };
+        _holdTimer.Tick += (_, _) =>
         {
-            _sparkleX += 8; // move sparkle speed
-            if (_sparkleX > _progressFill.Width + _sparkleWidth)
-                _sparkleX = -_sparkleWidth;
-            _progressFill.Invalidate();
+            _holdTimer.Stop();
+            _holdAt100 = false;
+            _targetProgress = 0;
         };
-        _sparkleTimer.Start();
 
+        foreach (Control child in Controls)
+        {
+            child.MouseEnter += TrackHover;
+            child.MouseLeave += TrackHover;
+        }
+        MouseEnter += TrackHover;
+        MouseLeave += TrackHover;
+        AppLocalization.LanguageChanged += OnLanguageChanged;
         ApplyTheme();
+        PerformLayout();
     }
 
-    /// <summary>
-    /// Recolors this controller's surfaces to the currently selected theme.
-    /// Status/progress indicator colors (the glow dot, progress gradient, status
-    /// text) are intentionally left alone since they convey bot state, not decoration.
-    /// </summary>
+    private void OnLanguageChanged(object? sender, EventArgs e) => ApplyLocalization();
+
     public void ApplyTheme()
     {
         var colors = ThemeManager.CurrentColors;
-
-        BackColor = colors.ControlBackground;
-        rtbBotMeta.BackColor = colors.ControlBackground;
-        rtbBotMeta.ForeColor = colors.ControllerForeColor;
-
-        if (_progressBarContainer != null)
-            _progressBarContainer.BackColor = colors.ControlBackground;
-
-        btnActions.BackColor = colors.PanelBase;
-        btnActions.ForeColor = colors.ControllerForeColor;
-        btnActions.FlatAppearance.BorderColor = colors.Border;
-        btnActions.FlatAppearance.MouseOverBackColor = colors.Highlight;
-        btnActions.FlatAppearance.MouseDownBackColor = colors.Border;
-
-        // Text labels follow the theme foreground (lblStatus stays state-colored).
-        lblConnectionName.ForeColor = colors.ControllerForeColor;
-        if (lblConnectionInfo != null)
-            lblConnectionInfo.ForeColor = colors.ControllerForeColor;
-        if (lblRoutine != null)
-            lblRoutine.ForeColor = colors.ControllerForeColor;
+        BackColor = colors.PanelBase;
+        ForeColor = colors.ForeColor;
+        lblLastLogTime.ForeColor = lblBotMeta.ForeColor = colors.Muted;
+        lblConnectionInfo.ForeColor = ThemeManager.Blend(colors.Muted, colors.ForeColor, .55f);
+        _progressBarContainer.BackColor = colors.Shadow;
+        _progressFill.BackColor = _holdAt100 ? Color.FromArgb(74, 222, 128) : colors.Accent;
+        RCMenu.BackColor = colors.PanelBase;
+        ApplyLocalization();
+        Invalidate(true);
     }
 
-    private void _progressFill_Paint(object? sender, PaintEventArgs e)
+    // Both halves of the meter share the same origin, so the game's pattern stays
+    // aligned as the fill animates and the window is resized.
+    private void PaintProgress(object? sender, PaintEventArgs e)
     {
-        if (_progressFill.Width <= 0)
-            return;
+        if (sender is not Panel meter || meter.Width <= 0) return;
+        var g = e.Graphics;
+        if (meter == _progressFill)
+        {
+            using var shine = new LinearGradientBrush(
+                new Rectangle(_sparkleX, 0, S(50), meter.Height),
+                Color.FromArgb(0, Color.White), Color.FromArgb(160, Color.White), 0f);
+            g.FillRectangle(shine, _sparkleX, 0, S(50), meter.Height);
+        }
 
-        Rectangle rect = new Rectangle(_sparkleX, 0, _sparkleWidth, _progressFill.Height);
-
-        using var shimmerBrush = new LinearGradientBrush(
-            rect,
-            Color.FromArgb(180, Color.White),
-            Color.FromArgb(0, Color.White),
-            LinearGradientMode.Horizontal
-        );
-
-        int filledWidth = _progressFill.Width;
-        Rectangle clipRect = new Rectangle(0, 0, filledWidth, _progressFill.Height);
-
-        var oldClip = e.Graphics.Clip;
-        e.Graphics.SetClip(clipRect);
-        e.Graphics.FillRectangle(shimmerBrush, rect);
-        e.Graphics.SetClip(oldClip, System.Drawing.Drawing2D.CombineMode.Replace);
-    }
-
-    protected override void OnHandleCreated(EventArgs e)
-    {
-        base.OnHandleCreated(e);
-        _progressFill.Paint += _progressFill_Paint;
+        var mode = Main.Config.Mode;
+        int step = mode switch
+        {
+            ProgramMode.SWSH => S(12),
+            ProgramMode.BDSP => S(16),
+            ProgramMode.PLZA => S(28),
+            ProgramMode.LGPE => S(14),
+            _ => Math.Max(S(18), _progressBarContainer.Width / 10),
+        };
+        var ink = ThemeManager.CurrentColors.PanelBase;
+        using var gap = new SolidBrush(ink);
+        using var pen = new Pen(ink, S(2));
+        int h = meter.Height;
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        for (int x = step; x < meter.Width; x += step)
+        {
+            switch (mode)
+            {
+                case ProgramMode.SWSH:
+                    g.DrawLine(pen, x, -1, x - h, h + 1);
+                    break;
+                case ProgramMode.BDSP:
+                    g.FillRectangle(gap, x - S(2), 0, S(2), h);
+                    break;
+                case ProgramMode.LA:
+                    g.FillPolygon(gap, new Point[] { new(x - S(9), 0), new(x, 0), new(x - S(2), h / 2) });
+                    break;
+                case ProgramMode.PLZA:
+                    g.DrawLines(pen, new Point[] { new(x - h, -1), new(x, h / 2), new(x - h, h + 1) });
+                    break;
+                case ProgramMode.LGPE:
+                    g.FillEllipse(gap, x - S(3), S(1), S(3), S(3));
+                    break;
+                default:
+                    g.FillRectangle(gap, x - S(1), h / 2, S(1), h);
+                    break;
+            }
+        }
     }
 
     public void SetTradeProgress(int percent)
     {
-        if (percent < 0 || percent > 100)
-            return;
-
-        _targetProgress = percent;
+        if (percent is >= 0 and <= 100) SetProgressValue(percent);
     }
 
     public void SetProgressValue(int percent)
     {
+        if (IsDisposed || Disposing) return;
+        if (InvokeRequired)
+        {
+            BeginInvoke(() => SetProgressValue(percent));
+            return;
+        }
         _targetProgress = Math.Clamp(percent, 0, 100);
+        if (_targetProgress != _currentProgress)
+            _progressAnimationTimer.Start();
     }
 
-    public void ResetProgress()
-    {
-        _targetProgress = 0;
-    }
+    public void ResetProgress() => SetProgressValue(0);
 
     private void AnimateProgress()
     {
-        if (_holdAt100)
+        if (!_holdAt100)
         {
-            UpdatePikachuPosition();
-            return; // Don't animate while in the 6-second hold
-        }
-
-        if (_currentProgress == _targetProgress)
-        {
-            UpdatePikachuPosition();
-            return;
-        }
-
-        int speed = 2;
-
-        if (_currentProgress < _targetProgress)
-            _currentProgress = Math.Min(_currentProgress + speed, _targetProgress);
-        else
-            _currentProgress = Math.Max(_currentProgress - speed, _targetProgress);
-
-        int totalWidth = _progressBarContainer.Width;
-        _progressFill.Width = (totalWidth * _currentProgress) / 100;
-        UpdatePikachuPosition();
-
-        // If we hit 100%, trigger the 6-second hold
-        if (_currentProgress == 100)
-        {
-            _holdAt100 = true;
-            _progressFill.BackColor = Color.FromArgb(74, 222, 128); // 100% — quiet green
-
-            _holdTimer = new Timer { Interval = 6000 }; // 6 seconds
-            _holdTimer.Tick += (s, e) =>
+            _currentProgress += Math.Clamp(_targetProgress - _currentProgress, -2, 2);
+            if (_currentProgress == 100)
             {
-                _holdTimer.Stop();
-                _holdAt100 = false;
-                _targetProgress = 0; // Reset to 0 and restart animation
-            };
-            _holdTimer.Start();
-            return;
+                _holdAt100 = true;
+                _holdTimer.Start();
+            }
         }
 
-        // Otherwise: gradient & glow during normal progress
-        float percentProgress = _currentProgress / 100f;
-        Color interpolated = InterpolateColor(_startColor, _endColor, percentProgress);
-
-        int brightnessPulse = (int)(10 + (Math.Sin(DateTime.Now.Millisecond / 200.0) * 20));
-        _progressFill.BackColor = ControlPaint.Light(interpolated, brightnessPulse / 100f);
-    }
-
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        base.OnPaint(e);
-
-        // Bottom hairline divider between rows.
-        using (var divider = new Pen(Color.FromArgb(36, 38, 42), 1))
-        {
-            e.Graphics.DrawLine(divider, 0, Height - 1, Width, Height - 1);
-        }
+        _progressBarContainer.Visible = _currentProgress > 0;
+        _progressFill.Width = _progressBarContainer.Width * _currentProgress / 100;
+        _progressFill.BackColor = _holdAt100 ? Color.FromArgb(74, 222, 128) : ThemeManager.CurrentColors.Accent;
+        _sparkleX = _sparkleX > _progressFill.Width ? -S(50) : _sparkleX + S(6);
+        _progressFill.Invalidate();
+        UpdatePikachuPosition();
+        if (_currentProgress == 0)
+            _progressAnimationTimer.Stop();
     }
 
     // Loads the embedded Pikachu running GIF (if present) and parents it to the card so
@@ -299,7 +224,7 @@ public partial class BotController : UserControl
             _pikachu = new PictureBox
             {
                 Image = img,
-                Size = new Size(22, 22),
+                Size = new Size(S(22), S(22)),
                 SizeMode = PictureBoxSizeMode.Zoom,
                 BackColor = Color.Transparent,
                 Visible = false,
@@ -309,7 +234,7 @@ public partial class BotController : UserControl
             _pikachu.BringToFront();
             // Let mouse events fall through to the underlying card so clicking on Pikachu
             // still selects the row.
-            _pikachu.MouseDown += (_, e) => OnMouseDown(e);
+            _pikachu.Click += SelectRow;
 
             // PictureBox handles animated GIF frame updates itself. Avoid manually
             // driving ImageAnimator here because repeated invalidation can make the
@@ -334,7 +259,7 @@ public partial class BotController : UserControl
         }
 
         int fillWidth = (totalWidth * _currentProgress) / 100;
-        float targetX = Math.Clamp(fillWidth - (_pikachu.Width / 2f), 0, Math.Max(0, Width - _pikachu.Width));
+        float targetX = Math.Clamp(_progressBarContainer.Left + fillWidth - (_pikachu.Width / 2f), 0, Math.Max(0, Width - _pikachu.Width));
 
         if (_currentProgress <= 0 || !_pikachu.Visible)
         {
@@ -356,17 +281,9 @@ public partial class BotController : UserControl
             }
         }
 
-        // Sit just above the progress bar (which is 2px tall and bottom-docked).
-        int y = Height - _progressBarContainer.Height - _pikachu.Height;
+        int y = _progressBarContainer.Top - _pikachu.Height;
         SetPikachuVisible(_currentProgress > 0);
-
-        Point nextLocation = new((int)Math.Round(_pikachuX), y);
-        if (!_hasPikachuLocation || _lastPikachuLocation != nextLocation)
-        {
-            _pikachu.Location = nextLocation;
-            _lastPikachuLocation = nextLocation;
-            _hasPikachuLocation = true;
-        }
+        _pikachu.Location = new Point((int)Math.Round(_pikachuX), y);
     }
 
     private void SetPikachuVisible(bool visible)
@@ -375,182 +292,97 @@ public partial class BotController : UserControl
             _pikachu.Visible = visible;
     }
 
-    private Color InterpolateColor(Color start, Color end, float progress)
+    private void ClearCommands()
     {
-        int r = (int)(start.R + (end.R - start.R) * progress);
-        int g = (int)(start.G + (end.G - start.G) * progress);
-        int b = (int)(start.B + (end.B - start.B) * progress);
-        return Color.FromArgb(r, g, b);
+        while (RCMenu.Items.Count > 0)
+        {
+            var old = RCMenu.Items[0];
+            RCMenu.Items.RemoveAt(0);
+            var icon = old.Image;
+            old.Image = null;
+            old.Dispose();
+            icon?.Dispose();
+        }
     }
-
-    private void InitializeContextMenu()
-    {
-        RCMenu.Opening -= RcMenuOnOpening;
-        RCMenu.Items.Clear();
-
-        // Your color map for the menu text
-        var colorMap = new Dictionary<string, Color>
-    {
-        { MenuText("▶️", LocalizationKeys.BotMenuStart), Color.LimeGreen },
-        { MenuText("⏹️", LocalizationKeys.BotMenuStop), Color.IndianRed },
-        { MenuText("⏸️", LocalizationKeys.BotMenuIdle), Color.White },
-        { MenuText("🔼", LocalizationKeys.BotMenuResume), Color.White },
-        { MenuText("🔁", LocalizationKeys.BotMenuRestart), Color.White },
-        { MenuText("🔄", LocalizationKeys.BotMenuRebootStop), Color.White },
-        { MenuText("💡", LocalizationKeys.BotMenuScreenOn), Color.White },
-        { MenuText("🌑", LocalizationKeys.BotMenuScreenOff), Color.White },
-        { MenuText("⛔", LocalizationKeys.BotMenuRemove), Color.IndianRed }
-    };
-
-        AddMenuItem(MenuText("▶️", LocalizationKeys.BotMenuStart), BotControlCommand.Start);
-        AddMenuItem(MenuText("⏹️", LocalizationKeys.BotMenuStop), BotControlCommand.Stop);
-        AddMenuItem(MenuText("⏸️", LocalizationKeys.BotMenuIdle), BotControlCommand.Idle);
-        AddMenuItem(MenuText("🔼", LocalizationKeys.BotMenuResume), BotControlCommand.Resume);
-
-        RCMenu.Items.Add(new ToolStripSeparator());
-
-        AddMenuItem(MenuText("🔁", LocalizationKeys.BotMenuRestart), BotControlCommand.Restart);
-        AddMenuItem(MenuText("🔄", LocalizationKeys.BotMenuRebootStop), BotControlCommand.RebootAndStop);
-
-        RCMenu.Items.Add(new ToolStripSeparator());
-
-        AddMenuItem(MenuText("💡", LocalizationKeys.BotMenuScreenOn), BotControlCommand.ScreenOn);
-        AddMenuItem(MenuText("🌑", LocalizationKeys.BotMenuScreenOff), BotControlCommand.ScreenOff);
-
-        RCMenu.Items.Add(new ToolStripSeparator());
-
-        var remove = new ToolStripMenuItem(MenuText("⛔", LocalizationKeys.BotMenuRemove));
-        remove.Click += (_, __) => TryRemove();
-        RCMenu.Items.Add(remove);
-
-        RCMenu.Opening += RcMenuOnOpening;
-
-        // Set the custom renderer here
-        RCMenu.Renderer = new ColoredMenuRenderer(colorMap);
-    }
-
-    private static string MenuText(string icon, string key) => $"{icon} {AppLocalization.Get(key)}";
 
     private void ApplyLocalization()
     {
-        btnActions.Text = $"{AppLocalization.Get(LocalizationKeys.BotActions)}  ▾";
-        InitializeContextMenu();
-        UpdateStatusUI(_status);
-        if (lblConnectionName.Text == AppLocalization.Get(LocalizationKeys.BotUnknownConnection) ||
-            lblConnectionName.Text == "Unknown Connection")
+        btnActions.Text = AppLocalization.Get(LocalizationKeys.BotActions);
+        btnActions.AccessibleName = btnActions.Text;
+        if (_unknownConnection)
             lblConnectionName.Text = AppLocalization.Get(LocalizationKeys.BotUnknownConnection);
+        UpdateStatusUI(_status);
+        ClearCommands();
+        AddMenuItem(LocalizationKeys.BotMenuStart, IconChar.Play, BotControlCommand.Start);
+        AddMenuItem(LocalizationKeys.BotMenuStop, IconChar.Stop, BotControlCommand.Stop);
+        AddMenuItem(LocalizationKeys.BotMenuIdle, IconChar.Pause, BotControlCommand.Idle);
+        AddMenuItem(LocalizationKeys.BotMenuResume, IconChar.Forward, BotControlCommand.Resume);
+        RCMenu.Items.Add(new ToolStripSeparator());
+        AddMenuItem(LocalizationKeys.BotMenuRestart, IconChar.RotateRight, BotControlCommand.Restart);
+        AddMenuItem(LocalizationKeys.BotMenuRebootStop, IconChar.PowerOff, BotControlCommand.RebootAndStop);
+        RCMenu.Items.Add(new ToolStripSeparator());
+        AddMenuItem(LocalizationKeys.BotMenuScreenOn, IconChar.Sun, BotControlCommand.ScreenOn);
+        AddMenuItem(LocalizationKeys.BotMenuScreenOff, IconChar.Moon, BotControlCommand.ScreenOff);
+        RCMenu.Items.Add(new ToolStripSeparator());
+        AddMenuItem(LocalizationKeys.BotMenuRemove, IconChar.Trash, BotControlCommand.None);
     }
 
-    private void ColoredMenuItem_DrawItem(object sender, DrawItemEventArgs e)
+    private sealed class CommandMenuRenderer : ToolStripProfessionalRenderer
     {
-        if (sender is not ToolStripMenuItem item)
-            return;
-
-        Color textColor = item.Tag is Color c ? c : SystemColors.MenuText;
-
-        // Draw background (normal or selected)
-        if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
-        {
-            e.Graphics.FillRectangle(SystemBrushes.Highlight, e.Bounds);
-            textColor = SystemColors.HighlightText; // invert text color on hover
-        }
-        else
-        {
-            e.Graphics.FillRectangle(SystemBrushes.Menu, e.Bounds);
-        }
-
-        // Draw text left aligned vertically centered
-        TextRenderer.DrawText(
-            e.Graphics,
-            item.Text,
-            e.Font,
-            e.Bounds,
-            textColor,
-            TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
-
-        // Draw focus rectangle if needed
-        if ((e.State & DrawItemState.Focus) == DrawItemState.Focus)
-        {
-            e.DrawFocusRectangle();
-        }
-    }
-
-    private void ColoredMenuItem_MeasureItem(object sender, MeasureItemEventArgs e)
-    {
-        if (sender is ToolStripMenuItem item)
-        {
-            Size textSize = TextRenderer.MeasureText(item.Text, item.Font);
-            e.ItemWidth = textSize.Width;
-            e.ItemHeight = textSize.Height;
-        }
-    }
-
-    private class ColoredMenuRenderer : ToolStripProfessionalRenderer
-    {
-        private readonly Dictionary<string, Color> _colorMap;
-        private readonly Color _backgroundColor = Color.FromArgb(22, 23, 26);
-        private readonly int _leftPadding = 22; // padding from left edge
-
-        // Pulled live so the menu follows theme changes without rebuilding it.
-        private static Color BackgroundColor => ThemeManager.CurrentColors.ControlBackground;
-        private static Color SelectedColor => ThemeManager.CurrentColors.Highlight;
-
-        public ColoredMenuRenderer(Dictionary<string, Color> colorMap)
-        {
-            _colorMap = colorMap;
-        }
-
         protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
+            => e.Graphics.Clear(ThemeManager.CurrentColors.PanelBase);
+
+        protected override void OnRenderImageMargin(ToolStripRenderEventArgs e) { }
+
+        protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
         {
-            using var brush = new SolidBrush(BackgroundColor);
-            e.Graphics.FillRectangle(brush, e.AffectedBounds);
+            using var border = new Pen(ThemeManager.CurrentColors.Shadow);
+            e.Graphics.DrawRectangle(border, 0, 0, e.ToolStrip.Width - 1, e.ToolStrip.Height - 1);
+        }
+
+        protected override void OnRenderSeparator(ToolStripSeparatorRenderEventArgs e)
+        {
+            using var border = new Pen(ThemeManager.CurrentColors.Shadow);
+            e.Graphics.DrawLine(border, S(6), e.Item.Height / 2, e.Item.Width - S(6), e.Item.Height / 2);
         }
 
         protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
         {
-            Color bg = e.Item.Selected ? SelectedColor : BackgroundColor;
-            using var brush = new SolidBrush(bg);
-            e.Graphics.FillRectangle(brush, e.Item.ContentRectangle);
+            var rect = new Rectangle(Point.Empty, e.Item.Size);
+            using var surface = new SolidBrush(ThemeManager.CurrentColors.PanelBase);
+            e.Graphics.FillRectangle(surface, rect);
+            if (e.Item.Selected && e.Item.Enabled)
+                DesktopPaint.MenuSelection(e.Graphics, Rectangle.Inflate(rect, -S(2), -S(1)));
         }
 
         protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
         {
-            if (e.Item.Text != null && _colorMap.TryGetValue(e.Item.Text, out Color color))
-                e.TextColor = e.Item.Selected ? SystemColors.HighlightText : color;
-            else
-                e.TextColor = e.Item.Selected ? SystemColors.HighlightText : SystemColors.ControlText;
-
-            // Adjust text rectangle to remove checkmark/image margin
-            e.TextRectangle = new Rectangle(
-                e.Item.ContentRectangle.Left + _leftPadding,
-                e.Item.ContentRectangle.Top,
-                e.Item.ContentRectangle.Width - _leftPadding,
-                e.Item.ContentRectangle.Height
-            );
-
+            var colors = ThemeManager.CurrentColors;
+            e.TextColor = !e.Item.Enabled ? colors.Muted : e.Item.Selected ? colors.ForeColor : e.Item.ForeColor;
             base.OnRenderItemText(e);
-        }
-
-        protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
-        {
-            // Skip drawing the checkmark box entirely
-        }
-
-        protected override void OnRenderImageMargin(ToolStripRenderEventArgs e)
-        {
-            // Skip the image margin area entirely
         }
     }
 
-    private void AddMenuItem(string label, BotControlCommand cmd)
+    private void AddMenuItem(string key, IconChar icon, BotControlCommand cmd)
     {
-        var bot = GetBotSafely();
-        var item = new ToolStripMenuItem(label)
+        var colors = ThemeManager.CurrentColors;
+        Color color = cmd switch
+        {
+            BotControlCommand.Start => Color.FromArgb(102, 230, 183),
+            BotControlCommand.Stop or BotControlCommand.None => Color.FromArgb(255, 137, 142),
+            _ => colors.ForeColor,
+        };
+        var item = new ToolStripMenuItem(AppLocalization.Get(key))
         {
             Tag = cmd,
-            Enabled = cmd.IsUsable(bot?.IsRunning == true, bot?.IsPaused == true)
+            ForeColor = color,
+            Image = FormsIconHelper.ToBitmap(icon, IconFont.Solid, S(16), color, 0, FlipOrientation.Normal),
+            Padding = new Padding(0, S(5), 0, S(5)),
         };
-        item.Click += (_, __) => SendCommand(cmd);
+        if (cmd == BotControlCommand.None)
+            item.Click += (_, _) => TryRemove();
+        else
+            item.Click += (_, _) => SendCommand(cmd);
         RCMenu.Items.Add(item);
     }
 
@@ -568,72 +400,62 @@ public partial class BotController : UserControl
 
     public void UpdateLastLogTime(DateTime time)
     {
-        // Example output: "LAST LOG: 6:30:00 PM"
-        string formatted = time.ToString("h:mm:ss tt"); // 12-hour, no leading zero on hour, AM/PM
-        if (lblLastLogTime != null)
-            lblLastLogTime.Text = $"{formatted}";
+        if (IsDisposed || Disposing) return;
+        if (InvokeRequired)
+        {
+            BeginInvoke(() => UpdateLastLogTime(time));
+            return;
+        }
+        lblLastLogTime.Text = time.ToString("t", CultureInfo.CurrentCulture);
     }
 
     public void ReloadStatus(BotSource<PokeBotState>? botSource = null)
     {
-        try
+        if (Disposing || IsDisposed) return;
+        if (InvokeRequired)
         {
-            botSource ??= GetBotSafely();
-            if (botSource == null) // Ensure botSource is not null
-                return;
-        }
-        catch (Exception ex)
-        {
-            Debug.WriteLine($"[ERROR GETTING BOT]: {ex}");
+            BeginInvoke(() => ReloadStatus(botSource));
             return;
         }
-
-        var bot = botSource.Bot;
-        if (bot == null) return;
+        botSource ??= GetBotSafely();
+        if (botSource?.Bot is not { } bot) return;
 
         string status = bot.Connection == null ? "DISCONNECTED"
                       : botSource.IsPaused ? "PAUSED"
                       : botSource.IsRunning ? "RUNNING"
                       : "STOPPED";
-
-        _status = status;
         UpdateStatusUI(status);
+        var connection = State.Connection;
+        string endpoint = connection.Protocol == SwitchProtocol.USB ? $"USB-{connection.Port}"
+            : connection.IP?.Contains(':') == true ? $"[{connection.IP}]:{connection.Port}" : $"{connection.IP}:{connection.Port}";
 
-        lblConnectionName.Text = bot.Connection?.Label ?? AppLocalization.Get(LocalizationKeys.BotUnknownConnection);
-        lblConnectionInfo.Text = FormatActivityText(bot.LastLogged);
+        // When a trainer signs in, the runner replaces the address label with the trainer ID.
+        var label = bot.Connection?.Label;
+        _unknownConnection = string.IsNullOrWhiteSpace(label) && string.IsNullOrWhiteSpace(connection.IP) && connection.Protocol == SwitchProtocol.WiFi;
+        lblConnectionName.Text = _unknownConnection ? AppLocalization.Get(LocalizationKeys.BotUnknownConnection)
+            : string.IsNullOrWhiteSpace(label) || label == connection.IP || label == endpoint ? endpoint : $"{label}   ·   {endpoint}";
+        lblConnectionInfo.Text = bot.LastLogged?.Trim() ?? string.Empty;
         SetBotMetaDisplay(State.InitialRoutine.ToString(), bot.LastTime);
-    }
-
-    private static string FormatActivityText(string? activity)
-    {
-        if (string.IsNullOrWhiteSpace(activity))
-            return string.Empty;
-
-        activity = activity.Trim();
-        return activity.StartsWith("↪", StringComparison.Ordinal) ? activity : $"↪ {activity}";
     }
 
     private void SetBotMetaDisplay(string routine, DateTime lastTime)
     {
-        // Single-color label so the row aligns pixel-perfect with the IP above and the
-        // "↪ No iniciado" below. The middle-dot separator gives a soft visual pause
-        // without needing a second color span.
-        string timeString = lastTime.ToString("h:mm tt");
-        lblBotMeta.Text = $"{routine}  ·  {timeString}";
+        lblBotMeta.Text = $"{State.Connection.Protocol}   ·   {routine}";
+        UpdateLastLogTime(lastTime);
     }
 
     private void UpdateStatusUI(string status)
     {
-        Color statusColor = status.ToUpperInvariant() switch
+        _status = status.ToUpperInvariant();
+        var colors = ThemeManager.CurrentColors;
+        var color = _status switch
         {
-            "RUNNING" => Color.LimeGreen,
-            "PAUSED" => Color.Goldenrod,
-            "STOPPED" => Color.OrangeRed,
-            "DISCONNECTED" => Color.Red,
-            _ => Color.DimGray
+            "RUNNING" => Color.FromArgb(97, 225, 176),
+            "PAUSED" or "REBOOTING" or "STOPPING" => Color.FromArgb(255, 202, 104),
+            "STOPPED" or "DISCONNECTED" or "ERROR" => Color.FromArgb(255, 137, 142),
+            _ => colors.Muted
         };
-
-        lblStatus.Text = status.ToUpperInvariant() switch
+        lblStatus.Text = _status switch
         {
             "RUNNING" => AppLocalization.Get(LocalizationKeys.BotStatusRunning),
             "PAUSED" => AppLocalization.Get(LocalizationKeys.BotStatusPaused),
@@ -646,38 +468,8 @@ public partial class BotController : UserControl
             "ERROR" => AppLocalization.Get(LocalizationKeys.BotStatusError),
             _ => AppLocalization.Get(LocalizationKeys.BotStatusUnknown),
         };
-        lblStatus.ForeColor = statusColor;
-        _glowBaseColor = statusColor;
-    }
-
-    private void AnimateStatusGlow()
-    {
-        float min = 60f;
-        float max = 255f;
-        float speed = 5f;
-
-        _glowPhase += (_glowIncreasing ? speed : -speed);
-
-        if (_glowPhase >= max)
-        {
-            _glowPhase = max;
-            _glowIncreasing = false;
-        }
-        else if (_glowPhase <= min)
-        {
-            _glowPhase = min;
-            _glowIncreasing = true;
-        }
-
-        // Fade between BACKGROUND COLOR and _glowBaseColor
-        float t = (_glowPhase - min) / (max - min);
-
-        Color background = Color.FromArgb(22, 23, 26);
-        int r = (int)(background.R + (_glowBaseColor.R - background.R) * t);
-        int g = (int)(background.G + (_glowBaseColor.G - background.G) * t);
-        int b = (int)(background.B + (_glowBaseColor.B - background.B) * t);
-
-        pnlStatus.BackColor = Color.FromArgb(r, g, b);
+        lblStatus.ForeColor = color;
+        lblStatus.BackColor = ThemeManager.Blend(colors.PanelBase, color, .12f);
     }
 
     public void TryRemove()
@@ -723,7 +515,7 @@ public partial class BotController : UserControl
     private void BtnActions_Click(object? sender, EventArgs e)
     {
         if (RCMenu.Items.Count > 0)
-            RCMenu.Show(btnActions, new Point(0, btnActions.Height));
+            RCMenu.Show(btnActions, new Point(btnActions.Width, btnActions.Height + S(4)), ToolStripDropDownDirection.BelowLeft);
     }
 
     private void RcMenuOnOpening(object? sender, CancelEventArgs e)
@@ -732,7 +524,7 @@ public partial class BotController : UserControl
 
         foreach (ToolStripItem item in RCMenu.Items)
         {
-            if (item is ToolStripMenuItem mi && mi.Tag is BotControlCommand cmd)
+            if (item is ToolStripMenuItem mi && mi.Tag is BotControlCommand cmd && cmd != BotControlCommand.None)
             {
                 mi.Enabled = cmd.IsUsable(bot?.IsRunning == true, bot?.IsPaused == true);
             }

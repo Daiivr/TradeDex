@@ -1,46 +1,27 @@
-namespace SysBot.Pokemon.WinForms
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace SysBot.Pokemon.WinForms;
+
+partial class LogsForm
 {
-    partial class LogsForm
+    protected override void Dispose(bool disposing)
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
+        base.Dispose(disposing);
+        if (disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
+            _menu.Dispose();
+            _logFont.Dispose();
+            _emptyFont.Dispose();
         }
+    }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            SuspendLayout();
-            // 
-            // LogsForm
-            // 
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            BackColor = System.Drawing.Color.FromArgb(23, 22, 60);
-            ClientSize = new System.Drawing.Size(739, 305);
-            ForeColor = System.Drawing.Color.White;
-            Name = "LogsForm";
-            Text = "Bot Logs";
-            ResumeLayout(false);
-        }
-
-        #endregion
+    private void InitializeComponent()
+    {
+        SuspendLayout();
+        AutoScaleMode = AutoScaleMode.None;
+        ClientSize = new Size(860, 534);
+        Name = "LogsForm";
+        ResumeLayout(false);
     }
 }

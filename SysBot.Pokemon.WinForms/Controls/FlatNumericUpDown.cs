@@ -167,7 +167,7 @@ public sealed class FlatNumericUpDown : Panel
         int step = DesktopPaint.StepAt(ClientSize, e.Location);
         if (step == _hotStep) return;
         _hotStep = step;
-        Cursor = step == 0 ? Cursors.IBeam : Cursors.Hand;
+        Cursor = step == 0 ? Cursors.IBeam : GameCursors.Hand;
         Invalidate();
     }
 

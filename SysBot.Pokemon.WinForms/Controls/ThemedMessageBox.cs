@@ -22,6 +22,7 @@ internal static class DialogChrome
 
     internal static Panel Header(Form dialog)
     {
+        GameCursors.Apply(dialog);
         var theme = ThemeManager.CurrentColors;
         var bar = new Panel
         {

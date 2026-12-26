@@ -17,11 +17,15 @@ Extract the whole Windows x64 package to a writable folder and keep the two PKHe
 | LGPE | Let's Go | Eevee |
 | PLZA | Legends Z-A | Chikorita |
 
+The pointer and the hand over clickable controls follow the selected game, even with a saved theme like Mono. They only appear inside TradeDex. Text fields keep the Windows text cursor, and Windows high contrast keeps the system pointers.
+
 The default logo, partner images and scenery are bundled with the app. A custom bot logo configured in the Hub takes precedence. Clear that setting and reopen TradeDex to restore the standard logo. The desktop theme works locally without a tunnel or browser.
 
 ## Instalación en español
 
 Extrae el ZIP completo en una carpeta con permisos de escritura. Conserva las dos DLL de PKHeX junto a TradeDex_1.11.exe. Antes de actualizar una instalación existente, cierra TradeDex y guarda una copia de la carpeta, incluido config.json.
+
+El puntero y la mano que aparece sobre los botones cambian con el juego, incluso con un tema guardado como Mono. Solo se aplican dentro de TradeDex. Los campos de texto conservan el cursor de escritura de Windows. Si activas el contraste alto, se usan los punteros del sistema.
 
 Selecciona **Tema → Game** y elige **Juego** en la pestaña **Bots**. Cambiar de juego cambia el funcionamiento de los bots. Si hay bots en ejecución, revisa el aviso antes de confirmar. Para recuperar el logotipo de TradeDex, borra la imagen personalizada del bot en el Hub y vuelve a abrir la aplicación.
 

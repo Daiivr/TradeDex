@@ -49,6 +49,54 @@ public sealed class FlatComboBox : ComboBox
         LostFocus += (_, _) => { _focused = false; Invalidate(); };
     }
 
+    // The popup list is a separate Win32 window and doesn't inherit Control.Cursor.
+    private PopupCursor? _popupCursor;
+
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        var info = new ComboBoxInfo { Size = Marshal.SizeOf<ComboBoxInfo>() };
+        if (GetComboBoxInfo(Handle, ref info) && info.List != 0)
+        {
+            _popupCursor = new PopupCursor(this);
+            _popupCursor.AssignHandle(info.List);
+        }
+    }
+
+    protected override void OnHandleDestroyed(EventArgs e)
+    {
+        _popupCursor?.ReleaseHandle();
+        _popupCursor = null;
+        base.OnHandleDestroyed(e);
+    }
+
+    private sealed class PopupCursor(FlatComboBox owner) : NativeWindow
+    {
+        protected override void WndProc(ref Message m)
+        {
+            const int WM_SETCURSOR = 0x0020, HTCLIENT = 1;
+            if (m.Msg == WM_SETCURSOR && (m.LParam & 0xffff) == HTCLIENT)
+            {
+                Cursor.Current = owner.Cursor;
+                m.Result = 1;
+                return;
+            }
+            base.WndProc(ref m);
+        }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct ComboBoxInfo
+    {
+        public int Size;
+        public Rectangle Item, Button;
+        public uint State;
+        public nint Combo, Edit, List;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool GetComboBoxInfo(nint combo, ref ComboBoxInfo info);
+
     private void OnDrawItem(object? sender, DrawItemEventArgs e)
     {
         if (e.Index < 0) return;

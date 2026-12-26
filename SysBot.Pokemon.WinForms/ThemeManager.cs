@@ -41,9 +41,12 @@ public static class ThemeManager
 
     // A saved surface preference survives a game change. Art and the two
     // identifying colors always follow the running game.
-    internal static Color GameAccent => Games.TryGetValue(Main.Config.Mode, out var style)
+    internal static Color GameAccent => AccentFor(Main.Config.Mode);
+    internal static Color GameDetail => DetailFor(Main.Config.Mode);
+
+    internal static Color AccentFor(ProgramMode mode) => Games.TryGetValue(mode, out var style)
         ? style.Accent : Games[ProgramMode.SV].Accent;
-    internal static Color GameDetail => Main.Config.Mode switch
+    internal static Color DetailFor(ProgramMode mode) => mode switch
     {
         ProgramMode.SWSH => Color.FromArgb(255, 48, 94),
         ProgramMode.BDSP => Color.FromArgb(255, 139, 170),
@@ -95,6 +98,7 @@ public static class ThemeManager
 
         // Cascade the theme into the child forms (Bots/Hub/Logs) and their controls
         form.RefreshChildThemes();
+        GameCursors.Apply(form);
     }
 
     public static ThemeColors? GetCurrentColors()

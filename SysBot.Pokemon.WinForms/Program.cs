@@ -106,7 +106,14 @@ namespace SysBot.Pokemon.WinForms
             ///////////////////////////////////////////
             /// Start main form ////////////////////////
             ///////////////////////////////////////////
-            Application.Run(new Main());
+            try
+            {
+                Application.Run(new Main());
+            }
+            finally
+            {
+                GameCursors.Shutdown();
+            }
         }
 
         ////////////////////////////////////////////

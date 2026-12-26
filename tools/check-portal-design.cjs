@@ -264,6 +264,37 @@ async function check(browser,mode,i) {
   await $('#new-trade-button').click();
   await $('#trade-panel').waitFor();
  }
+ async function checkLeagueNames() {
+  const route = '**/api/trade/profile*';
+  const label = $('.league-name [data-trainer-name]');
+  async function checkName(expected, width) {
+   await page.setViewportSize({width,height:860});
+   await fits('league name');
+   const layout = await label.evaluate(el => {
+    const style = getComputedStyle(el);
+    const region = el.nextElementSibling;
+    return {value:el.textContent, ink:style.overflowX,
+      fits:el.scrollWidth<=el.clientWidth+1 && el.offsetLeft+el.offsetWidth < region.offsetLeft,
+      lines:Math.round(el.offsetHeight/parseFloat(style.lineHeight))};
+   });
+   assert.equal(layout.value,expected);
+   assert.equal(layout.ink,'visible','The last italic glyph must be allowed to overhang');
+   assert(layout.fits && layout.lines<=2,'League name overflow at '+width+'px '+JSON.stringify(layout));
+  }
+  await checkName('Alex',1440);
+  for(const sample of ['Maximiliano','AlexandriaTheLeagueChampion']) {
+   await page.route(route,async handler=>{
+    const response=await handler.fetch();
+    const body=await response.json();
+    await handler.fulfill({response,json:{...body,ot:sample}});
+   });
+   await visit('&lang=es');
+   for(const width of [1440,741,390,320,1024])await checkName(sample,width);
+   await page.unroute(route);
+  }
+  await page.setViewportSize({width:1440,height:900});
+  await visit();
+ }
  async function tab(name){
   await $('#workbench-tab-'+name).click();
   assert(await $('#workbench-'+name).isVisible());
@@ -271,6 +302,7 @@ async function check(browser,mode,i) {
  }
  await visit();
  if(launcher)await shot();
+ if(mode==='SWSH')await checkLeagueNames();
  if(mode==='BDSP'){
   await $('.trade-kind').last().click();
   assert(await $('#guide-popover').isVisible());

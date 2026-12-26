@@ -10,6 +10,12 @@ public static class TwitchLocalizationKeys
     public const string RequestFailed = "Twitch.RequestFailed";
     public const string InvalidCode = "Twitch.InvalidCode";
     public const string LgpeUnsupported = "Twitch.LgpeUnsupported";
+    public const string LgpeInvalidCode = "Twitch.LgpeInvalidCode";
+    public const string LgpePendingAdded = "Twitch.LgpePendingAdded";
+    public const string LgpeWhisperCode = "Twitch.LgpeWhisperCode";
+    public const string LgpeHelp = "Twitch.LgpeHelp";
+    public const string LgpeCode = "Twitch.LgpeCode";
+    public const string LgpeCodeUnavailable = "Twitch.LgpeCodeUnavailable";
     public const string AlreadyQueued = "Twitch.AlreadyQueued";
     public const string WaitingListFull = "Twitch.WaitingListFull";
     public const string WhisperCode = "Twitch.WhisperCode";
@@ -70,4 +76,8 @@ public static class TwitchLocalizationKeys
     public const string InvalidEvent = "Twitch.InvalidEvent";
     public const string ChatRejected = "Twitch.ChatRejected";
     public const string TokenInvalid = "Twitch.TokenInvalid";
+    public const string HttpFailure = "Twitch.HttpFailure";
+    public const string SharedUnavailable = "Twitch.SharedUnavailable";
+    public const string SharedDuplicate = "Twitch.SharedDuplicate";
+    public const string SharedChooseGame = "Twitch.SharedChooseGame";
 }

@@ -53,7 +53,7 @@ namespace SysBot.Pokemon.Twitch
         public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, string message)
         {
             message = Localize(message);
-            SendMessage($"@{info.Trainer.TrainerName}: {message}", Settings.NotifyDestination, info.Code);
+            SendMessage($"@{info.Trainer.TrainerName}: {message}", Settings.NotifyDestination, info);
         }
 
         public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, PokeTradeSummary message)
@@ -62,20 +62,20 @@ namespace SysBot.Pokemon.Twitch
             if (message.Details.Count > 0)
                 msg += ", " + string.Join(", ", message.Details.Select(z => $"{z.Heading}: {z.Detail}"));
             msg = Localize(msg);
-            SendMessage(msg, Settings.NotifyDestination, info.Code);
+            SendMessage(msg, Settings.NotifyDestination, info);
         }
 
         public void SendNotification(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result, string message)
         {
             var msg = L(FileDetails, result.FileName, Localize(message));
-            SendMessage(msg, Settings.NotifyDestination, info.Code);
+            SendMessage(msg, Settings.NotifyDestination, info);
         }
 
         public void TradeCanceled(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, PokeTradeResult msg)
         {
             OnFinish?.Invoke(routine);
             var line = L(TwitchLocalizationKeys.TradeCanceled, info.Trainer.TrainerName, msg.GetDescription().Trim('_'));
-            SendMessage(line, Settings.TradeCanceledDestination, info.Code);
+            SendMessage(line, Settings.TradeCanceledDestination, info);
         }
 
         public void TradeFinished(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info, T result)
@@ -100,7 +100,7 @@ namespace SysBot.Pokemon.Twitch
                 message = tradedToUser != 0 ? L(TradeFinishedPokemon, info.Trainer.TrainerName, SpeciesName(tradedToUser)) : L(TwitchLocalizationKeys.TradeFinished, info.Trainer.TrainerName);
             }
 
-            SendMessage(message, Settings.TradeFinishDestination, info.Code);
+            SendMessage(message, Settings.TradeFinishDestination, info);
         }
 
         public void TradeInitialize(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info)
@@ -109,9 +109,9 @@ namespace SysBot.Pokemon.Twitch
             var msg = L(TradeInitializing, info.Trainer.TrainerName, info.ID, receive);
             var dest = Settings.TradeStartDestination;
             if (dest == TwitchMessageDestination.Whisper)
-                msg += " " + L(Code, info.Code);
+                msg += " " + DescribeCode(info);
             // The private destination can contain a trade code: never log it.
-            SendMessage(msg, dest, info.Code);
+            SendMessage(msg, dest, info);
         }
 
         public void TradeSearching(PokeRoutineExecutor<T> routine, PokeTradeDetail<T> info)
@@ -121,18 +121,24 @@ namespace SysBot.Pokemon.Twitch
             if (dest == TwitchMessageDestination.Channel)
                 message += L(SearchCode);
             else if (dest == TwitchMessageDestination.Whisper)
-                message += " " + L(Code, info.Code);
-            SendMessage(message, dest, info.Code);
+                message += " " + DescribeCode(info);
+            SendMessage(message, dest, info);
         }
 
-        private void SendMessage(string message, TwitchMessageDestination dest, int code)
+        private static string DescribeCode(PokeTradeDetail<T> info) =>
+            typeof(T) == typeof(PB7) ? TwitchPictocode.Describe(info.LGPETradeCode) : L(Code, info.Code);
+
+        private void SendMessage(string message, TwitchMessageDestination dest, PokeTradeDetail<T> info)
         {
             if (dest == TwitchMessageDestination.Disabled) return;
             if (dest == TwitchMessageDestination.Channel)
             {
                 // Generic core notifications must never reveal a private link code publicly.
-                message = message.Replace($"{code:0000 0000}", "[**** ****]", StringComparison.Ordinal)
-                    .Replace($"{code:00000000}", "[********]", StringComparison.Ordinal);
+                if (typeof(T) == typeof(PB7))
+                    message = TwitchPictocode.Redact(message, info.LGPETradeCode);
+                else
+                    message = message.Replace($"{info.Code:0000 0000}", "[**** ****]", StringComparison.Ordinal)
+                        .Replace($"{info.Code:00000000}", "[********]", StringComparison.Ordinal);
             }
             Send(message, dest);
         }

@@ -17,6 +17,7 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
     private readonly PokeTradeHub<T> hub;
     private readonly TwitchSettings settings;
     private readonly TwitchTransport transport;
+    private readonly TwitchSharedConnection shared;
     private readonly CancellationTokenSource shutdown = new();
     private readonly object lifecycleLock = new();
     private Task? lifetime;
@@ -24,7 +25,8 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
     private bool announced;
     private bool disposed;
     private readonly Dictionary<ulong, TwitchQueue<T>> pending = new();
-    private readonly Channel<TwitchMessage> commands = Channel.CreateBounded<TwitchMessage>(64);
+    private sealed record CommandWork(TwitchMessage? Message, ulong UserId = 0, TaskCompletionSource<TwitchOwnedTrade>? Ownership = null);
+    private readonly Channel<CommandWork> commands = Channel.CreateBounded<CommandWork>(64);
     private readonly Channel<(string Text, ulong? Recipient)> outgoing = Channel.CreateBounded<(string, ulong?)>(128);
     private static readonly TimeSpan PendingLifetime = TimeSpan.FromMinutes(2);
 
@@ -33,6 +35,10 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
         this.hub = hub;
         settings = hub.Config.Twitch;
         transport = new TwitchTransport(settings);
+        var game = typeof(T) == typeof(PK9) ? "sv" : typeof(T) == typeof(PK8) ? "swsh" :
+            typeof(T) == typeof(PB8) ? "bdsp" : typeof(T) == typeof(PA8) ? "la" :
+            typeof(T) == typeof(PB7) ? "lgpe" : typeof(T) == typeof(PA9) ? "plza" : "unknown";
+        shared = new TwitchSharedConnection(transport, game, settings.CommandPrefix);
     }
 
     public static TwitchBot<T>? StartConfigured(PokeTradeHub<T> hub)
@@ -75,7 +81,7 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
             {
                 try
                 {
-                    await transport.ListenAsync(Receive, state =>
+                    await shared.RunAsync(Receive, GetOwnership, ReceiveHint, state =>
                     {
                         connected = state;
                         if (state)
@@ -94,7 +100,7 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
                 catch (Exception ex)
                 {
                     // Avoid logging raw messages, HTTP bodies or credential-containing exceptions.
-                    LogUtil.LogError(ex is InvalidOperationException ? ex.Message : L(ConnectionFailed, ex.GetType().Name), "TwitchBot");
+                    LogUtil.LogError(ex is TwitchSetupException or TwitchAuthenticationException or TwitchApiException ? ex.Message : L(ConnectionFailed, ex.GetType().Name), "TwitchBot");
                 }
                 connected = false;
                 await Task.Delay(TimeSpan.FromSeconds(delay), ct).ConfigureAwait(false);
@@ -112,17 +118,29 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
         }
     }
 
-    private void Receive(TwitchMessage message)
+    private bool Receive(TwitchMessage message)
     {
-        // Never log whispers or accept link codes posted in public chat.
-        if (message.Whisper || message.Text.StartsWith(settings.CommandPrefix))
-            commands.Writer.TryWrite(message);
+        // The broker can deliver commands to different games concurrently. Queries are
+        // queued behind previously delivered commands so a following code never races
+        // creation of its pending request.
+        if (!connected || IsBlacklisted(message.Login)) return true;
+        if (commands.Writer.TryWrite(new CommandWork(message))) return true;
+        LogUtil.LogError(L(OutgoingFull), "TwitchBot");
+        return false;
     }
 
     private async Task ProcessCommandsAsync(CancellationToken ct)
     {
-        await foreach (var message in commands.Reader.ReadAllAsync(ct).ConfigureAwait(false))
+        await foreach (var command in commands.Reader.ReadAllAsync(ct).ConfigureAwait(false))
         {
+            if (command.Ownership != null)
+            {
+                var userId = command.UserId;
+                command.Ownership.TrySetResult(new TwitchOwnedTrade(pending.TryGetValue(userId, out var request) &&
+                    DateTime.UtcNow - request.CreatedAt < PendingLifetime, hub.Queues.Info.IsUserInQueue(userId)));
+                continue;
+            }
+            var message = command.Message!;
             if (!connected || IsBlacklisted(message.Login)) continue;
             try
             {
@@ -138,6 +156,24 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
         }
     }
 
+    private async Task<TwitchOwnedTrade> GetOwnership(ulong userId, CancellationToken ct)
+    {
+        var completion = new TaskCompletionSource<TwitchOwnedTrade>(TaskCreationOptions.RunContinuationsAsynchronously);
+        if (!commands.Writer.TryWrite(new CommandWork(null, userId, completion)))
+            throw new TwitchSetupException(L(SharedUnavailable)); // unknown ownership; broker will not guess
+        return await completion.Task.WaitAsync(ct).ConfigureAwait(false);
+    }
+
+    private void ReceiveHint(TwitchMessage message, string choices)
+    {
+        if (!connected || IsBlacklisted(message.Login)) return;
+        if (!message.Whisper && !settings.AllowCommandsViaChannel) return;
+        // A whisper with an ambiguous pending trade code must get a private hint even when
+        // optional whisper commands are disabled; an ordinary command obeys its setting.
+        if (message.Whisper && message.Text.Length != 0 && !settings.AllowCommandsViaWhisper) return;
+        QueueMessage(L(SharedChooseGame, choices, choices.Split(", ", StringSplitOptions.TrimEntries)[0]), message.Whisper ? message.UserId : null);
+    }
+
     private bool IsBlacklisted(string name) => settings.UserBlacklist.Split([',', ' ', ';', '\n', '\r'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Contains(name, StringComparer.OrdinalIgnoreCase);
 
     internal string HandleMessage(TwitchMessage m)
@@ -146,10 +182,19 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
         if (IsBlacklisted(m.Login)) return string.Empty;
         foreach (var id in pending.Where(p => DateTime.UtcNow - p.Value.CreatedAt >= PendingLifetime).Select(p => p.Key).ToArray())
             pending.Remove(id);
-        if (m.Whisper && TryParseCode(m.Text, out var code)) return CompleteTrade(m, code);
+        if (m.Whisper)
+        {
+            if (typeof(T) == typeof(PB7))
+            {
+                if (TwitchPictocode.TryParse(m.Text, out var lgcode))
+                    return CompleteTrade(m, 0, lgcode);
+            }
+            else if (TryParseCode(m.Text, out var code))
+                return CompleteTrade(m, code);
+        }
         if (m.Whisper && IsCodeCommand(m.Text))
             return TwitchCommandsHelper<T>.GetCode(hub.Queues.Info, m.UserId);
-        if (m.Whisper && pending.ContainsKey(m.UserId) && !m.Text.StartsWith(settings.CommandPrefix)) return L(InvalidCode);
+        if (m.Whisper && pending.ContainsKey(m.UserId) && !m.Text.StartsWith(settings.CommandPrefix)) return L(typeof(T) == typeof(PB7) ? LgpeInvalidCode : InvalidCode);
         if (m.Whisper ? !settings.AllowCommandsViaWhisper : !settings.AllowCommandsViaChannel) return string.Empty;
         if (!m.Text.StartsWith(settings.CommandPrefix)) return string.Empty;
         var parts = m.Text[1..].Trim().Split(' ', 2, StringSplitOptions.TrimEntries);
@@ -163,12 +208,11 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
             case "discord": return string.IsNullOrWhiteSpace(settings.DiscordLink) ? string.Empty : L(TwitchLocalizationKeys.Discord, settings.DiscordLink);
             case "tutorial":
             case "help":
-                var tutorial = string.IsNullOrWhiteSpace(settings.TutorialText) ? L(Help, settings.CommandPrefix) : settings.TutorialText;
+                var tutorial = string.IsNullOrWhiteSpace(settings.TutorialText) ? L(typeof(T) == typeof(PB7) ? LgpeHelp : Help, settings.CommandPrefix) : settings.TutorialText;
                 return $"{tutorial} {settings.TutorialLink}".Trim();
             case "trade":
             case "t":
             case "intercambio":
-                if (typeof(T) == typeof(PB7)) return L(LgpeUnsupported);
                 if (info.GetDetail(m.UserId) != null) return L(AlreadyQueued);
                 if (!pending.ContainsKey(m.UserId) && pending.Count >= Math.Max(1, hub.Config.Queues.MaxQueueCount)) return L(WaitingListFull);
                 if (TwitchCommandsHelper<T>.TryCreatePending(info, args, m.DisplayName, m.Login, m.UserId, m.Subscriber, out var request, out var msg, m.Broadcaster, m.Whisper) && request != null)
@@ -180,7 +224,7 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
             case "cola":
             case "posición":
             case "posicion":
-                if (pending.ContainsKey(m.UserId)) return L(WhisperCode);
+                if (pending.ContainsKey(m.UserId)) return L(typeof(T) == typeof(PB7) ? LgpeWhisperCode : WhisperCode);
                 var entry = info.GetDetail(m.UserId);
                 return entry == null ? L(NotQueued) : Position(info, m.UserId, entry.UniqueTradeID, includeEstimate: true);
             case "tc":
@@ -222,9 +266,10 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
         return raw.Length == 8 && raw.All(c => c is >= '0' and <= '9') && int.TryParse(raw, out code);
     }
 
-    private string CompleteTrade(TwitchMessage m, int code)
+    private string CompleteTrade(TwitchMessage m, int code, List<Pictocodes>? lgcode = null)
     {
         if (!pending.TryGetValue(m.UserId, out var request)) return L(NoPending);
+        if (typeof(T) == typeof(PB7) && !TwitchPictocode.IsValid(lgcode)) return L(LgpeInvalidCode);
         var info = hub.Queues.Info;
         if (!info.GetCanQueue()) return L(QueueUnavailable);
         var uniqueId = Random.Shared.Next(1, int.MaxValue);
@@ -234,7 +279,7 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
         // Use favored priority for all three without bypassing TradeDex's duplicate and capacity guards.
         var favored = request.IsSubscriber || request.IsBroadcaster || m.Broadcaster || settings.IsSudo(request.UserName);
         var detail = new PokeTradeDetail<T>(request.Pokemon, request.Trainer, notifier, PokeTradeType.Specific, code, favored,
-            batchTradeNumber: 1, totalBatchTrades: 1, uniqueTradeID: uniqueId);
+            lgcode: lgcode, batchTradeNumber: 1, totalBatchTrades: 1, uniqueTradeID: uniqueId);
         var entry = new TradeEntry<T>(detail, m.UserId, PokeRoutineType.LinkTrade, m.Login, uniqueId);
         var added = info.AddToTradeQueue(entry, m.UserId);
         switch (added)
@@ -276,9 +321,9 @@ public sealed class TwitchBot<T> : IChatBot where T : PKM, new()
                 continue;
             }
             history.Enqueue(DateTime.UtcNow);
-            try { await transport.SendAsync(outgoingMessage.Text, outgoingMessage.Recipient, ct).ConfigureAwait(false); }
+            try { await shared.SendAsync(outgoingMessage.Text, outgoingMessage.Recipient, ct).ConfigureAwait(false); }
             catch (OperationCanceledException) when (ct.IsCancellationRequested) { break; }
-            catch (Exception ex) { LogUtil.LogError(L(MessageFailed, ex.GetType().Name), "TwitchBot"); }
+            catch (Exception ex) { LogUtil.LogError(ex is TwitchSetupException or TwitchApiException ? ex.Message : L(MessageFailed, ex.GetType().Name), "TwitchBot"); }
         }
     }
 

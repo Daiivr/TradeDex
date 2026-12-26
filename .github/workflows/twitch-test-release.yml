@@ -1,4 +1,4 @@
-name: Publish Twitch test prerelease
+name: Publish Twitch test prerelease 2
 on:
   push:
     branches: [release/twitch-test-1]
@@ -6,57 +6,62 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: twitch-test-release-1
+  group: twitch-test-release-2
   cancel-in-progress: false
 jobs:
   prerelease:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Check out verified Twitch changes
         uses: actions/checkout@v4
         with:
-          ref: 1d65bd48bbfed1d00af65132d144decade2f4f2e
+          ref: e1fd58cd7b59521d4adbcaefcfe01622919c4951
           persist-credentials: false
       - name: Install .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Run tests
+      - name: Run all tests including Windows named-pipe integration
         shell: pwsh
         run: |
-          dotnet test SysBot.Tests/SysBot.Tests.csproj -c Release
+          dotnet test SysBot.Tests/SysBot.Tests.csproj -c Release --logger "trx;LogFileName=twitch-results.trx" --results-directory test-results
           if ($LASTEXITCODE -ne 0) { throw 'Tests failed; prerelease not published.' }
+          [xml]$results = Get-Content 'test-results/twitch-results.trx' -Raw
+          $native = @($results.TestRun.Results.UnitTestResult | Where-Object { $_.testName -like '*RealSameUserPipesShareOneConnectionAcrossSixWorkersAndFailOver*' })
+          if ($native.Count -ne 1 -or $native[0].outcome -ne 'Passed') { throw 'Native Windows named-pipe test must pass; prerelease not published.' }
       - name: Publish Windows x64 self-contained test EXE
         shell: pwsh
         run: |
           dotnet publish SysBot.Pokemon.WinForms/SysBot.Pokemon.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=1.11 -o release
           if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
           if (!(Test-Path 'release/TradeDex_1.11.exe' -PathType Leaf)) { throw 'Expected single EXE not found.' }
-          Move-Item 'release/TradeDex_1.11.exe' 'release/TradeDex_1.11_TwitchTest1.exe'
-          $digest = (Get-FileHash 'release/TradeDex_1.11_TwitchTest1.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
-          "SHA256: $digest" | Set-Content -Encoding utf8 'release/SHA256.txt'
+          Move-Item 'release/TradeDex_1.11.exe' 'release/TradeDex_1.11_TwitchTest2.exe'
+          $digest = (Get-FileHash 'release/TradeDex_1.11_TwitchTest2.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  TradeDex_1.11_TwitchTest2.exe" | Set-Content -Encoding utf8 'release/SHA256.txt'
       - name: Publish prerelease (never replace stable)
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $notes = @'
-          **Experimental Twitch integration test build.** This is not the stable release; please test in a separate folder and back up your configuration.
+          **Experimental Twitch integration test build.** Please back up your configuration, close all older TradeDex instances and test in a separate folder. Stable v1.11 and the first Twitch test release are unchanged.
 
-          - Starts Twitch alongside Discord and uses Twitch EventSub / Helix chat and private whispers.
-          - Supports English and Spanish responses based on the selected app language, upstream command permissions, queue estimates, and private trade-code handoff.
-          - The existing stable release remains v1.11. Numeric-code Twitch trades are not supported for Let's Go (pictocode trades).
+          ### Changes since Test 1
+          - Share one EventSub connection across game instances on the same PC, under the same Windows user and privilege level, using the same Twitch account and OAuth application ID.
+          - Route chat commands and private codes to the selected game without creating duplicate trades. The shared connection automatically transfers to another instance if its owner exits.
+          - Support Let's Go (LGPE) link trades using three private pictogram names rather than an eight-digit code.
+          - Preserve English/Spanish responses and log safer HTTP operation/status diagnostics without exposing tokens or private codes.
 
-          **Test instructions**
-          1. Run the test executable on Windows x64.
-          2. Set the bot account username, channel, and Twitch user OAuth token in Hub > Twitch. The token must authorize `user:read:chat`, `user:write:chat`, and `user:manage:whispers`.
-          3. Start a trade bot. In Twitch chat use `$trade <Showdown set>`, then whisper the eight-digit trade code to the bot. Check queue position with `$queue` and complete a trade.
-          4. Try English and Spanish, and report any errors in issue #1. Never post or share your Twitch token or private trade codes.
+          ### How to test
+          1. Start all six game instances using the same Twitch account and valid user token with `user:read:chat`, `user:write:chat` and `user:manage:whispers` scopes. All instances must run on the same PC and Windows account; run all normally or all elevated. Use separate configuration folders.
+          2. If multiple games share a Twitch chat channel and prefix, target a game with `$sv trade Pikachu`, `$lgpe trade Pikachu`, `$bdsp queue`, etc. Game selectors: `sv`, `swsh`, `bdsp`, `la`, `lgpe`, `plza`. A channel with one configured game can still use `$trade <Showdown set>`.
+          3. Whisper the eight-digit code to the account for the five numeric-code games. For LGPE, whisper three pictogram names, e.g. `Pikachu Eevee Bulbasaur`. If you have pending requests in multiple games, whisper a selector plus the code, e.g. `$lgpe Pikachu Eevee Bulbasaur` or `$sv 1234 5678`.
+          4. Check queue status, complete a trade, try both languages, and close the first instance to verify the others recover their connection. Report errors in issue #1. Never share a token or actual private trade code.
 
-          Source: 1d65bd48bbfed1d00af65132d144decade2f4f2e. Automated tests must pass before this build is published; a live Twitch-to-Switch test is still needed.
+          Source: e1fd58cd7b59521d4adbcaefcfe01622919c4951. Windows automated tests, including the native same-user pipe test, must pass before publication. Live Twitch and Switch trading still needs your help to verify.
           '@
-          $notes += "`n`n" + (Get-Content 'release/SHA256.txt' -Raw)
+          $notes += "`n`nSHA256: " + (Get-Content 'release/SHA256.txt' -Raw)
           Set-Content -Path 'release/notes.md' -Value $notes -Encoding utf8
-          gh release create 'v1.11-twitch-test.1' 'release/TradeDex_1.11_TwitchTest1.exe' --repo $env:GITHUB_REPOSITORY --target '1d65bd48bbfed1d00af65132d144decade2f4f2e' --title 'TradeDex v1.11 - Twitch Integration Test 1' --notes-file 'release/notes.md' --prerelease --latest=false
+          gh release create 'v1.11-twitch-test.2' 'release/TradeDex_1.11_TwitchTest2.exe' 'release/SHA256.txt' --repo $env:GITHUB_REPOSITORY --target 'e1fd58cd7b59521d4adbcaefcfe01622919c4951' --title 'TradeDex v1.11 - Twitch Integration Test 2' --notes-file 'release/notes.md' --prerelease --latest=false
           if ($LASTEXITCODE -ne 0) { throw 'Test prerelease creation failed.' }

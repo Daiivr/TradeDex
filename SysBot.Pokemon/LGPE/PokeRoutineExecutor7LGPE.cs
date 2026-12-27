@@ -43,6 +43,7 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
     public async Task CloseGame(PokeTradeHubConfig config, CancellationToken token)
     {
         var timing = config.Timings;
+        await SetController(ControllerType.JoyRight1, token).ConfigureAwait(false);
 
         await Click(B, 0_500, token).ConfigureAwait(false);
         await Click(HOME, 2_000 + timing.ExtraTimeReturnHome, token).ConfigureAwait(false);
@@ -209,6 +210,12 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
     public async Task StartGame(PokeTradeHubConfig config, CancellationToken token)
     {
 
+        // LGPE accepts a single Joy-Con, not the generic Pro Controller.
+        // Reset and establish it before navigating HOME, profiles and the
+        // controller prompt. Do not detach it again during game startup.
+        await DetachController(token).ConfigureAwait(false);
+        await SetController(ControllerType.JoyRight1, token).ConfigureAwait(false);
+        await Task.Delay(500, token).ConfigureAwait(false);
         // Open game.
         var timing = config.Timings;
         var loadPro = timing.ProfileSelectionRequired ? timing.ExtraTimeLoadProfile : 0;
@@ -240,10 +247,18 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
 
         Log("¡Reiniciando el juego!");
         await Task.Delay(4_000 + timing.ExtraTimeLoadGame, token).ConfigureAwait(false);
-        await DetachController(token).ConfigureAwait(false);
-
-        while (!await IsOnOverworldStandard(token).ConfigureAwait(false))
-            await Click(A, 1_000, token).ConfigureAwait(false);
+        Log("Seleccionando el Joy-Con derecho para iniciar LGPE.");
+        // Keep the same supported controller connected through the prompt.
+        await LgpeGameRecovery.WaitForStartupAsync(
+            async ct =>
+            {
+                await SetController(ControllerType.JoyRight1, ct).ConfigureAwait(false);
+                await Task.Delay(500, ct).ConfigureAwait(false);
+            },
+            IsOnOverworldStandard,
+            ct => Click(A, 1_000, ct),
+            TimeSpan.FromSeconds(90),
+            token).ConfigureAwait(false);
 
         Log("¡De vuelta en el overworld!");
     }

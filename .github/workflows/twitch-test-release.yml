@@ -1,4 +1,4 @@
-name: Publish Twitch test prerelease 2
+name: Publish Twitch test prerelease 3
 on:
   push:
     branches: [release/twitch-test-1]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: twitch-test-release-2
+  group: twitch-test-release-3
   cancel-in-progress: false
 jobs:
   prerelease:
@@ -16,7 +16,7 @@ jobs:
       - name: Check out verified Twitch changes
         uses: actions/checkout@v4
         with:
-          ref: e1fd58cd7b59521d4adbcaefcfe01622919c4951
+          ref: 7a21d99ae89e8057c26e18400f43e44da4fa0b35
           persist-credentials: false
       - name: Install .NET 10 SDK
         uses: actions/setup-dotnet@v4
@@ -30,38 +30,41 @@ jobs:
           [xml]$results = Get-Content 'test-results/twitch-results.trx' -Raw
           $native = @($results.TestRun.Results.UnitTestResult | Where-Object { $_.testName -like '*RealSameUserPipesShareOneConnectionAcrossSixWorkersAndFailOver*' })
           if ($native.Count -ne 1 -or $native[0].outcome -ne 'Passed') { throw 'Native Windows named-pipe test must pass; prerelease not published.' }
+          $lgpe = @($results.TestRun.Results.UnitTestResult | Where-Object { $_.testName -like '*LgpeRecoveryTests*' })
+          if ($lgpe.Count -lt 18 -or @($lgpe | Where-Object { $_.outcome -ne 'Passed' }).Count -ne 0) { throw 'All LGPE recovery tests must pass; prerelease not published.' }
       - name: Publish Windows x64 self-contained test EXE
         shell: pwsh
         run: |
           dotnet publish SysBot.Pokemon.WinForms/SysBot.Pokemon.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=1.11 -o release
           if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
           if (!(Test-Path 'release/TradeDex_1.11.exe' -PathType Leaf)) { throw 'Expected single EXE not found.' }
-          Move-Item 'release/TradeDex_1.11.exe' 'release/TradeDex_1.11_TwitchTest2.exe'
-          $digest = (Get-FileHash 'release/TradeDex_1.11_TwitchTest2.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$digest  TradeDex_1.11_TwitchTest2.exe" | Set-Content -Encoding utf8 'release/SHA256.txt'
+          Move-Item 'release/TradeDex_1.11.exe' 'release/TradeDex_1.11_TwitchTest3.exe'
+          $digest = (Get-FileHash 'release/TradeDex_1.11_TwitchTest3.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  TradeDex_1.11_TwitchTest3.exe" | Set-Content -Encoding utf8 'release/SHA256.txt'
       - name: Publish prerelease (never replace stable)
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $notes = @'
-          **Experimental Twitch integration test build.** Please back up your configuration, close all older TradeDex instances and test in a separate folder. Stable v1.11 and the first Twitch test release are unchanged.
+          **Experimental test build for the LGPE game recovery fix.** Back up your configuration, close older TradeDex instances, and test in a separate folder. Stable v1.11 and Twitch Tests 1 and 2 remain unchanged.
 
-          ### Changes since Test 1
-          - Share one EventSub connection across game instances on the same PC, under the same Windows user and privilege level, using the same Twitch account and OAuth application ID.
-          - Route chat commands and private codes to the selected game without creating duplicate trades. The shared connection automatically transfers to another instance if its owner exits.
-          - Support Let's Go (LGPE) link trades using three private pictogram names rather than an eight-digit code.
-          - Preserve English/Spanish responses and log safer HTTP operation/status diagnostics without exposing tokens or private codes.
+          ### Changes since Test 2
+          - Keep the supported right Joy-Con connected through the LGPE controller selection screen during a game restart.
+          - Bound the startup recovery wait and report a clear failure if gameplay cannot be reached instead of indefinitely pressing A.
+          - Check the overworld before and after each exit input, stop after three failed exit attempts, and log the game screen state before restarting.
+          - Separate successful trades from post-trade recovery, so a recovery failure does not cancel or retry an already completed trade.
+          - Localize the new diagnostics in English and Spanish. All Test 2 Twitch sharing and pictogram changes are retained.
 
           ### How to test
-          1. Start all six game instances using the same Twitch account and valid user token with `user:read:chat`, `user:write:chat` and `user:manage:whispers` scopes. All instances must run on the same PC and Windows account; run all normally or all elevated. Use separate configuration folders.
-          2. If multiple games share a Twitch chat channel and prefix, target a game with `$sv trade Pikachu`, `$lgpe trade Pikachu`, `$bdsp queue`, etc. Game selectors: `sv`, `swsh`, `bdsp`, `la`, `lgpe`, `plza`. A channel with one configured game can still use `$trade <Showdown set>`.
-          3. Whisper the eight-digit code to the account for the five numeric-code games. For LGPE, whisper three pictogram names, e.g. `Pikachu Eevee Bulbasaur`. If you have pending requests in multiple games, whisper a selector plus the code, e.g. `$lgpe Pikachu Eevee Bulbasaur` or `$sv 1234 5678`.
-          4. Check queue status, complete a trade, try both languages, and close the first instance to verify the others recover their connection. Report errors in issue #1. Never share a token or actual private trade code.
+          1. On the LGPE bot, test a manual game reboot from the overworld when no trade is in progress. Verify the bot passes controller selection and returns to gameplay without intervention.
+          2. Run several random distribution and requested trades. Verify trade completion returns to the overworld and the next trade works. If game recovery is needed, check whether it returns to gameplay.
+          3. If recovery cannot finish, check the logs for the timeout or recovery failure; share logs surrounding the exit and restart and the screen where it stalls. Never share tokens or private trade codes.
+          4. Test the English and Spanish settings. Test 2 setup and game selectors remain unchanged.
 
-          Source: e1fd58cd7b59521d4adbcaefcfe01622919c4951. Windows automated tests, including the native same-user pipe test, must pass before publication. Live Twitch and Switch trading still needs your help to verify.
+          Source: 7a21d99ae89e8057c26e18400f43e44da4fa0b35. Publication requires the Windows automated tests, including the native same-user pipe integration test and LGPE recovery tests. Real Switch behavior still needs live testing.
           '@
           $notes += "`n`nSHA256: " + (Get-Content 'release/SHA256.txt' -Raw)
           Set-Content -Path 'release/notes.md' -Value $notes -Encoding utf8
-          gh release create 'v1.11-twitch-test.2' 'release/TradeDex_1.11_TwitchTest2.exe' 'release/SHA256.txt' --repo $env:GITHUB_REPOSITORY --target 'e1fd58cd7b59521d4adbcaefcfe01622919c4951' --title 'TradeDex v1.11 - Twitch Integration Test 2' --notes-file 'release/notes.md' --prerelease --latest=false
+          gh release create 'v1.11-twitch-test.3' 'release/TradeDex_1.11_TwitchTest3.exe' 'release/SHA256.txt' --repo $env:GITHUB_REPOSITORY --target '7a21d99ae89e8057c26e18400f43e44da4fa0b35' --title 'TradeDex v1.11 - Twitch Integration Test 3' --notes-file 'release/notes.md' --prerelease --latest=false
           if ($LASTEXITCODE -ne 0) { throw 'Test prerelease creation failed.' }

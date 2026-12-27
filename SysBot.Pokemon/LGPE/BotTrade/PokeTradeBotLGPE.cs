@@ -58,11 +58,14 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
     /// </summary>
     public int FailedBarrier { get; private set; }
 
-    public override async Task MainLoop(CancellationToken token)
+    public override Task MainLoop(CancellationToken token) => RunMainLoop(true, token);
+
+    private async Task RunMainLoop(bool initializeHardware, CancellationToken token)
     {
         try
         {
-            await InitializeHardware(Hub.Config.Trade, token).ConfigureAwait(false);
+            if (initializeHardware)
+                await InitializeHardware(Hub.Config.Trade, token).ConfigureAwait(false);
 
             Log("Identificando los datos del entrenador de la consola host.");
             var sav = await IdentifyTrainer(token).ConfigureAwait(false);
@@ -102,6 +105,7 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
     {
         try
         {
+            UpdateBarrier(false);
             await ReOpenGame(Hub.Config, t).ConfigureAwait(false);
         }
         catch (Exception e)
@@ -110,12 +114,18 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
             Log(e.Message);
             throw;
         }
-        await HardStop().ConfigureAwait(false);
-        await Task.Delay(2_000, t).ConfigureAwait(false);
+        // The game is already on the overworld with the right Joy-Con.
+        // Do not HardStop or reinitialize it again while LGPE is open.
         if (!t.IsCancellationRequested)
         {
+            if (TradeSettings.ScreenOff)
+                await SetScreen(ScreenState.Off, t).ConfigureAwait(false);
             Log("Reiniciando el bucle principal.");
-            await MainLoop(t).ConfigureAwait(false);
+            await RunMainLoop(false, t).ConfigureAwait(false);
+        }
+        else
+        {
+            await HardStop().ConfigureAwait(false);
         }
     }
 
@@ -894,7 +904,7 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
             using var exitDeadline = CancellationTokenSource.CreateLinkedTokenSource(token);
             exitDeadline.CancelAfter(TimeSpan.FromSeconds(90));
             if (await LgpeGameRecovery.TryExitTradeAsync(
-                IsOnOverworldStandard,
+                ReadRecoveryScreen,
                 Click,
                 Task.Delay,
                 Log,

@@ -43,9 +43,8 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
     public async Task CloseGame(PokeTradeHubConfig config, CancellationToken token)
     {
         var timing = config.Timings;
-        await SetController(ControllerType.JoyRight1, token).ConfigureAwait(false);
-
-        await Click(B, 0_500, token).ConfigureAwait(false);
+        // Keep the existing controller until the game is closed; reconfiguring
+        // it here would itself detach it. HOME works from the trade screen.
         await Click(HOME, 2_000 + timing.ExtraTimeReturnHome, token).ConfigureAwait(false);
         await Click(X, 1_000, token).ConfigureAwait(false);
         await Click(A, 5_000 + timing.ExtraTimeCloseGame, token).ConfigureAwait(false);
@@ -105,14 +104,13 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
 
     public async Task InitializeHardware(IBotStateSettings settings, CancellationToken token)
     {
-        Log("Desacoplando al iniciar.");
-        await DetachController(token).ConfigureAwait(false);
+        Log("Seleccionando el Joy-Con derecho para iniciar LGPE.");
+        await LgpeGameRecovery.PrepareRightJoyConAsync(SwitchConnection.SendRaw, Task.Delay, UseCRLF, token).ConfigureAwait(false);
         if (settings.ScreenOff)
         {
             Log("Apagando la pantalla.");
             await SetScreen(ScreenState.Off, token).ConfigureAwait(false);
         }
-        await SetController(ControllerType.JoyRight1, token);
     }
 
     public async Task<bool> IsOnFleeMenu(CancellationToken token)
@@ -207,60 +205,17 @@ public abstract class PokeRoutineExecutor7LGPE : PokeRoutineExecutor<PB7>
         await Connection.SendAsync(cmd, token).ConfigureAwait(false);
     }
 
-    public async Task StartGame(PokeTradeHubConfig config, CancellationToken token)
+    public Task StartGame(PokeTradeHubConfig config, CancellationToken token) =>
+        LgpeGameRecovery.StartGameAsync(config.Timings, SwitchConnection.SendRaw, Click,
+            Task.Delay, IsOnOverworldStandard, Log, UseCRLF, TimeSpan.FromSeconds(90), token);
+
+    public async Task<LgpeScreenState> ReadRecoveryScreen(CancellationToken token)
     {
+        if (await IsOnOverworldStandard(token).ConfigureAwait(false))
+            return new LgpeScreenState(true, 0);
 
-        // LGPE accepts a single Joy-Con, not the generic Pro Controller.
-        // Reset and establish it before navigating HOME, profiles and the
-        // controller prompt. Do not detach it again during game startup.
-        await DetachController(token).ConfigureAwait(false);
-        await SetController(ControllerType.JoyRight1, token).ConfigureAwait(false);
-        await Task.Delay(500, token).ConfigureAwait(false);
-        // Open game.
-        var timing = config.Timings;
-        var loadPro = timing.ProfileSelectionRequired ? timing.ExtraTimeLoadProfile : 0;
-
-        await Click(A, 1_000 + loadPro, token).ConfigureAwait(false); // Initial "A" Press to start the Game + a delay if needed for profiles to load
-
-        // Menus here can go in the order: Update Prompt -> Profile -> DLC check -> Unable to use DLC.
-        //  The user can optionally turn on the setting if they know of a breaking system update incoming.
-        if (timing.AvoidSystemUpdate)
-        {
-            await Click(DUP, 0_600, token).ConfigureAwait(false);
-            await Click(A, 1_000 + timing.ExtraTimeLoadProfile, token).ConfigureAwait(false);
-        }
-
-        // Only send extra Presses if we need to
-        if (timing.ProfileSelectionRequired)
-        {
-            await Click(A, 1_000, token).ConfigureAwait(false); // Now we are on the Profile Screen
-            await Click(A, 1_000, token).ConfigureAwait(false); // Select the profile
-        }
-
-        // Digital game copies take longer to load
-        if (timing.CheckGameDelay)
-        {
-            await Task.Delay(2_000 + timing.ExtraTimeCheckGame, token).ConfigureAwait(false);
-        }
-
-        await Click(A, 0_600, token).ConfigureAwait(false);
-
-        Log("¡Reiniciando el juego!");
-        await Task.Delay(4_000 + timing.ExtraTimeLoadGame, token).ConfigureAwait(false);
-        Log("Seleccionando el Joy-Con derecho para iniciar LGPE.");
-        // Keep the same supported controller connected through the prompt.
-        await LgpeGameRecovery.WaitForStartupAsync(
-            async ct =>
-            {
-                await SetController(ControllerType.JoyRight1, ct).ConfigureAwait(false);
-                await Task.Delay(500, ct).ConfigureAwait(false);
-            },
-            IsOnOverworldStandard,
-            ct => Click(A, 1_000, ct),
-            TimeSpan.FromSeconds(90),
-            token).ConfigureAwait(false);
-
-        Log("¡De vuelta en el overworld!");
+        var data = await SwitchConnection.ReadBytesMainAsync(ScreenOff, 2, token).ConfigureAwait(false);
+        return new LgpeScreenState(false, BitConverter.ToUInt16(data, 0));
     }
 
     public async Task WriteBoxPokemon(PB7 pk, int box, int slot, CancellationToken token)

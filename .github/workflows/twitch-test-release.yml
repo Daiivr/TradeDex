@@ -1,4 +1,4 @@
-name: Publish Twitch test prerelease 3
+name: Publish Twitch test prerelease 4
 on:
   push:
     branches: [release/twitch-test-1]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: twitch-test-release-3
+  group: twitch-test-release-4
   cancel-in-progress: false
 jobs:
   prerelease:
@@ -16,7 +16,7 @@ jobs:
       - name: Check out verified Twitch changes
         uses: actions/checkout@v4
         with:
-          ref: 7a21d99ae89e8057c26e18400f43e44da4fa0b35
+          ref: b4bc68b1715ac2789b2e819e04dc56b71e093ba5
           persist-credentials: false
       - name: Install .NET 10 SDK
         uses: actions/setup-dotnet@v4
@@ -31,40 +31,44 @@ jobs:
           $native = @($results.TestRun.Results.UnitTestResult | Where-Object { $_.testName -like '*RealSameUserPipesShareOneConnectionAcrossSixWorkersAndFailOver*' })
           if ($native.Count -ne 1 -or $native[0].outcome -ne 'Passed') { throw 'Native Windows named-pipe test must pass; prerelease not published.' }
           $lgpe = @($results.TestRun.Results.UnitTestResult | Where-Object { $_.testName -like '*LgpeRecoveryTests*' })
-          if ($lgpe.Count -lt 18 -or @($lgpe | Where-Object { $_.outcome -ne 'Passed' }).Count -ne 0) { throw 'All LGPE recovery tests must pass; prerelease not published.' }
+          if ($lgpe.Count -lt 28 -or @($lgpe | Where-Object { $_.outcome -ne 'Passed' }).Count -ne 0) { throw 'All LGPE recovery tests must pass; prerelease not published.' }
+      - name: Build console application
+        shell: pwsh
+        run: |
+          dotnet build SysBot.Pokemon.ConsoleApp/SysBot.Pokemon.ConsoleApp.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw 'Console build failed; prerelease not published.' }
       - name: Publish Windows x64 self-contained test EXE
         shell: pwsh
         run: |
           dotnet publish SysBot.Pokemon.WinForms/SysBot.Pokemon.WinForms.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=1.11 -o release
           if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
           if (!(Test-Path 'release/TradeDex_1.11.exe' -PathType Leaf)) { throw 'Expected single EXE not found.' }
-          Move-Item 'release/TradeDex_1.11.exe' 'release/TradeDex_1.11_TwitchTest3.exe'
-          $digest = (Get-FileHash 'release/TradeDex_1.11_TwitchTest3.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$digest  TradeDex_1.11_TwitchTest3.exe" | Set-Content -Encoding utf8 'release/SHA256.txt'
+          Move-Item 'release/TradeDex_1.11.exe' 'release/TradeDex_1.11_TwitchTest4.exe'
+          $digest = (Get-FileHash 'release/TradeDex_1.11_TwitchTest4.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  TradeDex_1.11_TwitchTest4.exe" | Set-Content -Encoding utf8 'release/SHA256.txt'
       - name: Publish prerelease (never replace stable)
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $notes = @'
-          **Experimental test build for the LGPE game recovery fix.** Back up your configuration, close older TradeDex instances, and test in a separate folder. Stable v1.11 and Twitch Tests 1 and 2 remain unchanged.
+          **Experimental LGPE recovery test build.** Stable v1.11 and Twitch Tests 1–3 remain unchanged. Back up configuration, close older TradeDex processes, and test in a separate folder.
 
-          ### Changes since Test 2
-          - Keep the supported right Joy-Con connected through the LGPE controller selection screen during a game restart.
-          - Bound the startup recovery wait and report a clear failure if gameplay cannot be reached instead of indefinitely pressing A.
-          - Check the overworld before and after each exit input, stop after three failed exit attempts, and log the game screen state before restarting.
-          - Separate successful trades from post-trade recovery, so a recovery failure does not cancel or retry an already completed trade.
-          - Localize the new diagnostics in English and Spanish. All Test 2 Twitch sharing and pictogram changes are retained.
+          ### Changes since Test 3
+          - Correct the virtual controller lifecycle. The sys-botbase controller-type configuration command detaches the controller, even if the type is unchanged. Configure the right Joy-Con once on HOME, attach it with neutral input, wait for registration, and never reconfigure or detach it during LGPE startup.
+          - Avoid reinitializing the controller after a successful manual restart.
+          - Use the observed game screen to guide trade exit. In particular, avoid blindly pressing A on the unchanged box screen (0xF080), limit confirmation inputs, and log screen transitions after B for diagnostics.
+          - Retain bounded recovery, completed-trade protection and all Test 2 Twitch features. Recovery exceptions and new logs follow the selected English/Spanish language.
 
-          ### How to test
-          1. On the LGPE bot, test a manual game reboot from the overworld when no trade is in progress. Verify the bot passes controller selection and returns to gameplay without intervention.
-          2. Run several random distribution and requested trades. Verify trade completion returns to the overworld and the next trade works. If game recovery is needed, check whether it returns to gameplay.
-          3. If recovery cannot finish, check the logs for the timeout or recovery failure; share logs surrounding the exit and restart and the screen where it stalls. Never share tokens or private trade codes.
-          4. Test the English and Spanish settings. Test 2 setup and game selectors remain unchanged.
+          ### Test on real hardware
+          1. Confirm the sys-botbase version, Switch model, docked/handheld mode, and any connected physical controllers. Ensure the bot's virtual right Joy-Con can register.
+          2. Test LGPE game restart while no trade is in progress, then run several random-distribution trades and check that the bot exits each trade and continues.
+          3. If it gets stuck, share the new screen-transition logs and, if possible, a screenshot or short recording of the game before restart and of controller selection. Do not share tokens or private trade codes.
+          4. If the same box state persists, the bot safely falls back to restarting instead of repeatedly selecting Pokémon. The exact exit confirmation screen still needs hardware verification.
 
-          Source: 7a21d99ae89e8057c26e18400f43e44da4fa0b35. Publication requires the Windows automated tests, including the native same-user pipe integration test and LGPE recovery tests. Real Switch behavior still needs live testing.
+          Source: b4bc68b1715ac2789b2e819e04dc56b71e093ba5. This release requires all automated Windows tests to pass, including the native named-pipe test and all 28 LGPE recovery cases. Physical console behavior is not yet verified.
           '@
           $notes += "`n`nSHA256: " + (Get-Content 'release/SHA256.txt' -Raw)
           Set-Content -Path 'release/notes.md' -Value $notes -Encoding utf8
-          gh release create 'v1.11-twitch-test.3' 'release/TradeDex_1.11_TwitchTest3.exe' 'release/SHA256.txt' --repo $env:GITHUB_REPOSITORY --target '7a21d99ae89e8057c26e18400f43e44da4fa0b35' --title 'TradeDex v1.11 - Twitch Integration Test 3' --notes-file 'release/notes.md' --prerelease --latest=false
+          gh release create 'v1.11-twitch-test.4' 'release/TradeDex_1.11_TwitchTest4.exe' 'release/SHA256.txt' --repo $env:GITHUB_REPOSITORY --target 'b4bc68b1715ac2789b2e819e04dc56b71e093ba5' --title 'TradeDex v1.11 - Twitch Integration Test 4' --notes-file 'release/notes.md' --prerelease --latest=false
           if ($LASTEXITCODE -ne 0) { throw 'Test prerelease creation failed.' }

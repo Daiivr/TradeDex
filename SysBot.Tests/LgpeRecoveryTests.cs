@@ -18,6 +18,42 @@ public sealed class LgpeRecoveryTests
     private const ushort Menu = 0xD080;
     private const ushort Dialog = 0x7777; // Simulated changed/unclassified state, not a real LGPE offset.
 
+    [Fact]
+    public async Task InternetTradeSelectionHoldsAndSettlesBeforeConfirming()
+    {
+        var commands = new List<string>();
+        await LgpeGameRecovery.SelectFarawayPlayersAsync(
+            (stick, x, y, ms, _) => { commands.Add($"{stick}:{x}:{y}:{ms}"); return Task.CompletedTask; },
+            (button, ms, _) => { commands.Add($"{button}:{ms}"); return Task.CompletedTask; },
+            CancellationToken.None);
+        Assert.Equal(new[] { "RIGHT:0:-30000:150", "RIGHT:0:0:250", "A:10000" }, commands);
+    }
+
+    [Fact]
+    public async Task InternetTradeDoesNotConfirmIfDirectionCommandFails()
+    {
+        var confirms = 0;
+        await Assert.ThrowsAsync<System.Net.Sockets.SocketException>(() => LgpeGameRecovery.SelectFarawayPlayersAsync(
+            (_, _, _, _, _) => throw new System.Net.Sockets.SocketException((int)System.Net.Sockets.SocketError.TimedOut),
+            (_, _, _) => { confirms++; return Task.CompletedTask; }, CancellationToken.None));
+        Assert.Equal(0, confirms);
+    }
+
+    [Fact]
+    public async Task FailedMemoryReadDuringConfirmationNeverAdvancesOrReportsSuccess()
+    {
+        var buttons = new List<SwitchButton>();
+        var progress = new List<int>();
+        var ex = await Assert.ThrowsAsync<System.Net.Sockets.SocketException>(() => LgpeGameRecovery.ConfirmTradeAsync(
+            _ => throw new System.Net.Sockets.SocketException((int)System.Net.Sockets.SocketError.TimedOut),
+            _ => throw new InvalidOperationException("No screen reads after a socket failure."),
+            (button, _, _) => { buttons.Add(button); return Task.CompletedTask; },
+            (_, _) => Task.CompletedTask, _ => { }, progress.Add, 25, CancellationToken.None));
+        Assert.Equal(System.Net.Sockets.SocketError.TimedOut, ex.SocketErrorCode);
+        Assert.Equal(new[] { SwitchButton.A }, buttons);
+        Assert.DoesNotContain(92, progress);
+    }
+
     [Theory]
     [InlineData(false, false)]
     [InlineData(true, true)]

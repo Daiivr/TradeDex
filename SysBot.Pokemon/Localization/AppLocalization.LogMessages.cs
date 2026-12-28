@@ -304,6 +304,7 @@ public static partial class AppLocalization
             ["Confirmando e iniciando el intercambio..."] = "Confirming and starting the trade...",
             ["LGPE mostró una pantalla de navegación durante la confirmación. Esperando el resultado del intercambio sin pulsar botones."] = "LGPE showed a navigation screen during confirmation. Waiting for the trade result without pressing buttons.",
             ["Revisando si se recibió un Pokémon en la Ranura 1"] = "Checking whether a Pokemon was received in Slot 1.",
+            ["⚠️ Se perdió la conexión o la recuperación durante el intercambio. Comprueba si recibiste el Pokémon antes de solicitar otro intercambio."] = "⚠️ The connection or recovery failed during the trade. Check whether you received the Pokemon before requesting another trade.",
             ["Cambio detectado en la Ranura 1"] = "Change detected in Slot 1.",
             ["No se detectó un cambio en la Ranura 1."] = "No change detected in Slot 1.",
             ["Finalizado el ingreso del código de intercambio"] = "Finished entering the trade code.",
@@ -610,6 +611,7 @@ public static partial class AppLocalization
 
     private static readonly (string Prefix, string Replacement)[] RuntimePrefixTranslationsToEnglish =
     [
+        ("Error de conexión al leer memoria de la consola: ", "Connection error while reading console memory: "),
         ("Error al verificar el estado de conexión: ", "Error checking connection status: "),
         ("Error al comprobar el estado de la conexión: ", "Error checking connection status: "),
         ("Finalizando el bucle de ", "Ending loop for "),

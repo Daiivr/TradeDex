@@ -97,6 +97,20 @@ public static class LgpeGameRecovery
         }
     }
 
+    /// <summary>Move off the default nearby-player choice before confirming Internet trade.</summary>
+    public static async Task SelectFarawayPlayersAsync(
+        Func<SwitchStick, short, short, int, CancellationToken, Task> stick,
+        Func<SwitchButton, int, CancellationToken, Task> click,
+        CancellationToken token)
+    {
+        // A zero-duration pulse may be missed between game input frames.
+        // Hold briefly, release, and allow selection to settle before A.
+        await stick(SwitchStick.RIGHT, 0, -30000, 150, token).ConfigureAwait(false);
+        await stick(SwitchStick.RIGHT, 0, 0, 250, token).ConfigureAwait(false);
+        token.ThrowIfCancellationRequested();
+        await click(A, 10_000, token).ConfigureAwait(false);
+    }
+
     // A trade confirmation can briefly report the box/menu screen while the
     // warning and trade animation are starting. Do not treat that single RAM
     // sample as proof that the partner left, or send B during the animation.

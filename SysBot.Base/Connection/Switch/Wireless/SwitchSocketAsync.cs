@@ -54,6 +54,10 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
 
     public override void Disconnect()
     {
+        // A failed framed read has already invalidated its socket. Shutdown
+        // must not obscure the original failure with a second disconnect error.
+        if (!Connection.Connected)
+            return;
         Log("Disconnecting from device...");
         IAsyncResult result = Connection.BeginDisconnect(false, null, null);
         bool success = result.AsyncWaitHandle.WaitOne(5000, true);
@@ -280,76 +284,60 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
         if (length == 0)
             return Array.Empty<byte>();
 
-        await SendAsync(cmd, token).ConfigureAwait(false);
-
-        // Each byte is returned as two ASCII hex chars + newline
-        var size = (length * 2) + 1;
-
-        if (size <= 0)
-        {
-            LogError($"Calculated buffer size is invalid: {size} (length: {length})");
-            throw new InvalidOperationException($"Invalid buffer size calculated: {size}");
-        }
-
+        // Each byte is returned as two ASCII hex chars + newline. Never
+        // hand an incomplete response to a memory parser or multi-read caller.
+        var size = checked(length * 2 + 1);
         var buffer = ArrayPool<byte>.Shared.Rent(size);
+        var socket = Connection;
         try
         {
-            if (buffer.Length < size)
+            // Use one captured socket throughout this command/response.
+            // A short send is not a complete sys-botbase command.
+            int sent = 0;
+            while (sent < cmd.Length)
             {
-                LogError($"Rented buffer is too small. Requested: {size}, Got: {buffer.Length}");
-                throw new InvalidOperationException(
-                    $"Buffer pool returned insufficient buffer size. Requested: {size}, Got: {buffer.Length}");
+                int count = await socket.SendAsync(cmd.AsMemory(sent), SocketFlags.None, token).ConfigureAwait(false);
+                if (count == 0)
+                    throw new SocketException((int)SocketError.ConnectionReset);
+                sent += count;
             }
 
             var mem = buffer.AsMemory(0, size);
-
             int totalRead = 0;
-
             while (totalRead < size)
             {
-                int read = await Connection.ReceiveAsync(
-                    mem.Slice(totalRead),
-                    token
-                ).ConfigureAwait(false);
-
-                // Socket closed or no data available
+                int read = await socket.ReceiveAsync(mem[totalRead..], SocketFlags.None, token).ConfigureAwait(false);
                 if (read == 0)
-                {
-                    LogError(
-                        $"ReadBytesFromCmdAsync: Socket returned 0 bytes. " +
-                        $"Expected {size}, received {totalRead}. Aborting read."
-                    );
+                    throw new SocketException((int)SocketError.ConnectionReset);
 
-                    return Array.Empty<byte>();
-                }
-
+                // A premature newline is a short/error response, not data.
+                var newline = mem.Span.Slice(totalRead, read).IndexOf((byte)'\n');
+                if (newline >= 0 && totalRead + newline != size - 1)
+                    throw new SocketException((int)SocketError.ConnectionAborted);
                 totalRead += read;
             }
 
-            // ONLY decode once we have ALL expected bytes
-            var result = DecodeResult(mem, length);
-            return result;
+            if (mem.Span[^1] != (byte)'\n')
+                throw new SocketException((int)SocketError.ConnectionAborted);
+            try
+            {
+                return DecodeResult(mem, length);
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                // Invalid ASCII hex also means the stream is unreliable.
+                throw new SocketException((int)SocketError.ConnectionAborted);
+            }
         }
         catch (SocketException ex)
         {
-            LogError(
-                $"Socket error in ReadBytesFromCmdAsync. " +
-                $"Length: {length}, Size: {size}. " +
-                $"Error: {ex.Message} (Code: {ex.SocketErrorCode}). " +
-                $"Socket will be reset."
-            );
-
-            // Reset the socket connection to recover from socket errors
-            InitializeSocket();
-            return Array.Empty<byte>();
-        }
-        catch (Exception ex) when (ex is ArgumentOutOfRangeException || ex is InvalidOperationException)
-        {
-            LogError(
-                $"Exception in ReadBytesFromCmdAsync. " +
-                $"Length: {length}, Size: {size}, Buffer Length: {buffer.Length}. " +
-                $"Error: {ex}"
-            );
+            // Preserve the actual socket error. Returning an empty array caused
+            // BitConverter to throw a misleading index error and another trade
+            // to start on the disconnected socket.
+            if (ReferenceEquals(Connection, socket))
+                InitializeSocket();
+            socket.Dispose();
+            LogError($"Error de conexión al leer memoria de la consola: {ex.SocketErrorCode}. ({length} bytes)");
             throw;
         }
         finally

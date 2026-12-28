@@ -2,6 +2,7 @@ using PKHeX.Core;
 using PKHeX.Core.Searching;
 using SysBot.Base;
 using SysBot.Pokemon.Helpers;
+using SysBot.Pokemon.Localization;
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
@@ -98,7 +99,8 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
     public override async Task HardStop()
     {
         UpdateBarrier(false);
-        await CleanExit(TradeSettings, CancellationToken.None).ConfigureAwait(false);
+        if (Connection.Connected)
+            await CleanExit(TradeSettings, CancellationToken.None).ConfigureAwait(false);
     }
 
     public override async Task RebootAndStop(CancellationToken t)
@@ -142,7 +144,8 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
         {
             UpdateBarrier(false);
             using var cleanup = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-            await CleanExit(TradeSettings, cleanup.Token).ConfigureAwait(false);
+            if (Connection.Connected)
+                await CleanExit(TradeSettings, cleanup.Token).ConfigureAwait(false);
         }
         catch (Exception e)
         {
@@ -169,15 +172,9 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
                 PokeRoutineType.Idle => DoNothing(token),
                 _ => DoTrades(sav, token),
             };
-            try
-            {
-                await task.ConfigureAwait(false);
-            }
-            catch (SocketException e)
-            {
-                Log(e.Message);
-                break;
-            }
+            // Let a connection failure reach RunMainLoop's error cleanup. Do
+            // not fall through to a normal HardStop on a disconnected socket.
+            await task.ConfigureAwait(false);
         }
     }
 
@@ -252,26 +249,27 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
     private async Task PerformTrade(SAV7b sav, PokeTradeDetail<PB7> detail, PokeRoutineType type, uint priority, CancellationToken token)
     {
         PokeTradeResult result;
+        bool confirmationStarted = false;
         try
         {
             detail.IsProcessing = true;
 
-            result = await PerformLinkCodeTrade(sav, detail, token).ConfigureAwait(false);
+            result = await PerformLinkCodeTrade(sav, detail, () => confirmationStarted = true, token).ConfigureAwait(false);
         }
         catch (LgpeRecoveryException e)
         {
             // A failed restart must stop the loop, not be swallowed as an
             // ordinary failed trade and immediately start another.
             Log(e.Message);
-            HandleAbortedTrade(detail, type, priority, PokeTradeResult.ExceptionInternal);
+            HandleAbortedTrade(detail, type, priority, PokeTradeResult.ExceptionInternal, confirmationStarted);
             throw;
         }
         catch (SocketException socket)
         {
             Log(socket.Message);
             result = PokeTradeResult.ExceptionConnection;
-            HandleAbortedTrade(detail, type, priority, result);
-            throw; // let this interrupt the trade loop. re-entering the trade loop will recheck the connection.
+            HandleAbortedTrade(detail, type, priority, result, confirmationStarted);
+            throw; // stop taking trades until the console connection is restored.
         }
         catch (Exception e)
         {
@@ -293,9 +291,18 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
         HandleAbortedTrade(detail, type, priority, result);
     }
 
-    private void HandleAbortedTrade(PokeTradeDetail<PB7> detail, PokeRoutineType type, uint priority, PokeTradeResult result)
+    private void HandleAbortedTrade(PokeTradeDetail<PB7> detail, PokeRoutineType type, uint priority, PokeTradeResult result, bool outcomeUnknown = false)
     {
         detail.IsProcessing = false;
+        if (outcomeUnknown)
+        {
+            const string message = "⚠️ Se perdió la conexión o la recuperación durante el intercambio. Comprueba si recibiste el Pokémon antes de solicitar otro intercambio.";
+            Log(message);
+            detail.SendNotification(this, AppLocalization.LocalizeRuntimeMessage(message));
+            TradeProgressChanged?.Invoke(0);
+            detail.TradeCanceled(this, result);
+            return;
+        }
         if (result.ShouldAttemptRetry() && detail.Type != PokeTradeType.Random && !detail.IsRetry)
         {
             detail.IsRetry = true;
@@ -311,7 +318,7 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
         }
     }
 
-    private async Task<PokeTradeResult> PerformLinkCodeTrade(SAV7b sav, PokeTradeDetail<PB7> poke, CancellationToken token)
+    private async Task<PokeTradeResult> PerformLinkCodeTrade(SAV7b sav, PokeTradeDetail<PB7> poke, Action markConfirmationStarted, CancellationToken token)
     {
         UpdateBarrier(poke.IsSynchronized);
         poke.TradeInitialize(this);
@@ -385,9 +392,7 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
         TradeProgressChanged?.Invoke(16);
 
 
-        await SetStick(SwitchStick.RIGHT, 0, -30000, 0, token).ConfigureAwait(false);
-        await SetStick(SwitchStick.RIGHT, 0, 0, 0, token).ConfigureAwait(false);
-        await Click(A, 10000, token).ConfigureAwait(false);
+        await LgpeGameRecovery.SelectFarawayPlayersAsync(SetStick, Click, token).ConfigureAwait(false);
 
         await Click(A, 1000, token).ConfigureAwait(false);
         await EnterLinkCodeLG(poke, token);
@@ -465,7 +470,7 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
         }
         if (poke.Type == PokeTradeType.Clone)
         {
-            return await ProcessCloneTradeAsync(poke, sav, token).ConfigureAwait(false);
+            return await ProcessCloneTradeAsync(poke, sav, markConfirmationStarted, token).ConfigureAwait(false);
         }
         while (BitConverter.ToUInt16(await SwitchConnection.ReadBytesMainAsync(ScreenOff, 2, token), 0) == Boxscreen)
         {
@@ -476,6 +481,7 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
 
         await Task.Delay(5_000, token).ConfigureAwait(false);
         Log(PokeTradeBotUtil.FormatFinalTrainerInfo(toSend));
+        markConfirmationStarted();
         var tradeResult = await ConfirmAndStartTrading(poke, 0, token);
         if (tradeResult != PokeTradeResult.Success)
         {
@@ -549,7 +555,7 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
             Hub.Config.Trade.TradeConfiguration.TradeAnimationMaxDelaySeconds, token).ConfigureAwait(false);
     }
 
-    private async Task<PokeTradeResult> ProcessCloneTradeAsync(PokeTradeDetail<PB7> detail, SAV7b sav, CancellationToken token)
+    private async Task<PokeTradeResult> ProcessCloneTradeAsync(PokeTradeDetail<PB7> detail, SAV7b sav, Action markConfirmationStarted, CancellationToken token)
     {
         detail.SendNotification(this, "Resalta el Pokémon en tu caja que deseas clonar, ¡hasta 4 a la vez! Tienes 5 segundos entre selecciones para moverte al siguiente Pokémon. (¡Los primeros 5 segundos comienzan ahora!). Si deseas clonar menos de 6, permanece en el mismo Pokémon hasta que comience el intercambio.");
         await Task.Delay(10_000, token);
@@ -634,9 +640,7 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
         TradeProgressChanged?.Invoke(16);
 
 
-        await SetStick(SwitchStick.RIGHT, 0, -30000, 0, token).ConfigureAwait(false);
-        await SetStick(SwitchStick.RIGHT, 0, 0, 0, token).ConfigureAwait(false);
-        await Click(A, 10000, token).ConfigureAwait(false);
+        await LgpeGameRecovery.SelectFarawayPlayersAsync(SetStick, Click, token).ConfigureAwait(false);
 
         await Click(A, 1000, token).ConfigureAwait(false);
         await EnterLinkCodeLG(detail, token);
@@ -704,6 +708,7 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
             detail.SendNotification(this, "Te quedan 5 segundos para llegar a la pantalla de intercambio y no romper el intercambio");
             await Task.Delay(5_000, token);
 
+            markConfirmationStarted();
             var tradeResult = await ConfirmAndStartTrading(detail, clonelist.IndexOf(t), token);
             if (tradeResult != PokeTradeResult.Success)
             {

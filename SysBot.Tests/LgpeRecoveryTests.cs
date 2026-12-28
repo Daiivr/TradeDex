@@ -227,6 +227,115 @@ public sealed class LgpeRecoveryTests
         Assert.InRange(confirmations, 1, 3);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task LateMenuProgressGetsOneBoundedBackoutPhase(bool returnsToOverworld)
+    {
+        // Reproduce the second Test 4 report: failed trade, unclassified
+        // screens, box on attempt 3, confirmation, then ordinary menu.
+        const ushort reportedInitial = 0xC080;
+        const ushort reportedExitDialog = 0xDF48;
+        var screen = reportedInitial;
+        var world = false;
+        var bPresses = 0;
+        var aPresses = 0;
+        var logs = new List<string>();
+
+        var ok = await LgpeGameRecovery.TryExitTradeAsync(
+            _ => Task.FromResult(new LgpeScreenState(world, screen)),
+            (button, _, _) =>
+            {
+                if (button == SwitchButton.A)
+                {
+                    Assert.Equal(reportedExitDialog, screen);
+                    aPresses++;
+                    screen = Menu;
+                }
+                else
+                {
+                    Assert.Equal(SwitchButton.B, button);
+                    bPresses++;
+                    if (bPresses == 10)
+                        screen = Box;
+                    else if (bPresses == 14)
+                        screen = reportedExitDialog;
+                    else if (returnsToOverworld && bPresses == 17)
+                        world = true;
+                }
+                return Task.CompletedTask;
+            },
+            (_, _) => Task.CompletedTask,
+            logs.Add,
+            CancellationToken.None);
+
+        Assert.Equal(returnsToOverworld, ok);
+        Assert.Equal(1, aPresses);
+        Assert.Equal(returnsToOverworld ? 17 : 20, bPresses);
+        Assert.Single(logs.Where(l => l.Contains("en el último intento")));
+        Assert.Contains(logs, l => l == "Transición LGPE con A: 0xDF48 -> 0xD080");
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task LateMenuTransitionWaitsForOverworldWithoutAdditionalConfirmation(bool settles)
+    {
+        ushort screen = Box;
+        var bPresses = 0;
+        var delayed = false;
+        var ok = await LgpeGameRecovery.TryExitTradeAsync(
+            _ => Task.FromResult(new LgpeScreenState(settles && delayed, screen)),
+            (button, _, _) =>
+            {
+                Assert.Equal(SwitchButton.B, button);
+                bPresses++;
+                if (bPresses == 15)
+                    screen = Menu;
+                if (bPresses == 16)
+                    screen = Dialog;
+                return Task.CompletedTask;
+            },
+            (ms, _) =>
+            {
+                if (bPresses == 16)
+                {
+                    Assert.Equal(2_000, ms);
+                    delayed = true;
+                }
+                return Task.CompletedTask;
+            },
+            _ => { },
+            CancellationToken.None);
+        Assert.Equal(settles, ok);
+        Assert.Equal(16, bPresses);
+    }
+
+    [Fact]
+    public async Task UserStopDuringLateMenuGraceEndsRecoveryWithoutFurtherInput()
+    {
+        using var cts = new CancellationTokenSource();
+        ushort screen = Box;
+        var bPresses = 0;
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            LgpeGameRecovery.TryExitTradeAsync(
+                _ => Task.FromResult(new LgpeScreenState(false, screen)),
+                (button, _, _) =>
+                {
+                    Assert.Equal(SwitchButton.B, button);
+                    bPresses++;
+                    if (bPresses == 15)
+                        screen = Menu;
+                    if (bPresses == 16)
+                        cts.Cancel();
+                    return Task.CompletedTask;
+                },
+                (_, _) => Task.CompletedTask,
+                _ => { },
+                cts.Token));
+        Assert.Equal(16, bPresses);
+    }
+
     [Fact]
     public async Task ExitHonorsStopBeforeSendingAnyMoreInput()
     {
@@ -265,6 +374,8 @@ public sealed class LgpeRecoveryTests
     [InlineData("Estado de pantalla LGPE antes de reiniciar: 0xF080", "LGPE screen state before restart: 0xF080")]
     [InlineData("Estado de pantalla LGPE al salir: 0xF080", "LGPE screen state on exit: 0xF080")]
     [InlineData("Transición LGPE con B: 0xF080 -> 0xD080", "LGPE screen transition with B: 0xF080 -> 0xD080")]
+    [InlineData("Transición LGPE con A: 0xDF48 -> 0xD080", "LGPE screen transition with A: 0xDF48 -> 0xD080")]
+    [InlineData("LGPE llegó al menú en el último intento. Intentando regresar al overworld sin reiniciar.", "LGPE reached the menu on the final attempt. Trying to return to the overworld without restarting.")]
     public void RecoveryLogsAndExceptionMessagesRespectSelectedLanguage(string spanish, string english)
     {
         try

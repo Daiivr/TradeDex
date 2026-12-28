@@ -902,7 +902,8 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
         try
         {
             using var exitDeadline = CancellationTokenSource.CreateLinkedTokenSource(token);
-            exitDeadline.CancelAfter(TimeSpan.FromSeconds(90));
+            // Keep the menu-only grace pass inside a hard overall deadline.
+            exitDeadline.CancelAfter(TimeSpan.FromSeconds(110));
             if (await LgpeGameRecovery.TryExitTradeAsync(
                 ReadRecoveryScreen,
                 Click,
@@ -916,8 +917,13 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
 
             // The exact exit-screen state can vary after a completed trade.
             // Record it for real-hardware diagnostics without player data.
-            var screen = BitConverter.ToUInt16(await SwitchConnection.ReadBytesMainAsync(ScreenOff, 2, exitDeadline.Token).ConfigureAwait(false), 0);
-            Log($"Estado de pantalla LGPE antes de reiniciar: 0x{screen:X4}");
+            var finalState = await ReadRecoveryScreen(exitDeadline.Token).ConfigureAwait(false);
+            if (finalState.IsOverworld)
+            {
+                Log("Regresó correctamente al overworld.");
+                return;
+            }
+            Log($"Estado de pantalla LGPE antes de reiniciar: 0x{finalState.Screen:X4}");
             Log("No se pudo regresar al overworld después de múltiples intentos. Reiniciando el juego...");
             TradeProgressChanged?.Invoke(0);
             await RestartGameLGPE(Hub.Config, token).ConfigureAwait(false);

@@ -113,10 +113,19 @@ public static class LgpeGameRecovery
         Action<string> log,
         CancellationToken token)
     {
+        ushort? previousScreen = null;
+        bool reachedMenuThisAttempt = false;
+
         async Task<LgpeScreenState> State()
         {
             token.ThrowIfCancellationRequested();
-            return await readState(token).ConfigureAwait(false);
+            var observed = await readState(token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+            if (!observed.IsOverworld && observed.Screen == menuscreen &&
+                previousScreen.HasValue && previousScreen.Value != menuscreen)
+                reachedMenuThisAttempt = true;
+            previousScreen = observed.Screen;
+            return observed;
         }
 
         var state = await State().ConfigureAwait(false);
@@ -125,6 +134,7 @@ public static class LgpeGameRecovery
 
         for (int attempt = 1; attempt <= 3; attempt++)
         {
+            reachedMenuThisAttempt = false;
             log($"Intento de salida #{attempt}");
             log($"Estado de pantalla LGPE al salir: 0x{state.Screen:X4}");
 
@@ -156,10 +166,12 @@ public static class LgpeGameRecovery
                     {
                         confirmed = true;
                         log("Presionando A para salir...");
+                        var beforeA = state.Screen;
                         await click(A, 6_000, token).ConfigureAwait(false);
                         state = await State().ConfigureAwait(false);
                         if (state.IsOverworld)
                             return true;
+                        log($"Transición LGPE con A: 0x{beforeA:X4} -> 0x{state.Screen:X4}");
                     }
                 }
             }
@@ -169,6 +181,42 @@ public static class LgpeGameRecovery
             await delay(8_000, token).ConfigureAwait(false);
             state = await State().ConfigureAwait(false);
             if (state.IsOverworld)
+                return true;
+        }
+
+        // The tester's canceled trade reached 0xD080 (the ordinary menu)
+        // near the end of attempt 3, but the exhausted trade exit budget
+        // immediately forced a restart. Finish backing out of that menu
+        // once, without resetting the exit budget or pressing A again.
+        if (reachedMenuThisAttempt && state.Screen == menuscreen)
+        {
+            log("LGPE llegó al menú en el último intento. Intentando regresar al overworld sin reiniciar.");
+            for (int step = 0; step < 5; step++)
+            {
+                state = await State().ConfigureAwait(false);
+                if (state.IsOverworld)
+                    return true;
+                if (state.Screen != menuscreen)
+                {
+                    // A transitional screen may precede overworld readiness.
+                    // Wait once, then stop rather than sending an unverified input.
+                    await delay(2_000, token).ConfigureAwait(false);
+                    state = await State().ConfigureAwait(false);
+                    if (state.IsOverworld)
+                        return true;
+                    if (state.Screen != menuscreen)
+                        return false;
+                }
+                await click(B, 2_000, token).ConfigureAwait(false);
+                state = await State().ConfigureAwait(false);
+                if (state.IsOverworld)
+                    return true;
+                log($"Transición LGPE con B: 0x{menuscreen:X4} -> 0x{state.Screen:X4}");
+            }
+
+            // A last B can start a slow transition back to gameplay.
+            await delay(2_000, token).ConfigureAwait(false);
+            if ((await State().ConfigureAwait(false)).IsOverworld)
                 return true;
         }
 

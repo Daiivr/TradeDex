@@ -78,6 +78,76 @@ public sealed class LgpeRecoveryTests
         Assert.Equal(readyAfter, aPresses);
     }
 
+    [Theory]
+    [InlineData(Box)]
+    [InlineData(Menu)]
+    public async Task TradeAnimationAfterNavigationSampleIsNotReportedAsTrainerLeft(ushort screen)
+    {
+        // The recording shows the box briefly, followed by the warning,
+        // actual trade animation and saving. Slot changes slowly afterward.
+        var presses = new List<SwitchButton>();
+        var logs = new List<string>();
+        var elapsed = 0;
+        var progress = new List<int>();
+        var result = await LgpeGameRecovery.ConfirmTradeAsync(
+            _ => Task.FromResult(elapsed >= 25_000),
+            _ => Task.FromResult(new LgpeScreenState(false, screen)),
+            (button, ms, _) => { presses.Add(button); elapsed += ms; return Task.CompletedTask; },
+            (ms, _) => { elapsed += ms; return Task.CompletedTask; },
+            logs.Add, progress.Add, 5, CancellationToken.None);
+        Assert.Equal(PokeTradeResult.Success, result);
+        Assert.Equal(new[] { SwitchButton.A }, presses);
+        Assert.Contains(92, progress);
+        Assert.True(elapsed >= 40_000);
+        Assert.Contains(logs, l => l.Contains("sin pulsar botones"));
+    }
+
+    [Theory]
+    [InlineData(Box, false, PokeTradeResult.TrainerLeft)]
+    [InlineData(Menu, false, PokeTradeResult.TrainerLeft)]
+    [InlineData(0, true, PokeTradeResult.TrainerLeft)]
+    [InlineData(Dialog, false, PokeTradeResult.TrainerTooSlow)]
+    public async Task NoSlotChangeEventuallyReturnsFailureWithoutBlindCancellation(ushort screen, bool world, PokeTradeResult expected)
+    {
+        var buttons = new List<SwitchButton>();
+        var polls = 0;
+        var result = await LgpeGameRecovery.ConfirmTradeAsync(
+            _ => Task.FromResult(false),
+            _ => Task.FromResult(new LgpeScreenState(world, screen)),
+            (button, _, _) => { buttons.Add(button); return Task.CompletedTask; },
+            (ms, _) => { if (ms == 1000) polls++; return Task.CompletedTask; },
+            _ => { }, _ => { }, 4, CancellationToken.None);
+        Assert.Equal(expected, result);
+        Assert.Equal(30, polls);
+        Assert.All(buttons, b => Assert.Equal(SwitchButton.A, b));
+        Assert.Equal(expected == PokeTradeResult.TrainerLeft ? 1 : 11, buttons.Count);
+    }
+
+    [Fact]
+    public async Task SlotChangeBeforeNavigationTakesPriority()
+    {
+        var presses = new List<SwitchButton>();
+        var result = await LgpeGameRecovery.ConfirmTradeAsync(
+            _ => Task.FromResult(true),
+            _ => throw new InvalidOperationException("Do not read navigation when slot already changed."),
+            (button, _, _) => { presses.Add(button); return Task.CompletedTask; },
+            (_, _) => Task.CompletedTask, _ => { }, _ => { }, 25, CancellationToken.None);
+        Assert.Equal(PokeTradeResult.Success, result);
+        Assert.Equal(new[] { SwitchButton.A }, presses);
+    }
+
+    [Fact]
+    public async Task OperatorCanCancelPassiveTradeWait()
+    {
+        using var cts = new CancellationTokenSource();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => LgpeGameRecovery.ConfirmTradeAsync(
+            _ => Task.FromResult(false),
+            _ => Task.FromResult(new LgpeScreenState(false, Box)),
+            (_, _, _) => Task.CompletedTask,
+            (_, ct) => { cts.Cancel(); return Task.FromCanceled(ct); },
+            _ => { }, _ => { }, 25, cts.Token));
+    }
+
     [Fact]
     public async Task ControllerScreenCannotHangForever()
     {

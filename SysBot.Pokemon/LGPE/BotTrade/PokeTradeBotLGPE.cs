@@ -541,54 +541,12 @@ public class PokeTradeBotLGPE(PokeTradeHub<PB7> Hub, PokeBotState Config) : Poke
 
     private async Task<PokeTradeResult> ConfirmAndStartTrading(PokeTradeDetail<PB7> detail, int slot, CancellationToken token)
     {
-        // We'll keep watching B1S1 for a change to indicate a trade started -> should try quitting at that point.
-        var oldEC = await Connection.ReadBytesAsync((uint)GetSlotOffset(0, slot), 8, token).ConfigureAwait(false);
-        Log("Confirmando e iniciando el intercambio...");
-        TradeProgressChanged?.Invoke(76);
-
-        await Click(A, 3_000, token).ConfigureAwait(false);
-        for (int i = 0; i < 10; i++)
-        {
-            if (BitConverter.ToUInt16(await SwitchConnection.ReadBytesMainAsync(ScreenOff, 2, token), 0) == Boxscreen
-                || BitConverter.ToUInt16(await SwitchConnection.ReadBytesMainAsync(ScreenOff, 2, token), 0) == menuscreen)
-                return PokeTradeResult.TrainerLeft;
-
-            await Click(A, 1_500, token).ConfigureAwait(false);
-        }
-
-        var tradeCounter = 0;
-        Log("Revisando si se recibió un Pokémon en la Ranura 1");
-        TradeProgressChanged?.Invoke(85);
-
-        while (true)
-        {
-            var newEC = await Connection.ReadBytesAsync((uint)GetSlotOffset(0, slot), 8, token).ConfigureAwait(false);
-            if (!newEC.SequenceEqual(oldEC))
-            {
-                Log("Cambio detectado en la Ranura 1");
-                TradeProgressChanged?.Invoke(92);
-
-                await Task.Delay(15_000, token).ConfigureAwait(false);
-                return PokeTradeResult.Success;
-            }
-
-            tradeCounter++;
-
-            if (tradeCounter >= Hub.Config.Trade.TradeConfiguration.TradeAnimationMaxDelaySeconds)
-            {
-                // If we don't detect a B1S1 change, the trade didn't go through in that time.
-                Log("No se detectó un cambio en la Ranura 1.");
-                TradeProgressChanged?.Invoke(0);
-
-                await Click(B, 1_000, token).ConfigureAwait(false);
-                return PokeTradeResult.TrainerTooSlow;
-            }
-
-            if (await IsOnOverworldStandard(token))
-                return PokeTradeResult.TrainerLeft;
-
-            await Task.Delay(1000, token);
-        }
+        var offset = (uint)GetSlotOffset(0, slot);
+        var oldEC = await Connection.ReadBytesAsync(offset, 8, token).ConfigureAwait(false);
+        return await LgpeGameRecovery.ConfirmTradeAsync(
+            async ct => !(await Connection.ReadBytesAsync(offset, 8, ct).ConfigureAwait(false)).SequenceEqual(oldEC),
+            ReadRecoveryScreen, Click, Task.Delay, Log, value => TradeProgressChanged?.Invoke(value),
+            Hub.Config.Trade.TradeConfiguration.TradeAnimationMaxDelaySeconds, token).ConfigureAwait(false);
     }
 
     private async Task<PokeTradeResult> ProcessCloneTradeAsync(PokeTradeDetail<PB7> detail, SAV7b sav, CancellationToken token)

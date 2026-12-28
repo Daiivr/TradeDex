@@ -97,6 +97,74 @@ public static class LgpeGameRecovery
         }
     }
 
+    // A trade confirmation can briefly report the box/menu screen while the
+    // warning and trade animation are starting. Do not treat that single RAM
+    // sample as proof that the partner left, or send B during the animation.
+    // Once navigation/overworld is observed, stop confirming with A and wait
+    // passively for a slot change. The caller validates the received Pokémon.
+    public static async Task<PokeTradeResult> ConfirmTradeAsync(
+        Func<CancellationToken, Task<bool>> slotChanged,
+        Func<CancellationToken, Task<LgpeScreenState>> readState,
+        Func<SwitchButton, int, CancellationToken, Task> click,
+        Func<int, CancellationToken, Task> delay,
+        Action<string> log,
+        Action<int> progress,
+        int animationWaitSeconds,
+        CancellationToken token)
+    {
+        async Task<PokeTradeResult> Received()
+        {
+            log("Cambio detectado en la Ranura 1");
+            progress(92);
+            await delay(15_000, token).ConfigureAwait(false);
+            return PokeTradeResult.Success;
+        }
+
+        static bool MayHaveLeft(LgpeScreenState state) =>
+            state.IsOverworld || state.Screen == Boxscreen || state.Screen == menuscreen;
+
+        token.ThrowIfCancellationRequested();
+        log("Confirmando e iniciando el intercambio...");
+        progress(76);
+        await click(A, 3_000, token).ConfigureAwait(false);
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            token.ThrowIfCancellationRequested();
+            if (await slotChanged(token).ConfigureAwait(false))
+                return await Received().ConfigureAwait(false);
+
+            if (MayHaveLeft(await readState(token).ConfigureAwait(false)))
+            {
+                log("LGPE mostró una pantalla de navegación durante la confirmación. Esperando el resultado del intercambio sin pulsar botones.");
+                break;
+            }
+            await click(A, 1_500, token).ConfigureAwait(false);
+        }
+
+        log("Revisando si se recibió un Pokémon en la Ranura 1");
+        progress(85);
+        // The recorded warning, animation and saving lasted over twenty
+        // seconds. Always allow enough time even with a short custom setting.
+        var waitSeconds = Math.Max(30, animationWaitSeconds);
+        for (int elapsed = 0; ; elapsed++)
+        {
+            token.ThrowIfCancellationRequested();
+            if (await slotChanged(token).ConfigureAwait(false))
+                return await Received().ConfigureAwait(false);
+            if (elapsed >= waitSeconds)
+                break;
+            await delay(1_000, token).ConfigureAwait(false);
+        }
+
+        var finalState = await readState(token).ConfigureAwait(false);
+        // Recheck after the final screen read to catch a change during it.
+        if (await slotChanged(token).ConfigureAwait(false))
+            return await Received().ConfigureAwait(false);
+        log("No se detectó un cambio en la Ranura 1.");
+        progress(0);
+        return MayHaveLeft(finalState) ? PokeTradeResult.TrainerLeft : PokeTradeResult.TrainerTooSlow;
+    }
+
     // The screen offset does not identify all confirmation overlays. Treat
     // known navigation screens as cancellation-only instead of selecting a
     // Pokémon or another menu entry with A.

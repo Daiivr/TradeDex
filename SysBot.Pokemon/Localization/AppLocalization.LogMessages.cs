@@ -302,6 +302,7 @@ public static partial class AppLocalization
             ["El usuario no completó el intercambio."] = "The user did not complete the trade.",
             ["El usuario completó el intercambio."] = "The user completed the trade.",
             ["Confirmando e iniciando el intercambio..."] = "Confirming and starting the trade...",
+            ["LGPE mostró una pantalla de navegación durante la confirmación. Esperando el resultado del intercambio sin pulsar botones."] = "LGPE showed a navigation screen during confirmation. Waiting for the trade result without pressing buttons.",
             ["Revisando si se recibió un Pokémon en la Ranura 1"] = "Checking whether a Pokemon was received in Slot 1.",
             ["Cambio detectado en la Ranura 1"] = "Change detected in Slot 1.",
             ["No se detectó un cambio en la Ranura 1."] = "No change detected in Slot 1.",

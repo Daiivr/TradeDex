@@ -18,6 +18,42 @@ public sealed class LgpeRecoveryTests
     private const ushort Menu = 0xD080;
     private const ushort Dialog = 0x7777; // Simulated changed/unclassified state, not a real LGPE offset.
 
+    [Fact]
+    public async Task InternetTradeSelectionHoldsAndSettlesBeforeConfirming()
+    {
+        var commands = new List<string>();
+        await LgpeGameRecovery.SelectFarawayPlayersAsync(
+            (stick, x, y, ms, _) => { commands.Add($"{stick}:{x}:{y}:{ms}"); return Task.CompletedTask; },
+            (button, ms, _) => { commands.Add($"{button}:{ms}"); return Task.CompletedTask; },
+            CancellationToken.None);
+        Assert.Equal(new[] { "RIGHT:0:-30000:150", "RIGHT:0:0:250", "A:10000" }, commands);
+    }
+
+    [Fact]
+    public async Task InternetTradeDoesNotConfirmIfDirectionCommandFails()
+    {
+        var confirms = 0;
+        await Assert.ThrowsAsync<System.Net.Sockets.SocketException>(() => LgpeGameRecovery.SelectFarawayPlayersAsync(
+            (_, _, _, _, _) => throw new System.Net.Sockets.SocketException((int)System.Net.Sockets.SocketError.TimedOut),
+            (_, _, _) => { confirms++; return Task.CompletedTask; }, CancellationToken.None));
+        Assert.Equal(0, confirms);
+    }
+
+    [Fact]
+    public async Task FailedMemoryReadDuringConfirmationNeverAdvancesOrReportsSuccess()
+    {
+        var buttons = new List<SwitchButton>();
+        var progress = new List<int>();
+        var ex = await Assert.ThrowsAsync<System.Net.Sockets.SocketException>(() => LgpeGameRecovery.ConfirmTradeAsync(
+            _ => throw new System.Net.Sockets.SocketException((int)System.Net.Sockets.SocketError.TimedOut),
+            _ => throw new InvalidOperationException("No screen reads after a socket failure."),
+            (button, _, _) => { buttons.Add(button); return Task.CompletedTask; },
+            (_, _) => Task.CompletedTask, _ => { }, progress.Add, 25, CancellationToken.None));
+        Assert.Equal(System.Net.Sockets.SocketError.TimedOut, ex.SocketErrorCode);
+        Assert.Equal(new[] { SwitchButton.A }, buttons);
+        Assert.DoesNotContain(92, progress);
+    }
+
     [Theory]
     [InlineData(false, false)]
     [InlineData(true, true)]
@@ -76,6 +112,76 @@ public sealed class LgpeRecoveryTests
         Assert.Single(events.Where(e => e.StartsWith("configure controllerType")));
         Assert.DoesNotContain(events, e => e.Contains("detachController"));
         Assert.Equal(readyAfter, aPresses);
+    }
+
+    [Theory]
+    [InlineData(Box)]
+    [InlineData(Menu)]
+    public async Task TradeAnimationAfterNavigationSampleIsNotReportedAsTrainerLeft(ushort screen)
+    {
+        // The recording shows the box briefly, followed by the warning,
+        // actual trade animation and saving. Slot changes slowly afterward.
+        var presses = new List<SwitchButton>();
+        var logs = new List<string>();
+        var elapsed = 0;
+        var progress = new List<int>();
+        var result = await LgpeGameRecovery.ConfirmTradeAsync(
+            _ => Task.FromResult(elapsed >= 25_000),
+            _ => Task.FromResult(new LgpeScreenState(false, screen)),
+            (button, ms, _) => { presses.Add(button); elapsed += ms; return Task.CompletedTask; },
+            (ms, _) => { elapsed += ms; return Task.CompletedTask; },
+            logs.Add, progress.Add, 5, CancellationToken.None);
+        Assert.Equal(PokeTradeResult.Success, result);
+        Assert.Equal(new[] { SwitchButton.A }, presses);
+        Assert.Contains(92, progress);
+        Assert.True(elapsed >= 40_000);
+        Assert.Contains(logs, l => l.Contains("sin pulsar botones"));
+    }
+
+    [Theory]
+    [InlineData(Box, false, PokeTradeResult.TrainerLeft)]
+    [InlineData(Menu, false, PokeTradeResult.TrainerLeft)]
+    [InlineData(0, true, PokeTradeResult.TrainerLeft)]
+    [InlineData(Dialog, false, PokeTradeResult.TrainerTooSlow)]
+    public async Task NoSlotChangeEventuallyReturnsFailureWithoutBlindCancellation(ushort screen, bool world, PokeTradeResult expected)
+    {
+        var buttons = new List<SwitchButton>();
+        var polls = 0;
+        var result = await LgpeGameRecovery.ConfirmTradeAsync(
+            _ => Task.FromResult(false),
+            _ => Task.FromResult(new LgpeScreenState(world, screen)),
+            (button, _, _) => { buttons.Add(button); return Task.CompletedTask; },
+            (ms, _) => { if (ms == 1000) polls++; return Task.CompletedTask; },
+            _ => { }, _ => { }, 4, CancellationToken.None);
+        Assert.Equal(expected, result);
+        Assert.Equal(30, polls);
+        Assert.All(buttons, b => Assert.Equal(SwitchButton.A, b));
+        Assert.Equal(expected == PokeTradeResult.TrainerLeft ? 1 : 11, buttons.Count);
+    }
+
+    [Fact]
+    public async Task SlotChangeBeforeNavigationTakesPriority()
+    {
+        var presses = new List<SwitchButton>();
+        var result = await LgpeGameRecovery.ConfirmTradeAsync(
+            _ => Task.FromResult(true),
+            _ => throw new InvalidOperationException("Do not read navigation when slot already changed."),
+            (button, _, _) => { presses.Add(button); return Task.CompletedTask; },
+            (_, _) => Task.CompletedTask, _ => { }, _ => { }, 25, CancellationToken.None);
+        Assert.Equal(PokeTradeResult.Success, result);
+        Assert.Equal(new[] { SwitchButton.A }, presses);
+    }
+
+    [Fact]
+    public async Task OperatorCanCancelPassiveTradeWait()
+    {
+        using var cts = new CancellationTokenSource();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => LgpeGameRecovery.ConfirmTradeAsync(
+            _ => Task.FromResult(false),
+            _ => Task.FromResult(new LgpeScreenState(false, Box)),
+            (_, _, _) => Task.CompletedTask,
+            (_, ct) => { cts.Cancel(); return Task.FromCanceled(ct); },
+            _ => { }, _ => { }, 25, cts.Token));
     }
 
     [Fact]
@@ -227,6 +333,115 @@ public sealed class LgpeRecoveryTests
         Assert.InRange(confirmations, 1, 3);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task LateMenuProgressGetsOneBoundedBackoutPhase(bool returnsToOverworld)
+    {
+        // Reproduce the second Test 4 report: failed trade, unclassified
+        // screens, box on attempt 3, confirmation, then ordinary menu.
+        const ushort reportedInitial = 0xC080;
+        const ushort reportedExitDialog = 0xDF48;
+        var screen = reportedInitial;
+        var world = false;
+        var bPresses = 0;
+        var aPresses = 0;
+        var logs = new List<string>();
+
+        var ok = await LgpeGameRecovery.TryExitTradeAsync(
+            _ => Task.FromResult(new LgpeScreenState(world, screen)),
+            (button, _, _) =>
+            {
+                if (button == SwitchButton.A)
+                {
+                    Assert.Equal(reportedExitDialog, screen);
+                    aPresses++;
+                    screen = Menu;
+                }
+                else
+                {
+                    Assert.Equal(SwitchButton.B, button);
+                    bPresses++;
+                    if (bPresses == 10)
+                        screen = Box;
+                    else if (bPresses == 14)
+                        screen = reportedExitDialog;
+                    else if (returnsToOverworld && bPresses == 17)
+                        world = true;
+                }
+                return Task.CompletedTask;
+            },
+            (_, _) => Task.CompletedTask,
+            logs.Add,
+            CancellationToken.None);
+
+        Assert.Equal(returnsToOverworld, ok);
+        Assert.Equal(1, aPresses);
+        Assert.Equal(returnsToOverworld ? 17 : 20, bPresses);
+        Assert.Single(logs.Where(l => l.Contains("en el último intento")));
+        Assert.Contains(logs, l => l == "Transición LGPE con A: 0xDF48 -> 0xD080");
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task LateMenuTransitionWaitsForOverworldWithoutAdditionalConfirmation(bool settles)
+    {
+        ushort screen = Box;
+        var bPresses = 0;
+        var delayed = false;
+        var ok = await LgpeGameRecovery.TryExitTradeAsync(
+            _ => Task.FromResult(new LgpeScreenState(settles && delayed, screen)),
+            (button, _, _) =>
+            {
+                Assert.Equal(SwitchButton.B, button);
+                bPresses++;
+                if (bPresses == 15)
+                    screen = Menu;
+                if (bPresses == 16)
+                    screen = Dialog;
+                return Task.CompletedTask;
+            },
+            (ms, _) =>
+            {
+                if (bPresses == 16)
+                {
+                    Assert.Equal(2_000, ms);
+                    delayed = true;
+                }
+                return Task.CompletedTask;
+            },
+            _ => { },
+            CancellationToken.None);
+        Assert.Equal(settles, ok);
+        Assert.Equal(16, bPresses);
+    }
+
+    [Fact]
+    public async Task UserStopDuringLateMenuGraceEndsRecoveryWithoutFurtherInput()
+    {
+        using var cts = new CancellationTokenSource();
+        ushort screen = Box;
+        var bPresses = 0;
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            LgpeGameRecovery.TryExitTradeAsync(
+                _ => Task.FromResult(new LgpeScreenState(false, screen)),
+                (button, _, _) =>
+                {
+                    Assert.Equal(SwitchButton.B, button);
+                    bPresses++;
+                    if (bPresses == 15)
+                        screen = Menu;
+                    if (bPresses == 16)
+                        cts.Cancel();
+                    return Task.CompletedTask;
+                },
+                (_, _) => Task.CompletedTask,
+                _ => { },
+                cts.Token));
+        Assert.Equal(16, bPresses);
+    }
+
     [Fact]
     public async Task ExitHonorsStopBeforeSendingAnyMoreInput()
     {
@@ -265,6 +480,8 @@ public sealed class LgpeRecoveryTests
     [InlineData("Estado de pantalla LGPE antes de reiniciar: 0xF080", "LGPE screen state before restart: 0xF080")]
     [InlineData("Estado de pantalla LGPE al salir: 0xF080", "LGPE screen state on exit: 0xF080")]
     [InlineData("Transición LGPE con B: 0xF080 -> 0xD080", "LGPE screen transition with B: 0xF080 -> 0xD080")]
+    [InlineData("Transición LGPE con A: 0xDF48 -> 0xD080", "LGPE screen transition with A: 0xDF48 -> 0xD080")]
+    [InlineData("LGPE llegó al menú en el último intento. Intentando regresar al overworld sin reiniciar.", "LGPE reached the menu on the final attempt. Trying to return to the overworld without restarting.")]
     public void RecoveryLogsAndExceptionMessagesRespectSelectedLanguage(string spanish, string english)
     {
         try

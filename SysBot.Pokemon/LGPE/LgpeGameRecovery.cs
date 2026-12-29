@@ -97,6 +97,88 @@ public static class LgpeGameRecovery
         }
     }
 
+    /// <summary>Move off the default nearby-player choice before confirming Internet trade.</summary>
+    public static async Task SelectFarawayPlayersAsync(
+        Func<SwitchStick, short, short, int, CancellationToken, Task> stick,
+        Func<SwitchButton, int, CancellationToken, Task> click,
+        CancellationToken token)
+    {
+        // A zero-duration pulse may be missed between game input frames.
+        // Hold briefly, release, and allow selection to settle before A.
+        await stick(SwitchStick.RIGHT, 0, -30000, 150, token).ConfigureAwait(false);
+        await stick(SwitchStick.RIGHT, 0, 0, 250, token).ConfigureAwait(false);
+        token.ThrowIfCancellationRequested();
+        await click(A, 10_000, token).ConfigureAwait(false);
+    }
+
+    // A trade confirmation can briefly report the box/menu screen while the
+    // warning and trade animation are starting. Do not treat that single RAM
+    // sample as proof that the partner left, or send B during the animation.
+    // Once navigation/overworld is observed, stop confirming with A and wait
+    // passively for a slot change. The caller validates the received Pokémon.
+    public static async Task<PokeTradeResult> ConfirmTradeAsync(
+        Func<CancellationToken, Task<bool>> slotChanged,
+        Func<CancellationToken, Task<LgpeScreenState>> readState,
+        Func<SwitchButton, int, CancellationToken, Task> click,
+        Func<int, CancellationToken, Task> delay,
+        Action<string> log,
+        Action<int> progress,
+        int animationWaitSeconds,
+        CancellationToken token)
+    {
+        async Task<PokeTradeResult> Received()
+        {
+            log("Cambio detectado en la Ranura 1");
+            progress(92);
+            await delay(15_000, token).ConfigureAwait(false);
+            return PokeTradeResult.Success;
+        }
+
+        static bool MayHaveLeft(LgpeScreenState state) =>
+            state.IsOverworld || state.Screen == Boxscreen || state.Screen == menuscreen;
+
+        token.ThrowIfCancellationRequested();
+        log("Confirmando e iniciando el intercambio...");
+        progress(76);
+        await click(A, 3_000, token).ConfigureAwait(false);
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            token.ThrowIfCancellationRequested();
+            if (await slotChanged(token).ConfigureAwait(false))
+                return await Received().ConfigureAwait(false);
+
+            if (MayHaveLeft(await readState(token).ConfigureAwait(false)))
+            {
+                log("LGPE mostró una pantalla de navegación durante la confirmación. Esperando el resultado del intercambio sin pulsar botones.");
+                break;
+            }
+            await click(A, 1_500, token).ConfigureAwait(false);
+        }
+
+        log("Revisando si se recibió un Pokémon en la Ranura 1");
+        progress(85);
+        // The recorded warning, animation and saving lasted over twenty
+        // seconds. Always allow enough time even with a short custom setting.
+        var waitSeconds = Math.Max(30, animationWaitSeconds);
+        for (int elapsed = 0; ; elapsed++)
+        {
+            token.ThrowIfCancellationRequested();
+            if (await slotChanged(token).ConfigureAwait(false))
+                return await Received().ConfigureAwait(false);
+            if (elapsed >= waitSeconds)
+                break;
+            await delay(1_000, token).ConfigureAwait(false);
+        }
+
+        var finalState = await readState(token).ConfigureAwait(false);
+        // Recheck after the final screen read to catch a change during it.
+        if (await slotChanged(token).ConfigureAwait(false))
+            return await Received().ConfigureAwait(false);
+        log("No se detectó un cambio en la Ranura 1.");
+        progress(0);
+        return MayHaveLeft(finalState) ? PokeTradeResult.TrainerLeft : PokeTradeResult.TrainerTooSlow;
+    }
+
     // The screen offset does not identify all confirmation overlays. Treat
     // known navigation screens as cancellation-only instead of selecting a
     // Pokémon or another menu entry with A.
@@ -113,10 +195,19 @@ public static class LgpeGameRecovery
         Action<string> log,
         CancellationToken token)
     {
+        ushort? previousScreen = null;
+        bool reachedMenuThisAttempt = false;
+
         async Task<LgpeScreenState> State()
         {
             token.ThrowIfCancellationRequested();
-            return await readState(token).ConfigureAwait(false);
+            var observed = await readState(token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+            if (!observed.IsOverworld && observed.Screen == menuscreen &&
+                previousScreen.HasValue && previousScreen.Value != menuscreen)
+                reachedMenuThisAttempt = true;
+            previousScreen = observed.Screen;
+            return observed;
         }
 
         var state = await State().ConfigureAwait(false);
@@ -125,6 +216,7 @@ public static class LgpeGameRecovery
 
         for (int attempt = 1; attempt <= 3; attempt++)
         {
+            reachedMenuThisAttempt = false;
             log($"Intento de salida #{attempt}");
             log($"Estado de pantalla LGPE al salir: 0x{state.Screen:X4}");
 
@@ -156,10 +248,12 @@ public static class LgpeGameRecovery
                     {
                         confirmed = true;
                         log("Presionando A para salir...");
+                        var beforeA = state.Screen;
                         await click(A, 6_000, token).ConfigureAwait(false);
                         state = await State().ConfigureAwait(false);
                         if (state.IsOverworld)
                             return true;
+                        log($"Transición LGPE con A: 0x{beforeA:X4} -> 0x{state.Screen:X4}");
                     }
                 }
             }
@@ -169,6 +263,42 @@ public static class LgpeGameRecovery
             await delay(8_000, token).ConfigureAwait(false);
             state = await State().ConfigureAwait(false);
             if (state.IsOverworld)
+                return true;
+        }
+
+        // The tester's canceled trade reached 0xD080 (the ordinary menu)
+        // near the end of attempt 3, but the exhausted trade exit budget
+        // immediately forced a restart. Finish backing out of that menu
+        // once, without resetting the exit budget or pressing A again.
+        if (reachedMenuThisAttempt && state.Screen == menuscreen)
+        {
+            log("LGPE llegó al menú en el último intento. Intentando regresar al overworld sin reiniciar.");
+            for (int step = 0; step < 5; step++)
+            {
+                state = await State().ConfigureAwait(false);
+                if (state.IsOverworld)
+                    return true;
+                if (state.Screen != menuscreen)
+                {
+                    // A transitional screen may precede overworld readiness.
+                    // Wait once, then stop rather than sending an unverified input.
+                    await delay(2_000, token).ConfigureAwait(false);
+                    state = await State().ConfigureAwait(false);
+                    if (state.IsOverworld)
+                        return true;
+                    if (state.Screen != menuscreen)
+                        return false;
+                }
+                await click(B, 2_000, token).ConfigureAwait(false);
+                state = await State().ConfigureAwait(false);
+                if (state.IsOverworld)
+                    return true;
+                log($"Transición LGPE con B: 0x{menuscreen:X4} -> 0x{state.Screen:X4}");
+            }
+
+            // A last B can start a slow transition back to gameplay.
+            await delay(2_000, token).ConfigureAwait(false);
+            if ((await State().ConfigureAwait(false)).IsOverworld)
                 return true;
         }
 

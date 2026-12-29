@@ -18,6 +18,10 @@ namespace SysBot.Base;
 /// </remarks>
 public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
 {
+    // A cancelled read can leave an old response on a still-live socket.
+    // Preserve write-only shutdown commands, but never read that stream again.
+    private Socket? _abandonedResponseSocket;
+
     private SwitchSocketAsync(IWirelessConnectionConfig cfg) : base(cfg)
     {
     }
@@ -29,6 +33,9 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
 
     public override void Connect()
     {
+        var oldSocket = Connection;
+        if (ReferenceEquals(Volatile.Read(ref _abandonedResponseSocket), oldSocket))
+            InvalidateSocket(oldSocket);
         if (IsConnectionAlive())
         {
             Log("Already connected prior, skipping initial connection.");
@@ -112,6 +119,7 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
 
     public async Task<byte[]> PixelPeek(CancellationToken token)
     {
+        EnsureResponseStream(Connection);
         await SendAsync(SwitchCommand.PixelPeek(), token).ConfigureAwait(false);
         await Task.Delay((Connection.ReceiveBufferSize / DelayFactor) + BaseDelay, token).ConfigureAwait(false);
         var data = await FlexRead(token).ConfigureAwait(false);
@@ -165,6 +173,7 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
 
     public async Task<byte[]> ReadRaw(byte[] command, int length, CancellationToken token)
     {
+        EnsureResponseStream(Connection);
         await SendAsync(command, token).ConfigureAwait(false);
         var buffer = new byte[length];
         await Connection.ReceiveAsync(buffer, token);
@@ -286,14 +295,16 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
 
         // Each byte is returned as two ASCII hex chars + newline. Never
         // hand an incomplete response to a memory parser or multi-read caller.
+        token.ThrowIfCancellationRequested();
         var size = checked(length * 2 + 1);
-        var buffer = ArrayPool<byte>.Shared.Rent(size);
         var socket = Connection;
+        EnsureResponseStream(socket);
+        var buffer = ArrayPool<byte>.Shared.Rent(size);
+        int sent = 0;
         try
         {
             // Use one captured socket throughout this command/response.
             // A short send is not a complete sys-botbase command.
-            int sent = 0;
             while (sent < cmd.Length)
             {
                 int count = await socket.SendAsync(cmd.AsMemory(sent), SocketFlags.None, token).ConfigureAwait(false);
@@ -329,14 +340,23 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
                 throw new SocketException((int)SocketError.ConnectionAborted);
             }
         }
+        catch (OperationCanceledException)
+        {
+            // After a complete send, permit no-response shutdown commands
+            // (screen on / detach controller) while prohibiting further reads.
+            // A cancelled send might leave a partial command: close immediately.
+            if (sent == cmd.Length)
+                Volatile.Write(ref _abandonedResponseSocket, socket);
+            else
+                InvalidateSocket(socket);
+            throw;
+        }
         catch (SocketException ex)
         {
             // Preserve the actual socket error. Returning an empty array caused
             // BitConverter to throw a misleading index error and another trade
             // to start on the disconnected socket.
-            if (ReferenceEquals(Connection, socket))
-                InitializeSocket();
-            socket.Dispose();
+            InvalidateSocket(socket);
             LogError($"Error de conexión al leer memoria de la consola: {ex.SocketErrorCode}. ({length} bytes)");
             throw;
         }
@@ -344,6 +364,22 @@ public sealed class SwitchSocketAsync : SwitchSocket, ISwitchConnectionAsync
         {
             ArrayPool<byte>.Shared.Return(buffer, clearArray: true);
         }
+    }
+
+    private void EnsureResponseStream(Socket socket)
+    {
+        if (!ReferenceEquals(Volatile.Read(ref _abandonedResponseSocket), socket))
+            return;
+        InvalidateSocket(socket);
+        throw new SocketException((int)SocketError.ConnectionAborted);
+    }
+
+    private void InvalidateSocket(Socket socket)
+    {
+        if (ReferenceEquals(Connection, socket))
+            InitializeSocket();
+        Interlocked.CompareExchange(ref _abandonedResponseSocket, null, socket);
+        socket.Dispose();
     }
 
     private Task<byte[]> ReadMulti(
